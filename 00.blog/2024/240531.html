@@ -1,0 +1,341 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月31日 【JavaScript】ペグゲーム</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240530.html">前のブログ</a> | <a href="./240601.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月31日 【JavaScript】ペグゲーム</h1>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/peg.html" target="_blank">
+                ペグゲーム
+            </a>
+            <h2>ソースコードの理解</h2>
+            今回は今まで勉強したことを復習する意図もあり、ソースコードを細かく理解しながら説明する。
+            <h3>HTML</h3>
+            「このHTML文書は、HTML5を意識して作られたもの」と宣言するためのもの。
+            <pre>&lt;!DOCTYPE html&gt;</pre>
+            開始タグ。HTML全体を囲むタグ。
+            <pre>&lt;html&gt;</pre>
+            タイトルなどのホームページ全体を囲むタグ。
+            <pre>
+    &lt;head&gt;
+            </pre>
+            ファイルの文字コードを指定。
+            <pre>
+        &lt;meta charset="UTF-8"&gt;
+            </pre>
+            <h3>CSS</h3>
+            style属性で、一括指定。
+            <pre>
+        &lt;style&gt;
+            </pre>
+            タッチ対象の要素にtouch-actionプロパティを設定し、canvasの描画範囲のデフォルトのタッチジェスチャー操作を無効。
+            <pre>
+            #canvas{
+                width: 600px; height: 600px;
+                touch-action: none;
+            }
+            </pre>
+            style属性終了タグ。
+            <pre>
+        &lt;/style&gt;
+            </pre>
+            <h3>JavaScript</h3>
+            外部のJavaScriptファイル(物理エンジン)をscript要素で取得。
+            <pre>
+        &lt;script src="Tiny2D.js"&gt;&lt;/script&gt;
+            </pre>
+            JavaScript開始タグ。
+            <pre>
+        &lt;script&gt;
+            </pre>
+            より厳密なエラーチェックが行われるように"use strict"を定義。
+            <pre>
+            "use strict"
+            </pre>
+            使用している広域変数
+            <table>
+                <tr><th>変数</th><th>説明</th></tr>
+                <tr><td>ctx</td><td>グラフィックコンテキスト</td></tr>
+                <tr><td>engine</td><td>物理エンジンオブジェクト</td></tr>
+                <tr><td>timer</td><td>ゲーム実施時間</td></tr>
+                <tr><td>startTime</td><td>ゲーム開始時刻</td></tr>
+                <tr><td>sound</td><td>衝突音</td></tr>
+                <tr><td>score</td><td>現在の点数</td></tr>
+                <tr><td>dir = Math.PI/2</td><td>角度（ラジアン）</td></tr>
+            </table>
+            <pre>
+            var ctx, engine, timer, starTime→startTime =0;
+            var sound, score = 0, dir = Math.PI/2;
+            </pre>
+            <h4>rand()_ランダム関数</h4>
+            <pre>
+            function rand(v){
+            </pre>
+            整数の乱数を返す。使用していない？消して動くか試してみる。
+            <br>小数点以下を切り捨てた値(0以上1未満の乱数 × 引数v)
+            <br>をreturn。
+            <pre>
+                return Math.floor(Math.random() * v);
+            }
+            </pre>
+            <h4>init()_初期化関数</h4>
+            ページ読み込み時
+            <a href="240413.html" target="_blank">onload</a>
+            で呼び出される。
+            <pre>
+            function init(){
+            </pre>
+            エンジン初期化。
+            Engineオブジェクトのコンストラクタを実行。
+            世界のx座標、y座標、幅、高さ、x方向の重力、y方向の重力を指定。
+            左上座標(-100,-100)、幅800、高さ800で下方向に重力がある世界を作っている。
+            <pre>
+                //エンジン初期化 & イベントハンドラ設定
+                engine = new Engine(-100,-100,800,800,0,9.8);
+            </pre>
+            canvas要素を定義。引数に渡されたid"canvas"の要素オフジェクトを返す。
+            <a href="./240328.html">
+                document.getElementById()の正体。
+            </a>
+            <pre>
+                var canvas = document.getElementById("canvas");
+            </pre>
+            canvas要素に対して、マウスが動いたときに発生するmousemoveイベントが発生した際に実行される関数としてmymousemoveを設定。
+            canvas要素に対して、クリックされたときに発生するclickイベントが発生した際に実行される関数としてmyclickを設定。
+            soundに外部音源ファイルを設定。
+            <pre>
+                canvas.onmousemove = mymousemove;
+                //canvas.onclick = mymousemove;→間違い削除
+                canvas.onclick = myclick;
+                sound = new Audio("sound0.mp3");
+            </pre>
+            
+            <br>物理エンジン("Tiny2D.js")の矩形オブジェクトを呼び出して壁を構築。
+            <br>左壁オブジェクト。x:-50,y:0,widht:100,height:500。固定オブジェクト。
+            <br>色は黄色の壁。
+            <br>作成した左壁オブジェクトを以下で物理世界に追加。
+            <pre>
+                //壁
+                r = new RectangleEntity(-50,0,100,500);
+                r.color = "yellow";
+                engine.entities.push(r);
+            </pre>
+
+            右壁オブジェクト。x:550,y:0,widht:100,height:500。固定オブジェクト。
+            <br>色は黄色の壁
+            <br>作成した左壁オブジェクトを以下で物理世界に追加。
+            <pre>
+                r = new RectangelEntiry(550,0,100,500);
+                r.color = "yellow";
+                engine.entities.push(r);
+            </pre>
+
+            <br>釘オブジェクトの作成。物理エンジン("Tiny2D.js")の円オブジェクトを呼び出して釘を構築。
+            <br>y方向配置9個のfor文。
+            <br>x方向配置のfor文。奇数は8個、偶数は9個配置。
+            <pre>
+                //釘
+                for(var i = 0; i&lt;9; i++){
+                    for(var j = 0;j&lt;8+i%2;j++){
+            </pre>
+
+            円の中心座標x:奇数配置j×50+125pixcel、偶数配置は先に-25。
+            <br>円の中心座標y:y方向配置は50pixcelずつずらす。
+            <br>半径radius:5,type:BodyStaticで固定指定。
+            <br>減速度合decelerationは省略されているため、物理エンジンのCircleEntity関数で初期値の0.9で処理される。
+            <pre>
+                        var x = (j*50 + 125) - 25 * (i % 2);
+                        var r = new CircleEntity(x,i*50+100,5,BodyStatic);
+            </pre>
+            
+            円と釘が衝突した際の処理。物理エンジンCritcleEntity関数の中から呼び出されて実行するために定義している。
+            <br>釘の自分の色が青だったら処理を実施。赤はすでに衝突後のため処理しない。
+            <br>自分の釘の色を赤に変更。スコアを＋１。
+            <br>衝突音を鳴らす処理。衝突音停止→流す時間を０で初期化→衝突音開始。
+            <br>スコアが76以上の場合、ゲームクリア処理。タイマーをクリア→再描画処理。
+            <pre>
+                        r.onhit = function(me,peer){
+                            if(me.color=="blue"){
+                                me.color="red";
+                                score++;
+                                sound.pause();
+                                sound.currentTime = 0;
+                                sound.play();
+                                if(score>=76){
+                                    slearInterval(timer);→clearInterval(timer); スペルミス修正
+                                    timer = NaN;
+                                    repaint();
+                                }
+                            }
+                        }
+            </pre>
+
+            釘の色は青。
+            <br>作成した釘オブジェクトをengine.entities.push(r)で物理世界に追加。
+            <pre>
+                        r.color = "blue";
+                        engine.entities.push(r);
+                    }
+                }
+            </pre>
+
+            Canvasのコンテキストを取得。
+            <br>canvasのfontを20pt arial指定。
+            <br>ゲーム開始時刻をセット。
+            <br>50ms毎に関数tickを呼び出す。
+            <pre>
+                //その他(Canvas,Timer)の初期化
+                ctx = canvas.getContext("2d");
+                ctx.font = "20pt Arial";
+                startTime = new Date();
+                timer = setInterval(tick,50);
+            }
+            </pre>
+            
+            <h4>tick()_メインループ</h4>
+            メインループtick関数。
+            <br>物理世界の時刻を進めて、重力に経過時間をかけその時間分速度gravityを求め移動させる。
+            <br>canvas描写範囲を再描画。
+            <pre>
+            function tick(){
+                engine.step(0.01); //物理エンジンの時刻を進める
+                repaint(); //再描画
+            }
+            </pre>
+
+            <h4>myclick(e)_マウスクリック時の処理関数</h4>
+            ボールオブジェクトの作成。
+            <br>円の中心座標x:300,y:10,半径:10,移動オブジェクト、減速度合0.9
+            <br>ボールのベクトル、x,yを指定。
+            <br>ボールの色を指定。
+            <br>作成したボールオブジェクトをengine.entities.push(r)で物理世界に追加。
+            <pre>
+            function myclick(e){
+                var ball = new CircleEntity(300,10,10,BodyDynamic,0.9);
+                ball.velocity.x = 10 * Math.cos(dir);
+                ball.velocity.y = 10 * Math.sin(dir);
+                ball.color = "yellow";
+                engine.entities.push(ball);
+            }
+            </pre>
+
+            <h4>mymousemove(e)_マウス移動時の処理関数</h4>
+            Math.atan2(x,y)はアークタンジェント。座標から角度（ラジアン）を求める。
+            <br>引数の順番はy→x。求めた角度を広域変数dirに格納し、法大の描画や玉の発射核の計算に使用。
+            <pre>
+            function mymousemove(e){
+                dir = Math.atan2(e.y,(e.x - 300));
+            }
+            </pre>
+
+            <h4>repaint()_再描画処理関数</h4>
+            背景を黒、原点(0,0)から(600,600)で塗りつぶす。
+            <br>
+            <pre>
+            function repaint(){
+                //背景クリア
+                ctx.fillStyle = "black";
+                ctx.fillRect(0,0,600,600);
+            </pre>
+
+            発射台の描画。オレンジ色で(300,0)の位置から角度dir、原点(-20,-10)から(50,20)で塗りつぶす
+            <pre>
+                //発射台描画
+                ctx.fillStyle = "orange";
+                ctx.save();
+                ctx.translate(300,0);
+                ctx.rotate(dir);
+                crx.fillRect(-20,-10,50,20);
+                ctx.restore();
+            </pre>
+
+            ボール・壁・釘の描画。
+            <pre>
+                //ボール・壁・釘の描画
+                for(var i = 0; i &lt; engine.entities.length;i++){
+                    var e = engine.entities[i];
+                    ctx.fillStyle = e.color;
+                    switch(e.shape){
+                        case ShapeCircle:
+                            ctx.beginPath();
+                            ctx.arc(e.x,e.y,e.radius,0,Math.PI * 2);
+                            ctx.closePath();
+                            ctx.fill();
+                            break;
+                        case ShapeRectangle:
+                            ctx.fillRect(e.x,e.y,e.w,e.h);
+                            break;
+                    }
+                }
+            </pre>
+
+            ゲーム時間の描画、スコアの描画。
+            <br>timer==NaNの場合、クリア描画。
+            <pre>
+                //各種情報表示
+                var elapsed = Math.floor((new Date().getTime() - startTime) / 1000);
+                ctx.fillText("score:"+score+"/76",240,550);
+                ctx.fillText("time:"+('000'+elapsed).slice(-3),40,550);
+                if(isNaN(timer)){
+                    ctx.fillText("CLEARED!!",220,300);
+                }
+            }            
+        &lt;/script&gt;
+    &lt;/head&gt;
+</pre>
+    見出しや段落などのWEBブラウザに表示する部分を囲むタグ。
+    <pre>
+    &lt;body onload="init()"&gt;
+    </pre>
+    <pre>
+    &lt;canvas id="canvas" width="600" height="600"&gt;&lt;/canvas&gt;
+    &lt;/body&gt;
+&lt;/html&gt;
+    </pre>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->更新なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>51/663ページ 0ページ進捗 7%
+                    <br>第一部 分野別解説
+                    <br>第一章 コンピュータ構成要素
+                    <br>1.2 メモリ
+                    <br>1.2.1 メモリの種類
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 681/717ページ 6ページ進捗 94%
+                    <br>"Chapter6 物理エンジンを使ったゲーム"
+                    <br>6-2 物理エンジンを使ったゲーム例
+                    <br>6-2-3 | ペグ(Peg.html)
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

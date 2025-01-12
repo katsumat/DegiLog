@@ -1,0 +1,246 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年7月4日 【情報処理技術者試験】オープンソースソフトウエア_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240703.html">前のブログ</a> | <a href="./240705.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年7月4日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_オープンソースソフトウエア</h1>
+            <h2>オープンソースソフトウエア(OSS)</h2>
+            <h3 id="Overview of OSS">OSSの概要</h3>
+            ソースコードが公開されており誰でも改良や再配布が可能なソフトウエアである。
+            高機能化・多機能化の進んだエンベデッドシステムでは、開発期間短縮やコスト低減の観点から、OSSを利用した開発を行うケースが増えている。
+            OSSは無償で利用できるが、複製・改良・配布の範囲はライセンスによって制限されていることも多い。
+            このため、製品の一部としてOSSを利用する場合、利用するOSSのライセンスを正しく理解しておくことが必須である。
+            また、特許など知的財産の取り扱いについても注意が必要である。
+            <ul>
+                <li>
+                    <strong style="color: black;">OSSの定義</strong>
+                    <br>OSI(Open Source Initiative)によって、
+                        OSD(The Open Source Definition)として定義されている。
+                    <br><strong style="color: black;">オープンソースの定義</strong>
+                    <ol>
+                        <li>
+                            <strong style="color: black;">再頒布の自由</strong>
+                            <br>・ソースコードを改変した場合の再頒布条件に、制限があってはならない。
+                        </li>
+                        <li>
+                            <strong style="color: black;">ソースコード</strong>
+                            <br>・OSSとして頒布されるプログラムはソースコードを含んでいなければならない。
+                            <br>・ソースコードを頒布する際には頒布に要するコストに相当する費用を請求しても良い。
+                        </li>
+                        <li>
+                            <strong style="color: black;">派生ソフトウエア</strong>
+                            <br>ライセンスは派生ソフトウェアについても元のソフトウエアのライセンスを適用しなければならない。
+                        </li>
+                        <li>
+                            <strong style="color: black;">作者のソースコードの完全性</strong>
+                            <br>ライセンスは、派生ソフトウェアの頒布時に、元のソースコードとパッチファイルを一緒に頒布することを義務付けてもよい。
+                        </li>
+                        <li>
+                            <strong style="color: black;">他人やグループに対する差別の禁止</strong>
+                            <br>特定の個人やグループ、国家に対する利用の制限を行ってはならない。
+                        </li>
+                        <li>
+                            <strong style="color: black;">利用する分野に対する差別の禁止</strong>
+                            <br>特定の分野で使用することを制限してはならない。
+                        </li>
+                        <li>
+                            <strong style="color: black;">ライセンスの分配</strong>
+                            ソフトウエアの利用者に追加のライセンスを要求してはならない。
+                        </li>
+                        <li>
+                            <strong style="color: black;">特定製品でのみ有効なライセンスの禁止</strong>
+                            <br>ライセンスは特定製品に限定してはならない。
+                        </li>
+                        <li>
+                            <strong style="color: black;">他のソフトウエアを制御するライセンスの禁止</strong>
+                            そのソフトウエアと共に頒布される他のソフトウエアに制限を設けてはならない。
+                        </li>
+                        <li>
+                            <strong style="color: black;">ライセンスは技術的中立でなければならない</strong>
+                            <br>特定の技術やインターフェースに強く依存してはならない。
+                        </li>
+                    </ol>
+                    <font size="-2">
+                        ※OSDの日本語訳は
+                        <a href="https://opensource.jp/osd/osd-japanese.html">
+                            https://opensource.jp/osd/osd-japanese.html
+                        </a>
+                        を参考。
+                        <br>※OSDの日本語訳では、distribute,distributionは「頒布」と訳されている。
+                    </font>
+                </li>
+                <li>
+                    <strong style="color: black;">OSSの提供</strong>
+                    <br>単体で提供される場合と、アプリケーションソフトと組み合わせて、パッケージにして提供される場合がある。
+                        パッケージとして配布されるものを
+                        <strong>ディストリビューション</strong>
+                        (配布物)、配布する者を
+                        <strong>ディストリビュータ</strong>
+                        (配布者)という。
+                        ディストリビューションはOSSの定義における派生ソフトウエアに該当する。
+                </li>
+                <li>
+                    <strong style="color: black;">OSSの問題点</strong>
+                    <br>低コストでカスタマイズが可能といったメリットがある反面、問題点もある。
+                        例えば、セキュリティにかかわるOSSであるにもかかわらずセキュリティホールが見つかるなどである。
+                        開発者に不具合の責任はないため、問題が起こった場合は、
+                        開発者の修正版のリリース版を待つか、又は利用者の側で修正を行う必要がある。
+                        OSSによっては、有償のサポートが提供されているものもある。
+                </li>
+            </ul>
+
+            <h3 id="Types of OSS Licenses">OSSのライセンス形態</h3>
+            多くのライセンス形態があるが、基本となるのはコピーレフトと呼ばれる概念である。
+            <strong>コピーレフト</strong>
+            著作者が著作権(copyright)を保有(left)したまま、
+            二次的著作物を含めて、すべての者に著作物を複写・転写・再頒布する自由を与える、という考え方である。
+            <br>コピーレフトの概念をどの程度厳格に適用するかという観点で、
+                コピーレフト型、準コピーレフト型、非コピーレフト型の3種類に分けられる。
+                ライセンスにはそれぞれ、複写、転写、再頒布の条件が定められているが、
+                利用者にとって影響が大きいのは、主にソースコード公開条件の違いである。
+                次の表に、ライセンス形態の類型によるソースコード公開条件の相違点を示す。
+                <table>
+                    <caption>OSSのライセンス形態の類型</caption>
+                    <tr><th>ライセンス形態の類型</th><th>OSSの改変した部分の公開</th><th>OSS以外の部分の公開</th><th>ライセンス事例</th></tr>
+                    <tr><td>コピーレフト</td><td>要</td><td>要</td><td>GPL、EUPLなど</td><tr>
+                    <tr><td>準コピーレフト</td><td>要</td><td>不要</td><td>MPL、LGPL、CPL、EPLなど</td></tr>
+                    <tr><td>非コピーレフト</td><td>不要</td><td>不要</td><td>BSD License、Apache License、MIT Licenseなど
+                </table>
+                <font size="-2">
+                    GPL(GNU General Public Licence)
+                    <br>EUPL(European Union Public License)
+                    <br>MPL(Mozilla Public Licence)
+                    <br>LGPL(Lesser GNU General Public License)
+                    <br>CPL(Common Public License)
+                    <br>EPL(Eclipse Public License)
+                    <br>BSD(Berkeley Software Distribution)
+                    <br>MIT(Massachusets Institute of Technology)
+                </font>
+            
+            <h3 id="Major OSS">主要なOSS</h3>
+            オペレーティングシステムから業務用サーバー、オフィス文書作成ツールまで
+            幅広い領域で活用が広がっている。
+            下記にOSSの一例とそのライセンス形態を示す。
+            一般に、複数のライセンスが提供されているものは、利用者がライセンスを選択する。
+            <table>
+                <caption>代表的なOSSとライセンス形態</caption>
+                <tr><th>種類</th><th>OSS</th><th>ライセンス</th></tr>
+                <tr><td rowspan="2">webサーバー</td><td>Apache</td><td>Apache License</td></tr>
+                <tr><td>nginx</td><td>BSD-like License(非コピーレフト型)</td></tr>
+                <tr><td>DNSサーバー</td><td>BIND</td><td>ISC License(非コピーレフト型)</td></tr>
+                <tr><td rowspan="2">メールサーバ</td><td>Postfix</td><td>IBM Public License,Eclipse Public License(いずれも準コピーレフト型)</td></tr>
+                <tr><td>Sendmail</td><td>sendmail License(非コピーレフト型)</td></tr>
+                <tr><td rowspan="2">データベース</td><td>MySQL</td><td>GPL,LGPL,商用</td></tr>
+                <tr><td>Postgre SQL</td><td>PostgreSQL(非コピーレフト型)</td></tr>
+                <tr><td rowspan="2">WEBブラウザ</td><td>Firefox</td><td>GPL,LGPL,MPL</td></tr>
+                <tr><td>Google Chrome</td><td>BSD License</td></tr>
+                <tr><td rowspan="2">オフィス文書作成</td><td>Openoffice</td><td>LGPL</td></tr>
+                <tr><td>LibreOffice</td><td>MPL</td></tr>
+                <tr><td rowspan="4">スクリプト</td><td>PHP</td><td>PHP License(非コピーレフト型)</td></tr>
+                <tr><td>Python</td><td>PSF＊ License(非コピーレフト型)</td></tr>
+                <tr><td>Ruby</td><td>BSD License</td></tr>
+                <tr><td>Perl</td><td>GPL,Artistic License</td></tr>
+                <tr><td>開発環境</td><td>Eclipse</td><td>EPL</td></tr>
+                <tr><td>コンパイラ</td><td>GNU Compiler</td><td>GPL</td></tr>
+                <tr><td>セキュリティライブラリ</td><td>OpenSLL</td><td>Apache License</td></tr>
+                <tr><td rowspan="3">OS</td><td>Android</td><td>Apache License</td></tr>
+                <tr><td>NetBSD</td><td>BSD license</td></tr>
+                <tr><td>Linux</td><td>GPL</td><tr>
+            </table>
+            <font size="-2">
+                PSF:Python Software Faundation
+            </font>
+            <ul>
+                <li>
+                    <strong style="color: black;">OSSのみを用いたサーバ構築</strong>
+                    <br>OSSのみを用いてWEBサーバーを構築することもかのうである。
+                        使用するOS、サーバ、データベース、スクリプト言語の頭文字をとり、
+                        LAMP、LAPPなどと呼ばれている。
+                        <table>
+                            <caption>LAMPとLAPPの構成要素
+                            <tr><th>構成要素</th><th> LAMP</th><th>LAPP</th></tr>
+                            <tr><td>OS</td><td>Linux</td><td>Linux</td></tr>
+                            <tr><td>Webサーバ</td><td>Apache</td><td>Apache</td><tr>
+                            <tr><td>データベース</td><td>My SQL</td><td>Postgre SQL</td></tr>
+                            <tr><td>スクリプト言語</td><td>PHP</td><td>PHP</td></tr>
+                        </table>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は出社。会社で使用しているクラウドのセキュリティチェックトラブルに巻き込まれた。
+            <br>どうなることやら。。
+            <br>使用しているMCUのペリフェラルが誤出力する不備が発生。現象発生の仕組みが難しく苦戦中。
+            <br>長男の足のケガがまだ治らず、、足がまだ曲がらない。。病院の先生もまだ曲がらないのか。。とのこと。ちょっと不安。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240704.html">
+                        2024年7月4日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_オープンソースソフトウエア
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>113/663ページ 4ページ進捗 17%
+                    <br>第一部 分野別解説
+                    <br>第三章 ソフトウエア
+                    <br>3.3 オープンソースソフトウエア(OSS)
+                    <br>3.3.3 主要なOSS
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.95kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

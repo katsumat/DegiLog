@@ -1,0 +1,22 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <a href="./JavaScript.html">ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ 成果</a>
+        <script>
+            function calcSum(){
+                var max=document.getElementById("max").value;
+                var total=0;
+                for(var i=0; i<max; i++){
+                    total += i+1;
+                }
+                document.getElementById("val").textContent=max;
+                document.getElementById("sum").textContent=total;
+            }
+        </script>
+    </head>
+    <body>
+        <h2>1から<span id="val"></span>の合計は<span id="sum"></span></h2>
+        <input id="max" value="10"/>
+        <button onclick="calcSum()">合計</button>
+    </body>
+</html>

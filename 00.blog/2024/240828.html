@@ -1,0 +1,189 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年8月28日(水) 【情報処理技術者試験】設問_スマートマラソン訓練システム_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240827.html">前のブログ</a> | <a href="./240829.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年8月28日(水) 【情報処理技術者試験】設問_スマートマラソン訓練システム_エンベデッドシステムスペシャリスト</h1>
+            <h2 id="Question">スマートマラソン訓練システム</h2>
+            <h3>設問1 訓練システムについて答えよ</h3>
+            <ol>
+                <li>
+                    1台のドローンが撮影した1Gバイト分の映像データの撮影時間は何秒になるか。
+                    <br>解答
+                    <br>正解:5.6秒
+                </li>
+                <br>
+                <li>
+                    2台のドローンから受信した選手の映像データをデータ収集装置の映像処理ユニットで保存する。
+                    映像処理ユニットは何Gバイトのデータ容量が必要か。
+                    <br>解答
+                    <br>不正解:175.0Gバイト
+                    <br>正解:6.8Gバイト
+                    <br>
+                    <br>表1のドローンの機能説明の最後の行に「データ収集装置に、圧縮した映像データを送信する。転送速度は5Mビット&frasl;秒である」と書かれている。
+                    <br>5M bit&frasl;s &times;3h
+                    <br>=5M bit&frasl;s &times; 3,600 s/h &times; 3h
+                    <br>=54,000 Mbit
+                    <br>=6,750Mbyte
+                    <br>=6.750Gbyte
+                </li>
+                <br>
+                <li>
+                    <br>(a)
+                    <br>正解:a.撮影準備
+                    <br>正解:b.ドローン情報
+                    <br>不正解:c.選手映像
+                    <br>-&gt;訓練準備完了
+                    <br>不正解:e.通過目標
+                    <br>-&gt;平均速度
+                    <br>不正解:d.ない
+                    <br>-&gt;算出できない
+                    <br>
+                    <br>(b)
+                    <br>:受信した選手IDのウォッチに音声データを送信し、音声の再生を指示する。
+                    <br>指定された選手IDをもつウォッチへ"音声"を送信する
+                </li>
+                <br>
+                <li>
+                    ドローンについて答えよ。
+                    <br>(a)
+                    <br>解答
+                    <br>ホバリングで撮影を継続する。
+                    <br>
+                    <br>(b)
+                    <br>解答
+                    <br>あらかじめ保持した飛行ルートを、最後に受信した飛行速度で飛行を続ける。
+                </li>
+            </ol>
+
+            <h3>設問2 制御部のタスク設計について答えよ</h3>
+            <ol>
+                <li>
+                    <br>(a)
+                    <br>解答
+                    <br>「音声送信指示」と選手分析送信指示
+                    <br>
+                    <br>(b)
+                    <br>解答
+                    <br>g:飛行ルート上の間隔が300m
+                    <br>h:訓練の開始を受けてから1時間30分が経過
+                </li>
+                <br>
+                <li>
+                    <br>(a)
+                    <br>解答
+                    <br>選手位置情報を参照し、選手が1区間分を走り切ったと判断したとき
+                    <br>
+                    <br>(b)
+                    <br>解答
+                    <br>フォーム分析の結果を受けたとき
+                </li>
+                <br>
+                <li>
+                    <br>解答
+                    <br>フォーム分析ユニットの資源管理
+                </li>                
+            </ol>
+
+            <h3>設問3 訓練システムの機能追加について答えよ</h3>
+            <ol>
+                <li>
+                    <br>解答
+                    <br>i "飛行計画"を送信する。
+                </li>
+                <br>
+                <li>
+                    <br>解答
+                    <br>先頭ドローンと後続ドローンの衝突を回避するため
+                </li>
+                <br>
+                <li>
+                    <br>解答
+                    <br>クローズアップ選手が変わった場合
+                </li>
+                <br>
+                <li>
+                    <br>解答
+                    <br>タスク名：訓練タスク
+                    <br>変更内容:一度決定したクローズアップ選手は、一定時間変更しない
+                </li>
+            </ol>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、平熱。在宅勤務しました。
+            <br>同僚がマイコプラズマ肺炎と診断されて休んでいたので、私もその軽い奴だったのかな？
+            <br>
+            <br>台風が近づいていて、明日から外に出れないかもとのことで、1日早く次男の誕生日会。
+            <br>ハッピーバースデーを歌うととてもうれしそうにしていました。
+            <br>こっちまでうれしくなりました。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240828.html">
+                        2024年8月28日(水) 設問_スマートマラソン訓練システム
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>407/663ページ 15ページ進捗 62%
+                    <br>第二部
+                    <br>第12章 午後Ⅰ試験の演習
+                    <br>演習2 スマートマラソン訓練システム
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;81.3kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

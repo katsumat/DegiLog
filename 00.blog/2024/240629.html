@@ -1,0 +1,210 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年6月29日 【情報処理技術者試験】タスクのスケジューリング_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240628.html">前のブログ</a> | <a href="./240630.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年6月29日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_タスクのスケジューリング</h1>
+            <h2>リアルタイムOS</h2>
+            <h3 id="Task Scheduling">タスクのスケジューリング</h3>
+            実行するタスクを切り替えるアルゴリズムを<strong>スケジューリング</strong>と呼ぶ。
+            ここでは代表的なスケジューリング方式について解説する。
+            <ul>
+                <li>
+                    <strong style="color: black;">ラウンドロビン方式(round roain)</strong>
+                    <br>分割されたCPU時間をタスクに順次割り振るスケジューリング方式である。
+                    分割されたCPU時間を<strong>量子時間</strong>(time quantum)若しくは
+                    <strong>タイムスライス</strong>(time slice)と呼び、それらを複数のタスクに均等に分配する方式を
+                    <strong>タイムシェアリング</strong>(time sharing)と呼ぶ。
+                    ラウンドロビンでは、複数のタスクにタイムスライスを順次割り振ることで、全てのタスクを平等に取り扱う。
+                    ただし、タスクごとの優先度を考慮しないため、リアルタイムシステムではそれぞれの
+                    タスクに割り当てられたCPU時間内に必要な処理が確実に終わるように設計することが求められる。
+                    次図にラウンドロビン方式においてCPUの処理が一定時間ごとにタスクA→B→C→A→・・・へと切り替わる様子を示す。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-5_Example_of_Rounc-Robin_Execution.png" alt="ラウンドロビン方式の実行例">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color:black">到着順方式(First-Come First-Served:FCFS)</strong>
+                    <br>CPUの割り当てを要求した順にタスクに実行権を与える方式である。
+                    タスクごとの優先度を考慮しないため、緊急度の高いタスクであっても先に実行中のタスクがあればその実行完了まで実行開始を待たされる。
+                    <br>次図に到着順方式の実行例を示す。
+                    イベントA～Cに対応してタスクA~Cがそれぞれ起動するシステムにおいて、イベントC→イベントB→イベントAの順でイベントが発生したとする。
+                    イベントBが発生した時点ではタスクCが実行中のため、タスクBは実行可能状態となり、タスクCの実行が完了するとタスクBが実行される。
+                    イベントAが発生した時点ではタスクCがまだ実行中のため、タスクAは実行可能状態となり、タスクC及びタスクBの実行完了を待つ。
+                    タスクAが実行されるのはタスクBの実行が完了した後となる。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-5_Example_of_First-Come_First-Served_Execution.png" alt="到着順方式の実行例">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color:black">最短ジョブ優先方式／最小残余時間有線方式</strong>
+                    <br><strong>最短ジョブ有線方式</strong>(Shortest Job First:SJF)とは、処理時間が短いタスクに高い優先度を与えることによってジョブの待ち時間を短くし、
+                    結果としてシステム全体のスループットを高くする方式である。
+                    この方式を用いるには各タスクの処理時間があらかじめわかっている必要がある。
+                    同様の考え方に基づく方式として、現在実行中のものも含めてタスクが完了するまでに要する残り時間の短いタスクに高い優先度を与える
+                    <strong>最小残余時間有線方式</strong>(Shortest Remaining Time First:SRTF)もある。
+                </li>
+                <li>
+                    <strong style="color: black;">優先度方式</strong>
+                    <br>タスクに優先順位を設定し、その優先度に基づいてタスクを切り替えるスケジューリング方式である。
+                    到着順方式との違いは、タスクの優先度の高いものから順に実行する点である。
+                    優先度が同じタスクは到着順で実行される。
+                    <br>次図に優先度方式の実行例を示す。
+                    タスクの優先度はタスクA&gt;タスクB&gt;タスクCの順で高いものとし、
+                    イベントはイベントC→イベントB→イベントAの順に発生したものとする。
+                    タスクCの実行終了後は、タスクBよりもタスクAの優先度が高いためタスクAが実行される。
+                    タスクA開始までの遅延時間は到着順方式よりも短くすることができるが、タスクAの実行はタスクCの完了を待つ必要があるため、その間が遅延時間となる。
+                    これを解消するためには、次に述べるプリエンプションが必要となる。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-5_Example_of_Priority_Scheduling_Execution.png" alt="優先度方式の実行例">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">プリエンプティブ方式</strong>
+                    <br>優先度のより高いタスクが起動すると、現在実行しているタスクの実行権を横取りして動作させることを特徴とするタスク制御の方式である。
+                    実行権を横取りすることを<strong>プリエンプトする</strong>(preempt)といい、このような実行権の横取りを<strong>プリエンプション</strong>(preemption)という。
+                    プリエンプティ部方式では、OSがタスクを強制的に切り替えて実行する機構が必要である。
+                    <br>次図にプリエンプションの実行例を示す。
+                    優先度の低いタスクBを実行中に優先度の高いタスクAを実行するイベントAが発生したとする。
+                    プリエンプションが発生すると、現在実行中のタスクBを中断してタスクAを実行させ、タスクAの処理が終わると実行権をタスクBに戻してタスクBの続きを実行する。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-5_Example_of_Preemption_Execution.png" alt="プリエンプションの実行例">
+                    </p>
+
+                    優先度方式の例においてプリエンプションを有効とすると、次図のような動作となる。
+                    タスクの優先度はタスクA&gt;タスクB&gt;タスクCの順が高く、イベントはイベントC→イベントB→イベントAの順に発生したとする。
+                    イベントBが発生した時点でプリエンプションが発生し、タスクBに実行権が移る。
+                    このときタスクCの実行は中断される。
+                    さらにイベントAの発生に対応してプリエンプションが発生し、タスクAのに実行権が移る。
+                    このときタスクBの実行も中断される。
+                    タスクAの終了後は、中断していたタスクB、タスクCのうち優先度の高いタスクBの実行が再開される。
+                    タスクBの終了後は、中断していたタスクCの実行が再開される。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-5_Example_of_Execution_with_Preemption.png" alt="優先度方式(プリエンプションあり)の実行例">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">Column コンテキスト切り替え</strong>
+                    <br>リアルタイムOSが一つの処理を実行しているときのCPUの状態を<strong>コンテキスト</strong>といい、
+                    状態の保存・復元を伴うタスクの切替え動作を<strong>コンテキスト切替え（コンテキストスイッチ)</strong>と呼ぶ。
+                    コンテキスト切替えでは主に、タスクの状態を保存・復元する処理が行われる。
+                    <br>通常、コンテキスト切替え時間は、アプリケーションタスクの動作時間と比較すればごくわずかな時間であるが、コンテキスト切替が頻繁に発生すると、
+                    システムの性能を低下させる要因となる。
+                    コンテキスト切り替えなど、システムのオーバヘッドが増大することでアプリケーションの処理が滞る現象は<strong>スラッシング</strong>と呼ばれる。
+                    次図にコンテキスト切替え時にカーネルでの処理が発生する様子を示す。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-5_Example_of_Context_Switching_Execution.png">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">レートモノトニック(rate monotonic)</strong>
+                    タスクを一定周期ごとに起動するスケジューリング方法である。
+                    起動周期が短いタスクにより高い優先度を与えることで各タスクの遅延を短くし、またプロセッサ利用率を最適にするという考え方に基づいている。
+                    次の表に例を示す。
+                    3個のタスクの起動周期がタスクA&lt;タスクB&lt;タスクCであるから、タスク優先度はタスクA&gt;タスクB&gt;タスクCとする。
+                    <table>
+                        <caption>表:タスク構成表</caption>
+                        <tr><th>タスク名</th><th>処理内容</th><th>起動周期<br>(ms)</th><th>処理時間<br>(ms)</th><th>タスク<br>優先度</th></tr>
+                        <tr><td>タスクA</td><td>処理A</td><td>50</td><td>10</td><td>1</td></tr>
+                        <tr><td>タスクB</td><td>処理B</td><td>100</td><td>30</td><td>2</td></tr>
+                        <tr><td>タスクC</td><td>処理C</td><td>150</td><td>20</td><td>3</td></tr>
+                    </table>
+                    
+                    この条件におけるタスク実行タイミングを下図に示す。
+                    各タスクが最初に時刻0で同時に起動されたとすると、優先度に基づいてタスクA→タスクB→タスクCの順にタスクが実行される。
+                    タスクCの実行中に、タスクAの起動周期が訪れると、タスクCの実行権を横取り(プリエンプト)して、タスクAを実行する。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-5_Example_of_Rate_Monotonic_Scheduling_Execution.png" alt="図:レートモノトニックの実行例">
+                    </p>
+
+                    参考までに、起動周期が短いタスクにより高い優先度を与えたほうが良い理由の一つを、前表のタスク優先度を逆にした例で説明する。
+                    タスク優先度をタスクA&lt;タスクB&gt;タスクCとすると、実行タイミングは次図のようになる。
+                    タスクAは実行開始遅延が生じた結果、2回分が一度にまとめて回ってくる結果となり、望ましくない。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-5_Reversed_Priority.png" alt="図:レートモノトニック（優先度を逆にした場合）の実行例">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">EDF(Earliest Deadline First)</strong>
+                    <br>最もデッドライン（実行期限）が早く到着するタスクを優先的に実行する方式である。
+                    レートモノトニックがタスクの優先度をタスク生成時に決定する「静的優先度割付け」であるのに対し、EDFでは優先度は動的に決定される。
+                </li>
+                <li>
+                    <strong style="color: black;">デッドラインスケジューリング</strong>
+                    <br>周期的なタスクのスケジューリングにおいて、タスクが必ずデッドラインを守る方式。
+                    下図にデッドラインスケジューリングの処理モデルを示す。
+                    複数の周期タスクがスケジュール可能となるためには、各タスクのC/Dを合計した値が1以下となる必要がある。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-5_Processing_Model_of_Deadline_Scheduling.png" alt="デッドラインスケジューリングの処理モデル">
+                    </p>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            家族5人で、平等院鳳凰堂に行った。
+            <br>京都に住んで14年あまり、、初めて行ったがすごかった。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240629.html">
+                        2024年6月29日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_タスクのスケジューリング
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>95/663ページ 7ページ進捗 14%
+                    <br>第一部 分野別解説
+                    <br>第三章 ソフトウエア
+                    <br>3.1 リアルタイムOS
+                    <br>3.1.5.タスクのスケジューリング
+                </li>
+                <li>
+                    EXTRA LIFE なぜ100年間で寿命が54年も延びたのか
+                    <br>-&gt;追加
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

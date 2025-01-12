@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <script>
+            var colors=["red","blue","green","yellow","purple"];
+            var index=0;
+            function insert(){
+                var parent=document.getElementById("mylist");
+                var item=document.createElement("li");
+                item.textContent=colors[index];
+                item.style.color=colors[index];
+                index=++index%colors.length;
+                parent.appendChild(item);
+            }
+        </script>
+    </head>
+    <body>
+        <p>
+            <a href="./JavaScript.html">ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ 成果</a>
+        </p>
+        <button onclick="insert()">挿入</button>
+        <ol id="mylist">
+        </ol>
+    </body>
+</html>

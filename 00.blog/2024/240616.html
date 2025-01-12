@@ -1,0 +1,103 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年6月16日 シリアルインタフェース_【情報処理技術者試験】エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240615.html">前のブログ</a> | <a href="./240617.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年6月16日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_シリアルインタフェース</h1>
+            <h2 id="Serial Interface">シリアルインタフェース</h2>
+            1本のデータ線を用いて1ビットずつ順に送る方式のインタフェース。
+            <ul>
+                <li>
+                    <strong style="color: black;">クロック同期型シリアルインタフェース</strong>
+                    <br>データをクロックに同期させて送信するインタフェース。
+                    <table>
+                        <caption>表：各種シリアルインタフェース</caption>
+                        <tr><th>名称</th><th>信号本線*</th><th>最大転送速度</th></tr>
+                        <tr><td>I<sup>2</sup>C</td><td>2</td><td>100kbps/400kbps/3.4kbps</td></tr>
+                        <tr><td>Microwire</td><td>3(4)</td><td>250kbps</td></tr>
+                        <tr><td>SPI</td><td>3(4)</td><td>5Mbps</td></tr>
+                        <tr><td>SMBus</td><td>2</td><td>100kbps</td></tr>
+                        <tr><td>1-Wire</td><td>2</td><td>16kbps</td></tr>
+                    </table>
+                    *カッコ内はCS（チップセレクト）を含めた本数。
+                    <br>
+                    <br>自動車用のシステムインタフェースの標準規格として、<strong>CAN</strong>(Controller Area Network)が普及しており、さらに次世代の企画として<strong>FlexRay</strong>が制定された。
+                    <table>
+                        <caption>表：CANとFlexRay</caption>
+                        <tr><th></th><th>信号本線</th><th>チャネル数</th><th>トポロジ</th><th>最大通信速度</th></tr>
+                        <tr><td>CAN</td><td>2</td><td>1チャネル</td><td>バス型</td><td>1Mビット／秒</td></tr>
+                        <tr><td>FlexRay</td><td>2</td><td>1又は2チャネル</td><td>バス型・スター型・混載型</td><td>100Mビット／秒</td></tr>
+                    </table>
+                </li>
+                <li>
+                    <strong style="color: black;">調歩同期型シリアルインタフェース</strong>
+                    <br>Universal Asynchronous Receiver Transmitter:UART では、クロック信号を持たず、データの先頭を示すスタートビットを基準にして受信側で同期をとる方式である。
+                    データの終端を示すストップビットが使われることもある。
+                    規格としては、通信機器などのインタフェースとして利用されているRS-232Cのほか、FA用途のRS-422などがある。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240616.html">
+                        2024年6月16日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_シリアルインタフェース
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->更新なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>65/663ページ 2ページ進捗 9%
+                    <br>第一部 分野別解説
+                    <br>第一章 コンピュータ構成要素
+                    <br>1.4 入出力デバイス
+                    <br>1.4.1 シリアルインタフェース
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>完了 全6章 717/717ページ 0ページ進捗 100%
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

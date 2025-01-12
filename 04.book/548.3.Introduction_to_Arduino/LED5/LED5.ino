@@ -1,0 +1,25 @@
+#define pinnum 5 //「pinnum」を「5」に定義
+int switchnum =2;
+int led[pinnum] = {3,5,6,9,10};
+int r = 0;
+int n = 0;
+
+void setup() {
+  // put your setup code here, to run once:
+  for(int i=0;i<pinnum;i++){//5回繰り返す
+    pinMode(led[i], OUTPUT);//変数内の番号ピンを出力に設定
+  }
+  pinMode(switchnum, INPUT_PULLUP);
+}
+
+void loop() {
+  if(digitalRead(switchnum)==0){
+    for(int i=0;i<pinnum;i++){
+    digitalWrite(led[], LOW);
+  }
+  for(int i=0;i<5;i++){
+    digitalWrite(led[i], LOW);
+    delay(1000);
+  }
+  }
+}

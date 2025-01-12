@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width, initial=scale=1">
+        <title>HTML-CSS-JavaScript</title>
+        <link rel="stylesheet" type="text/css" href="../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+    </head>
+    <body>
+        
+        <h1>HTML</h1>
+        <h2 id="special_symbols">特殊な文字の表示</h2>
+        <table>
+            <caption>表:特殊な文字表示</caption>
+            <tr><th>特殊文字</th><th>文字列</th><th>実施日</th></tr>
+            <tr><td>&amp;</td><td>&amp;amp;</td><td>2024/4/7</td></tr>
+            <tr><td>&rpar;</td><td>&amp;rpar;</td><td>2024/12/10</td></tr>
+            <tr><td>&lt;</td><td>&amp;lt;</td><td>2024/4/13</td></tr>
+            <tr><td>&gt;</td><td>&amp;gt;</td><td>2024/4/13</td></tr>
+            <tr><td>&le;</td><td>&amp;le;</td><td>2024/8/5</td></tr>
+            <tr><td>&ge;</td><td>&amp;ge;</td><td>2024/8/5</td></tr>
+            <tr><td>␣</td><td>&amp;nbsp;</td><td>2024/4/7</td></tr>
+            <tr><td><i>t</i>:斜体文字</td><td>&lt;i&gt;t&lt;i&gt;</td><td>2024/7/6</td></tr>
+            <tr><td>2<sup>n</sup></td><td>2&lt;sup&gt;n&lt;/sup&gt;</td><td>2024/7/6</td></tr>
+            <tr><td>V<sub>out</sub></td><td>V&lt;sub&gt;out&lt;/sub&gt;</td><td>2024/7/6</td></tr>
+            <tr><td>&oplus;:排他的論理和</td><td>&amp;oplus;</td><td>2024/7/9</td></tr>
+            <tr><td>&#172;A+B</td><td>&amp;not;</td><td>2024/7/9</td></tr>
+            <tr><td>&times;</td><td>&amp;times;</td><td>2024/7/15</td></tr>
+            <tr><td>&minus;</td><td>&amp;minus;</td><td>2024/7/15</td></tr>
+            <tr><td>&div;</td><td>&amp;div;</td><td>2024/7/30</td></tr>
+            <tr><td>&frasl;</td><td>&amp;frasl;</td><td>2024/8/28</td></tr>
+            <tr><td>&#8251;</td><td>&amp;#8251;</td><td>2024/11/12</td></tr>
+            <tr><td>&#8544;</td><td>&amp;#8544;</td><td>2024/9/22</td></tr>
+            <tr><td>&#8545;</td><td>&amp;#8545;</td><td>2024/9/22</td></tr>
+            <tr><td>&#9312;</td><td>&amp;#9312;</td><td>2024/8/30</td></tr>
+            <tr><td>&#9313;</td><td>&amp;#9313;</td><td>2025/1/11</td></tr>
+            <tr><td>&#9316;</td><td>&amp;#9316;</td><td>2024/8/24</td></tr>
+            <tr><td>&#9405;</td><td>&amp;#9405;</td><td>2024/7/19</td></tr>
+        </table>
+
+        <h2>数式</h2>
+        CPU使用率=
+        <span class="fraction">
+            <span class="numerator">CPU利用時間</span>
+            <span class="denominator">
+                システム稼働時間
+            </span>
+        </span>
+        <pre>
+            CPU使用率=
+            &lt;span class="fraction"&gt;
+                &lt;span class="numerator"&gt;CPU利用時間&lt;/span&gt;
+                &lt;span class="denominator"&gt;システム稼働時間&lt;/span&gt;
+            &lt;/span&gt;
+        </pre>
+
+        <h2>表組</h2>
+        <table style="border: none;">
+            <tr>
+                <td style="border: none;"></td><th colspan="4">データビット</th>
+                <th colspan="3">ハミング符号ビット</th>
+                <td style="text-align: left; border: none;">"1001 000"とのハミング距離</td>
+            </tr>
+            <tr>
+                <td style="border: none;"></td><th>B3</th><th>B2</th><th>B1</th><th>B0</th>
+                <th>H2</th><th>H1</th><th>H0</th>
+                <td style="text-align: left; border: none;">↓</td>
+            </tr>
+            <tr>
+                <td style="border: none;">(1)</td><td>0</td><td>0</td><td>0</td><td>0</td>
+                <td>0</td><td>0</td><td>0</td>
+                <td style="text-align: left; border: none;";>2</td>
+            </tr>
+            <caption>表:ハミング符号を使った1ビットの誤り訂正の例</caption>
+        </table>
+        <pre>
+            &lt;table style="border: none;"&gt;
+                &lt;tr&gt;
+                    &lt;td style="border: none;"&gt;&lt;/td&gt;&lt;th colspan="4"&gt;データビット&lt;/th&gt;
+                    &lt;th colspan="3"&gt;ハミング符号ビット&lt;/th&gt;
+                    &lt;td style="text-align: left; border: none;"&gt;"1001 000"とのハミング距離&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td style="border: none;"&gt;&lt;/td&gt;&lt;th&gt;B3&lt;/th&gt;&lt;th&gt;B2&lt;/th&gt;&lt;th&gt;B1&lt;/th&gt;&lt;th&gt;B0&lt;/th&gt;
+                    &lt;th&gt;H2&lt;/th&gt;&lt;th&gt;H1&lt;/th&gt;&lt;th&gt;H0&lt;/th&gt;
+                    &lt;td style="text-align: left; border: none;"&gt;↓&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td style="border: none;"&gt;(1)&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;
+                    &lt;td&gt;0&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;
+                    &lt;td style="text-align: left; border: none;";&gt;2&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;caption&gt;表:ハミング符号を使った1ビットの誤り訂正の例&lt;/caption&gt;
+            &lt;/table&gt;
+        </pre>
+
+        <td style="text-align: left; border: none;"></td>
+        <br>
+        <br>
+        <a href ="https://www.kageori.com/p/ruby.html?m=1" target="_blank">
+            ルビ生成器
+        </a>
+        <h1>CSS</h1>
+        <h2>主なプロパティ</h2>
+        <table>
+            <caption>主なプロパティ</caption>
+            <tr><th>プロパティ名</th><th>用途・コメント</th><th>使用例</th></tr>
+            <tr>
+                <td>text-align</td>
+                <td>left(左寄せ)、right(右寄せ)、center(中央揃え)、justify(均等割り付け)など文字の位置や割り付けを指定</td>
+                <td><code>text-align:center;</code></td>
+            </tr>
+        </table>
+
+        <h2><div class="boxed-text">a</div>の表記方法</h2>
+        <div class="boxed-text">a</div>
+        <pre>
+        .boxed-text {
+            border: 2px solid black;
+            display: inline-block;
+            padding: 1px;
+            font-size: 12px;
+            text-align: center;
+            width: 50px; /* Adjust this to match the size */
+            height: 20px; /* Adjust this to match the size */
+            vertical-align: middle;
+          }
+        </pre>
+        <pre>
+        &lt;div class="boxed-text"&gt;a&lt;/div&gt;
+        </pre>
+        
+        <h2>脚注の書き方</h2>
+        「割り込み(わりこみ)とは、コンピュータがその周辺機器などから受け取る要求の一種である。
+        現在の多くのCPUは、割り込みを処理するための機能を備えている。<sup id="1"><a href="#note_1">1&rpar;</a></sup> 」と書いてあります。
+
+        <hr>
+        <ol class="note">
+            <li id="note_1"><a href="#1">^</a>https://ja.wikipedia.org/wiki/割り込み_(コンピュータ)</li>
+        </ol>
+
+        <pre>
+            「割り込み(わりこみ)とは、コンピュータがその周辺機器などから受け取る要求の一種である。
+            現在の多くのCPUは、割り込みを処理するための機能を備えている&lt;sup id="1"&gt;&lt;a href="#note_1"&gt;1&rpar;&lt;&frasl;a&gt;&lt;&frasl;sup&gt;。 」と書いてあります。
+
+            &lt;hr&gt;
+            &lt;ol class="note"&gt;
+                &lt;li id="note_1"&gt;&lt;a href="#1"&gt;^&lt;&frasl;a&gt;https://ja.wikipedia.org/wiki/割り込み_(コンピュータ)&lt;&frasl;li&gt;
+            &lt;&frasl;ol&gt;
+        </pre>
+        <h1>JavaScript</h1>
+    </body>
+</html>

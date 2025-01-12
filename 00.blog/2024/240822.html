@@ -1,0 +1,285 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年8月22日(木) 【情報処理技術者試験】図を描いて考える_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240821.html">前のブログ</a> | <a href="./240823.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年8月22日(木)【情報処理技術者試験】図を描いて考える_エンベデッドシステムスペシャリスト</h1>
+            <h2>図を描いて考える</h2>
+            <h3 id="Construct">構造・構成を表現する</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        ハードウエアの構成図
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                例題
+                            </strong>
+                            <br>センサー及びカメラを搭載した複数の端末と、これらの端末にLANで接続され、端末を制御しインターネット回線と接続するための制御装置から成るシステムがある。
+                            端末はセンサーと画像のデータを制御装置に随時送信する。
+                            制御装置は端末からのデータを1時間分蓄積し、まとめてサーバに送信する。
+                            <p class="blog">
+                                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/11.3.overall_configuration.png" alt="全体構成図">
+                            </p>
+                            <table>
+                                <caption>表:主な構成要素と機能</caption>
+                                <tr><td>構成要素</td><td>主な機能</td></tr>
+                                <tr>
+                                    <td>端末</td>
+                                    <td>
+                                        <ul>
+                                            <li>温度、湿度、及び騒音などの環境データをセンサーで取得する。</li>
+                                            <li>環境の変化があったとき、画像を撮影する。</li>
+                                            <li>環境データと画像は制御装置に随時送信する。</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>制御装置</td>
+                                    <td>
+                                        <ul>
+                                            <li>最大8台の端末を接続できる。</li>
+                                            <li>端末から送られたデータを1時間分蓄積し、サーバに送信する。</li>
+                                            <li>データを蓄積するためのメモリは1時間分である。</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>サーバ</td>
+                                    <td>
+                                        <ul>
+                                            <li>データを蓄積、分析する。</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </table>
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                設問
+                            </strong>
+                            <br>端末台数の増加に対応するため、制御装置と端末の間に中継装置を設置することにした。
+                            制御装置は最大8台の中継装置を、中継装置は最大8台の端末を接続できる。
+                            中継装置と端末の間に中継装置は接続しないものとする。
+                            制御装置のハードウエアは変更しないものとしたとき、中継装置に求められる主な機能を述べよ。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                解説
+                            </strong>
+                            <br>まず設問に書かれている、中継装置を含む新しい全体構成図を描いてみる。
+                            描くポイントとしては、新たに設置される中継装置を制御装置との間に描くことと、問題文に示されている制約条件
+                            (制御装置、中継装置の接続可能台数、制御装置のデータ蓄積時間)を図中に入れることである。
+                            <p class="blog">
+                                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/11.3.overall_configuration_add_repeater.png" alt="中継装置を追加した全体構成図">
+                            </p>
+                            <br>
+                            このように図を描いてみると、中継装置が設置されたことにより、制御装置には8台を超える端末からデータが送られてくることが分かりやすくなる。
+                            制御装置、中継装置とも接続可能台数は8台なので、制御装置には最大で64台の端末からデータが送られてくることになる。
+                            一方、問題文に制御装置のハードウエアは変更しないと書かれているので、制御装置が蓄積できるデータは8台分のままである。
+                            このため、データ蓄積を制御装置が行う場合、端末からのデータが制御装置であふれることになる。
+                            追加された構成要素を含めた図を描くことで、これらの関係をかしかでき、対策も考えやすくなる。
+                            ここでは、制御装置におけるデータのあふれを避けるには、従来制御装置が行っていたデータ蓄積の機能を中継装置に移譲すればよいことがわかる。
+                            したがって、中継装置に求められる主な機能は「端末から受信したデータを蓄積する機能」である。
+                        </li>
+                    </ul>    
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        タスク構成図
+                    </strong>
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/11.3.1_task_structure.png" alt="図:タスク間メッセージを記入したタスク構造図の例(自分で描いた図)">
+                        <br><caption>図:タスク間メッセージを記入したタスク構造図の例(自分で描いた図)</caption>
+                    </p>
+                </li>
+            </ul>
+            
+            <h3 id="operation">動作を表現する</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        移動体の位置関係
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                例題
+                            </strong>
+                            <br>車両に搭載された無線通信機器は、地上局との間で通信を行う。
+                            車両の長さは8メートルあり、アンテナは前端と後端に設置されている。
+                            地上局といずれか一つのアンテナの距離が10メートル以内の時、通信を行うことができる。
+                            車両が毎秒18メートルで移動しているとき、通信可能な時間は何秒か、解答は小数点第2位以下を切り捨てて答えよ。
+                            ただし通信にかかる時間は無視できるものとする。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                解説
+                            </strong>
+                            <br>車両とアンテナの位置関係としては、通信が可能位なるときと、通信が不可能になるときの二つの位置関係に着目すればよい。
+                            この観点で、それぞれにおける車両のアンテナと地上局の位置関係を描いてみる。
+                            <p class="blog">
+                                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/11.3.antenna.png" alt="図:車両のアンテナと地上局の位置関係">
+                                <br><caption>図:車両のアンテナと地上局の位置関係</caption>
+                            </p>
+                            車両のアンテナは前後に1本ずつ設置されていることが設問に書かれているので、地上局との間で通信可能な範囲を移動する距離は、上の図から28メートル(=10m+10m+8m)であることがわかる。
+                            いま、車両の移動速度は毎秒18メートルなので、通信可能な時間は下記で得られる。
+                            <br>
+                            <br>28(メートル):移動距離 &div; 18(メートル／秒):速度 = 1.55・・・秒≒1.5秒
+                            <br>
+                            <br>問われているのは通信可能な時間であるが、それを導くのに必要となる「通信可能な車両の位置の範囲」を間違いなく産出利するには、こうした可視化は極めて有効である。
+                        </li>    
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        移動体の移動距離
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                例題
+                            </strong>
+                            <br>床面のガイドテープに沿って自立走行する無人搬送車がある。
+                            停止状態から発信後0.5メートル／秒<sup>2</sup>の加速度で加速し、速度が1メートル／秒となった時点で低速走行に移行する。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                解説
+                            </strong>
+                            <br>速度や加速度や時間など、問題文で与えられた物理量でどんな図が描けるか考える。
+                            ここでは、位相距離が問われているので、速度の時間変化をグラフ(v-tグラフともいう)化し、その面積を求めればよい。
+                            <br>まず、発信後、速度が一定になるまでの時間を求める。
+                            加速度は0.5メートル／秒<sup>2</sup>なので、速度や加速度の公式(v=v<sub>0</sub>+at)から、速度が1メートル／秒になるのは発信してから2秒後である。
+                            加速中の加速度は一定のため、発進してから2秒後までは一定の傾きで速度は速くなり、2秒経過時から5秒後までは1メートル／秒での低速走行となる。
+                            <br>
+                            <br>[2(秒)&times;1(メートル／秒)&times;(1／2)]:加速中 + [3(秒)&times;1(メートル／秒)]:定足走行中
+                            <br>=4(メートル)
+                            <br>
+                        </li> 
+                    </ul>    
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        時系列でのデータのやり取り
+                    </strong>
+                    <br>ハードウエアや実時間が関係する場合はタイミング図、ソフトウエアのタスク間メッセージの前後関係に注目したい場合はシーケンス図。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                タイミング図
+                            </strong>
+                            <br>時間を横軸とし、構成要素間におけるデータやメッセージのやり取りを縦に並べて可視化した図。
+                            <p class="blog">
+                                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/11.3.2.timing_diagram.png" alt="図:タイミング図の例">
+                                <br><caption>図:タイミング図の例</caption>
+                            </p>
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                シーケンス図
+                            </strong>
+                            <br>時間を縦軸とし、オブジェクト間のメッセージのやり取りを示す図。
+                            <p class="blog">
+                                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/11.3.2.sequence_diagram.png" alt="図:シーケンス図の例">
+                                <br><caption>図:シーケンス図の例</caption>
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        状態の変化を表す図
+                    </strong>
+                    <br>システムの状態とその繊維を表す図。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/11.3.2.statemachine_diagram.png" alt="図:状態遷移図の例">
+                        <br><caption>図:状態遷移図の例</caption>
+                    </p>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、長男が発熱のためAMは看病。
+            <br>次男が私が休みだと思ったのか保育園に行きたくないと泣き叫ぶ、、難しい年頃です。
+            <br>
+            <br>PMから在宅勤務。
+            <br>なかなか忙しい一日でした。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240822.html">
+                        2024年8月22日(木) 【情報処理技術者試験】図を描いて考える_エンベデッドシステムスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>362/663ページ 9ページ進捗 55%
+                    <br>第二部
+                    <br>第11章
+                    <br>11.3.図を描いて考える
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;81.45kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

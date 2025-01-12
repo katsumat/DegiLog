@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <style>
+            #board {
+                background-color: black;
+            }
+            td.cell {
+                background-color: green;
+                width: 30px;
+                height: 30px;
+                text-align:center;
+            }
+        </style>
+        <script>
+            var count=0;
+            function init() {
+                var b = document.getElementById("board");
+                for (var i = 0; i < 8 ; i++) {
+                    var tr = document.createElement("tr");
+                    for (var j = 0; j < 8; j++){
+                        var td = document.createElement("td");
+                        td.className = "cell";
+                        td.id = "cell" + i + j;
+                        td.onclick = clicked;
+                        tr.appendChild(td);
+                    }
+                    b.appendChild(tr);
+                }
+            }
+            function clicked(e) {
+                if(count++ % 2 == 0){
+                    e.target.textContent = "×";
+                }else{
+                    e.target.textContent = "〇";
+                }
+            }
+        </script>
+    </head>
+    <body onload="init()">
+        <table id="board">
+            <h2 id="info"></h2>
+        </table>
+    </body>
+</html>

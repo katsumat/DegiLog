@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月8日 【JavaScript】迷路・Dungeon_init()</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240507.html">前のブログ</a> | <a href="./240509.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月8日 【JavaScript】迷路・Dungeon_init()</h1>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/dungeon.html" target="_blank">迷路</a>
+            <h2>4 init()</h2>
+            canvasのコンテキストを設定し、createMaze(W,H)を呼び出して迷路データを作成。
+            <pre>
+                function init() { //・・・・・・・・・・・・・・・・・・・・・・・4
+                    var maze = document.getElementById("maze");
+                    ctx = maze.getContext("2d");
+                    ctx.font = "bold 48px sans-serif";
+        
+                    createMaze(W, H);
+                    player = new Player(1, 1);
+                    aliens = [new Alien(W - 2, 1), new Alien(1, W - 2)];
+                    repaint();
+                }
+            </pre>
+            <br>ゲームはSTARTボタンが押されてgo()が呼び出されてから始まります。
+            <pre>
+                &lt;img id="START" src="start.png" onclick="go()"&gt;&lt;br/&gt;
+            </pre>
+            キー、マウス、タッチ用のイベントハンドラを登録。
+            <br>タッチの長押しによってコンテキストメニュー場表示される挙動を防止。
+            <br>その後、setIntervalでメインループのtickを開始し、STARTボタンを非表示にして、BGMの再生開始。
+            <pre>
+                function go(){ //・・・・・・・・・・・・・・・・・・・・・・・・・5
+                    window.onkeydown = mykeydown;
+                    window.onkeyup = mykeyup;
+        
+                    var maze = document.getElementById("maze");
+                    maze.onmousedown = mymousedown;
+                    maze.onmouseup = mykeyup;
+                    maze.oncontextmenu = function (e) { e.preventDefault(); };
+                    maze.addEventListener('touchstart', mymousedown);
+                    maze.addEventListener('touchend', mykeyup);
+        
+                    timer = setInterval(tick, 45);
+                    document.getElementById("START").style.display = "none";
+                    document.getElementById("bgm").play();
+                }
+            </pre>
+            イベントハンドラをinit()でなく、go()の中で登録しているのは、
+            <br>もしinit()の中でイベントハンドラを登録してしまうと、STARTボタン以外の場所がクリックされると、ゲーム開始前にもかかわらず、イベントハンドラが実行される。
+            <br>そのため、ゲーム開始直前のgo()で登録する。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240508.html">2024年5月8日 【JavaScript】迷路・Dungeon_init()</a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>"Chapter5 実践：ゲームプログラミング"@全6章 556/717ページ 3ページ進捗 77%
+                    <br>5-5 dungeon
+                    <br>5-5-1 | ソースコードの解説
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月19日 【Git】なかったことにしたコミットを復活させる_reflog_reset</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240518.html">前のブログ</a> | <a href="./240520.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月19日 【Git】なかったことにしたコミットを復活させる_reflog_reset</h1>
+            <h2>作成したブログを"git rebase"で削除してしまった！</h2>
+            まずは、ブログを消してしまった経緯。
+            <br>2024年5月18日のブログを誤って以下コマンドでコミット。
+            <pre>
+&gt;git commit --amend
+            </pre>
+            以下コマンドで
+            <pre>&gt;git rebase -i HEAD~*</pre>
+            エディタ画面でコミット行を削除し、コミットを削除
+            <pre>d6a9e11 HEAD@{22}: commit (amend): 2024年5月17日 【JavaScript】ブロックゲーム_初期処理</pre>
+            結果、<a href="./240518.html">240518.html</a>が削除されてしまった。
+            <br>push前だったので、pullでも復活できず。。
+            <h3 id = "reflog">なかったことにしたコミットを復活させる・・reflog</h3>
+            reflogコマンドで確認。
+            <pre>
+&gt;git reflog
+e6ec405 HEAD@{16}: rebase (finish): returning to refs/heads/main
+e6ec405 HEAD@{17}: rebase (start): checkout HEAD~5
+e6ec405 HEAD@{18}: rebase (finish): returning to refs/heads/main
+e6ec405 HEAD@{19}: rebase (start): checkout refs/remotes/origin/main
+78de5ef HEAD@{20}: rebase (finish): returning to refs/heads/main
+78de5ef HEAD@{21}: rebase (start): checkout HEAD~5
+d6a9e11 HEAD@{22}: commit (amend): 2024年5月17日 【JavaScript】ブロックゲーム_初期処理
+            </pre>
+            resetコマンドで、復活。
+            <pre id = "reset">git reset "HEAD@{22}"</pre>
+            この時点では、<a href="./240518.html">240518.html</a>は、<code>git status</code>で削除となっていたため、一時退避
+            <pre id = "stash">git stash</pre>
+            ここでやっと<a href="./240518.html">240518.html</a>復活！
+            <br>
+            <br>ちょっと焦りましたが、戻せてよかった。。ここからいつも通りコミットしていきました。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240519.html">
+                        2024年5月19日 【Git】なかったことにしたコミットを復活させる_reflog_reset
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>リポジトリの操作履歴を確認する・・・・・git reflog | 173ページ
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>32/663ページ 0ページ進捗 4%
+                    <br>目次
+                    <br>読者特典データ
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 614/717ページ 0ページ進捗 86%
+                    <br>"Chapter5 実践：ゲームプログラミング"
+                    <br>5-7 Funky Blocks
+                    <br>5-7-1 | ソースコードの解説
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

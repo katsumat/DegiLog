@@ -1,0 +1,85 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月24日 【Git】過去のコミット自体の内容を編集する_rebase-&gt;edit</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240523.html">前のブログ</a> | <a href="./240527.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月24日 【Git】過去のコミット自体の内容を編集する_rebase&gt;edit</h1>
+            まずは、コミットしたい内容を一時退避。
+            <pre>&gt;git stash            </pre>
+            以下コマンドで過去コミットのエディタ画面が出現。
+            <pre>&gt;git rebase -i HEAD~*</pre>
+            エディタ画面でコミットしたい行をeditにし、保存して閉じると、コミット行の状態に作業ツリーが変更される。
+            <pre>
+                pick 254caa3 2024年5月18日 【JavaScript】ブロックゲーム_メインループ
+                pick 9cb0830 2024年5月19日 【Git】なかったことにしたコミットを復活させる_reflog_reset ブログ更新
+                pick 0335f2e 2024年5月20日 【JavaScript】ブロックゲーム_マウス処理 ブログ更新
+                edit c59423a 2024年5月21日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_第一章コンピューター構成要素
+                pick 8d48570 2024年5月23日 用語集 ブログ更新
+            </pre>
+            一時退避した内容を復元
+            <pre>&gt; git stash pop</pre>
+            コミットしたいファイルを追加。
+            <pre>&gt; git add .\00.blog\2024\240401.html .\00.blog\2024\240521.html</pre>
+            直前のコミットに追加。
+            <pre>&gt;git commit --amend</pre>
+            下記コマンドで最新の作業ツリーに戻る
+            <pre>&gt;git rebase --continue</pre>
+            
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240524.html">
+                        2024年5月24日 【Git】過去のコミット自体の内容を編集する_rebase&gt;edit
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>進捗なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>47/663ページ 0ページ進捗 7%
+                    <br>目次
+                    <br>読者特典データ
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 614/717ページ 0ページ進捗 86%
+                    <br>"Chapter5 実践：ゲームプログラミング"
+                    <br>5-7 Funky Blocks
+                    <br>5-7-1 | ソースコードの解説
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

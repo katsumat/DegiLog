@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年4月7日 【Git】マージ</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240406.html">前のブログ</a> | <a href="./240408.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年4月7日 【Git】マージ</h1>
+            <h2>マージ</h2>
+            <h3>作業ツリーをコミット</h3>
+            昨日作成したブランチのフレームタブをメインブランチにマージしてみます。
+            <br>まずは作業ツリーの内容をコミット。
+            <p class="blog">
+                <img src="./240407_Merge/add-commit.jpg" alt="Git_Add_Commit">
+            </p>
+            コマンドラインの文字化けを何とかしたいが、私が読んでいる書籍が古いようで、2012/4/9時点では対策がないと記載があるためいったん放置。。
+            <li>
+                <a href="../../04.book/007.61.Git/Git.html">Gitポケットリファレンス</a>
+                <br>Gitで日本語を扱うための設定・・・・16ページ
+            </li>
+            <h3>編集したファイルを直前のコミットやり直しで追加していく</h3>
+            <code>Git commit --amend</code>でコミットが複数に分かれないように後から追加していきます。
+            <br>マージも後から追加できるかな？
+            <p class="blog">
+                <img src="./240407_Merge/Git_commit_--amend.jpg" alt="後からコミットに追加">
+            </p>
+            <h3>マージ</h3>
+            まずは、Create_Tabブランチの最新をマージしてみる。
+            <p class="blog">
+                <img src="./240407_Merge/merge_Create_Tab.jpg" alt="マージ">
+            </p>
+            想定通りコンフリクト（競合）が発生。ステータスで確認。
+            <p class="blog">
+                <img src="./240407_Merge/status.jpg" alt="ステータス">
+            </p>
+            、、、"frame2.html"がない、、なぜ！？
+            <br>とりあえず、作業ツリーを元に戻してみて、、
+            <p class="blog">
+                <img src="./240407_Merge/reset.jpg" alt="リセット">
+            </p>
+            Create_Tabとmainの差分を確認。
+            frame2.htmlあるな、、なぜマージされなかったのだろう。。
+            <p class="blog">
+                <img src="./240407_Merge/diff_--stat.png" alt="ファイル差分確認">
+            </p>
+            マージを検証するコマンドがあった気がするので調べてみる。
+            最後の1行の自動ではマージできなかったということかな。。
+            <p class="blog">
+                <img src="./240407_Merge/merge_--no--commit.jpg" alt="コミットなしマージ">
+            </p>
+            仕方ないので、手動マージをしてみました。無事"frame2.html"が作業ツリーに格納されました！
+            <p class="blog">
+                <img src="./240407_Merge/checkout.jpg" alt="手動マージ">
+            </p>
+            コミットしてプッシュしておきましょう。
+            <p class="blog">
+                <img src="./240407_Merge/commit-push.jpg" alt="コミット-プッシュ">
+            </p>
+            無事、mainでフレームができ、ホームページも更新できました。
+            <p class="blog">
+                <img src="./240407_Merge/frame.jpg" alt="フレームタブ">
+            </p>
+            <h2>そのほか</h2>
+            <h3>ローカルリポジトリ上で新規に作成したブランチを共有リポジトリに反映</h3>
+            <pre>
+                ローカルリポジトリ上で新規に作成したブランチを共有リポジトリへ反映するには
+                次のように明示的にブランチを指定する必要があります。
+
+                "git push origin [ブランチ名]"
+            </pre>
+            <br>GitHubにCreate_Tabブランチができました。
+            <p class="blog">
+                <img src="./240407_Merge/Github_CreateTab.jpg" alt="Github内容確認">
+            </p>
+            <br>logのグラフを見てみました。ちゃんとマージできているようでよかったです。
+            多分、。
+            <p class="blog">
+                <img src="./240407_Merge/log-graph.jpg" alt="コミット履歴のグラフ表示">
+            </p>
+            <br><br>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240407.html">2024年4月7日 【Git】マージ</a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->進捗なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/Git%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9-%E5%B2%A1%E6%9C%AC-%E9%9A%86%E5%8F%B2/dp/477415184X/" target="_blank">
+                        Git ポケットリファレンス</a>
+                    <br>"Chapter2 Gitリファレンス"@全Chapter3 219/264ページ 0ページ進捗
+                </li>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%81%A7%E3%81%8D%E3%82%8B%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88HTML-CSS%E5%9F%BA%E6%9C%AC-%E6%B4%BB%E7%94%A8%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%96%E3%83%83%E3%82%AF-Windows10-8-1/dp/4295007382/"  target="_blank">
+                        HTML & CSS基本&活用マスターブック</a> 
+                        <br>"Chapter9 フレーム
+                </li>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ Kindle版</a>
+                    <br>"3-9 プロトタイプ"@全6章 328/717ページ 0ページ進捗 42%
+                </li>
+            </ul>
+        </p>
+    </body>
+</html>

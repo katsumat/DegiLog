@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <META charset="UTF-8">
+            <script>
+            var ctx;
+            function init(){
+                var canvas=document.getElementById("canvas");
+                ctx=canvas.getContext("2d");
+                
+                //コート全面
+                ctx.fillStyle="#00AA00";//塗りつぶしの色の指定
+                ctx.fillRect(0,0,800,400);
+                
+                //ペナルティエリア左
+                ctx.strokeStyle="#FFFFFF";
+                //ctx.beginPath();
+                ctx.strokeRect(0,100,100,200);
+                
+                //ペナルティエリア右
+                ctx.strokeRect(700,100,100,200);
+                
+                //センターライン
+                ctx.beginPath();
+                ctx.moveTo(400,0);
+                ctx.lineTo(400,400);
+                ctx.stroke();
+                ctx.closePath();
+                
+                //センターサークル
+                ctx.beginPath();
+                //ctx.moveTo(400,200);
+                ctx.arc(400,200,100,0,2*Math.PI);
+                ctx.stroke();
+                ctx.closePath();
+            }
+            </script>
+    </head>
+    <body onload="init()">
+        <canvas id="canvas" width="1200" height="800">
+    </body>
+</html>

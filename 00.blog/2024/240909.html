@@ -1,0 +1,247 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年9月9日(月) 【情報処理技術者試験】問題文_生産ラインの可視化システム_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240908.html">前のブログ</a> | <a href="./240910.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年9月9日(月) 【情報処理技術者試験】問題文_生産ラインの可視化システム_エンベデッドシステムスペシャリスト</h1>
+            <h2 id="Visualization of the production line">問題文_生産ラインの可視化システム</h2>
+            &nbsp;
+            E社は、ロット生産を行う加工工場向けに、生産ライン(以下、ラインという)の可視化システム(以下、本システムという)を開発している。
+            ロット生産とは、同一の製品をまとまった単位数(ロット)で生産する生産方式である。
+            本システムは、ラインに設置した各種センサからの情報を収集することで、ライン内の各生産工程(以下、工程という)の稼働状況や生産状況を可視化する。
+            ラインの生産状況をリアルタイムに把握できない、旧型の生産設備(以下、設備という)を使用している工場に本システムを導入することで、工程管理の能力を向上させることができる。
+            
+            <h3>本システムの構成</h3>
+            &nbsp;
+            本システムの概要を図1に、本システムの構成要素を表1に示す。
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/12.8.Overview_of_this_system.png" alt="本システムの概要">
+                <br><caption>図1 本システムの概要</caption>
+            </p>
+            <p class="blog">
+                <caption>表1 本システムの構成要素</caption>
+                <br>
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/12.8.Component_of_this_system.png" alt="本システムの構成要素">
+            </p>
+            
+            <h3>本システムの適用例</h3>
+            &nbsp;
+            ネジの製造を行うS工場への本システムの適用例を示す。
+            S工場では、表2に示すネジの生産ラインの工程において、圧造工程及び転造工程を行い、以降の工程は、他工場で実施している。
+            S工場で使用する各種センサを、表3に示す。
+            <p class="blog">
+                <caption>表2 ねじの生産ラインの工程</caption>
+                <br>
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/12.8.Process_of_the_screw_production_line.png" alt="ねじの生産ラインの工程">
+            </p>
+            <p class="blog">
+                <caption>表3 S工場で使用する各種センサ</caption>
+                <br>
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/12.8.Various_Sensor_used_in_Factory_S.png" alt="S工場で使用する各種センサ">
+            </p>
+            注記 S工場では、圧造機が圧造工程内に1台、転造機が転造工程内に1台設置されている。
+            
+            <h3>本システムの機能概要</h3>
+            &nbsp;
+            可視化装置は各種センサから無線で情報を収集し、分析する。
+            収集した情報を収集情報、分析した情報を分析情報という。
+            分析情報の内容と求め方を次に示す。
+            <ol>
+                <li>
+                    状態センサが設置された設備の稼働状態を次のように決定する。
+                    <ul>
+                        <li>
+                            状態センサ(S工場の事例では、振動センサ又は電流センサ)から得られた値を分析し、しきい値と比較することで、"停止","動作",又は"異常"の三つの状態のうち、いずれかに分類する。
+                        </li>
+                        <li>
+                            設備の稼働状態を、表4に示す条件で決定する。
+                            <p class="blog">
+                                <caption>表4 設備の稼働状態を決定するための条件</caption>
+                                <br>
+                                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/12.8.Conditions_for_determining_the_operating_status_of_equipment.png" alt="設備の稼働状態を決定するための条件">
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    1 で決定した設備の稼働状態を基に、工程及びラインの稼働状態を、表5に示す条件で決定する。
+                    <p class="blog">
+                        <caption>表5 工程及びラインの稼働状態を決定するための条件</caption>
+                        <br>
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/12.8.Conditions_for_determining_the_operating_status_of_processes_and_production_lines.png" alt="工程及びラインの稼働状態を決定するための条件">
+                    </p>
+                </li>
+                <li>
+                    1,2 で決定した稼働状態と、各工程の投入量及び産出量を基に、表6に示す生産指標をロットごとに算出したうえで、タッチパネルに表示する。
+                    <p class="blog">
+                        <caption>表6 可視化装置が算出するロットごとの生産指標</caption>
+                        <br>
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/12.8.Visualization_Device.png" alt="可視化装置が算出するロットごとの生産指標">
+                    </p>
+                </li>
+            </ol>
+
+            <h3>可視化装置の構成</h3>
+            &nbsp;
+            可視化装置は、一つのシステムバスに、MPUなどの複数の構成要素が接続されている。
+            可視化装置の構成要素を表7に示す。
+            <p class="blog">
+                <caption>表7 可視化装置の構成要素</caption>
+                <br>
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/12.8.Componets_of_Visualization_device.png" alt="可視化装置の構成要素">
+            </p>
+            
+            <h3>ラインのモデル化</h3>
+            &nbsp;
+            可視化装置は、ラインをモデル化するデータ(以下、モデルという)をSDカードから読み込み、モデルに従って処理する。
+            モデルの構成及び構成要素を図2に示す。
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/12.8.Components_and_model_configuration.png" alt="モデルの構成及び構成要素">
+                <br>
+                <caption>図2 モデルの構成及び構成要素</caption>
+            </p>
+
+            <h3>可視化装置の起動時(再起動時も含む)及びタッチパネル操作時の動作概要</h3>
+            <ol>
+                <li>
+                    出荷時のフラッシュメモリには、標準的なドライバが書き込まれている。
+                    モデルは書き込まれていない。
+                </li>
+                <li>
+                    MPUのROMには、起動時[再起動時も含む]に動作するブートプログラムが書き込まれている。
+                    ブートプログラムは、フラッシュメモリから制御プログラムを読み込み、RAMに展開後、制御プログラムに制御を移す。
+                </li>
+                <li>
+                    制御プログラムは、表8に示すモデルの読み込み処理を行う。
+                    <p class="blog">
+                        <caption>表8 モデルの読み込み処理</caption>
+                        <br>
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/12.8.Model_Loading_process.png" alt="モデルの読み込み処理">
+                    </p>
+                </li>
+                <li>
+                    制御プログラムは、RAMに展開されたモデルに記述されている識別IDのドライバをフラッシュメモリから読み込み、RAMに展開する。
+                    ただし、SDカードに当該ドライバがある場合、SDカードから読み込み、RAMに展開する。
+                    フラッシュメモリ及びSDカードに当該ドライバがなければ、タッチパネルにエラーを表示する。
+                    再読み込みボタンをタッチするとSDカードからドライバの読み込みを行う。
+                </li>
+                <li>
+                    モデルの処理に必要とされるすべてのドライバを展開したら、次の処理を行った後、各種センサからの情報を収集し、分析を開始する。
+                    <ul>
+                        <li>
+                            <u>&#9312;モデル又はドライバをSDカードから読み込んだ場合、当該モデル又は当該ドライバをフラッシュメモリに書き込む。</u>
+                        </li>
+                        <li>
+                            フラッシュメモリに収集情報および分析情報が保存されている場合は、RAMに展開する。
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    タッチパネルの各種ボタンをタッチすることによって、次の操作ができる。
+                    <ul>
+                        <li>
+                            中断ボタンをタッチすると、再開ボタンをタッチするまで、情報の収集および分析を中断する。
+                        </li>
+                        <li>
+                            保存ボタンをタッチすると、RAMにある収集情報および分析情報をフラッシュメモリに保存する。
+                        </li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>制御プログラムのソフトウエア構造</h3>
+            &nbsp;
+            制御プログラムには、リアルタイムOSを使用する。
+            制御プログラムの主なタスク構成を図3に、制御プログラムの主なタスクの処理概要を表9に示す。
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/12.8.Main_Task_Structure_of_the_control_program.png" alt="制御プログラムの主なタスク構成">
+                <br>
+                <caption>図3 制御プログラムの主なタスク構成</caption>
+            </p>
+            <p class="blog">
+                <caption>表9 制御プログラムの主なタスクの処理概要</caption>
+                <br>
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/12.8.Overview_of_the_processing_for_Main_Tasks_in_the_control_program.png" alt="制御プログラムの主なタスクの処理概要">
+            </p>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>膳所で人身事故があり、電車が止まっているよう。
+                とりあえず京都まで出てみよう。
+            <br>京都で9:45まで勤務し、その後草津へ。
+            <br>
+            <br>今週末提案を持っていくのだが、比較元の商品仕様を間違っていてストーリーが崩れる。。
+            <br>まぁ、今気づけてよかったか。。
+            <br>
+            <br>夜は疲れたのか、21時前に就寝。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240909.html">
+                        2024年9月9日(月) 問題文_生産ラインの可視化システム
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>530/663ページ 8ページ進捗 80%
+                    <br>第二部
+                    <br>第12章 午後Ⅰ試験の演習
+                    <br>演習9 生産ラインの可視化システム
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.5kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

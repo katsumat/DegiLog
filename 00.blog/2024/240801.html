@@ -1,0 +1,294 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年8月1日(木) 【情報処理技術者試験】プロセッサ_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240731.html">前のブログ</a> | <a href="./240802.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年8月1日(木)【情報処理技術者試験】プロセッサ_エンベデッドシステムスペシャリスト</h1>
+            <h2>コンピュータ構成要素</h2>
+            <h3 id="Processor">
+                プロセッサ
+            </h3>
+            <ol>
+                <li>
+                    <strong style="color: black;">
+                        レジスタの値
+                    </strong>
+                    <br>以下で主記憶の1000番地から2バイトのデータを、16ビット長のレジスタにロードしたとき、
+                    <br>
+                    <strong>ビッグエンディアン方式</strong>
+                    は、複数バイトのデータを最上位のバイトから順に、格納や転送する方式。
+                    主記憶の1000番地から2バイトのデータは、上位バイトが00,下位バイトが01であるので、レジスタには、00,01の順にロードされ、
+                    その値は
+                    <strong>0001</strong>
+                    となる。
+                    <br>
+                    <strong>リトルエンディアン方式</strong>
+                    は、再開バイトから順に、格納や転送する方式で、この場合、レジスタには01,00の順にロードされ、その値は0100となる。
+                    <table>
+                        <tr><th>番地</th><th>データ</th></tr>
+                        <tr><td>0FFE</td><td>FE</td></tr>
+                        <tr><td>0FFF</td><td>FF</td></tr>
+                        <tr><td>1000</td><td>00</td></tr>
+                        <tr><td>1001</td><td>01</td></tr>
+                    </table>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        内部割込みの要因
+                    </strong>
+                    <br>プログラム実行中に優先度や緊急度が高い事象(イベント)が発生したのを受けて、そのプログラムの実行を停止させて、対応処理を行う仕組みをいう。
+                    その事象の発生原因がプログラム内部にあれば内部割込み、外的要因であれば外部割込み。
+                    <table>
+                        <tr>
+                            <td rowspan="2">内部割込み</td>
+                            <td>プログラム割込み</td>
+                            <td>プログラムでのゼロ除算、演算結果オーバーフロー、記憶保護違反、不正な命令実行などによる割込み</td>
+                        </tr>
+                        <tr>
+                            <td>スーパーバイザーコール(SVC)割込み</td>
+                            <td>SVC命令(プログラムがOSの機能を使う命令)によって、プログラムが意図的に起こす割込み</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="4">外部割込み</td>
+                            <td>マシンチェック割込み</td>
+                            <td>主記憶装置、電源装置などのハードウエアの障害発生を知らせる割込み</td>
+                        </tr>
+                        <tr>
+                            <td>入出力割込み</td>
+                            <td>入出力装置の入出力の官僚や中断を知らせる割込み</td>
+                        </tr>
+                        <tr>
+                            <td>タイマ割込み</td>
+                            <td>カウントダウンタイマによる設定時間の経過による割り込みや、インターバルタイマによって一定時間沖に生じる割込み</td>
+                        </tr>
+                        <tr>
+                            <td>コンソール割込み</td>
+                            <td>キーボードやマウスからの入力による割り込み</td>
+                        </tr>
+                    </table>
+                    <br>中央演算装置で発生する割り込みが内部割込み。
+                    <br>ペリフェラルで発生する割り込みは外部割込み。
+                    <br>電源電圧の低下を検出は、マシンチェック割込みで外部割込み要因。
+                    <br>Direct Memory Accessは、CPUを介さずにメモリ間でデータ転送を行う仕組みで、入出力割込みで外部割込み要因。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        パイプライン制御の特徴
+                    </strong>
+                    <br>命令の処理をプロセッサ内で複数のステージに細分化し、複数の命令を並列に実行する。
+                    <br>
+                    <strong>パイプライン</strong>
+                    プロセッサでの一つの命令をいくつかのステージ(処理段階)に分割し、異なるステージを同時に実行することで、複数の命令を並列実行する仕組みである。
+                    例えば、一つの命令がf(命令フェッチ)、d(命令解読)、a(アドレス計算)、r(オペランドフェッチ)、e(命令実行)の5ステージで実行されるとすると、5個の命令を並列実行できる。
+                    この個数を
+                    <strong>パイプラインの深さ</strong>
+                    という。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/10.1.1.pipeline_depth.png" alt="パイプラインの深さ">
+                    </p>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        パイプラインハザード対策
+                    </strong>
+                    <br>パイプラインハザード対策のアウトオブオーダ実行方式とは、
+                    演算に必要なデータがそろうまで実行が待たされている命令によって、後続の命令の実行が待たされることを防ぐために、すでにデータがそろっている後続の命令があれば、それを先に実行する。
+                    <br>
+                    <strong>パイプライン</strong>
+                    CPUでの一つの命令をいくつかの処理(ステージ)に分割し、異なる処理を平衡実行して命令実行の効率を高める仕組みである。
+                    前の命令を実行し終わらないうちに次々と命令を実行するので、単純な順次処理が多いほどパイプライン処理が有効に機能しやすい。
+                    <strong>パイプラインハザード</strong>
+                    は、パイプライン処理が中断するこという。
+                    発生原因によって、分岐命令による制御ハザード、命令間でのデータ依存関係によるデーがハザード、同一資源に対する命令の競合による構造ハザードがある。
+                    <br>
+                    <strong>アウトオブオーダ実行方式</strong>
+                    制御ハザードの回避策。実行順序を入れ替えて差し支えない命令を先に実行する。
+                    <br>
+                    条件分岐命令の判定結果が分かるまで分岐後の命令実行が待たされることを防ぐために、分岐する確率が高いほうの命令を先読みして実行する。
+                    <strong>分岐予測</strong>
+                    を用いたもので、制御ハザードの回避策。
+                    ただし、予測が外れると先読みして実行した命令が無駄になり、パイプラインハザードを生じるので、予測精度の向上が重要である。
+                    <br>
+                    前の命令の演算結果がレジスタに書き込まれるまで次の命令の実行が待たされることを防ぐために、プロセッサ内にバイパス経路を設け、演算結果を演算器に直接入力して次の命令を実行する。
+                    <strong>フォワーディング</strong>
+                    を用いたもので、データハザードの回避策。
+                    ある命令の計算結果が出た時点(レジスタへの書き込みが終わる前)で、それを後続の命令に直接渡す。
+                    <br>
+                     レジスタへのアクセスが競合して後続の命令の実行が待たされることを防ぐために、クロックサイクルを細分化し、サイクル前半を書き込み、後半を読み出しとすることによって競合なく命令を実行する。
+                     特定の名称はないが、構造ハザードの回避策。同一のクロックサイクル内で同一のレジスタへの書き込みと読み出しのタイミングをずらして、競合を避ける。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        スーパースカラ
+                    </strong>
+                    <br>
+                    複数のパイプラインを用い、掃除に複数の命令を実行可能にすることによって、高速化を図る方式である。
+                    複数のパイプラインを持ち、一つの命令ステージを同時に複数実行することにより、処理効率をさらに向上させる技術。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram10-1-1_Superscalar.png" alt="スーパースカラ">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        big.LITTLEテクノロジ
+                    </strong>
+                    <br>消費電力が小さく処理能力が低いコアと、消費電力が大きく処理能力が高いコアとを与わせたマルチコアプロセッサ技術。
+                    マルチコアプロセッサは複数のコア(独立した演算装置)を持つプロセッサで、複数の処理を並行して実行できる。
+                    一般的なマルチコアプロセッサでは、各コアの処理能力は同じであり、複数の処理を単純に振り分けて実行する。
+                    <br>big.LITTLEテクノロジは、処理能力の異なるコアプロセッサを組み合わせたまり地コアプロセッサ技術である。
+                    負荷の少ない処理は、処理能力は低いが消費電力が少ないコア(LITTLE)に行わせる。
+                    負荷の高い処理は、消費電力は大きいが処理能力が高いコア(big)に行わせる。
+                    処理の負荷の応じてコアを使い分けることで、プロセッサ全体として処理能力を維持またうぁ向上させながら、消費電力を低減できる。
+                    特に省電力が求められるスマートフォンなどに多く採用されている。
+                    <br>
+                    <br>仮想記憶:
+                    <br>大きなサイズのでーとぉ限られた物理メモリで扱うために、ハードディスクなどのストレージをメモリのように利用する仮想メモリ技術。
+                    <br>多段キャッシュ:
+                    <br>低速デビット単価が安い大容量メモリと、高速デビット単価が高い小容量メモリとを組み合わせた階層メモリ技術。
+                    <br>バイエンディアン:
+                    <br>ビッグエンディアンのアーキテクチャと、リトルエンディアンのアーキテクチャとを切り替え可能なプロセッサ技術。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        マルチプロセッサによる並列処理
+                    </strong>
+                    <br>
+                    <strong>並列化に関するアムダールの法則</strong>
+                    並列化可能部の割合をα(0≦α≦1)、プロセッサ数をnとすると、性能向上比は
+                    <br>性能向上比=
+                    <span class="fraction">
+                        <span class="numerator">1</span>
+                        <span class="denominator">
+                            (1-α) + 
+                            <span class="fraction">
+                                <span class="numerator">α</span>
+                                <span class="denominator">n</span>
+                            </span>
+                        </span>
+                    </span>
+                    <br>プロセッサ数を無限に増やしたとき、
+                    <span class="fraction">
+                        <span class="numerator">α</span>
+                        <span class="denominator">n</span>
+                    </span>
+                    は限りなく0に近づくので、性能向上比は
+                    <span class="fraction">
+                        <span class="numerator">1</span>
+                        <span class="denominator">1-α</span>
+                    </span>
+                    以上にならない。
+                    <br>
+                    <br>α=0.5のとき、性能向上比は
+                    <span class="fraction">
+                        <span class="numerator">1</span>
+                        <span class="denominator">(1-0.5)</span>
+                    </span>
+                    =2を超えることはない(正確には、2以上にはならない)
+                    <br>
+                    <br>nを一定としたとき、性能向上比はαの定数倍でなく比例関係にない。
+                    <br>
+                    <br>プロセッサ数を増やしていくと、性能向上比は
+                    <span class="fraction">
+                        <span class="numerator">1</span>
+                        <span class="denominator">1-α</span>
+                    </span>
+                    に近づくので(1-α)に反比例する。
+                    <br>
+                    <br>N=20,α=0.9とすれば、性能向上比は
+                    <span class="fraction">
+                        <span class="numerator">1</span>
+                        <span class="denominator">
+                            (1-0.9) + 
+                            <span class="fraction">
+                                <span class="numerator">0.9</span>
+                                <span class="denominator">20</span>
+                            </span>
+                        </span>
+                    </span>
+                    ≒6.9となり、プロセッサ数の半分未満となる。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は在宅勤務。
+            <br>次男(2歳)が発熱し、6~8時で客先提供サンプルのソフト確認。
+            <br>朝は機嫌よかったが昼頃なぜか小学校に行きたいとぐずる、、
+            少し熱があり、それで少し機嫌が悪くなったのかなと思っておく。
+            <br>昼過ぎ1h程度業務に戻り、そのあとまた次男の相手。。
+            <br>
+            <br>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240801.html">
+                        2024年8月1日(水) 【情報処理技術者試験】プロセッサ_エンベデッドシステムスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>251/663ページ 9ページ進捗 38%
+                    <br>第二部
+                    <br>第10章
+                    <br>10.1 コンピュータ構成要素
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.15kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

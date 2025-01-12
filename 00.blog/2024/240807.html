@@ -1,0 +1,291 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年8月7日(水) 【情報処理技術者試験】ハードウエア_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240806.html">前のブログ</a> | <a href="./240808.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年8月7日(水)【情報処理技術者試験】ハードウエア_エンベデッドシステムスペシャリスト</h1>
+            <h2 id="Hardware">
+                ハードウエア
+            </h2>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        3入力AND回路
+                    </strong>
+                    <br>正解:
+                    <br>
+                    <a href="../../00.blog/2024/240708.html#Combinational Circuit">
+                        4.3.1 組み合わせ回路
+                    </a>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        論理回路の出力波形
+                    </strong>
+                    <br>正解:
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        ランプ回路
+                    </strong>
+                    <br>正解:
+                    <br>スリーステートバッファ
+                    <br>
+                    <a href="../../00.blog/2024/240708.html#Combinational Circuit">
+                        4.3.1 組み合わせ回路
+                    </a>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        アドレスバスとチップセレクト信号の接続
+                    </strong>
+                    <br>不正解:
+                    <br>バスに複数のメモリが接続されている場合、MPUがどのメモリを読み書きしたいか指定する必要がある。
+                    メモリには
+                    <strong>チップセレクト</strong>
+                    (CS)入力の信号線があり、CSにLowが入力されると(CSは負論理であるのが一般的)、そのメモリが読み書きの対象として選択される。
+                    <br>A<sub>0</sub>がLSB(Least Signification Bit:最下位ビット)なので、CSがLowになるのは、上位ビットのA<sub>15</sub>とA<sub>14</sub>の少なくとも一方がHighになった時である。
+                    つまりメモリアドレスが2進数で、
+                    01xx xxxx xxxx xxxx,
+                    10xx xxxx xxxx xxxx,
+                    11xx xxxx xxxx xxxx(xは0又は1の任意の値)
+                    のいずれかであればよい。
+                    言い換えると、
+                    0100 0000 0000 0000~
+                    1111 1111 1111 1111
+                    の範囲にある時であり、
+                    これを16進数で表せば
+                    <strong>4000~FFFF</strong>となる。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        MPUのウエイト機能とレディ機能
+                    </strong>
+                    <br>不正解:
+                    <br>アクセス速度の遅いI/OデバイスとMPUを同期させる。
+                    <br>
+                    <a href="../../00.blog/2024/240614.html#wait and ready">
+                        1.3.3 ウェイト機能とレディ機能
+                    </a>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        マイコンに供給するクロック
+                    </strong>
+                    <br>正解:
+                    <a href="../../00.blog/2024/240705.html#PLL">
+                        4.1.6 PLL
+                    </a>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        タイマー割込み
+                    </strong>
+                    <br>正解:
+                    <br>
+                    <a href="../../00.blog/2024/240705.html#Timer">
+                        4.1.7 タイマー
+                    </a>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        LiDAR
+                    </strong>
+                    <br>正解:
+                    <br>
+                    <a href="../../00.blog/2024/240710.html#various sensors">
+                        4.5.4 各種センサー
+                    </a>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        インクリメンタルエンコーダ
+                    </strong>
+                    <br>不正解:
+                    <br>
+                    <a href="../../00.blog/2024/240710.html#encoder">
+                        4.5.1 エンコーダ
+                    </a>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        DCモーターにおけるPWM制御
+                    </strong>
+                    <br>正解:
+                    <br>
+                    <a href="../../00.blog/2024/240710.html#Actuator">
+                        4.5.5 アクチュエータ
+                    </a>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        モーター駆動装置
+                    </strong>
+                    <br>正解:
+                    <br>
+                    <strong>コンバータ</strong>は広義には、電気の直流(DC)同士、交流(AC)同士、直流と交流の相互を交換する回路の総称であるが、
+                    狭義には、交流から直流に変換する回路(AC/DCコンバータ)をいう。
+                    <br><strong>インバータ</strong>
+                    直流から交流への変換を行う回路(すなわちDC/ACコンバータ)である。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        DRAMのリフレッシュ周期
+                    </strong>
+                    <br>不正解:
+                    <br>DRAMのリフレッシュは行単位で行われるので、全体をリフレッシュするには1,024行分のROWアドレスを1回ずつ選択品kれ場ならない。
+                    ５１．２ミリ秒の間に行う場合、ROWアドレスごとの平均リフレッシュ周期は
+                    51.2(ミリ秒)&div;1,024=0.05(ミリ秒)=
+                    <strong>50</strong>
+                    (マイクロ秒)
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        内臓ROMでの処理時間
+                    </strong>
+                    <br>不正解:
+                    <br>125ナノ秒
+                    <table>
+                        <tr><td>項目</td><td>内臓ROM</td><td>外部ROM</td></tr>
+                        <tr><td>バス幅(ビット)</td><td>32</td><td>8</td></tr>
+                        <tr><td>アクセスサイクル(クロック)</td><td>2</td><td>4</td></tr>
+                        <tr><td>クロック周波数(MHz)</td><td>16</td><td>16</td></tr>
+                    </table>
+                    4バイトバウンダリで配置とは、メモリを4バイト単位の区画に区切って、データを各区画の先頭から配置することをいう。
+                    データに4バイトに満たない端数があるときは、余った部分は無意味なデータで埋められる。MPUでの処理も、各区画の先頭から読み出して行われる。
+                    <br>
+                    <br>外部ROMのアクセスサイクルは4クロック、クロック周波数は16MHzなので、1回のバスアクセス時間は、
+                    <br> 1[秒] &div; (16 &times; 10<sup>6</sup>) &times; 4 = 250 [ナノ秒]
+                    <br>である。ある命令の処理時間が1マイクロ秒だったので、バスアクセス時間の4回分に相当する。
+                    バス幅が8ビット(1バイト)なので、命令の長さは4バイトであり、メモリ上の一つの区画にちょうど収まっていることがわかる。
+                    <br>
+                    <br>内臓ROMのアクセスサイクルは2クロック、クロック周波数は16MHzなので、1回のバスアクセス時間は、
+                    <br>1[秒] &div; ( 16 &times; 10<sup>6</sup>) &times; 2 = 125[ナノ秒]
+                    <br>である。同じ命令を内臓ROMで実行すると、バス幅が32ビット(4バイト)なので、バスアクセス時間の1回分で処理できる。
+                    すなわち、処理時間は125
+                    <strong>ナノ秒</strong>
+                    となる。
+                    
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        アナログ電圧復調回路
+                    </strong>
+                    <br>不正解:
+                    <br>CR積分回路で、PWM信号をアナログ電圧に復調する回路である。
+                    アナログ電圧をPWM信号に変調する回路はCR微分回路
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        PLLの出力周波数と基準周波数
+                    </strong>
+                    <br>正解:
+                    <br>
+                    <a href="../../00.blog/2024/240705.html#PLL">
+                        4.1.6 PLL
+                    </a>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        CPUの低消費電力化技術
+                    </strong>
+                    <br>正解:
+                    <br>
+                    <a href="../../00.blog/2024/240709.html#Power Saving Technorogies">
+                        4.4.4 省電力化技術
+                    </a>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>難しいアプリケーションの技術問い合わせ対応。
+            たくさんのデータが提供されそれを整理するのに時間がかかった。。
+            そのうえで営業・お客様への回答文が、、難しい。。
+            終わらなかった。。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240807.html">
+                        2024年8月7日(水) 【情報処理技術者試験】ハードウエア_エンベデッドシステムスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>306/663ページ 17ページ進捗 46%
+                    <br>第二部
+                    <br>第10章
+                    <br>10.4 ハードウエア
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.45kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

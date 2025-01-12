@@ -1,0 +1,136 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年11月20日(水) MCU】CMSIS-DSPを使ったプロジェクトのビルド_windowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./241119.html">前のブログ</a> | <a href="./241121.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年11月20日(水) 【MCU】CMSIS-DSPを使ったプロジェクトのビルド_windowsではじめるSTM32</h1>
+            <h2>ゆっくり光るLチカ</h2>
+            <h3 id="">CMSIS-DSPを使ったプロジェクトのビルド</h3>
+            &nbsp;
+            これをこのままビルドしてみましょう。
+            すると、山のようにエラーが出ます。
+            CMSIS-DSP開発を使ったプロジェクトをビルドするには後術の#define宣言とライブラリのリンクが必要です。
+<pre>
+    ARM_MATH_AM4
+    __FPU_ENABLE=1
+</pre>
+            &nbsp;
+            まずはこのふたつの#defineをします。
+            プロジェクト全体に#defineしたいので、-Dオプションを使います。
+            STM32CubeIDEで-Dを使うには、プロジェクトを右クリックしてPropertiesを選択します。
+            <br>&nbsp;
+            C&frasl;C++Build→Settings→Tool Settings→MCU GCC Compiler→Preprocessorに#defineを追加します。
+            <br>
+            <br>&nbsp;
+            これでビルドしなおすと、コンパイラエラーはでなくなりました。
+            まだリンクエラーが出るので、CMSIS-DSPライブラリを-lオプションでリンクするようにします。
+            これもSTM32CubeIDEの問題で、必要なCMSIS-DSPライブラリをコピーしていません。
+            なので、手動でコピーします。
+            <br>&nbsp;
+            元のライブラリは
+            <br>&nbsp;
+            C:\Users\user\STM32Cube\Repository\STM32Cube_FW_G4_V1.6.1\Drivers\CMSIS\DSP\Lib\GCCフォルダにあります。
+            名前はlibarm_cortexM4if_math.aです。
+            <br>&nbsp;
+            これをTIMPWMフォルダの下に、Libというフォルダを作成してコピーします。
+            <br>&nbsp;
+            再度project explorerでrefreshすると、Lib/libarm_cortexM4if_math.aがプロジェクト内に入ります。
+            <br>&nbsp;
+            STM32CubeIDEで-lを使うには、先ほどと同様にプロジェクトを右クリックしてPropertiesを選択します。
+            ライブラリの検索パスも-Lに入れるようにします。
+            今のままだと、TIMPWMプロジェクトから作成したLibフォルダが見えないので、右クリックしてRefreshします。
+            すると、後述のように、LibフォルダがProject explorerから見えるようになります。
+            <br>
+            <br>&nbsp;
+            プロジェクトを右クリックして、Propertiesを選択します。
+            <br>&nbsp;
+            C&frasl;C++Build → Settings → Tool Settings → MCU GCC Linker → Librariesに-lと-Lを追加します。
+<pre>
+    -lにはarm_cortexM4If_math
+    -Lには"${workspace_loc:/${ProjName}/Lib}"
+</pre>
+            <p style="font-size: 12px;">
+                <strong style="color: black;">
+                    ライブラリの名前
+                </strong>
+                <br>&nbsp;
+                libarm_cortexM4if_math.aをリンクするときにarm_cortexM4If_mathとするのは、C言語の伝統です。
+            </p>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>検討ソフトを固める。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="241120.html">
+                        2024年11月20日(水) 【MCU】CMSIS-DSPを使ったプロジェクトのビルド_windowsではじめるSTM32
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし。
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>5/23章 21%
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>15/694ページ 3ページ進捗 2%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.55kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

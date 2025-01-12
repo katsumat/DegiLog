@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月2日 【JavaScript】Carry It 移動ゲーム</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240501.html">前のブログ</a> | <a href="./240503.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月2日 【JavaScript】Carry It 移動ゲーム</h1>
+            <h2>Carry It 移動ゲーム</h2>
+            <h3>① 使用している広域変数</h3>
+            <table>
+                <tr><th>変数</th><th>説明</th></tr>
+                <tr><td>gc</td><td>canvasに描画するためのグラフィックコンテキスト</td></tr>
+                <tr><td>px</td><td>主人公のx座標</td></tr>
+                <tr><td>py</td><td>主人公のy座標</td></tr>
+                <tr><td>data</td><td>地図データ、0:通路、1:目的地、2:荷物、6:壁</td></tr>
+            </table>
+            <pre>
+    &lt;!DOCTYPE html&gt;
+    &lt;html&gt;
+        &lt;head&gt;
+            &lt;title&gt;CarryIt&lt;/title&gt;
+            &lt;meta charset="UTF-8"&gt;
+            &lt;script&gt;
+                "use strict";
+                
+                var data = [・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・①
+                    [6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6],
+                    [6,6,6,6,6,0,0,0,6,6,6,6,6,6,6,6,6,6,6,6],
+                    [6,6,6,6,6,2,0,0,6,6,6,6,6,6,6,6,6,6,6,6],
+                    [6,6,6,6,6,0,0,2,6,6,6,6,6,6,6,6,6,6,6,6],
+                    [6,6,6,0,0,2,0,0,2,0,6,6,6,6,6,6,6,6,6,6],
+                    [6,6,6,0,6,0,6,6,6,0,6,6,6,6,6,6,6,6,6,6],
+                    [6,0,0,0,6,0,6,6,6,0,6,6,6,6,0,0,1,1,6,6],
+                    [6,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0,1,1,6,6],
+                    [6,6,6,6,6,0,6,6,6,6,0,6,0,6,0,0,1,1,6,6],
+                    [6,6,6,6,6,0,0,0,0,0,0,6,6,6,6,6,6,6,6,6],
+                    [6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6],
+                ];
+                var gc, px=12,py=8;
+            </pre>
+            <h3>② init()</h3>
+            初期化関数。<br>canvasの描画用コンテキストを変数gcに格納し、キー押下時のイベントハンドラにmykeydownを登録し、再描画。
+            <pre>
+                /***初期化関数*/
+                function init(){・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・②
+                    gc = document.getElementById("soko").getContext("2d");
+                    onkeydown=mykeydown;
+                    repaint();
+                }
+            </pre>
+            <h3>③ u(),d(),l(),r()</h3>
+            上下左右ボタンが押された時のコールバック。
+            <br>&lt;table&gt;要素に上下左右ボタンのonclick属性が設定されており対応するキーが押下された時の処理を行う。
+            <pre>
+                function u(){mykeydown({keyCode:38});}・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・③
+                function d(){mykeydown({keyCode:40});}
+                function l(){mykeydown({keyCode:37});}
+                function r(){mykeydown({keyCode:39});}
+            </pre>
+            <h3>④ mykeydown(e)</h3>
+            キー押下時のイベントハンドラ。
+            <br>引数eのkeyCodeプロパティを見ることでどのキーが押されたかがわかる。
+            <pre>
+                function mykeydown(e){・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・④
+            </pre>
+            <h3>⑤ 座標管理</h3>
+            <br>このゲームでは、移動方向の先に荷物があるか、さらにその先が空いているか、と2つ先まで調べる必要がある。
+            <br>それらの座標を管理するための変数が、⑤dx0,dy0,dx1,dy1。
+            <br>一つ先の座標が(dx0,dy0)、二つ先の座標が(dx1,dy1)。
+            <pre>
+                    var dx0=px,dx1=px,dy0=py,dy1=py;・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・⑤
+                    switch(e.keyCode){
+                        case 37: dx0--; dx1 -=2;
+                            break;
+                        case 38: dy0--; dy1 -=2;
+                            break;
+                        case 39: dx0++; dx1 +=2;
+                            break;
+                        case 40: dy0++; dy1 +=2;
+                            break;
+                    }
+            </pre>
+            <h3>⑥ 論理演算</h3>
+            ゲームの状態は、①のdataという二次元配列で管理。
+            <br>荷物の有無と移動できるか否かを2ビット目が0か1かで判断。
+            <br>0x2とのANDを計算することで、通路と目的地は0、荷物と壁は1となる。データと0x2のAND計算結果が０であれば自由に動ける。
+            <table>
+                <tr><th rowspan="2"></th><th rowspan="2">10進数</th><th colspan="3">2進数</th><th rowspan="2">& 0x2<br>(010とのAND)</th></tr>
+                <tr><th>3ビット目</th><th>2ビット目</th><th>1ビット目</th></tr>
+                <tr><td>通路</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td>目的地</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+                <tr><td>荷物</td><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+                <tr><td>壁</td><td>6</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+            </table>
+            <pre>
+                    if((data[dy0][dx0] & 0x2) == 0){ //荷物なし&壁なし→進む・・・・・・・・・・・・・・・・・・・・・・・・⑥
+                        px = dx0;
+                        py = dy0;
+            </pre>
+            壁の場合は、以下条件文が6となり、移動しない。
+            <pre>
+                    }else if((data[dy0][dx0] & 0x6) == 2){ //進行方向に荷物あり
+            </pre>
+            荷物(0x02)の場合は、もう一つ先に荷物や壁がない場合移動する。
+            <pre>
+                        if((data[dy1][dx1] & 0x2) ==0){ //荷物なし&壁なし→進む
+                            data[dy0][dx0] ^= 2; //隣の荷物をクリア
+                            data[dy1][dx1] |= 2; //さらに先に荷物をセット
+                            px = dx0;
+                            py = dy0;
+                        }
+                    }
+            </pre>
+            <h3>⑦ repaint()</h3>
+            <pre>
+                    repaint();・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・⑦
+                }
+            </pre>
+            まずは、背景をすべてクリア。
+            <pre>
+                function repaint(){
+                    gc.fillStyle = "black";
+                    gc.fillRect(0,0,800,440);
+            </pre>
+            二重のfor文でそれぞれのマスに応じた画像を描画。
+            <pre>
+                    for(var y=0; y&lt;data.length; y++){
+                        for(var x=0; x&lt;data[y].length; x++){
+                            if(data[y][x]&0x1){
+                                gc.drawImage(imgGoal,x*40,y*40,40,40);
+                            }
+                            if(data[y][x]&0x2){
+                                gc.drawImage(imgLuggage, x*40,y*40,40,40);
+                            }
+                            if(data[y][x] == 6){
+                                gc.drawImage(imgWall,x*40,y*40,40,40);
+                            }
+                        }
+                    }
+                    gc.drawImage(imgWorker,px*40,py*40,40,40);
+                }
+            &lt;/script&gt;
+        &lt;/head&gt;
+            </pre>
+            最後にHTML部分。
+            <br>画像はcanvasに描画するためのもの。HTMLで表示する必要がないため、「style="display:none;"」と指定。
+            <pre>
+        &lt;body onload="init()"&gt;
+            &lt;canvas id="soko" width="800" height="440"&gt;&lt;/canvas&gt;
+            &lt;table&gt;
+                &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;button onclick="u()"&gt;U&lt;/button&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td&gt;&lt;button onclick="l()"&gt;L&lt;/button&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;button onclick="r()"&gt;R&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;button onclick="d()"&gt;D&lt;/button&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;/table&gt;
+            &lt;img id="imgWall" src="imgWall.png" style="display: none;" /&gt;
+            &lt;img id="imgGoal" src="imgGoal.png" style="display: none;" /&gt;
+            &lt;img id="imgWorker" src="imgWorker.png" style="display: none;" /&gt;
+            &lt;img id="imgLuggage" src="imgLuggage.png" style="display: none;" /&gt;
+        &lt;/body&gt;
+    &lt;/html&gt;
+                </pre>
+            <h2></h2>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240502.html">2024年5月2日 【JavaScript】Carry It 移動ゲーム</a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ Kindle版</a>
+                    <br>"Chapter5 実践：ゲームプログラミング"@全6章 490/717ページ 22ページ進捗 68%
+                    <br>5-3 CarryIt
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

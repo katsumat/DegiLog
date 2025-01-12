@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月7日 【JavaScript】迷路・Dungeon_scroller_player_Alienオブジェクト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240506.html">前のブログ</a> | <a href="./240508.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月7日 【JavaScript】迷路・Dungeon_scroller_player_Alienオブジェクト</h1>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/dungeon.html" target="_blank">迷路</a>
+            <h2>1.Scrollerオブジェクト</h2>
+            <h3>A doScrollメソッド</h3>
+            スクロール用カウンタscrollCountを増加させる。
+            <br>(dx,dy)がともに０のときは何もせずにreturnする。値が5以上になった場合、一コマ移動させるので自分の座標に(dx,dy)を加えて、カウンタと(dx,dy)を0で初期化。
+            <h3>B getScrollXメソッド</h3>
+            現在のx座標を返す。1マス50ピクセルなので座標は「this.x*50」となる。
+            <br>さらにカウンタが5で1マスのため、カウンタ1で10ピクセル分の移動になるため、その分加算。
+            <h3>C getScrollYメソッド</h3>
+            y座標の値を返す。実装はx座標と同じ。
+            <pre>
+                function Scroller() { //・・・・・・・・・・・・・・・・・・・・・1
+
+                    this.doScroll = function () { ・・・・・・・・・・・・A
+                        if (this.dx == 0 && this.dy == 0) {
+                            return;
+                        }
+        
+                        if (++this.scrollCount >= 5) {
+                            this.x = this.x + this.dx;
+                            this.y = this.y + this.dy;
+                            this.dx = 0;
+                            this.dy = 0;
+                            this.scrollCount = 0;
+                        }
+                    }
+        
+                    this.getScrollX = function () {・・・・・・・・・・・・・・・B
+                        return this.x * 50 + this.dx * this.scrollCount * 10;
+                    }
+        
+                    this.getScrollY = function () {・・・・・・・・・・・・・・・C
+                        return this.y * 50 + this.dy * this.scrollCount * 10;
+                    }
+                }        
+            </pre>
+            <h2>2 Playerオブジェクト</h2>
+            <h3>A updateメソッド</h3>
+            Bのthis.doScroll()でscrollbarオブジェクトのカウンタscrollCountを増やす。
+            <br>この値が0より大きい場合、スクロール中なので以降の処理は実施せずreturn。
+            <br>C「(this.x==W-2&&this.y==W-2)」のときは、迷路右下に到着したのでゴールとする。
+            <br>Dでは、keyCodeの値に応じて(nx,ny)とdirの値を更新。
+            <br>Eの「(maze[this.y+ny][this.x+nx]==0)」が成立する場合は移動先の場所が通路なので、(dx,dy)を更新する。
+            <h3>F paintメソッド</h3>
+            主人公のimgオブジェクトを取得し、座標(x,y)に大きさ(w,h)で描画。
+            <pre>
+                function Player(x, y) { //・・・・・・・・・・・・・・・・・・・・２
+                    this.x = x;
+                    this.y = y;
+                    this.dx = 0;
+                    this.dy = 0;
+                    this.dir = 0;
+                    this.scrollCount = 0;
+        
+                    this.update = function () {・・・・・・・・・・・・A
+                        this.doScroll();・・・・・・・・・・・・・・・・B
+                        if (this.scrollCount > 0) {
+                            return;
+                        }
+        
+                        if (this.x == W - 2 && this.y == W - 2) {・・・C
+                            clearInterval(timer);
+                            status = GAMECLEAR;
+                            document.getElementById("bgm").pause();                    
+                            repaint();
+                        }
+        
+                        this.dx = 0;
+                        this.dy = 0;
+                        var nx = 0, ny = 0;
+                        switch (keyCode) {・・・・・・・・・・・・・・・・D
+                            case 37: nx = -1; ny = 0;
+                                this.dir = 2;
+                                break;
+                            case 38: nx = 0; ny = -1;
+                                this.dir = 0;
+                                break;
+                            case 39: nx = +1; ny = 0;
+                                this.dir = 3;
+                                break;
+                            case 40: nx = 0; ny = +1;
+                                this.dir = 1;
+                                break;
+                        }
+                        if (maze[this.y + ny][this.x + nx] == 0) {・・・E
+                            this.dx = nx;
+                            this.dy = ny;
+                        }
+                    }
+        
+                    this.paint = function (gc, x, y, w, h) {・・・・・・F
+                        var img = document.getElementById("hero" + this.dir);
+                        gc.drawImage(img, x, y, w, h);
+                    }
+                }        
+            </pre>
+            <h3>3 Alienオブジェクト</h3>
+            Aのupdateメソッドでは、まずBのthis.doScroll()でscrollbarオブジェクトのカウンタscrollCountを増やす。
+            <br>Cで主人公との衝突判定を行っており、x方向の差分とy方向の差分がともに40以下になった時Dに衝突として、ゲームオーバーの処理を行う。
+            <br>Eの移動先では、徐々に主人公に近づくようAlienの移動先を求める。
+            <br>gapxは主人公のx座標から敵のx座標を引いた値だが、この値が制の場合、主人公が右にいることになるので移動方向dxは1とする。
+            <br>毎回確実に近づくと難易度が高くなりすぎるので乱数で調整。
+            <pre>
+                function Alien(x, y) { //・・・・・・・・・・・・・・・・・・・・・3
+                    this.x = x;
+                    this.y = y;
+                    this.dx = 0;
+                    this.dy = 0;
+                    this.dir = 0;
+                    this.scrollCount = 0;
+        
+                    this.update = function () {・・・・・・・・・・・・・・・・・・・・・・A
+                        this.doScroll();・・・・・・・・・・・・・・・・・・・・・・・・・・B
+        
+                        // 衝突判定
+                        var diffX = Math.abs(player.getScrollX() - this.getScrollX());・・・C
+                        var diffY = Math.abs(player.getScrollY() - this.getScrollY());
+                        if (diffX &lt;= 40 && diffY &lt;= 40) {・・・・・・・・・・・・・・・・・・・D
+                            clearInterval(timer);
+                            status = GAMEOVER;
+                            document.getElementById("bgm").pause();
+                            repaint();
+                        }
+        
+                        // 次の移動先・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・E
+                        var gapx = player.x - this.x;
+                        var gapy = player.y - this.y;
+                        switch (random(4)) {
+                            case 0:
+                                this.dx = gapx &gt; 0 ? 1 : -1;
+                                this.dir = (this.dx == -1) ? 2 : 3;
+                                break;
+                            case 1:
+                                this.dy = gapy &gt; 0 ? 1 : -1;
+                                this.dir = (this.dy == -1) ? 0 : 1;
+                                break;
+                            default:
+                                this.dx = 0;
+                                this.dy = 0;
+                                break;
+                        }
+                    }
+        
+                    this.paint = function (gc, w, h) {
+                        var img = document.getElementById("alien" + this.dir);
+                        gc.drawImage(img, this.getScrollX(), this.getScrollY(), w, h);
+                    }
+                }        
+            </pre>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240507.html">2024年5月7日 【JavaScript】迷路・Dungeon_scroller_player_Alienオブジェクト</a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>"Chapter5 実践：ゲームプログラミング"@全6章 553/717ページ 8ページ進捗 77%
+                    <br>5-5 dungeon
+                    <br>5-5-1 | ソースコードの解説
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

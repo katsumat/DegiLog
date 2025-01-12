@@ -1,0 +1,47 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <a href="./JavaScript.html">ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ 成果</a>
+        <script>
+            function calc(){
+                var y = document.getElementById("year").value;
+                var c = "";
+                switch(y % 10){
+                    case 0: c="庚"; break;
+                    case 1: c="辛"; break;
+                    case 2: c="壬"; break;
+                    case 3: c="癸"; break;
+                    case 4: c="甲"; break;
+                    case 5: c="乙"; break;
+                    case 6: c="丙"; break;
+                    case 7: c="丁"; break;
+                    case 8: c="戊"; break;
+                    case 9: c="己"; break;
+                }
+                switch(y % 12){
+                    case 0: c=c+"甲"; break;
+                    case 1: c=c+"酉"; break;
+                    case 2: c=c+"戌"; break;
+                    case 3: c=c+"亥"; break;
+                    case 4: c=c+"子"; break;
+                    case 5: c=c+"丑"; break;
+                    case 6: c=c+"寅"; break;
+                    case 7: c=c+"卯"; break;
+                    case 8: c=c+"辰"; break;
+                    case 9: c=c+"巳"; break;
+                    case 10: c=c+"午"; break;
+                    case 11: c=c+"未"; break;
+                }
+                document.getElementById("y").textContent=y;
+                document.getElementById("c").textContent=c;
+            }
+        </script>
+    </head>
+    <body>
+        <h2><span id="y"></span>年の干支は<span id="c"></span></h2>
+        <p>
+            <input id="year" value="2016"/>
+            <button onclick="calc()">計算</button>
+        </p>
+    </body>
+</html>

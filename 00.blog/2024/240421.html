@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年4月21日 【JavaScript】関数内のイベントハンドラ</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240420.html">前のブログ</a> | <a href="./240422.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年4月21日 【JavaScript】関数内のイベントハンドラ</h1>
+            今日で基礎編が終わって明日よりcanvasの章に入りそうです。
+            <br>
+            <br>組み込みソフトウエアの割り込みとJavaScriptのイベントは似たものと理解してきました。
+            <br>MCUの割り込み処理はこのような手順。
+            <p class="blog_s">
+                <img src="./240421_eventhandler/interrupt.jpg" alt="割り込み処理の手順">
+            </p>
+
+            <br>関数内のイベントハンドラは以下のように実装しました。こちらは正常に動作します。
+            <li>
+                <a href="../../04.book/798.5.Learn_JavaScript_through_Games/periodic_table_of_elements.html">periodic_table_of_elements.html</a>
+            </li>
+<pre>
+window.onload=init;
+function init(){
+    var elements = document.querySelectorAll("span.elements");
+    for(var i=0; i&lt;elements.length; i++){
+        var el=elements[i];
+        el.answer=el.textContent;
+        el.textContent="__";
+        el.onclick=function(e){
+            e.target.textContent=e.target.answer;
+        }
+    }    
+}
+</pre>
+
+<br>関数内に割り込みが入るのが不思議で関数外で定義してみました。クリックしても出てこないですね。
+<br>"el"が関数内だと正常に紐づくけど関数外だと紐づかなくなるのがいまいち理解できていません。。
+<br>また理解できたらブログを更新しようと思います。。
+<li>
+    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/periodic_table_of_elements.html">periodic_table_of_elements.html</a>
+</li>
+<pre>
+    window.onload=init;
+    function init(){
+        var elements = document.querySelectorAll("span.elements");
+        for(var i=0; i&lt;elements.length; i++){
+            var el=elements[i];
+            el.answer=el.textContent;
+            el.textContent="__";
+        }
+        el.onclick=function(e){
+            e.target.textContent=e.target.answer;
+        }
+    }
+</pre>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240421.html">2024年4月21日 【JavaScript】関数内のイベントハンドラ</a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ Kindle版</a>
+                    <br>"3-11 関数オブジェクト"@全6章 410/717ページ 1ページ進捗 57%
+                    <br>3-11-5 | 本章のサンプル
+                </li>
+            </ul>
+        </p>
+    </body>
+</html>

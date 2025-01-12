@@ -1,0 +1,466 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年11月24日(日) 【情報処理技術者試験】無線LANの種類と仕様_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./241123.html">前のブログ</a> | <a href="./241125.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年11月24日(日) 【情報処理技術者試験】無線LANの種類と仕様_ネットワークスペシャリスト</h1>
+            <h2>無線LAN</h2>
+            &nbsp;
+            無線LANは、屋内のLANだけでなく、街中での公衆無線LANインターネットなど、至るところで利用されている。
+            しかし、無線という媒体共有型のネットワークであるがゆえに、スループットの低下、通信範囲の制限、通信の傍受などの問題が生じる。
+            それらを克服すべく新しい規格が策定されたり、ベンダ独自の技術が用いられたりしている。
+            <br>&nbsp;
+            本節では、主に規格の基本知識を解説する。
+            セキュリティは後述する。
+            
+            <h3>無線LANの種類と仕様</h3>
+            &nbsp;
+            無線LANは
+            <strong>IEEE802.11</strong>
+            ワーキンググループにより標準化されている。
+            アクセス制御方式として
+            <strong>CSMA&frasl;CA</strong>
+            を採用している点がイーサネットと異なる。
+            <br>&nbsp;
+            IEEE802.11規格以外の無線LAN技術には半径10〜20m以内のパーソナルエリアをターゲットにした
+            <strong>無線PAN</strong>
+            (PAN:Personal Area Network)があり、
+            <strong>IEEE802.15</strong>
+            ワーキンググループによって標準化されている。
+            無線PANの主な規格として、
+            <strong>Bluetooth</strong>
+            (IEEE802.15.1)、
+            ZigBee(IEEE802.15.4)がある。
+            &nbsp;
+            特に断りのない限り「無線LAN」という語はIEEE802.11を指すものとする。
+            
+            <ul>
+                <li>
+                    <strong style="color:black;">WiFi</strong>
+                    <br>&nbsp;
+                    無線LAN機器ベンダの業界団体である
+                    <strong>WiFi alliance</strong>
+                    は、製品を試験し標準仕様を満たしたら「Wi-Fi Certified」(Wi-Fi認証)を付与している。
+                    この制度が生まれた背景として、IEEE801.11が標準化された当初、仕様解釈の相違により他社製品と接続できないトラブルに見舞られ、無線LANを普及させるには業界全体で解決する必要性が生じたことが挙げられる。
+                    こうして同団体が発足し、認証制度を導入したことで、標準仕様を満たし相互接続性が保証された上で競争原理が働くようになり、付加的な機能や価格面で優れた製品が市場に出回るようになった。
+                    こうした活動が功を奏し、今日見られるように無線LANはあまねく使われている。
+                    <br>&nbsp;
+                    WiFiアライアンスは、幾つかのWiFi規格を定義している。
+                    今日の高速無線LANの基礎となる数々の技術を標準化したWi-Fi4以降の規格を次の表に示す。
+                    <table>
+                        <caption>表:無線LANの主な規格</caption>
+                        <tr>
+                            <th colspan="2">諸元</th>
+                            <th>Wi-Fi 4</th>
+                            <th>Wi-Fi 5</th>
+                            <th>Wi-Fi 6</th>
+                        </tr>
+                        <tr>
+                            <td colspan="2">IEEE802.11規格</td>
+                            <td>IEEE802.11n</td>
+                            <td>IEEE802.11ac</td>
+                            <td>IEEE802.11ax</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">最大通信速度(理論値)</td>
+                            <td>600Mbps</td>
+                            <td>6.9Gbps</td>
+                            <td>9.6Gbps</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3">周波数帯</td>
+                            <td>2.4GHz</td>
+                            <td>○</td><td>×</td><td>○</td>
+                        </tr>
+                        <tr>
+                            <td>5GHz</td>
+                            <td>○</td><td>○</td><td>○</td>
+                        </tr>
+                        <tr>
+                            <td>6GHz</td>
+                            <td>X</td><td>X</td><td>○(6Eが対応)</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">変調方式</td>
+                            <td>64-QAM</td>
+                            <td>256-QAM</td>
+                            <td>1024-QAM</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">空間分割多重方式</td>
+                            <td>MIMO</td>
+                            <td>4ストリーム</td>
+                            <td>8ストリーム</td>
+                            <td>8ストリーム</td>
+                        </tr>
+                        <tr>
+                            <td>MU-MIMO</td>
+                            <td>X</td>
+                            <td>4台(下りのみ)</td>
+                            <td>8台</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">多重方式</td>
+                            <td>OFDM</td>
+                            <td>OFDM</td>
+                            <td>OFDMA</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">チャネル幅[MHz]</td>
+                            <td>20&frasl;40</td>
+                            <td>20&frasl;40&frasl;80&frasl;160</td>
+                            <td>20&frasl;40&frasl;80&frasl;160</td>
+                        </tr>
+                    </table>
+                    <p style="font-size:12px;">
+                        注)「下り」はアクセスポイントから端末の方向を指す。
+                    </p>
+                    &nbsp;
+                    Wi-Fi規格は、ある特定のIEEE802.11規格にも対応している。
+                    例えば、Wi-Fi6規格はIEEE802.11ax規格に対応している。
+                    ただし、厳密に言うと、両規格の守備範囲は必ずしも一致しているとは限らない。
+                </li>
+                <br>
+                <li>
+                    <strong style="color:black;">高速化技術</strong>
+                    <br>&nbsp;
+                    今日の無線LAN通信を支える高速化技術のうち、主なものを以下に説明する。
+                    <br>&nbsp;
+                    ここに挙げた技術のうち、多重方式のOFDMはWi-Fi4より前から標準化されていたが、MIME、チャネルボンディングはWi-Fi4から標準化された。
+                    これらは併用することで、Wi-Fi4以降、1チャネルあたりの伝送速度は大幅に増加した。
+                    これらの技術は、今なお継続的に改良が加えられている。
+                    <ul>
+                        <li>
+                            <strong style="color:black;">MIMO</strong>
+                            <br>&nbsp;
+                            <strong>MIMO </strong>
+                            (Multiple Input Multiple Output)は、
+                            送信データを複数のストリーム(信号)に分割し、各ストリームをそれぞれ異なるアンテナを使って同時に伝達することで高速化を実現する技術である。
+                            <br>&nbsp;
+                            たとえば、送信側&frasl;受信側がそれぞれ2本のアンテナを持つとき2本のストリーム線を使用できる
+                            (送信側&frasl;受信側のアンテナ数が異なるとき、少ない側の本数だけストリーム数が作られる)。
+                            伝送速度はストリーム数に比例して増加する。
+                            <br>&nbsp;
+                            Wi-Fi4で標準化されたMIMOは、アクセスポイントと端末間の通信を時分割多重方式
+                            (アクセスポイントは同時に1台の端末とだけ通信し、一定期間ごとに端末を切り替える方式)で行う。
+                            Wi-Fi5で標準化された
+                            <strong>MU-MIMO</strong>
+                            (Multi User MIMO)
+                            はこの点を改良し、アクセスポイントと複数の端末の間で同時に通信することができる。
+                        </li>
+                        <li>
+                            <strong style="color:black;">多重方式</strong>
+                            <br>&nbsp;
+                            <strong>OFDM</strong>
+                            (Orthogonal Frequency Division Multiplexing、直交周波数分割多重方式)は、高速無線通信で使用されている多重化方式の一つである。
+                            これは、1個のチャネルに複数の搬送波(サブキャリア)を共存させ、サブキャリアごとにデータ信号を変調し、相互に干渉することなく同時に伝送する技術である。
+                            Wi-Fi4より前から無線LANで使用されている。
+                            <br>&nbsp;
+                            OFDMは、1チャネルの通信を自分割多重方式
+                            (1チャネルを同時に利用できる端末は1台だけであり、一定期間ごとに端末を切り替える方式)
+                            で行う。
+                            つまり、割り当てられた期間内では、チャネル内の全てのサブキャリアを1台の端末が占有する。
+                            <br>&nbsp;
+                            Wi-Fi6で標準化された
+                            <strong>OFDMA</strong>
+                            (Orthogonal Frequency Division Multiple Access)
+                            はこの点を改良し、チャネル内のサブキャリアを複数のグループに分割し、それぞれのグループを別々の端末に割り当てて同時に通信することができる。
+                            それゆえ、アクセスポイントに多数の端末が接続する場合、従来のOFDMに比べて通信効率が向上する。
+                        </li>
+                        <li>
+                            <strong style="color:black;">チャネルボンディング</strong>
+                            <br>&nbsp;
+                            隣り合うチャネルを束ねて一つのチャネルにする技術である。
+                            このように束ねた結果、高速なチャネルが一つ存在しているように見える。
+                            <br>&nbsp;
+                            無線LANは、一つのチャネルの帯域幅を20MHz幅に定めている。
+                            チャネルボンディングを用いると、束ねるチャネル数に比例してチャネル幅が大きくなる。
+                            例えば、8個束ねたら160MHz幅になる。
+                            無線LAN通信に割り当てられたチャネルの中から、隣接チャネルを任意に束ねて高速チャネルとし、残りを通常のチャネルとして使用することができる。
+                            <br>&nbsp;
+                            チャネルボンディングで二つのチャネルを束ねたら帯域幅は2倍になるが、OFDMのサブキャリア数を2倍以上
+                            (2倍よりわずがに多い程度)
+                            にできるので、この効果により伝送速度を実質2倍以上に増やすことができる。
+                            <br>&nbsp;
+                            チャネルボンディングにより高速チャネルを作ると、利用可能なチャネル数が減ってしまう。
+                            そのため、アクセスポイント間で干渉しないように、アクセスポイントを適切に配置する必要がある。
+                            1台のアクセスポイントに多数の端末が接続する環境では、
+                            <strong>CSMA&frasl;CA</strong>
+                            の働きにより、端末間の干渉を避けようとするため各端末の待機時間が長くなり、かえってスループットが低下する可能性がある。
+                        </li>
+                        <li>
+                            <strong style="color:black">マルチバンド</strong>
+                            <br>&nbsp;
+                            複数の周波数帯を同時に用いて通信する技術を、一般的にマルチバンドという。
+                            <br>&nbsp;
+                            Wi-Fi4が標準化された当時、無線LAN通信に割り当てられた周波数帯は、2.4GHz帯と5GHz帯の二つであった。
+                            Wi-Fi4はこれら二つを同時に利用することができる。
+                            これを
+                            <strong>デュアルバンド</strong>
+                            という。
+                            つまり、二つのチャネル
+                            (2.4GHz帯から一つ、5GHz帯から一つ)
+                            を同時に利用できるので、多くの端末数が接続できるようになる。
+                            <br>&nbsp;
+                            Wi-Fi6は、5GHz帯を二つに区別し
+                            (一つ目はW52&frasl;W53、二つ目はW56)、
+                            2.4GHz帯と合わせて、合計三つの周波数帯を同時に利用することができる。
+                            これを
+                            <strong>トライバンド</strong>
+                            という。
+                            つまり、三つのチャネル(2.4GHz帯から一つ、5GHz帯から二つ)を同時に利用できるので、より多くの端末数が接続できるようになる。
+                            <br>&nbsp;
+                            現在、無線LAN通信に割り当てられている周波数帯に、6GHz帯がくわわっている。
+                            Wi-Fi 6Eは、6GHz帯、5GHz帯
+                            (W52&frasl;W53)、
+                            5GHz帯
+                            (W56)
+                            2.4GHz帯の合計四つの周波数帯を同時に利用することができる。
+                            これを
+                            <strong>クアッドバンド</strong>
+                            という。
+                            <br>&nbsp;
+                            当然ながら、チャネルボンディングで束ねられた高速チャネルを、マルチバンド技術で同時利用するチャネルとして選択することができる。
+                            それゆえ、Wi-Fi5以降は最大8チャネルを束ねるので、5GHz帯
+                            (W52&frasl;W53)
+                            から一つ、5GHz帯
+                            (W56)
+                            から一つ、6GHz帯から一つ、高速チャネル
+                            (160MHz幅)
+                            を選択できるわけだ。
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color:black;">周波数帯</strong>
+                    <br>&nbsp;
+                    無線LANは、2.4GHz帯、5GHz帯、6GHz帯の一部または全部を利用する。
+                    周波数帯の特性を考慮に入れて、無線LAN端末が使用する周波数帯を選択すると良い。
+                    <ul>
+                        <li>
+                            <strong style="color:black;">2.4GHz帯</strong>
+                            <br>&nbsp;
+                            2.4GHz帯は3個のチャネルを同時に使用できる。
+                            より正確に言うと、規定されているチャネル数は13個であるが(IEEE802.11g以降)、チャネル同士で帯域が重なり合っているため、事実上、3チャネルとなる。
+                            <br>&nbsp;
+                            2.4GHz帯の長所は、電波が届く距離が長く障害物に強いことである。
+                            一方、2.4GHz帯の短所は、
+                            <strong>ISMバンド</strong>
+                            (Industrial Scientific and Medical band、　産業科学医療用バンド)を使用していることから、電子レンジ、Bluetooth端末等の発する電波と干渉する可能性があることだ。
+                            原理的にはチャネルボンディングによる高速チャネル(40MHz幅)を一つ確保できるが、たとえ端末の台数が少ないとしても、ISMバンド特有のノイズの影響があるため不安定であり、期待どおりの通信品質が得られない可能性がある。
+                        </li>
+                        <li>
+                            <strong style="color:black;">5GHz帯</strong>
+                            <br>&nbsp;
+                            5GHz帯は20個のチャネルを同時に使用できる(2019年7月以降)。
+                            連続領域が二つに分かれており、前半(W52&frasl;W53)は8個、後半(W56)は12個のチャネルが割り当てられている。
+                            それゆえ、チャネルボンディングによる高速チャネル
+                            (160MHz幅)を二つ(W52&frasl;W53から一つ、W56から一つ)
+                            確保できる。
+                            <br>&nbsp;
+                            チャネルボンディングによる高速化の効果を踏まえると、2.4GHzと比較したときの5GHz帯の長所として、伝送速度の速さをあげることができる。
+                            これに加え、2.4GHzのようなISMバンド特有の干渉がなく安定していることも長所である。
+                            一方、5GHz帯の短所は、電波が届く距離が短く障害物に弱いことである。
+                            <br>&nbsp;
+                            5GHz帯のW53&frasl;W56周波数帯は、気象&frasl;船舶&frasl;航空レーダーと周波数帯が重なっているので、干渉する可能性がある。
+                            この干渉を回避する仕組みが
+                            <strong>DFS</strong>
+                            (Dynamic Frequency Selection)
+                            機能である。
+                            これは、気象&frasl;船舶&frasl;航空レーダーの電波を検知したとき、それとの干渉を避けるためにW52のチャネルに切り替える機能である。
+                            チャネルの切替えには一定の時間(60秒)がかかり、その間は端末の通信が停止してしまう
+                            (なお、ベンダ依存であるが、この停止時間を短くする仕組みを備えた製品がある。)
+                        </li>
+                        <hr>
+                        <p style="font-size:12px;">
+                            5GHz帯は、W52、W53、W56の三つの周波数帯に分かれている。
+                            このうち、W52とW53は連続した周波数帯であり、8個のチャネルを割り当てられている。
+                            トライバンドやクアッドバンドは、5GHz帯を二つのバンド
+                            (一つ目はW52&frasl;W53、二つ目はW56)に区別している。
+                            <br>
+                            屋外で利用できる周波数帯は、2.4GHz帯、5GHz帯の一部
+                            (W56、条件付きでW52)、
+                            及び、6GHz帯である。
+                            (2018年時点)
+                        </p>
+                        <hr>
+                        <li>
+                            <strong style="color:black;">6GHz帯</strong>
+                            <br>&nbsp;
+                            6GHz帯は、24個のチャネルを同時に使用でき
+                            (2022年9月現在)、
+                            Wi-Fi6Eがこの周波数帯に対応している。
+                            チャネルボンディングによる高速チャネル
+                            (160MHz幅)
+                            を三つ確保でき、5GHzより多くの端末が通信できる。
+                            <br>&nbsp;
+                            6GHz帯は、2.4GHzのようなISMバンド特有の干渉がないだけでなく、5GHz帯のような気象&frasl;船舶&frasl;航空レーダーとの干渉がなく、DFSによる停波がない。
+                            したがって6GHz帯の長所は、5GHz帯より多くの端末を収容し、かつ、より安定した通信を行えることである。
+                            一方、6GHz帯の短所は、5と同様に電波が届く距離が短く、障害物に弱いことである。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color:black;">アクセスポイント</strong>
+                            <br>&nbsp;
+                            今日の無線LAN環境は、
+                            <strong>アクセスポイント</strong>
+                            (以下、APとする)
+                            を介した通信形態で構築するのが一般的である。
+                            APとは、無線LANにおけるブリッジである。
+                            APを使用せず、端末同士が直接通信する形態を採ることもできる。
+                            <br>&nbsp;
+                            APを使用するとき、端末の通信モードを
+                            <strong>インストラクチャモード</strong>
+                            に設定する。
+                            APを使用しないとき、端末の通信モードを
+                            <strong>アドホックモード</strong>
+                            に設定する。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color:black;">無線LANセグメント</strong>
+                            <br>&nbsp;
+                            無線LANのセグメントは、
+                            <strong>BSS</strong>
+                            と
+                            <strong>ESS</strong>
+                            の二つに大別される。
+                            <ul>
+                            <li>
+                            <strong style="color:black;">BSS(Basic Service Set)</strong>
+                            インストラクチャーモードにおいては、1台のAPがカバーする無線LANのセグメントである。
+                            <br>
+                            アドホックモードにおいては、通信し合う1対の端末のみで構成された無線LANのセグメントである。
+                            IBSS(Independent BSS)
+                            とも呼ばれる。
+                            <br>
+                            BSSを識別するため、48ビットの長さをもつBSS IDが自動的に設定される。
+                            <br>
+                            インフラストラクチャモードでは、APのMACアドレスがBSS IDに採用される。
+                            アドホックモードではAPを使用しないため、ユニークなBSS IDを生成する。
+                            </li>
+                            <hr>
+                                <p style="font-size:12px">
+                                    アドホックモードで自動生成されるBSS IDは、 I&frasl;G
+                                    (Individual&frasl;Group)
+                                    ビットが「0」で、G&frasl;L
+                                    (Grobal&frasl;Local)
+                                    ビットが「1」にセットされ、残り46ビットを乱数が占める。
+                                    端末のMACアドレスはI&frasl;Gビットが「0」,G&frasl;Lビットが「0」であり、マルチキャストアドレスがI&frasl;Gビットが「1」,G&frasl;Lビットが「0」なので、BSS IDはどのアドレスとも重複しない値になる
+                                 </p>
+                            <hr>
+                            <li>
+                                <strong style="color:black;">ESS(Extended Servic Set)</strong>
+                                <br>1台のAPだけでは電波の到達距離に限界がある。
+                                そこで、AP同士を有線LANで接続し、より広い範囲をカバーできるように無線LANセグメントを構成する。
+                                これを
+                                <strong>ESS</strong>
+                                という。
+                                <br>AP同士を結んだネットワークをDS
+                                (Distribution System)
+                                という。
+                                なおDSは一般に有線LANだがらAP同士が無線LANで通信し合うWireless DS
+                                (WDS)
+                                も構成可能である。
+                                <br>
+                                同一環境に複数のESSを構築することができる。
+                                そこで、ネットワークを構築する際、ESSを識別するために
+                                <strong>ESS ID</strong>
+                                を設定する。
+                                ESS IDは、最大32文字までの英数字で表される。
+                                なお、ESS IDを
+                                <strong>SSID</strong>
+                                (Service Set ID)
+                                と呼ぶことがい多い。
+                                
+                            </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日も、妻の実家。
+            <br>AM、妻の弟夫婦もきて一緒に公園へ。
+            <br>長女がはじめて空中逆上がりに成功( ;∀;)
+            <br>すごい！！
+            <br>長男はもう少し。頑張れ！
+            <br>
+            <br>次男がプラレールの桃太郎の貨物列車をねだって？（泣き叫んで？）買ってもらって、めちゃめちゃ気に入っているようでした。。
+            <br>ときどき買ってあげようと思った一日でした。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="241124.html">
+                        2024年11月24日(日) 【情報処理技術者試験】無線LANの種類と仕様_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし。
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>5/23章 21%
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>28/694ページ 13ページ進捗 3%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;84.05kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

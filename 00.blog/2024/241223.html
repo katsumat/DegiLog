@@ -1,0 +1,212 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年12月23日(月) 【MCU】_ADC_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./241222.html">前のブログ</a> | <a href="./241224.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年12月23日(月) 【MCU】_ADC_WindowsではじめるSTM32</h1>
+            <h2>ADC</h2>
+            
+            <h3>コードの変更</h3>
+            &nbsp;
+            ADC.ioc を閉じると、Project Explorerになります。
+            コードを後述のように変更します。
+            <br><br>
+            <caption>リスト:BEGIN PVコード</caption>
+            <pre>
+                /* USER CODE BEGIN Includes */
+                __IO uint32_t ADCValue;
+                /* USER CODE END Includes */
+            </pre>
+            <br>
+            <caption>リスト:</caption>
+            <pre>
+                /* USER CODE BEGIN 2 */
+                HAL_ADC_Start_DMA(&hadc1, (uint32_t*)&ADCValue, 1);
+                /* USER CODE END 2 */                
+            </pre>
+            &nbsp;
+            これをそのままビルドすると、特にエラーはありません。
+
+            <h3>実行</h3>
+            &nbsp;
+            Run → DebugでコードをSTM32に書き込みます。
+            Live ExpressionにADCValueを追加します。
+            <p class="blog_m">
+                <caption>図:ADC結果初期値</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/10.10_the_result_initial_value_of_ADC.png" alt="ADC結果初期値">
+            </p>
+
+            &nbsp;
+            Run → Resumeで実行します。
+            すると、ADCValueの値が現在のアナログ値を取得した値になっています。
+            <p class="blog_m">
+                <caption>図:ADC結果</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/10.11_ADC_value_result.png" alt="ADC結果">
+            </p>
+
+            &nbsp;
+            可変抵抗器をまわしてみて、ADCValueの値の値の変化を試してください。
+            <br>&nbsp;
+            コードはGitHubにあげてあります。
+
+            <h3>ADCの説明</h3>
+            &nbsp;
+            STM32G491に搭載されているADCは、逐次変換型(SAR)ADCというものです。
+            内部はこのようになっています。
+            <p class="blog">
+                <caption>図:ADC内部ブロック</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/10.12_inner_block_of_ADC.png" alt="ADC内部ブロック">
+            </p>
+
+            <h3>Cadcへの充電</h3>
+            &nbsp;
+            最初のCadcの外側につながっているスイッチをオンにして、Cadcを充電します。
+            <p class="blog_m">
+                <caption>Cadcへの充電</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/10.13_Charging_Cadc.png">
+            </p>
+            &nbsp;
+            このときのCadcの充電にかかる電圧は、後述の式で計算できます。
+            <p class="blog_m">
+                <caption>図:コンデンサへの充電</caption>
+                <br>
+                V=V<sub>0</sub>(1-e
+                <sup>
+                    -
+                    <span class="fraction">
+                        <span class="numerator">t</span>
+                        <span class="denominator">RC</span>
+                    </span>
+                </sup>
+                )    
+            </p>
+            <br>&nbsp;
+            R=Rext+Rain、C=Cadcです。
+            V0に対してVが95%から98%ぐらいになる時間で、Cadcの充電を打ち切ります。
+            この時間がサンプリング時間<sup id="2"><a href="#note_2">2</a></sup>といわれます。
+
+            <h3>Cadcをコンパレータ(比較器)に</h3>
+            &nbsp;
+            次に、Cadcの外側のスイッチをオフ、コンパレータにつながっているスイッチをオンにします。
+            コンパレータはアナログの比較器で、上につながっている電圧と下につながっている電圧を比較して差分を出力します。
+            <p class="blog_m">
+                <caption>図:Cadcをコンパレータに</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/10.15_Comparator_for_Cadc.png" alt="Cadcをコンパレータに">
+            </p>
+
+            <h3>DACを動作させてコンパレータで比較</h3>
+            &nbsp;
+            DACはデジタルアナログコンパレータの略で、デジタル値を入れるとアナログの電圧を発生させます。
+            Cadcのアナログ電圧とDACのアナログ電圧をコンパレータで比較して、一定の誤差に収まったら、その時のDACの値が入力アナログ電圧のデジタル値、つまりADCの結果となります。
+            <p class="blog_m">
+                <caption>図:ADC結果</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/10.16_result_ADC.png" alt="ADC結果">
+            </p>
+
+            &nbsp;
+            このとき、DACは二分探索法で検索するので、12bitのADCの場合、12回の検索で値が見つかります。
+            先述のサンプリング時間とこの時間を足して、ADCの変換時間といいます。
+
+            <h3>注意点</h3>
+            &nbsp;
+            RainとCadcの値はSTM32G491のデータシートに記憶があります。
+            Rextの値と合わせて、これらの値をよく検討して、ADCのサンプリング時間を決める必要があります。
+            <p class="blog">
+                <caption>図:データシート</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/10.17_datasheet.png" alt="データシート">
+            </p>
+
+            <hr>
+            <ol class="note">
+                <li id="note_1"><a href="#1">^</a>12ビットADCの場合</li>
+                <li id="note_2"><a href="#2">^</a>CDとかのサンプリング周波数とは意味が異なります。</li>
+            </ol>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>朝電車が遅れていたので、11時ごろまで京都で仕事。
+            <br>それでもまだ電車遅れていました。。
+            <br>草津で12時から業務していました。
+            <br>
+            <br>妻が浄水器の話を連日してきます。。う～ん、、
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="241223.html">
+                        2024年12月23日(月) 【MCU】_ADC_WindowsではじめるSTM32
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>10/23章 43%
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>32/694ページ 4ページ進捗 4%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;84.6kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

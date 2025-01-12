@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年4月24日 【JavaScript】Canvas要素で図形を描く</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240422.html">前のブログ</a> | <a href="./240425.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年4月24日 【JavaScript】Canvas要素で図形を描く</h1>
+            Canvasで描画する際は、
+            <ol>
+                <li>
+                    HTMLでcanvas要素を定義
+                    <pre>var canvas = document.getElementById("canvas");</pre>
+                </li>       
+                <li>
+                    JavaScriptでcanvas要素への参照を取得
+                    <pre>ctx = canvas.getContext("2d");</pre>
+                    引数は現在「2d」しか指定できません。おそらく将来的には3次元の使用が策定されることを見越してこのような仕様になっているそうです。
+                </li>
+                <li>
+                    canvas要素の参照からコンテキストを取得
+                    <table>
+                        <tr><th>プロパティ</th><th>内容</th></tr>
+                        <tr><td>ctx.fillStyle</td><td>塗りつぶしの色</td></tr>
+                        <tr><td>ctx.lineWidth</td><td>線の幅</td></tr>
+                        <tr><td>ctx.lineCap</td><td>線の終端の形状で、butt、round、squareの値が使用可能</td></tr>
+                        <tr><td>ctx.shadowColor</td><td>現在の影の色</td></tr>
+                        <tr><td>ctx.shadowBlur</td><td>影に適用するぼかす範囲</td></tr>
+                    </table>
+                </li>
+                <li>
+                    コンテキストに色や線の太さなどを設定
+                    <br>直線、多角形描画の主なメソッド、プロパティ
+                    <table>
+                        <tr><th>メソッド、プロパティ</th><th>説明</th></tr>
+                        <tr><td>beginPath()</td><td>パスをクリアする</td></tr>
+                        <tr><td>moveTo(x, y)</td><td>(x, y)座標に筆を下ろす</td></tr>
+                        <tr><td>lineTo(x, y)</td><td>(x, y)座標に筆を動かす</td></tr>
+                        <tr><td>closePath()</td><td>パスを閉じる(筆を始点まで動かす)</td></tr>
+                        <tr><td>stroke()</td><td>筆が動いた軌跡を線として描く</td></tr>
+                        <tr><td>fill()</td><td>筆が動いた軌跡の範囲を塗りつぶす</td></tr>
+                        <tr><td>strokeStyle</td><td>線を描画する際の色を指定する</td></tr>
+                        <tr><td>fillStyle</td><td>塗りつぶしのいろを指定する</td></tr>
+                    </table>
+                    矩形描画のメソッド
+                    <table>
+                        <tr><th>メソッド</th><th>説明</th></tr>
+                        <tr><td>strokeRect(x, y, w, h)</td><td>(x, y)を左上隅として、幅w、高さhの矩形の輪郭を描く</td></tr>
+                        <tr><td>fillRect(x, y, w, h)</td><td>(x, y)を左上隅として、幅w、高さhの矩形を塗りつぶす</td></tr>
+                        <tr><td>clearRect(x, y, w, h)</td><td>(x, y)を左上隅として、幅w、高さhの矩形をクリアする</td></tr>
+                    </table>
+                </li>
+                <li>コンテキストに対して線や矩形などの描画を行う</li> 
+            </ol>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240424.html">2024年4月24日 【JavaScript】Canvas要素で図形を描く</a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ Kindle版</a>
+                    <br>"Chapter4 Canvasの基本"@全6章 425/717ページ 1ページ進捗 59%
+                    <br>4-2 さまざまな図形の描画
+                    <br>4-2-2 | 矩形
+                </li>
+            </ul>
+        </p>
+    </body>
+</html>

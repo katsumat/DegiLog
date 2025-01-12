@@ -1,0 +1,173 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年7月1日 【情報処理技術者試験】リアルタイムOS_開発ツール_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240630.html">前のブログ</a> | <a href="./240702.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年7月1日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_リアルタイムOS_開発ツール</h1>
+            <h2>リアルタイムOS</h2>
+            <h3 id="Priority Inversion">優先度の逆転</h3>
+            セマフォによる資源の排他制御の結果、優先度の低いタスクが優先度の高いタスクより早く実行されてしまう現象。
+            <br>ここでは、優先度の低いタスクBが実行中に、資源Xを獲得したとする。
+            その後、より優先度の高いタスクAが実行可能状態となると、タスクAに実行権が移される。
+            タスクAが実行中に資源Xを獲得しようとすると、すでに資源XはタスクBに獲得されているため、資源Xが解放されるまでタスクAは
+            「待ち状態」となる。
+            このときタスクBは実行可能状態であるため、タスクBの実行が行われる。
+            このようにタスクAより優先度の低いタスクBの方が優先して実行されることになり、結果として優先度の逆転が発生する。
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-7_Priority_Inversion.png" alt="優先度逆転の動作">
+            </p>
+            
+            <h3 id="Deadlock">デッドロック</h3>
+            複数のタスクが同じ資源を獲得しようとして取り合いが起こり、いずれのタスクも動作できなくなった状態を指す。
+            以下にタイミング図を示す。
+            <br>ここでは、まずタスクBが資源Yを獲得する。
+            その後タスクAに実行権が移り、タスクAは資源Xを獲得した後、資源Yの獲得要求を出したが、資源YはタスクBがすでに
+            確保しているため、タスクAは「待ち状態」となり実行権はタスクBに移る。
+            この後タスクBが資源Xの獲得を要求すると、資源Xは既にタスクAが確保しているため、タスクBも「待ち状態」になる。
+            この状態がデッドロックである。
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-8_deadlock.png" alt="デッドロックの動作">
+            </p>
+
+            <ul>
+                <li>
+                    <strong style="color: black;">デッドロックが発生する条件</strong>
+                    <br>以下四つの条件が同時に成立するときに発生する。
+                    <ol>
+                        <li>
+                            <strong style="color: black;">相互排除</strong>
+                            ：同時に一つのタスクしか使うことができない資源があること。
+                        </li>
+                        <li>
+                            <strong style="color: black;">獲得と待機</strong>
+                            ：あるタスクが、ある資源を獲得している状態で、別の資源の獲得要求を出した状態で待機していること。
+                        </li>
+                        <li>
+                            <strong style="color: black;">プリエンプトできない</strong>
+                            ：資源の横取りができないこと。
+                            すなわち、資源はそれを獲得しているタスクが自発的に開放するまで待つしかない状態を指す。
+                        </li>
+                        <li>
+                            <strong style="color: black;">循環待機</strong>
+                            ：二つ以上のタスクにおいて、資源の獲得と要求のリンクが循環していること。
+                            資源を獲得しているタスクが別の資源を要求し、その資源は既に別のタスクが獲得している、という循環を指す。
+                        </li>
+                    </ol>
+                    デッドロックのタイミング図に示したデッドロックの発生の様子を、循環待機の構造をわかりやすくするため、
+                    タスクの資源に対する獲得・要求の関係に着目して表したものをジスに示す。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-8_Circular_Structure_of_Deadlock.png" alt="デッドロックの循環構造（２タスク）">
+                    </p>
+                    デッドロックは三つ以上のタスクの間でも発生する。
+                    この時の循環待機の構造を次図に示す。
+                    2タスク間での循環待機と同様、それぞれのタスクが資源を獲得したまま、別の資源を要求することによってデッドロックが発生する。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-8_Circular_Structure_of_Deadlock_at_3task.png" alt="デッドロックの循環構造(3タスク)">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">デッドロックの予防</strong>
+                    デッドロックが発生する前述の四条件のうち、ソフトウエアで予防できる条件は②獲得と待機、③プリエンプトできない、④循環待機の三つである。
+                    これらの予防策について解説する。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">「②獲得と待機」の予防</strong>
+                            <br>タスクの実行前に必要とするすべての資源を獲得する方法である。
+                            これによって、実行中に何らかの資源を要求することはなくなる。
+                            ただし、実行の間中タスクに必要なすべての資源を獲得した状態となるので、システム全体として非効率的になる場合がある。
+                        </li>
+                        <li>
+                            <strong style="color: black;">「③プリエンプトできない」の予防</strong>
+                            <br>資源の獲得に失敗したときは、現在獲得している資源をすべて開放する方法である。
+                            これにより、少なくともその資源の開放を待っていたほかのタスクは実行可能となるため、
+                            デッドロックを予防することができる。
+                            ただし、解放した資源を使う処理をやり直す必要が生じる場合もあり、確実に処理を再開できるようにしておくことが条件となる。
+                        </li>
+                        <li>
+                            <strong style="color: black;">「④循環待機」の予防</strong>
+                            <br>複数の資源に対して、獲得する順序をルール化する方法である。
+                            例えば二つの資源XYの獲得順序を資源Y→資源Xと定めておく。
+                            つまり、資源Xを獲得するには、その前に必ず資源Yを獲得しておくということである。
+                            「図：デッドロックの動作」の例では、タスクA、タスクBともに資源X及び資源Yを使用する。
+                            このとき、資源獲得順序にしたがい、いずれのタスクも「資源Yの獲得」→「資源Xの獲得」→「資源Xの解放」→「資源Yの解放」という順で
+                            資源の獲得と開放を行うようにした場合のタイミング図を示す。
+                            このようにすれば、デッドロックの発生を予防することができる。
+                            ただし、タスクAが資源Yの解放を待つ間、次図では区間Tにおいて、優先度の逆転が発生する。
+                            <p class="blog">
+                                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-8_Prevention_of_Circular_Wait.png" alt="循環待機の予防">
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は大雨で念のために在宅に切り替えて勤務。
+            <br>昨年から注力していた開発のマーケティング活動を上位優先順位の変更により断念。。
+            <br>最後の打ち合わせを本日する予定だったが、体制等の課内の周知が明日になったので、そのあとの来週に延期することにした。
+            <br>本日は家族皆元気。長男の足のケガで電気をあてに整形外科へついていく予定だったが、仕事が終わらず妻に言ってもらう。
+            <br>今日は目黒連の月9が始まるらしく、妻がそれまでに家事全部終わらせて子供を寝かせるのを頑張っている。月9見れるように私も頑張ろう。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240701.html">
+                        2024年7月1日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_リアルタイムOS_開発ツール
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>103/663ページ 5ページ進捗 15%
+                    <br>第一部 分野別解説
+                    <br>第三章 ソフトウエア
+                    <br>3.1 リアルタイムOS
+                    <br>3.1.8.デッドロック
+                </li>
+                <li>
+                    <br>-&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;84.9kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

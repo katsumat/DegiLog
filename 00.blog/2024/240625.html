@@ -1,0 +1,111 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年6月25日 【情報処理技術者試験】安全対策と評価_システム構成技術_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240624.html">前のブログ</a> | <a href="./240626.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年6月25日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_安全対策と評価</h1>
+            <h2>安全対策と評価</h2>
+            <h3 id="Functional safety and instrinsic safety">機能安全と本質安全</h3>
+            安全対策の考え方には、機能安全と本質安全がある。
+            <br><strong>機能安全</strong>とは、危険を防ぐための機能を用意することによって、許容できるレベルの安全を確保するという考え方である。
+            自動車のエアバッグやアンチロック・ブレーキ・システム(ABS:Anti-lock Braking System)などがその一例である。
+            電子機器に関する機能安全の国際規格としてIEC61508があり、システムの安全性を示す尺度として
+            <strong>安全度</strong>(Safety Integrity Level:<strong>SIL</strong>)が定められている。
+            SILにはSIL1~SIL4の4段階があり、SIL4が最も安全度が高い。
+            自動車関連では、IEC610508をベースとして自動車分野に適合させたISO26262が国際規格として発行されている。
+            <br>これに対して<strong>本質安全</strong>とは、危険の原因そのものを取り除く又は提言するという考え方である。
+            危険な装置の内部に直接触れないよう開口部を小さくする、感電しても人体に影響のないような電流・電圧を用いるなどがその一例である。
+            後の説明するフェールセーフ、フールプルーフは、本質安全の考え方に基づいている。
+
+            <h3 id="EMC">EMC(電磁両立性)</h3>
+            電子機器の電気的な安全性及び安定動作を保証するため、各種の試験項目が規定されている。
+            試験項目には、機器が外部に与える電磁的な影響を測定する<strong>EMI試験</strong>と、
+            外部からの影響に対する機器の耐性を測定する<strong>イミュニティ試験</strong>とがある。
+            これらの両方をまとめて<strong>EMC</strong>(Electro-Magnetic Compatibility)という。
+            <ul>
+                <li>
+                    <strong style="color: black;">EMI試験</strong>
+                    <br>Electro-Magnetic Interferenceとは、機器の動作によって、他の電気機器や人体に及ぼす影響のことである。
+                    EMI試験では、危機を動作させた状態で、放射される電磁波の周波数と強度を測定し、この結果が規格に収まっているかを調べる。
+                    <br>放射電磁波のピークを抑える技術として、PC又は組込み機器のクロックジェネレータに<strong>SSCG</strong>
+                    (Spread Spectrum Clock Generator)が用いられることがある。
+                    SSCGでは、発生するクロックの周波数をわずかに変動させることによって、クロックからの放射ノイズの影響を低減することができる。
+                </li>
+                <li>
+                    <strong style="color: black;">イミュニティ試験</strong>
+                    <br>機器が外界から受ける電気的な影響により、装置が誤動作及び破壊しないことを検証する試験である。
+                    印加する外乱の種類により、複数の試験がある。
+                    下表はIEC(International Electrotechnical Commission:国際電気標準会議)で標準化されている試験の種類を示す。
+                    <table>
+                        <caption>表:IECで標準化されている試験</caption>
+                        <tr><th>標準</th><th>試験の種類</th></tr>
+                        <tr><td>IEC 61000-4-2</td><td>静電気放電イミュニティ試験</td></tr>
+                        <tr><td>IEC 61000-4-3</td><td>放射電磁界イミュニティ試験</td></tr>
+                        <tr><td>IEC 61000-4-4</td><td>バースト波雑音イミュニティ試験</td></tr>
+                        <tr><td>IEC 61000-4-5</td><td>サージ雑音イミュニティ試験</td></tr>
+                        <tr><td>IEC 61000-4-6</td><td>高周波連続伝導イミュニティ試験</td></tr>
+                        <tr><td>IEC 61000-4-8</td><td>電力周波数磁界イミュニティ試験</td></tr>
+                        <tr><td>IEC 61000-4-11</td><td>電圧ディップ・瞬時停電イミュニティ試験</td></tr>
+                    </table>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240625.html">
+                        2024年6月25日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_安全対策と評価
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>78/663ページ 2ページ進捗 11%
+                    <br>第一部 分野別解説
+                    <br>第二章 システム構成要素
+                    <br>2.2 安全対策と評価
+                    <br>2.2.2.EMC(電磁両立性)
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

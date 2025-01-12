@@ -1,0 +1,135 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年7月25日(木) 【Git】共有リポジトリ作成</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240724.html">前のブログ</a> | <a href="./240726.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年7月25日(木)【Git】共有リポジトリの作成</h1>
+            今まで使用していたブログのリポジトリが競合(conflict)ループから抜け出せなくなりました。。
+            <br>おそらく、通勤でスマホアプリでコミットした内容をfetch→merge→rebaseでブログごとにPCでまとめて、
+            <code>git push --force</code>を繰り返していたのが原因だろうなと推測しています。
+            とりあえず、新しいリポジトリを作って、後からゆっくり解析してみようと思います。
+            朝スマホ編集用のbranchを作って、スマホはそちらで触って、mainにmergeするようにしないとだめなのかなと思っています。
+            <br>
+            <br>今までなんとなくで共有リポジトリを作成していたので、一度Githubでの作成手順を残しておこうと思います。
+            <br>
+            <ul>
+                <li>
+                    Newボタンを押してリポジトリ作成画面に遷移。
+                    <p class="blog">
+                        <img src="./240725_git_repository/new_create.png" alt="リポジトリ作成ボタン">
+                    </p>
+                </li>
+                <li>
+                    リポジトリ名を入力して、Create repositoryボタンをクリック。
+                    公開したくない場合は、PublicをPrivateに。
+                    <p class="blog">
+                        <img src="./240725_git_repository/repository_name_public_private.png" alt="理母児鳥作成画面">
+                    </p>
+                </li>
+                <li>
+                    リポジトリが登録されたら次のような情報が表示される。
+                    書かれているコマンドの通り入力することで、ローカル環境にリモートリポジトリをcloneすることができる。
+                    <br> create a new repository on the command line
+                    <br>コマンドラインで新しいリポジトリを作成する
+                    <pre>
+echo "# automatic-potato" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/xxxx/automatic-potato.git
+git push -u origin main
+                    </pre>
+                    push an existing repository from the command line
+                    <br>コマンドラインから既存のリポジトリをプッシュする
+                    <pre>
+git remote add origin https://github.com/katsumat/automatic-potato.git
+git branch -M main
+git push -u origin main
+                    </pre>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>新規テーマの初回の打ち合わせに参加。
+            1人のメンバと私が進め方でぶつかりそうな危うさを感じた。。
+            なんでぶつかりそうになるのか、、
+            多分わかってもらえそうなのに、わかってもらえないというわだかまりがあるんだと思いました。
+            全然わかってもらえそうにない人にはあきらめて腹も立たない気がしたので。
+            つまり、私自身が気に入っている人で私と同じ方向を見て仕事をしてほしいのに、わかってもらえないから、ぶつかりそうになると。。
+            自覚したうえで、つまりその人に嫌われたくはないのだと自分の中で理解したので、、、気を付けよう。。
+            <br>長男の夏休みの宿題は工作になりそう。
+            扇風機付きの日傘を構想していました。
+            ちょっと難しそうですが、形になるように頑張ろう。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240725.html">
+                        2024年7月25日(木) 【Git】共有リポジトリの作成
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;共有リポジトリの作成追加
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>208/663ページ 0ページ進捗 32%
+                    <br>第一部 分野別解説
+                    <br>第七章 システム開発技術
+                    <br>7.4 統合・テスト
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;84.3kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>Git ポケットリファレンス</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <a href="../book.html">book</a>
+    </head>
+    <body>
+        <h1>Git ポケットリファレンス</h1>
+        <p>
+            <ul>
+                <li>
+                    <h1>Chapter1 まずはGitを使ってみよう</h1>
+                </li>
+                <li>
+                    <h2>Gitのインストール</h2>
+                </li>
+                <table>
+                    <tr><th>節名</th><th>ページ</th><th>実施日</th></tr>
+                    <tr>
+                        <td>
+                            <a href="../../00.blog/2024/240310.html">
+                                WindowsへのGitのインストール
+                            </a>
+                        </td>
+                        <td>12</td><td>2024/3/10</td></tr>
+                    <tr><td>Gitで日本語を扱うための設定</td><td>15</td><td>2024/4/7</td></tr>
+                    <tr><td>MacへのGitのインストール</td><td>17</td><td>未</td></tr>
+                    <tr><td>LinuxへのGitのインストール</td><td>17</td><td>未</td></tr>
+                    <tr><td>Gitの初期設定</td><td>17</td><td>2024/3/10</td></tr>
+                </table>
+                <li>
+                    <h2>はじめてのGit</h2>
+                </li>
+                <table>
+                    <tr><th>節名</th><th>ページ</th><th>実施日</th></tr>
+                    <tr><td>Gitの概要</td><td>19</td><td>2024/3/10</td></tr>
+                    <tr><td>ローカルリポジトリの作成</td><td>21</td><td>2024/3/10</td></tr>
+                    <tr><td>編集内容をローカルリポジトリへ登録</td><td>24</td><td>2024/3/10</td></tr>
+                    <tr><td>共有リポジトリとの同期</td><td>26</td><td>2024/3/10</td></tr>
+                    <tr><td>マージ</td><td>28</td><td>2024/3/24</td></tr>
+                </table>
+                <li>
+                    <h2>ブランチとマージ</h2>
+                </li>
+                <table>
+                    <tr><th>節名</th><th>ページ</th><th>実施日</th></tr>
+                    <tr>
+                        <td>
+                            <a href="../../00.blog/2024/240727.html">
+                                ブランチの作成とマージ
+                            </a>
+                        </td>
+                        <td>31</td><td>2024/3/24</td></tr>
+                    <tr><td>Fast-forwardマージ</td><td>34</td><td>未</td></tr>
+                    <tr><td>複数コミットを1つにまとめるマージ</td><td>36</td><td>未</td></tr>
+                </table>
+                <li>
+                    <h2>ブランチとプラクティス</h2>
+                </li>
+                <table>
+                    <tr><th>節名</th><th>ページ</th><th>実施日</th></tr>
+                    <tr><td>短期的に使用するブランチ</td><td>40</td><td>未</td></tr>
+                    <tr><td>長期的に使用するブランチ</td><td>42</td><td>2024/3/25</td></tr>
+                </table>
+                <li>
+                    <h1>Chapter2 Gitリファレンス</h1>
+                <table>
+                    <tr><th>節名</th><th>コマンド</th><th>実施日</th><th>コマンド例</th><th>コマンド実行内容</th></tr>
+                    <tr>
+                        <td>Gitの設定を表示・変更する</td>
+                        <td>config</td><td>2024/4/1</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>Gitリポジトリを初期化する</td>
+                        <td>init</td><td>2024/3/11</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>リポジトリを複製する</td>
+                        <td>clone</td><td>2024/3/11</td>
+                        <td></td><td></td></tr>
+                    <tr>
+                        <td>インデックスの内容を、リポジトリにコミットする</td>
+                        <td>commit</td><td>2024/4/1</td>
+                        <td><code>git commit --amend</code></td>
+                        <td>直前のコミットやり直し</td>
+                    </tr>
+                    <tr>
+                        <td>インデックスに変更内容を登録する</td>
+                        <td>add</td><td>2024/3/11</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>ファイルをバージョン管理から外す</td>
+                        <td>rm</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">ファイルの名前を変更・移動する</td>
+                        <td rowspan="2">mv</td>
+                        <td>2024/10/23</td>
+                        <td><code>git mv [ファイル名] [ディレクトリ名]</code></td>
+                        <td>指定したファイルを指定したディレクトリに移動</td>
+                    </tr>
+                    <tr>
+                        <td>2024/10/23</td>
+                        <td><code>git mv [ファイル名] [変更したファイル名]</code></td>
+                        <td>指定したファイルを"変更したファイル名"に名前を変更</td>
+                    </tr>
+                    <tr>
+                        <td>ファイルの状態を表示する</td>
+                        <td>status</td><td>2024/3/11</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3">ファイルの変更やコミットをリセットする</td>
+                        <td rowspan="3">reset</td>
+                        <td>2024/5/19</td>
+                        <td><code>git reset "HEAD@{*}</code></td>
+                        <td>
+                            <a href="../../00.blog/2024/240519.html#reset">
+                                なかったことにしたコミットを復活
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2024/5/30</td>
+                        <td><code>git reset HEAD^</code></td>
+                        <td>
+                            <a href="../../00.blog/2024/240530.html#reset">
+                                特定ファイルのコミットやり直し
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2024/10/15</td>
+                        <td><code>git reset --hard HEAD</code></td>
+                        <td>
+                            作業ツリー・インデックスを破棄して、最新コミット状態にする。
+                            <br>tortoiseGitのrevert機能と同等処理&#63;。
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>コミットの内容を取り消すコミットを作成する</td>
+                        <td>revert</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>バージョン管理外のファイルを削除する</td>
+                        <td>clean</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>リモートリポジトリの変更を取得しマージする</td>
+                        <td>pull</td><td>2024/3/11</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>リモートリポジトリの変更を取得する</td>
+                        <td>fetch</td><td>2024/5/13</td>
+                        <td><code>&gt;git fetch</code></td>
+                        <td>
+                            <a href="../../00.blog/2024/240513.html">リモートリポジトリ変更を取得しマージ</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>共有リポジトリに変更を送信する</td>
+                        <td>push</td><td>2024/6/4</td>
+                        <td><code>&gt;git push -u origin [送信するブランチ名]</code></td>
+                        <td>
+                            <a href="../../00.blog/2024/240604.html" target="_blank">
+                                共有リポジトリにbranchを追加
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>リモートリポジトリを設定する</td>
+                        <td>remote</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>直接通信できないリポジトリと同期をとる</td>
+                        <td>bundle</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">ブランチを操作する</td>
+                        <td rowspan="2">branch</td>
+                        <td>2024/4/1</td>
+                        <td><code>&gt;git branch -a</code></td>
+                        <td>ブランチ一覧の表示</td>
+                    </tr>
+                    <tr>
+                        <td>2024/9/10</td>
+                        <td><code>&gt;git branch -m</code></td>
+                        <td>
+                            <a href="../../00.blog/2024/240911.html">
+                                ブランチの名称変更
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3">作業ツリーを切り替える</td>
+                        <td rowspan="3">checkout</td><td>2024/6/4</td>
+                        <td><code>&gt;git checkout -b [ブランチ名]</code></td>
+                        <td>
+                            <a href="../../00.blog/2024/240604.html" target="_blank">
+                                ブランチを作成
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2024/12/17</td>
+                        <td><code>&gt;git checkout HEAD^</code></td>
+                        <td>リポジトリを現在のブランチの一つ前のコミットの時点に戻したい場合</td>
+                    </tr>
+                    <tr>
+                        <td>2024/12/17</td>
+                        <td><code>&gt;git checkout HEAD</code></td>
+                        <td>リポジトリを現在のブランチの最新状態に戻す</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4">コミットにタグを設定する</td>
+                        <td rowspan="4">tag</td><td>2024/12/3</td>
+                        <td>
+                            <code>
+                                &gt;git tag &lt;tag_name&gt; &lt;commit&gt;
+                            </code>
+                        </td>
+                        <td>
+                            &lt;tag_name&gt;で指定した名前のタグを作成します。
+                            タグは&lt;commit&gt;で指定したコミットに付与されます。
+                            &lt;commit&gt;を省略するとHEADにタグが付与されます。
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2024/12/3</td>
+                        <td>
+                            <code>
+                                &gt;git push --tags
+                            </code>
+                        </td>
+                        <td>
+                            tagコマンドはローカルリポジトリにタグを設定するだけで、共有リポジトリにはタグを反映させることはできません。
+                            共有リポジトリにタグを反映させるには、次のようにします。
+                            このコマンドは、すべてのタグを共有リポジトリへ送信します。
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2024/12/3</td>
+                        <td>
+                            <code>&gt;git push &lt;tag_name&gt;</code>
+                        </td>
+                        <td>指定したタグのみ共有リポジトリへ反映したい場合</td>
+                    </tr>
+                    <tr>
+                        <td>2024/12/3</td>
+                        <td>
+                            <code>
+                                &gt;git push --delete origin &lt;tag_name&gt;
+                            </code>
+                            <br>
+                            <code>
+                                &gt;git push origin :&lt;tag_name&gt;
+                            </code>
+                        </td>
+                        <td>
+                            共有リポジトリ上のタグを削除するには、次のように--deleteオプションを利用するか、「:」(コロン)を付けてタグ名を指定してプッシュします
+                            (この方法は共有リポジトリからのブランチの削除と同じ操作です。)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>複数の作業ツリーを作成する</td>
+                        <td>worktree</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>配布用のアーカイブファイルを作成する</td>
+                        <td>archive</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>一番最近のタグからのコミット情報を表示する</td>
+                        <td>describe</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>ブランチの状態を把握する</td>
+                        <td>show-brach</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">他のブランチの変更内容をマージする</td>
+                        <td rowspan="2">merge</td><td>2024/10/8</td>
+                        <td>
+                            <code>&gt;git merge --squash [ブランチ名]</code>
+                        </td>
+                        <td>
+                            複数コミットを1つにまとめるマージ
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2024/10/23</td>
+                        <td>
+                            <code>&gt;git merge --no-commit</code>
+                        </td>
+                        <td>
+                            マージ後に自動で実施されるコミットは行わない。
+                            <br>マージ後に結果の確認や、手動で内容を調整する場合に使用する。
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>外部ツールを使って競合を解決する</td>
+                        <td>mergetool</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">コミット履歴を変更する</td>
+                        <td rowspan="2">rebase</td><td>2024/4/1</td>
+                        <td><code>git rebase -i HEAD~*</code></td>
+                        <td>
+                            <a href="../../00.blog/2024/240401.html">
+                                HEADの*個前のコミットより後の変更履歴を編集
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2024/5/27</td>
+                        <td><code>git rebase -&gt; edit</code></td>
+                        <td>
+                            <a href="../../00.blog/2024/240524.html">
+                                過去のコミット自体の内容を編集する
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>他のブランチのコミットを取り込む</td>
+                        <td>cherry-pick</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">ブランチの履歴を表示する</td>
+                        <td rowspan="2">log</td>
+                        <td>2024/3/11</td>
+                        <td><code>git log --pretty=format:'%h(%ai)%s'</code></td>
+                        <td>
+                            <a href="../../00.blog/2024/240419.html">
+                                "git log"にて1行で日付を表示
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2024/5/31</td>
+                        <td><code>git log --name-only</code></td>
+                        <td>
+                            <a href="">"git log"で、ファイルの変更一覧も表示</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>コミットや作業ツリーとの差分を表示する</td>
+                        <td>diff</td><td>2024/3/12</td>
+                        <td><code>git diff [コミットID-1] [コミットID-2] --name-only</code></td>
+                        <td>
+                            <a href="../../00.blog/2024/240422.html">
+                                コミットしたファイル一覧表示
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>コミットの差分・ファイルの内容を表示する</td>
+                        <td>show</td><td>2024/3/11</td>
+                        <td></td><td></td></tr>
+                    <tr>
+                        <td>ファイルの各行の変更履歴を確認する</td>
+                        <td>blame</td><td>2024/3/11</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>リポジトリの操作履歴を確認する</td>
+                        <td>reflog</td><td>2024/5/19</td>
+                        <td><code>git reflog</code></td>
+                        <td>
+                            <a href="../../00.blog/2024/240519.html#reflog">なかったことにしたコミットを復活</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>リポジトリを検索する</td>
+                        <td>grep</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>コミットに注釈を付ける</td>
+                        <td>notes</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>メール送信可能な形式のバッチファイルを作成する</td>
+                        <td>format-patch</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>パッチを作業ツリーに適用する</td>
+                        <td>apply</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>メール形式のパッチからコミットを作成する</td>
+                        <td>am</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>ヘルプでコマンドを調べる</td>
+                        <td>help</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>作業を一時的に保存する</td>
+                        <td>stash</td><td>2024/5/19</td>
+                        <td><code>git stash</code></td>
+                        <td>
+                            <a href="../../00.blog/2024/240519.html#stash">
+                                なかったことにしたコミットを復活
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>リポジトリで外部リポジトリを参照する</td>
+                        <td>submodule</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>外部リポジトリを取り込む・外部リポジトリへ分割する</td>
+                        <td>subtree</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>SubversionのリポジトリをGitで操作する</td>
+                        <td>svn</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>Gitリポジトリを最適化する</td>
+                        <td>gc</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>Gitリポジトリを検査する</td>
+                        <td>fsck</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr>
+                        <td>バグが混入したコミットを特定する</td>
+                        <td>bisect</td><td>未</td>
+                        <td></td><td></td>
+                    </tr>
+                </table>
+                </li>
+                <li>
+                    <h1>Chapter3 活用編</h1>
+                    <table>
+                        <tr><th>節名</th><th>ページ</th><th>実施日</th></tr>
+                        <tr>
+                            <td>
+                                <a href="../../00.blog/2024/240725.html">
+                                    共有リポジトリの構築
+                                </a>
+                            </td>
+                            <td>640</td><td>2024/7/25</td>
+                        </tr>
+                    </table>
+                </li>
+            </ul>     
+        </p>
+    </body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月17日 【JavaScript】ブロックゲーム_初期処理</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240516.html">前のブログ</a> | <a href="./240518.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>
+                2024年5月17日 【JavaScript】ブロックゲーム_初期処理
+            </h1>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/funkyblocks.html" target="_blank">ブロックゲーム</a>
+            <h2>① iterate(f)</h2>
+            引数に関数オブジェクトをとり、すべてのタイルについて実行する。
+            <br>このゲームでは、3つ並んでいないか検査する、個々のタイルが削除対象か否か調べる、個々のタイルを描画するといった処理を行う必要がある。
+            <br>いずれも2銃ループを使ってすべてのタイルを処理する必要があるが、個々の処理内容は異なる。
+            <br>そこで、共通部分である2重ループのみをiterate(f)で括りだし、個別の処理を関数オブジェクトで指定するように実装。
+            <br>これにより、2重ループの数を減らることができた。
+            <pre>
+                function itarate(f){ //・・・・・・・・・・・・・・・・・・・・・・・・1
+                    for(var x=0;x&lt;12;x++){
+                        for(var y=0;y&lt;12;y++){
+                            f(x,y,tiles[x][y]);
+                        }
+                    }
+                }
+            </pre>
+            <h2>② init()</h2>
+            まず2重ループでタイルオブジェクトの二元配列を作成。
+            <pre>
+                function init(){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・3
+                    // タイルオブジェクトの生成
+                    for(var x = 0;x&lt;12;x++){
+                        tiles[x] = [];
+                        for(var y = 0;y&lt;12;y++){
+                            tiles[x][y] = new Tile(x,y);
+                        }
+                    }
+            </pre>
+            その後、各タイルの色を設定する。
+            <br>ここで最初の段階では上下左右に3つ以上同じ色が並ばないようにする。
+            <br>関数オブジェクトを引数としてiterateを呼び出す。
+            <br>これにより、すべてのタイルイチイついて関数が呼び出される。
+            <br>関数オブジェクトの引数はx座標、y座標、タイルオブジェクトtとなる。
+            <br>色を5色から乱数で選びsetColorで色を設定する。設定できた場合はtrue画変えるので次のタイルの色設定に進む。
+            <br>falseが帰った場合は色が連続しているので再度乱数の生成から処理を行う。
+            <pre>
+                    //3つ連続しないよう初期色の配置
+                    iterate(function(x,y,t){
+                        while(true){
+                            var r = rand(5);
+                            if(setColor(x,y,r)){
+                                t.color = r;
+                                break;
+                            }
+                        }
+                    });
+            </pre>
+            次に残り時間の画像の配列を作成し、times配列に格納。
+            <pre>
+                    //残り時間初期化
+                    for(var i = 0;i&lt;15;i++){
+                        var t = document.createElement("img");
+                        t.src = "time" + i + ".png";
+                        times.push(t)
+                    }
+            </pre>
+            あとはcanvasのコンテキストを設定し、repaint()で描画。
+            <pre>
+                    //Canvas 初期化
+                    bgimage = document.getElementById("bgimage");
+                    var canvas = document.getElementById("canvas");
+                    ctx = canvas.getContext("2d");
+                    ctx.textAlign = "center";
+                    
+                    sound = document.getElementById("sound");
+                    repaint();
+                }
+            </pre>
+        </p>
+        <p>
+            <h2>情報処理教科書 エンベデッドシステムスペシャリスト</h2>
+            <h3>受験の手引き</h3>
+            7月上旬~7月下旬受験申込
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240517.html">
+                        2024年5月17日 【JavaScript】ブロックゲーム_初期処理
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>32/663ページ 1ページ進捗 4%
+                    <br>目次
+                    <br>読者特典データ
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 614/717ページ 3ページ進捗 85%
+                    <br>"Chapter5 実践：ゲームプログラミング"
+                    <br>5-7 Funky Blocks
+                    <br>5-7-1 | ソースコードの解説
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

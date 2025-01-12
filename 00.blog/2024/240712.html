@@ -1,0 +1,210 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年7月12日(金) 【C言語】Arduino_7セグ表示</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240711.html">前のブログ</a> | <a href="./240713.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年7月12日(金)【C言語】Arduino_7セグ表示</h1>
+            <h2>7セグ回路</h2>
+            このような回路図で動かしてみました。
+            <p class="blog">
+                <img src="../../01.language/c/arduino/7seg_4fig/7seg_circuit.png" alt="7セグ回路図">
+                <br>図:7セグ回路図
+            </p>
+            
+            <h2>ソースコード</h3>
+            ひとまず、4桁の7セグに"0,1,2,3"と順次桁ごとに2ms、8ms周期で点灯するようにした。
+            明日はもう少し整理していきたい。
+            <br><a href="../../01.language/c/arduino/7seg_4fig/7seg_4fig.ino">7seg_4fig.ino</a>
+            <pre>
+                #define pinnum 12
+                int switchnum =2;
+                int led[pinnum] = {0,1,2,3,4,5,6,7,8,9,10,11};
+                int r = 0;
+                int n = 0;
+                
+                void setup() 
+                {
+                  // put your setup code here, to run once:
+                  for(int i=0;i&lt;pinnum;i++)
+                  {
+                    pinMode(led[i], OUTPUT);//変数内の番号ピンを出力に設定
+                  }
+                }
+                
+                void loop() 
+                {  
+                  for(int i=0; i&lt;4; i++)
+                  {
+                    if( i==3 )
+                    {
+                      digitalWrite(0, LOW); //1桁目
+                      digitalWrite(1, LOW); //2桁目
+                      digitalWrite(2, LOW); //3桁目
+                      digitalWrite(3, HIGH); //4桁目
+                      digitalWrite(4, LOW); //segA
+                      digitalWrite(5, LOW); //segB
+                      digitalWrite(6, LOW); //segC
+                      digitalWrite(7, LOW); //segD
+                      digitalWrite(8, LOW); //segE
+                      digitalWrite(9, LOW); //segF
+                      digitalWrite(10, HIGH); //segG
+                      digitalWrite(11, HIGH); //dot
+                      delay(1);
+                      LEDOFF();
+                      delay(1);
+                    }
+                    else if( i==2 )
+                    {
+                      digitalWrite(0, LOW); //1桁目
+                      digitalWrite(1, LOW); //2桁目
+                      digitalWrite(2, HIGH); //3桁目
+                      digitalWrite(3, LOW); //4桁目
+                      digitalWrite(4, HIGH); //segA
+                      digitalWrite(5, LOW); //segB
+                      digitalWrite(6, LOW); //segC
+                      digitalWrite(7, HIGH); //segD
+                      digitalWrite(8, HIGH); //segE
+                      digitalWrite(9, HIGH); //segF
+                      digitalWrite(10, HIGH); //segG
+                      digitalWrite(11, HIGH); //dot      
+                      delay(1);
+                      LEDOFF();
+                      delay(1);
+                    }
+                    else if( i==1 )
+                    {
+                      digitalWrite(0, LOW); //1桁目
+                      digitalWrite(1, HIGH); //2桁目
+                      digitalWrite(2, LOW); //3桁目
+                      digitalWrite(3, LOW); //4桁目
+                      digitalWrite(4, LOW); //segA
+                      digitalWrite(5, LOW); //segB
+                      digitalWrite(6, HIGH); //segC
+                      digitalWrite(7, LOW); //segD
+                      digitalWrite(8, LOW); //segE
+                      digitalWrite(9, HIGH); //segF
+                      digitalWrite(10, LOW); //segG
+                      digitalWrite(11, HIGH); //dot      
+                      delay(1);
+                      LEDOFF();
+                      delay(1);
+                    }
+                    else if( i==0 )
+                    {
+                      digitalWrite(0, HIGH); //1桁目
+                      digitalWrite(1, LOW); //2桁目
+                      digitalWrite(2, LOW); //3桁目
+                      digitalWrite(3, LOW); //4桁目
+                      digitalWrite(4, LOW); //segA
+                      digitalWrite(5, LOW); //segB
+                      digitalWrite(6, LOW); //segC
+                      digitalWrite(7, LOW); //segD
+                      digitalWrite(8, HIGH); //segE
+                      digitalWrite(9, HIGH); //segF
+                      digitalWrite(10, LOW); //segG
+                      digitalWrite(11, HIGH); //dot      
+                      delay(1);
+                      LEDOFF();
+                      delay(1);
+                    }
+                  }
+                }
+                
+                void LEDOFF()
+                {
+                  digitalWrite(0, LOW); //1桁目
+                  digitalWrite(1, LOW); //2桁目
+                  digitalWrite(2, LOW); //3桁目
+                  digitalWrite(3, LOW); //4桁目
+                  digitalWrite(4, LOW); //segA
+                  digitalWrite(5, LOW); //segB
+                  digitalWrite(6, LOW); //segC
+                  digitalWrite(7, LOW); //segD
+                  digitalWrite(8, LOW); //segE
+                  digitalWrite(9, LOW); //segF
+                  digitalWrite(10, LOW); //segG
+                  digitalWrite(11, LOW); //dot
+                }
+            </pre>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は在宅勤務。
+            <br>やっとデバグと修正確認が終わり、テスト要綱作成着手。
+            別件で使用していたサーバーのサポートが切れ、急いで別サーバーへの入れかえを実施する必要が出てきた、、どうなることか、、
+            <br>
+            <br>仕事が終わったら家の中が賑やかで近所の人たちが遊びに来ていた。
+            妻と長女が外で捕まえてきたらしい（笑）。
+            子供が8人いてにぎやかだった。夏場は夜遅くまで明るく遊べて、長男、次男もうれしかったようでご機嫌だった。
+            <br>やっと長男の足が治ってきたようで、体操に1か月振りくらいに行けた。ちゃんと動こうね。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240712.html">
+                        2024年7月12日(金) 【C言語】Arduino_7セグ表示
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;2024年7月12日 【C言語】Arduino_7セグ表示 追加
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>156/663ページ 0ページ進捗 23%
+                    <br>第一部 分野別解説
+                    <br>第五章 ネットワーク
+                    <br>5.2.データ通信と制御
+                    <br>5.2.4.LPWA 
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.65kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

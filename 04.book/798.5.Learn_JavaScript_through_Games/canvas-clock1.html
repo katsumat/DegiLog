@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <META charset="UTF-8">
+            <script>
+                var ctx,r,h,m,s;
+                var timerId=NaN,count=0;
+                function init(){
+                    var canvas = document.getElementById("canvas");
+                    ctx = canvas.getContext("2d");
+                    timerId = setInterval(tick, 1000);
+                }
+                function tick(){
+                    ctx.clearRect(0,0,400,400);
+                    for(var i=0;i<12;i++){
+                        r=Math.PI/6*i;
+                        draw(r,160,200,3,"#000000");
+                    }
+                    for(var i=0;i<60;i++){
+                        r=Math.PI/30*i;
+                        draw(r,160,200,1,"#000000");
+                    }
+                    //時、分、秒を求める
+                    var now = new Date();
+                    h=now.getHours() % 12;
+                    m=now.getMinutes();
+                    s=now.getSeconds();
+                    document.getElementById("time").textContent = h+":"+m+":"+s
+                    //now.toTimeString();
+                    //長針、短針、秒針、の角度（ラジアン）を求める
+                    var radH = (Math.PI*2) / 12 * h + (Math.PI * 2) / 12 *(m / 60);
+                    var radM = (Math.PI*2) / 60 * m;
+                    var radS = (Math.PI*2) / 60 * s;
+                    //短針描画
+                    draw(radH,0,120,6,"#0000FF");
+                    //長針描画
+                    draw(radM,0,200,4,"#00FF00");
+                    //秒針描画
+                    draw(radS,0,200,1,"#FF0000");
+                }
+                function draw(rotation, startlength, endlength, width, color){
+                    ctx.save();
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = width;
+                    ctx.translate(200,200);
+                    ctx.rotate(rotation);
+                    ctx.beginPath();
+                    ctx.moveTo(0,-endlength);
+                    ctx.lineTo(0,-startlength);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            </script>
+    </head>
+    <body onload="init()">
+        <p id = "time"></p>
+        <canvas id="canvas" width="400" height="400"></canvas>
+    </body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年8月10日(土) 【情報処理技術者試験】システム開発技術_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240809.html">前のブログ</a> | <a href="./240811.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年8月10日(土)【情報処理技術者試験】システム開発技術_エンベデッドシステムスペシャリスト</h1>
+            <h2>システム開発技術</h2>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        マイクロサービスアーキテクチャ
+                    </strong>
+                    <br>正解:
+                    <br>各サービスの変更がしやすい
+                    <br>マイクロサービスと呼ばれる小規模な機能単位のサービスを個別に開発し、これを多数組み合わせて一つの大きなサービスやシステムを構築する手法である。
+                    各サービスは独立性が高いため、その変更や入れ替えがしやすい。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        イベント処理のタイミング設計に有用な図
+                    </strong>
+                    <br>正解:
+                    <br>
+                    <strong>シーケンス図</strong>
+                    は、イベント駆動型のアプリケーションプログラムにおける、時系列でのオブジェクト間の相互作用を設計する。
+                    <br>
+                    <br>
+                    <strong>E-R図</strong>
+                    は、システム化の対象世界にある実体(エンティティ)と実体間の関連(リレーションシップ)を表現する図。
+                    時間的要素は含まれない。
+                    <br>
+                    <br><a href="../../00.blog/2024/240717.html#Software Requirements Definition">
+                        7.1.2 ソフトウェア要件定義
+                    </a>
+                    <br>UML
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        並列動作の同期を表現できる要求モデル
+                    </strong>
+                    <br>不正解:
+                    <br>並列に生起する自走間の動機を表現することが可能な、ソフトウエアの要求モデルを
+                    <strong>ペトリネットモデル</strong>
+                    と呼ぶ。
+                    <br>分散システムに現れる並行プロセスの状態変化を分析する要求モデルである。
+                    その表現に用いるペトリネットには図形要素として、円:プレース(条件)、棒又は長方形:トランジション(事象)、黒丸:トークン(資源)、矢線:アーク(事象間の関係)がある。
+                    プレースとトランジションが節点(ノード)となる。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/10.8.Petri_net_model.png">
+                    </p>
+                    <a href="../../00.blog/2024/240717.html#Software Requirements Definition">
+                        7.1.2 ソフトウェア要件定義
+                    </a>
+                    <br>UML
+                    <br>
+                    <br>
+                    <strong>E-Rモデル</strong>
+                    は、システム化の対象にある実体(エンティティ)と実体間の関連(リレーションシップ)を分析する要求モデル。
+                    <br>
+                    <br>
+                    <strong>有限状態機械モデル</strong>
+                    は、システムがとりうる有限個の状態と、状態間の繊維を分析する要求モデル。
+                    状態遷移図や状態遷移表が用いられる。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        誤入力に対処する設計
+                    </strong>
+                    <br>不正解:
+                    <br>操作が不慣れな人も利用するシステムでは、間違ったデータが入力されることが想定される。
+                    誤入力が発生しても、プログラムやシステムを異常終了させずに、エラーメッセージを表示して次の操作を促すような設計を
+                    <strong>フールプルーフ</strong>
+                    という。
+                    <br>JIS Z 8115:2019には、次のようにある。
+                    <table>
+                        <tr>
+                            <td>フールプルーフ</td>
+                            <td>人為的に不適切な行為、過失などが起こっても、システムの信頼性及び安全性を保持する性質。</td>
+                        </tr>
+                        <tr>
+                            <td>フェールセーフ</td>
+                            <td>故障時に、安全を保つことができるシステムの性質。</td>
+                        </tr>
+                        <tr>
+                            <td>フェールソフト</td>
+                            <td>
+                                故障状態にあるか、または故障が差し迫る場合に、その影響を受ける機能を、優先順位をつけて徐々に終了することができるシステムの性質。
+                                <br>注記 具体的には、本質的でない機能又は性能を縮退させつつ、システムが基本的な要求機能を果たし続けるような設計となる。
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>フォールトトレランス</td>
+                            <td>いくつかのフォールトが存在しても、機能し続けることができるシステムの能力。</td>
+                        </tr>
+                    </table>
+                    <font size="-2">
+                        出典:JIS Z 8115:2019(ディペンダビリティ(総合信頼性)用語)
+                    </font>
+                    <br>
+                    <br>
+                    <a href="../../00.blog/2024/240626.html#Reliability Evalusation">
+                        2.3.2 信頼性評価
+                    </a>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        状態遷移
+                    </strong>
+                    <br>正解:
+                    <br>
+                    <strong>S3</strong>
+                    <br>最初の状態がS0の場合に、a → b → c → d → aの順序でイベントが発生すると、最後の状態がS4になる。
+                    表の(*)には同じ状態名が入るが、その状態名はどれか？
+                    <table>
+                        <tr>
+                            <td>状態 ＼ イベント</td>
+                            <td>a</td><td>b</td><td>c</td><td>d</td>
+                        </tr>
+                        <tr>
+                            <td>S0</td>
+                            <td>S1</td><td>S0</td><td>S0</td><td>S0</td>
+                        </tr>
+                        <tr>
+                            <td>S1</td>
+                            <td>S2</td><td>(*)</td><td>S0</td><td>S0</td>
+                        </tr>
+                        <tr>
+                            <td>S2</td>
+                            <td>S2</td><td>S0</td><td>S2</td><td>(*)</td>
+                        </tr>
+                        <tr>
+                            <td>S3</td>
+                            <td>S4</td><td>S3</td><td>S2</td><td>S3</td>
+                        </tr>
+                        <tr>
+                            <td>S4</td>
+                            <td>S0</td><td>S3</td><td>S4</td><td>S4</td>
+                        </tr>
+                    </table>
+                    (*)をS1~S4としたとき、それぞれの状態遷移は次のようになる。
+                    <table>
+                        <tr>
+                            <td style="border: none; border-right:2px solid orange">(*)</td>
+                            <td colspan="15" style="border: none; text-align: center;">状態遷移</td>
+                        </tr>
+                        <tr>
+                            <td style="border:none; border-right: 2px solid orange"></td>
+                            <td style="border: none;"></td>
+                            <td colspan="2" style="border: none;">a</td>
+                            <td colspan="2" style="border: none;">b</td>
+                            <td colspan="2" style="border: none;">c</td>
+                            <td colspan="2" style="border: none;">d</td>
+                            <td colspan="2" style="border: none;">a</td>
+                        </tr>
+                        <tr>
+                            <td>S1</td>
+                            <td style="border: none; border-top:2px solid orange">S0</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S1</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S1</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S0</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S0</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S1</td>
+                        </tr>
+                        <tr>
+                            <td>S2</td>
+                            <td style="border: none; border-top:2px solid orange">S0</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S1</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S2</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S2</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S2</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S2</td>
+                        </tr>
+                        <tr>
+                            <td>S3</td>
+                            <td style="border: none; border-top:2px solid orange">S0</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S1</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S3</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S2</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S3</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S4</td>
+                        </tr>
+                        <tr>
+                            <td>S4</td>
+                            <td style="border: none; border-top:2px solid orange">S0</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S1</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S4</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S4</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S4</td><td style="border: none; border-top:2px solid orange">→</td>
+                            <td style="border: none; border-top:2px solid orange">S0</td>
+                        </tr>
+                    </table>
+                    <br>
+                    <a href="../../00.blog/2024/240717.html#Software Requirements Definition">
+                        7.1.2 ソフトウェア要件定義
+                    </a>
+                    <br>状態遷移表・状態遷移図・状態マシン図
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        ストラテジパターン
+                    </strong>
+                    <br>不正解:
+                    <br>デザインパターンの中のストラテジパターンを用いて、帳票出力のクラスを図の通りに設計した。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/10.9.Strategy_Pattern.png">
+                    </p>
+                    新規フォーマット用のアルゴリズムの追加が容易である。
+                    <br>
+                    <br>
+                    <strong>ストラテジパターン</strong>
+                    <br>アルゴリズムの集合を定義し、各アルゴリズムをカプセル化して、それらを交換可能にする。
+                    Strategyパターンを利用することで、アルゴリズムを、それを利用するクライアントから独立に変更することができるようになる。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        MISRA-C
+                    </strong>
+                    <br>正解:
+                    <br>車載システムの品質向上を目的に制定された、C言語実装法のガイドライン
+                    <br>(The Motor Industry Software Reliability Association)は、自動車産業の関連企業や大学等から構成される団体で、自動車産業のソフトウエアの信頼性や安全性を向上される活動を行っている。
+                    <br>
+                    <br><a href="../../00.blog/2024/240719.html#Programming Guidelines">
+                        7.3.1 プログラミング規約（コーディング規約）
+                    </a>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        JTAGを利用したデバッグ手法
+                    </strong>
+                    <br>正解:
+                    <br>マイコンの端子を通して、外部からマイコン内蔵のデバッグ支援機能を操作し、デバッグを行う。
+                    <br>
+                    <br><a href="../../00.blog/2024/240703.html#Debugging Environment">
+                        3.2.3 デバッグ環境
+                    </a>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        テストケース設計法
+                    </strong>
+                    <br>正解:
+                    <br>
+                    <strong>限界値分析</strong>
+                    は、ブラックボックステストの手法の一つである。
+                    限界値(境界値)は、それを境にプログラムの動作が変化するような変数値や入力値である。
+                    限界値はプログラム中で条件式に用いられるため、プログラムに誤りがあると限界値付近における動作が想定と異なったものとなりやすい。
+                    そこでプログラムのテストでは、限界値及びその近辺の値をテストケースとする。
+                    <br>
+                    <br><a href="../../00.blog/2024/240719.html#Unit Test Techniques">
+                        7.3.3 単体テスト技法
+                    </a>
+                    <br>ブラックボックステスト
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        C言語のプログラムの検証で必要となる情報
+                    </strong>
+                    <br>正解:
+                    <br>各関数の呼び出し関係(呼び出しツリー)
+                    <br>C言語のプログラムで関数Aの処理途中に関数Bを呼び出すと、関数Aの内部で使用しているローカル変数の値、
+                    復帰時の戻り先アドレスなどの情報をメモリ上のスタック領域に一時的に退避する。
+                    この情報を
+                    <strong>スタックフレーム</strong>
+                    という。
+                    関数Bの処理を終了すると、対比しておいたスタックフレームを取り出してスタック領域から解放し、関数Aの処理に復帰する。
+                    <br>関数Aが関数Bを呼び出し、さらに関数Bが関数Cを呼び出すといった場合、メモリに次々とスタックフレームが退避されることになる。
+                    この関数呼び出しの改装が深くなるほど、多くのスタックフレームが退避されるため、多くのメモリを必要とする。
+                    <br>そのため、プログラム全体で使用するスタックフレームのサイズが、確保したスタック領域のサイズに収まっていることを検証するには、各関数が使用するスタックフレームのサイズ情報に加えて、
+                    各呼び出し関数の情報が必要となる。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        探索的テスト技法
+                    </strong>
+                    <br>正解:
+                    <br>経験や推測に基づいて、重要と思われる領域に焦点を当ててテストし、その結果をもとにした新たなテストケースを作成して、テストを繰り返す技法。
+                    <br>これは経験ベーステスト技法の一種で、テスト実施時にテスト内容を決めながらテストを進める。
+                    エラーの可能性が低い箇所は簡単にテストを済ませ、不具合のありそうな箇所を重点的にテストするなど、メリハリをつけた対応ができる。
+                    そのためには、テスト担当者に十分な経験や知識が必要となる。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、長女のダンスの発表会。
+            <br>妻の両親もきてくれました。
+            <br>わが子ながらかっこよかった🤩
+            <br>長女と妻はダンスイベントの最後(結局9時半。。)までいるとのことで、先に長男、次男、私は電車で帰宅。
+            次男は電車でハイテンション。
+            長男は帰りのラーメン屋にハイテンション。。
+            疲れたけど充実した一日でした。
+            <br>明日は、家族でゆっくりだらだら過ごそう。。
+            そして長女のダンス動画をみんなで見よう🤩
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240810.html">
+                        2024年8月10日(土) 【情報処理技術者試験】システム開発技術_エンベデッドシステムスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>328/663ページ 10ページ進捗 50%
+                    <br>第二部
+                    <br>第10章
+                    <br>10.8 システム開発技術
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;81.75kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年12月5日(木) 【MCU】STM32CubeIDEでテンプレート作成_SPI_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./241204.html">前のブログ</a> | <a href="./241206.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年12月5日(木) 【MCU】STM32CubeIDEでテンプレート作成_SPI_WindowsではじめるSTM32</h1>
+            
+            <h2>SPI</h2>
+            
+            <h3 id="Template">STM32CubeIDEでテンプレート作成</h3>
+            &nbsp;
+            STM32CubeIDEを起動し、workspaceを設定します。
+            最初
+            <a href="../../00.blog/2024/241117.html#Template" target="_blank">
+                TIM PWM
+            </a>
+            を参照してください。
+            <br>&nbsp;
+            Project name をSPIにして、Finishを押します。
+            <p class="blog">
+                <caption>図:SPIプロジェクトを作成</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/7.2_Create_the_SPI_Project.png" alt="SPIプロジェクトを作成">
+            </p>
+            &nbsp;
+            STM32G491にはSPIが複数チャンネルあるので、ひとつを送信、ひとつを受信にして通信します。
+            デバイスの内部ではつながらないので、外部ピンからジャンパーで配線します。
+            <br>&nbsp;
+            ConnectiveityからSPI1を選び、Full-Duplex Master を選びます。
+            今回は前述のようにHardware NSSは使用しません。
+            <p class="blog_s">
+                <caption>図:SPI1を選択</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/7.3_Select_SPI1.png" alt="SPI1を選択">
+            </p>
+            <p class="blog_m">
+                <caption>図:Full-Duplex Masterを選択</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/7.4_Slect_Full_Duplex_Master.png" alt="FUll-Duplex Masterを選択">
+            </p>
+            &nbsp;
+            Configurationで、Clock parametersのClock prescalerを256にします。
+            これはジャンパー線だと信号線の品質がそれほど良くないので、高速通信の波形がなまってしまい、うまく通信できないので速度を落としています。
+            PCB基板などではもっと早く通信できますが、配線によるので最適な速度を探してください。
+            <p class="blog_s">
+                <caption>図:Prescalerを256に</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/7.5_Set_the_Prescaler_to_256.png" alt="Prescalerを256に">
+            </p>
+            &nbsp;
+            次にConnectivityからSPI2を選び、Full-Duplex Slaveを選びます。
+            こちらもHardware NSSは使用しません。
+            <p class="blog_s">
+                <caption>図:SPI2を選択</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/7.6_Select_SPI2.png" alt="SPI2を選択">
+            </p>
+            <p class="blog_s">
+                <caption>図:Modeと割込みの設定</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/7.7_Select_Mode_NVIC.png" alt="Modeと割込みの設定">
+            </p>
+            設定が終わると、ピン配置も下図のようになっています。
+            <p class="blog_m">
+                <caption>図:ピン配置</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/7.8_Pin_configuration.png" alt="ピン配置">
+            </p>
+            &nbsp;
+            割込みのプライオリティ設定を行います。
+            SystemcoreのNVICを選んで、SPI2をpreemptionの1にします。
+            <p class="blog_s">
+                <caption>図:SystemcoreのNVIC</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/7.10_NVIC_of_Systemcore.png" alt="SystemcoreのNVIC">
+            </p>
+            <p class="blog_s">
+                <caption>図:SPI2のNVIC設定</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/7.11_NVIC_Setting_of_NVIC.png" alt="SPI2のNVIC設定">
+            </p>
+            &nbsp;
+            クロック設定をLチカと同じように、HCLKを84MHzにします。
+            これでGUIでの設定は終了です。
+            メニューのProject→Generate Codeから、コードの生成をします。
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>たまっていたWEB研修を実施しました。
+            <br>
+            <br>業務終了後長男のサッカーの迎えへ。
+            <br>うちの子だけ手袋してなかった。。買ってあげよう。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="241205.html">
+                        2024年12月5日(木) 【MCU】STM32CubeIDEでテンプレート作成_SPI_WindowsではじめるSTM32
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし。
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>7/23章 30%
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>28/694ページ 13ページ進捗 3%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.6kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月9日 【JavaScript】迷路・Dungeon_その他処理</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240508.html">前のブログ</a> | <a href="./240510.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月9日 【JavaScript】迷路・Dungeon_その他処理</h1>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/dungeon.html" target="_blank">迷路</a>
+            <h3>6 tick()</h3>
+            ゲームのメインループ。playerとAlienのupdate()メソッドを呼び出し、repaint()で再描画している。
+            <pre>
+                function tick(){ //・・・・・・・・・・・・・・・・・・・・・・・・6
+                    player.update();
+                    for (var i = 0 ; i &lt; aliens.length ; i++) {
+                        aliens[i].update();
+                    }
+                    repaint();
+                }
+            </pre>
+            <h3>10 drawCircle(x,y,r,color)</h3>
+            円をcanvasに描画。関数として円を描く処理をまとめた。
+            <pre>
+                function drawCircle(x,y,r,color){ //・・・・・・・・・・・・・・１０
+                    ctx.fillStyle=color;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            </pre>
+            <h3>11 repaint()</h3>
+            背景を黒で塗りつぶす。
+            <pre>
+                function repaint(){ //・・・・・・・・・・・・・・・・・・・・・・11
+                    //背景クリア
+                    ctx.fillStyle="black";
+                    ctx.fillRect(0,0,900,600);
+            </pre>
+            ctx.save()でコンテキストを保存、ctx.arc()で円を描き、ctx.clip()を呼ぶことでクリップ領域を設定。
+            <br>ctx.restore()が呼ばれるまで、描画処理はこの円の中に限定される。
+            <br>※クリッピングとは、描画を行う際に、特定の範囲からはみ出した部分を表示しないようにする処理。
+            <pre>
+                    //クリップ領域設定
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(300, 300, 300, 0, Math.PI * 2);
+                    ctx.clip();
+            </pre>
+            このゲームでは、常に主人公は中心に描画される。
+            <br>そこで、迷路を主人公と反対側に動かすことでスクロール効果を演出。
+            <br>この座標系を移動する処理をctx.translate()で行う。
+            <pre>
+                    // 迷路描画
+                    ctx.fillStyle = "brown";
+                    ctx.translate(6 * 50, 6 * 50);
+                    ctx.translate(-1 * player.getScrollX(), -1 * player.getScrollY());
+            </pre>
+            二重ループで壁の部分を茶色で塗りつぶし、敵キャラクタを描画。
+            <pre>
+                    for (var x = 0; x &lt; W ; x++) {
+                        for (var y = 0; y &lt; H ; y++) {
+                            if (maze[y][x] == 1) {
+                                ctx.fillRect(x * 50, y * 50, 50, 50);
+                            }
+                        }
+                    }
+                    for (var i = 0 ; i &lt; aliens.length ; i++) {
+                        aliens[i].paint(ctx, 50, 50);
+                    }
+                    ctx.restore();
+            </pre>
+            画面右にある小さな地図を描画。
+            <br>二重ループを使い、自分が赤色で、敵を紫で描画。
+            <pre>
+                    // 地図描画
+                    ctx.fillStyle = "#eeeeee";
+                    ctx.fillRect(650, 0, 250, 600);
+        
+                    ctx.save();
+                    ctx.translate(670, 300);        
+                    ctx.fillStyle = "brown";
+                    for (var x = 0; x &lt; W; x++) {
+                        for (var y = 0; y &lt; H; y++) {
+                            if (maze[y][x] == 1) {
+                                ctx.fillRect(x * 7, y * 7, 7, 7);
+                            }
+                        }
+                    }
+                    drawCircle(player.x * 7 + 3, player.y * 7 + 3, 3, "red");
+                    for (var i = 0 ; i &lt; aliens.length ; i++) {
+                        drawCircle(aliens[i].x * 7 + 3, aliens[i].y * 7 + 3, 3, "purple");
+                    }
+                    ctx.restore();
+            </pre>
+            コントローラの描画。
+            <pre>
+                    // コントローラ描画
+                    ctx.drawImage(arrows, 670, 70, 200, 200);
+                    var ax = -100, ay = -100;
+                    switch (keyCode) {
+                        case 39: ax = 830; ay = 170; break;
+                        case 40: ax = 770; ay = 230; break;
+                        case 37: ax = 710; ay = 170; break;
+                        case 38: ax = 770; ay = 120; break;
+                    }
+                    drawCircle(ax, ay, 30, "yellow");
+            </pre>
+            最後に主人公、必要に応じてメッセージを描画。
+            <pre>
+                    // 主人公描画とメッセージ
+                    player.paint(ctx, 300, 300, 50, 50)
+                    ctx.fillStyle = "yellow";
+                    if (status == GAMEOVER) {
+                        ctx.fillText("GAME OVER", 150, 200);
+                    } else if (status == GAMECLEAR) {
+                        ctx.fillText("GAME CLEAR", 150, 200);
+                    }
+                }
+            </pre>
+            <h3>12 mykeydown(e),mykeyup(e)</h3>
+            押下されているキーのコードを広域変数keyCodeに格納する。
+            キーが離れたときは0を代入。
+            <pre>
+                function mykeydown(e){ //・・・・・・・・・・・・・・・・・・・12
+                    keyCode = e.keyCode;
+                }
+                function mykeyup(e) {
+                    keyCode = 0;
+                }        
+            </pre>
+            <h3>13 mymousedown(e)</h3>
+            マウスクリックやタッチ時のコールバック関数。
+            <br>ひとつのコールバック関数をマウスとタッチで共用するため、このコードで座標位置を取得。
+            <br>isNaN()は数値でないか否かを返す関数。
+            <br>マウスがクリックされている場合は、e.offsetXに数値が格納されているので、「!isNaN(e.offsetX)」がtrueになり、e.offsetXの値がmouseXに設定される。
+            <br>数値でない場合は、e.touches[0].clientXでタッチ座標を設定。
+            <pre>
+                function mymousedown(e){ //・・・・・・・・・・・・・・・・・・13
+                    var mouseX = !isNaN(e.offsetX)?e.offsetX:e.touches[0].clientX;
+                    var mouseY = !isNaN(e.offsetY)?e.offsetY:e.touches[0].clientY;
+            </pre>
+            座標値が得られたら、どのボタンの上で押されたのか判定する処理へ進む。
+            <pre>
+                    if(670 &lt; mouseX&&mouseX &lt; 870&&70 &lt; mouseY&&mouseY &lt; 270){
+            </pre>
+            で座標値が上下左右ボタンの領域に含まれているか判定。
+            <pre>
+                        mouseX -= 770;
+                        mouseY -= 170;
+                        if (Math.abs(mouseX) &gt; Math.abs(mouseY)) {
+                            keyCode = mouseX &lt; 0 ? 37 : 39;
+                        } else {
+                            keyCode = mouseY &lt; 0 ? 38 : 40;
+                        }
+                    }
+                }        
+            </pre>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240509.html">2024年5月9日 【JavaScript】迷路・Dungeon_その他処理</a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>"Chapter5 実践：ゲームプログラミング"@全6章 562/717ページ 6ページ進捗 78%
+                    <br>5-5 dungeon
+                    <br>5-5-1 | ソースコードの解説
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>
