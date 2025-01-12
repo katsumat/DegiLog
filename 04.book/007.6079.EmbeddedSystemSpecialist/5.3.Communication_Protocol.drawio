@@ -1,0 +1,38 @@
+<mxfile host="Electron" modified="2024-07-15T02:49:11.080Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.4.6 Chrome/124.0.6367.207 Electron/30.0.6 Safari/537.36" etag="aeH5YL7OecYI3IPdJICK" version="24.4.6" type="device" pages="2">
+  <diagram name="5.3.4.OSI基本参照モデルとTCP/IPの対応関係" id="JfnRGicCXCk-i2tjT25L" />
+  <diagram id="BKVnfRp1E6H17zOZrvDj" name="5.4.2_CSMA/CDにおける利用率と待ち時間の関係">
+    <mxGraphModel dx="880" dy="524" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="G1XUuu5DiAhJam25gQJa-1" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" target="G1XUuu5DiAhJam25gQJa-2">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="160" y="400" as="sourcePoint" />
+            <mxPoint x="160" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="G1XUuu5DiAhJam25gQJa-2" value="待ち時間" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="130" y="105" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="G1XUuu5DiAhJam25gQJa-3" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" target="G1XUuu5DiAhJam25gQJa-4">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="160" y="400" as="sourcePoint" />
+            <mxPoint x="520" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="G1XUuu5DiAhJam25gQJa-4" value="利用率" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="490" y="385" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="G1XUuu5DiAhJam25gQJa-5" value="" style="curved=1;endArrow=none;html=1;rounded=0;endFill=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="160" y="400" as="sourcePoint" />
+            <mxPoint x="320" y="80" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="290" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

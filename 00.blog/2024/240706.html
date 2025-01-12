@@ -1,0 +1,122 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年7月6日 【情報処理技術者試験】機械・制御_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240705.html">前のブログ</a> | <a href="./240707.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年7月6日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_機械・制御</h1>
+            <h2>機械・制御</h2>
+            <h3 id="">PWM</h3>
+            Pulse Width Modulation:パルス幅変調は、矩形波の周波数を一定に保ったまま、そのデューティ比を変化させる変調方式である。
+            対応するアナログ地の大きいところに対応するパルスの幅は広く、値の小さいところに対応するパルスの幅は狭くすることによって表現する。
+            デューティ費の変調はカウンター地の設定によって実現できるため、MPUによる制御が容易である。
+            PWMに変調された信号は、DCモーターの制御や、D/A変換器などで用いられる。
+            <p class="blog_m">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-2-1_Analog_Waveform_and_PWM_Waveform.png" alt="図:アナログ派系とPWM波形の対応">
+            </p>
+            <ul>
+                <li>
+                    <strong style="color: black;">PWMを用いたD/A変換回路</strong>
+                    <br>PWMで変調された信号は、外部にローパスフィルタを設けることにより、アナログ信号に変換することができる。
+                    ローパスフィルタを用いることで、PWM出力の短いパルスは低い出力電圧に、長いパルスは高い出力電圧に変換され、
+                    その結果アナログ信号が得られる。
+                    ローパスフィルタとしては積分回路を利用することができる。
+                    次図にPWM信号を用いて音声信号を出力する場合の構成例を示す。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-2-1_PWM_DAC.png" alt="図:PWM出力を用いたオーディオ信号のD/A変換器">
+                    </p>
+
+                    <br>PWMを用いたD/A変換は、簡単な外部回路を追加するだけでD/A変換器が得られるため、簡易的な方法として用いられるが、
+                    変換したアナログ信号にはPWM周期の周波数成分の信号がノイズとして残るため、これを軽減したい場合には平滑回路が利用される。
+                </li>
+            </ul>
+
+            <h3 id="Programmable Logic Controller">PLC</h3>
+            <strong>プログラマブルロジックコントローラー</strong>
+            (Programmable Logic Controller:PLC)は、産業機器の機械制御用に開発されたコンピュータシステムである。
+            プログラム言語には、
+            <strong>ラダー図</strong>
+            と呼ばれるグラフィック言語を用いることが一般的であるが、国際標準規格IEC 61131-3ではラダー図のほかに、
+            <strong>FBD</strong>(ファンクション・ブロック・ダイアグラム)、
+            <strong>ST</strong>(ストラクチャード・テキスト)、
+            <strong>IL</strong>(インストラクション・リスト)、
+            <strong>SFC</strong>(シーケンシャル・ファンクション・チャート)も含めた5種類が定義されている。
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は長女が発熱し、次男が長女に相手してほしくて近づいてうつってしまいそうだったので、外に連れ出す。
+            <br>電車がすきなので電車に乗って鉄道博物館へ。
+            <br>妻と長女を病院に送ってから歩いて駅に向かおうとしたが、妻と長女と離れたくなかったらしくギャン泣き。
+            <br>電車に乗るまで泣いていたので大変だったが、電車に乗ったら機嫌よくなり一安心。
+            <br>鉄道博物館ではとても楽しく過ごせました。帰り電車の中で寝てしまって最寄駅から自分の家まで抱っこで帰ったのはしんどかった。。
+            <br>大きくなりました。。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240706.html">
+                        2024年7月6日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_機械・制御
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>126/663ページ 2ページ進捗 19%
+                    <br>第一部 分野別解説
+                    <br>第四章 ハードウエア
+                    <br>4.2 機械・制御
+                    <br>4.2.2 PLC 
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.15kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

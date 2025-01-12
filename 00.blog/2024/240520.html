@@ -1,0 +1,263 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月20日 【JavaScript】ブロックゲーム_マウス処理</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240519.html">前のブログ</a> | <a href="./240521.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月20日 【JavaScript】ブロックゲーム_マウス処理</h1>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/funkyblocks.html" target="_blank">ブロックゲーム</a>
+            <h3>⑦ mymousedown(e)</h3>
+            マウス押下時、タッチ操作時の座標をmouseXとmouseYに格納。
+            <pre>
+                function mymousedown(e){ //・・・・・・・・・・・・・・・・・・・・・・・・・7
+                    mouseX = !isNaN(e.offsetX) ? e.offsetX : e.touches[0].clientX;
+                    mouseY = !isNaN(e.offsetY) ? e.offsetY : e.touches[0].clientY;
+                }
+            </pre>
+            <h3>⑧ mymousemove(e)</h3>
+            タイルを移動する場合、マウス押下時とリリース時の座標を比較して、どの方向に操作されたか調べている。
+            <br>ほとんどの場合、リリース時の座標は、mymouseup(e)で取得できるが、特定のブラウザでタッチ操作が行われた場合に座標値が取得できないことがあった。
+            <br>そのような状況に対処するため、最後に移動した際の座標をmymousemove(e)で取得し、「(mouseUpX.mouseUpY)」に保存。
+            <pre>
+                function mymousemove(e){ //・・・・・・・・・・・・・・・・・・・・・・・・・８
+                    mouseUpX = !isNaN(e.offsetX) ? e.offsetX : e.touches[0].clientX;
+                    mouseUpY = !isNaN(e.offsetY) ? e.offsetY : e.touches[0].clientY;
+                }
+            </pre>
+            <h3>⑨ mymouseup(e)</h3>
+            マウスが離された時のコールバック。
+            <br>タイル領域の左上座標は(34, 36)、タイル1つ分の幅と高さが44。
+            <br>以下式でマウス押下時にどのタイルが選択されたか調べる。
+            <pre>
+                function mymouseup(e){
+                    var sx = Math.floor((mouseX - 34)/44);
+                    var sy = Math.floor((mouseY - 36)/44);
+            </pre>
+            次に、タッチやマウスの操作方向を調べる。
+            <br>押下時の座標は(mouseX,mouseY)。リリース時の座標は(mx,my)。
+            <br>これらの座標を比較し、x軸方向、y軸方向のどちらに大きく移動しているか調べる。
+            <pre>
+                    var nx = sx, ny = sy;
+                    var mx = !isNaN(e.offsetX) ? e.offsetX : mouseUpX;
+                    var my = !isNaN(e.offsetY) ? e.offsetY : mouseUpY;
+            </pre>
+            以下がtrueの時は、y軸方向よりもx軸方向への移動量が多い。
+            <pre>
+                    if(Math.abs(mx - mouseX) &gt; Math.abs(my - mouseY)){
+            </pre>
+            移動方向に応じてnxを1か-1に設定。y軸方向でも同様の処理を行う。
+            <pre>
+                        nx += (mx - mouseX &gt; 0) ? 1 : -1;
+                    }else{
+                        ny += (my - mouseY &gt; 0) ? 1 : -1;
+                    }
+            </pre>
+            移動先の座標が範囲外の場合、もしくは、タイルが移動中である場合はreturnで戻る。
+            <pre>
+                    if(nx > 11 || ny > 11 || nx &lt; 0 || ny &lt; 0 || tiles[sx][sy].moving || tiles[nx][ny].moving){
+                        return
+                    }
+            </pre>
+            そうでない場合は、以下の行でそれぞれのタイルの場所と色を入れ替える処理を開始。
+            <pre>
+                    var c = tiles[sx][sy].color;
+                    tiles[sx][sy].move(nx,ny,tiles[nx][ny].color);
+                    tiles[nx][ny].move(sx,sy,c);
+                    repaint();
+                }
+            </pre>
+            <h3>⑩ removeTile()</h3>
+            横方向、縦方向に3つ以上同じ色が並んだ時に、そのタイルオブジェクトのremoveプロパティにtrueを設定する。
+            <br>上から1行ずつ調べていく。左端の色をc0に、連続数を示すcountを1に初期化。
+            <pre>
+                function removeTile(){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・10
+                    // 縦横3つ以上連続するタイルにremoveフラグをセット
+                    
+                    for(var y = 0; y &lt; 12; y++){ //横方向
+                        var c0 = tiles[0][y].color;
+                        var count = 1;
+            </pre>
+            まず横方向を調べる。
+            <br>「var x = 1」として隣のタイルから調べる。
+            <br>そのタイルの色をc1に格納し、色が違う場合(c0 != c1)、c0とcountをクリア。
+            <br>色が同じ場合はelseに進み、countの値が3以上になったら該当するタイルのremoveプロパティをtrueにする。
+            <pre>
+                        for(var x = 1; x &lt; 12; x++){
+                            var c1 = tiles[x][y].color;
+                            if(c0 != c1){
+                                c0 = c1;
+                                count = 1;
+                            }else{
+                                if(++count &gt;= 3){
+                                    tiles[x - 2][y].remove = true;
+                                    tiles[x - 1][y].remove = true;
+                                    tiles[x - 0][y].remove = true;
+                                }
+                            }
+                        }
+                    }
+            </pre>
+            縦方向についても同様の処理を行う。
+            <pre>
+                    for(var x = 0; x &lt; 12; x++){ //縦方向
+                        var c0 = tiles[x][0].color;
+                        var count = 1;
+                        for(var y = 1; y &lt; 12; y++){
+                            var c1 = tiles[x][y].color;
+                            if(c0 != c1){
+                                c0 = c1;
+                                count = 1;
+                            }else{
+                                if(++count &gt;= 3){
+                                    tiles[x][y - 2].remove = true;
+                                    tiles[x][y - 1].remove = true;
+                                    tiles[x][y - 0].remove = true;
+                                }
+                            }
+                        }
+                    }
+            </pre>
+            最後にremoveプロパティがtrueに設定されたタイルの数を数える。
+            <pre>
+                    var score =0;
+                    iterate(function(x,y,t){if(t.remove){score++}});
+                    return score;
+                }
+            </pre>
+            <h3>⑪ fall()</h3>
+            落下処理を行う。
+            <br>落下処理なのでx軸方向への移動はない。そこで外側のループをx軸方向として、左列から右列へ順番に処理する。
+            <pre>
+                function fall(){ //落下処理・・・・・・・・・・・・・・・・・・・11
+                    for(var x = 0; x &lt; 12;x++){
+            </pre>
+            落下処理なのでy軸方向は下から上方向へ見ていく。
+            <br>yは現在のタイルを示す値で11から0まで順番に減らす。
+            <br>一方spは、落下元のタイルを示す値。削除されたタイルをスキップして減少させる。
+            <br>removeTile()で削除されたタイルにremoveプロパティを設定した。この値が異なる場合にタイルが落下する。
+            <br>yもspも11で初期化し、ループを実行する都度デクリメントする。
+            <pre>
+                        for(var y = 11, sp = 11; y &gt;= 0; y--,sp--){
+            </pre>
+            remoeのタイルがある場合、spはそれをスキップするためにさらにデクリメントする。
+            <pre>
+                            while(sp >= 0){
+                                if(tiles[x][sp].remove){
+                                    sp--;
+                                }else{
+                                    break;
+                                }
+                            }
+            </pre>
+            yとspとの値が違う場合、タイルが削除されたことを意味する。
+            <br>よって、移動元tiles[x][sp]を。移動先tiles[x][y]にmoveする。
+            <br>spが0未満の時は落ちてくるタイルがないので乱数で色を決めている。
+            <pre>
+                            if(y != sp){
+                                var c = (sp >= 0)?tiles[x][sp].color:rand(5);
+                                tiles[x][y].move(x,sp,c);
+                            }
+                        }
+                    }
+            </pre>
+            この時点で落下処理が終わったので、「iterate(function(x,y,t){t.remove=false;})」で、removeプロパティにfalseを代入する。
+            <pre>
+                    iterate(function(x,y,t){t.remove = false;})
+                }
+            </pre>
+            <h3>⑫ repaint()</h3>
+            背景画像を描画し、タイルを描画し、必要に応じてメッセージを描画している。
+            <pre>
+                function repaint(){
+                    ctx.drawImage(bgimage, 0, 0);
+    
+                    // タイル
+                    var images = [block0,block1,block2,block3,block4];
+                    iterate(function(x,y,t){
+                        if(!t,remove){
+                            ctx.drawImage(images[t.color],t.getX()*44+34,t.getY()*44+36,42,42)
+                        }
+                    });
+    
+                    // メッセージ
+                    ctx.font = "bold 80px sans-selif";
+            </pre>
+            メッセージの濃度を以下の行で調整している。
+            <pre>
+                    ctx.fillStyle = "rgba(255,255,255, "+(mCount/50)+")";
+                    ctx.fillText(message[mIndex],300,300);
+                    ctx.fillStyle = "white";
+    
+                    if(isNaN(timer)){
+                        ctx.fillText("FINISH",350,300);
+                    }
+    
+                    //スコア
+                    ctx.fillStyle = "rgba(220,133,30,50)";
+                    ctx.font = "bold 50px sans-serif";
+                    ctx.fillText(('0000000'+score).slice(-7),680,170);
+            </pre>
+            また、残り時間は配列に格納した画像で表現している。
+            <pre>
+                    //残り時間
+                    var mIndex = Math.min(15,Math.floor(elapsed/(69/15)));
+                    ctx.drawImage(times[index],615,327);
+                }    
+            </pre>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240520.html">
+                        2024年5月20日 【JavaScript】ブロックゲーム_マウス処理
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->更新なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>32/663ページ 0ページ進捗 4%
+                    <br>目次
+                    <br>読者特典データ
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 627/717ページ 13ページ進捗 87%
+                    <br>"Chapter5 実践：ゲームプログラミング"
+                    <br>5-7 Funky Blocks
+                    <br>5-7-1 | ソースコードの解説
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

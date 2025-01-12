@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年4月26日 【JavaScript】サッカーコートの描画</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240425.html">前のブログ</a> | <a href="./240427.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年4月26日 【JavaScript】サッカーコートの描画</h1>
+<pre>
+    &lt;!DOCTYPE html&gt;
+    &lt;html&gt;
+        &lt;head&gt;
+            &lt;META charset="UTF-8"&gt;
+                &lt;script&gt;
+                var ctx;
+                function init(){
+                    var canvas=document.getElementById("canvas");
+                    ctx=canvas.getContext("2d");
+                    
+                    //コート全面
+                    ctx.fillStyle="#00AA00";//塗りつぶしの色の指定
+                    ctx.fillRect(0,0,800,400);
+                    
+                    //ペナルティエリア左
+                    ctx.strokeStyle="#FFFFFF";
+                    //ctx.beginPath();
+                    ctx.strokeRect(0,100,100,200);
+                    
+                    //ペナルティエリア右
+                    ctx.strokeRect(700,100,100,200);
+                    
+                    //センターライン
+                    ctx.beginPath();
+                    ctx.moveTo(400,0);
+                    ctx.lineTo(400,400);
+                    ctx.stroke();
+                    ctx.closePath();
+                    
+                    //センターサークル
+                    ctx.beginPath();
+                    //ctx.moveTo(400,200);
+                    ctx.arc(400,200,100,0,2*Math.PI);
+                    ctx.stroke();
+                    ctx.closePath();
+                }
+                &lt;/script&gt;
+        &lt;/head&gt;
+        &lt;body onload="init()"&gt;
+            &lt;canvas id="canvas" width="1200" height="800"&gt;
+        &lt;/body&gt;
+    &lt;/html&gt;    
+</pre>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240425.html">2024年4月26日 【JavaScript】サッカーコートの描画
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ Kindle版</a>
+                    <br>"Chapter4 Canvasの基本"@全6章 430/717ページ 1ページ進捗 59%
+                    <br>4-2 さまざまな図形の描画
+                    <br>4-2-3 | 円、円弧
+                </li>
+            </ul>
+        </p>
+    </body>
+</html>

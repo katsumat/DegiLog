@@ -1,0 +1,153 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年6月11日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_キャッシュメモリ</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240610.html">前のブログ</a> | <a href="./240612.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年6月11日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_キャッシュメモリ</h1>
+            <h2 id="cache memory">キャッシュメモリ</h2>
+            主記憶とcpuの間に配置される高速メモリ。
+            <br>メモリなどの資源の一部にアクセスが集中するのを<strong>局所参照性</strong>という。
+            <h3>キャッシュの構成と動作</h3>
+            cpuと主記憶の速度差が大きく、1階層のキャッシュメモリでは十分に高速化の効果が得られない場合、
+            複数のキャッシュを階層的に配置することがある。
+            <br>cpuに近い方から順に1次キャッシュ(L1:level1)、2次キャッシュ(L2:level2)・・・と呼ぶ。
+            <br>一般に上位のキャッシュほど、高速で容量が小さい。
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-2-5_Structure_of_cache_memory.png" alt="キャッシュメモリの概念">
+            </p>
+            <ul>
+                <li>
+                    <strong>インクルージョンキャッシュ(Inclusion cache)</strong>
+                    <br>上位のキャッシュに格納されているデータは全て下位のキャッシュにも格納されている制御方式。
+                </li>
+                <li>
+                    <strong>ビクティムキャッシュ(victim cache)</strong>
+                    <br>キャッシュミス時のデータを上位のキャッシュに格納し、上位のキャッシュから溢れたデータを下位のキャッシュに格納する制御方式。
+                </li>
+            </ul>
+            
+            <h3>キャッシュのヒット率</h3>
+            インクルージョンキャッシュにおけるキャッシュシステム全体でのヒット率は、
+            <br>L1キャッシュのヒット率：r1、
+            <br>L2キャッシュのヒット率：r2、
+            <br>全体としてのヒット率：r。
+            <br>&nbsp;&nbsp; r = r1 + ( 1 - r1 ) × r2
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-2-5_cache_hit_rate.png" alt="キャッシュのヒット率">
+            </p>
+                
+            <h3>実行アクセス時間</h3>
+            キャッシュのアクセス時間をxナノ秒。
+            <br>主記憶のアクセス時間をyナノ秒。
+            <br>キャッシュのヒット率r。
+            <br>&nbsp;&nbsp; 実行アクセス時間 = r・x + (1 - r)・y
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-2-5_access_time.png" alt="実行アクセス時間">
+            </p>
+            
+            <h3>キャッシュの制御方式</h3>
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-2-5_multiprocessor_system_that_shares_main_memory.png" alt="主記憶を共有するマルチプロセッサシステム">
+            </p>
+            <ul>
+                <li>
+                    ライトスルー方式
+                    <br>書き込み時にキャッシュ上のデータ有無に関わらず、主記憶に書き込む方式。
+                    <br>主記憶の書き込み頻度が多い。
+                </li>
+                <li>
+                    ライトバック方式
+                    <br>キャッシュ上にデータがある場合は、キャッシュにのみ書き込み、主記憶には必要になった時に後で書き込む。
+                    <br>キャッシュの内容と主記憶の一貫性を保つことを<strong>コヒーレンシ</strong>。
+                    <br>各MPUが共有する主記憶の内容が変化したかどうかを監視し、変化があった場合にキャッシュに反映させることを<strong>バススヌープ</strong>。
+                    <br>各MPUが、他のMPUのキャッシュの更新状態を管理してコヒーレンシを保つことを<strong>スヌープキャッシュ</strong>。
+                </li>
+            </ul>
+            
+            <h3>キャッシュのデータ格納構造</h3>
+            キャッシュはキャッシュラインと呼ばれる大きさの単位で主記憶のアドレス範囲(エントリ)と対応させる。
+            <ul>
+                <li>
+                    ダイレクトマップ方式
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-2-5_conceptual_diagram_of_a_Direct-Mapped_Cache.png" alt="ダイレクトマップの概念図">
+                    </p>
+                    
+                </li>
+                <li>
+                    セットアソシアティブ方式
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-2-5_Conceptual_Diagram_of_a_Set-Associative_Cache.png" alt="セットアソシアティブ方式(2ウェイ)の概念図">
+                    </p>
+                    1個のエントリに対して割り当てるキャッシュラインの数を<strong>ウェイ数</strong>
+                </li>
+                <li>
+                    フルアソシアティブ方式
+                    <br>キャッシュラインと主記憶のアドレスの対応について制約を設けず、主記憶の任意のメモリブロックに対して任意のキャッシュラインを割り当てられるようにした方式。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240611.html">
+                        2024年6月11日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_キャッシュメモリ
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->更新なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>59/663ページ 5ページ進捗 8%
+                    <br>第一部 分野別解説
+                    <br>第一章 コンピュータ構成要素
+                    <br>1.2 メモリ
+                    <br>1.2.5 キャッシュメモリ
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>完了 全6章 717/717ページ 0ページ進捗 100%
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

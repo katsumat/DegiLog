@@ -1,0 +1,351 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年8月17(土) 【C言語】ブロック図_SSD1306_Arduino</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240816.html">前のブログ</a> | <a href="./240818.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年8月17日(土)【C言語】ブロック図_SSD1306_Datasheet_Arduino</h1>
+            <a href="../../01.language/c/arduino/OLED/OLED/ssd1306.pdf">
+                ssd1306.pdf
+            </a>
+            
+            <h2 id="Block Diagram">ブロック図</h2>
+            <p class="blog">
+                <caption>図:ブロック図</caption>
+                <br><img src="../../01.language/c/arduino/OLED/OLED/SSD1306_Block_Diagram.png" alt="ブロック図">
+            </p>
+            
+            <h2 id="Die Pad Floor Plan">接続図</h2>
+            <p class="blog">
+                <caption>図:接続図</caption>
+                <br><img src="../../01.language/c/arduino/OLED/OLED/Figure5_1_SSD1306Z_Die_Drawing.png" alt="die pad floor plan">
+            </p>
+            
+            <h2 id="Pin Arrangement">ピン配置</h2>
+            <p class="blog">
+                <caption>図:SSD1306TR1 ピン配置</caption>
+                <br><img src="../../01.language/c/arduino/OLED/OLED/Figure6_1_SSD1306TR1_Pin_Assignment.png" alt="ピン配置">
+            </p>
+            Note:
+            <br><sup>(1)</sup>COMシーケンス(分割)はコマンド設定 DAh, 12h。
+
+             <p class="blog_m">
+                <caption>図:ピン配置表</caption>
+                <br><img src="../../01.language/c/arduino/OLED/OLED/Table6-1_SSD1306TR1_Pin_Assignment_Table.png" alt="ピン配置表">
+            </p>
+            
+            <h2 id="Pin Description">ピンの説明</h2>
+            Key:
+            <table style="border: none;">
+                <tr><td>I=Input</td><td>NC=NotConnected</td></tr>
+                <tr><td>O=Output</td><td>Pull LOW=connect to Ground</td></tr>
+                <tr><td>I/O = Bi-directional(input/output)</td><td>Pull HIGH=connect to V<sub>DD</sub></td></tr>
+                <tr><td>P=Power pin</td></tr>
+            </table>
+            <br>
+            <table>
+                <caption>表:ピンの説明</caption>
+                <tr><th>ピン名</th><th>Key</th><th>説明</th></tr>
+                <tr><td>V<sub>DD</sub></td><td>P</td><td>コアロジック動作用の電源ピン</td></tr>
+                <tr>
+                    <td>V<sub>DD</sub></td>
+                    <td>P</td>
+                    <td>
+                        パネル駆動電圧用の電源。
+                        このピンは最も高い電源電圧供給ピン。
+                    </td>
+                </tr>
+                <tr>
+                    <td>V<sub>SS</sub></td>
+                    <td>P</td>
+                    <td>
+                        グランドピン。
+                    </td>
+                </tr>
+                <tr>
+                    <td>V<sub>LSS</sub></td>
+                    <td>P</td>
+                    <td>
+                        アナロググランドピン。
+                        外部でV<sub>SS</sub>に接続する必要がある。
+                    </td>
+                </tr>
+                <tr>
+                    <td>V<sub>COMH</sub></td>
+                    <td>O</td>
+                    <td>
+                        COM信号が非選択状態の電圧レベルのピン。
+                        このピンとV<sub>SS</sub>の間にコンデンサを接続する必要がある。
+                    </td>
+                </tr>
+                <tr>
+                    <td>V<sub>BAT</sub></td>
+                    <td>P</td>
+                    <td>
+                        予約済みのピン。
+                        V<sub>DD</sub>に接続する必要がある。
+                    </td>
+                </tr>
+                <tr>
+                    <td>BGGND</td>
+                    <td>P</td>
+                    <td>
+                        予約済みのピン。
+                        グランドに接続する必要がある。
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        C1P/C1N
+                        <br>C2P/C2N
+                    </td>
+                    <td>I</td>
+                    <td>
+                        予約済みのピン。
+                        未接続(NC)にする必要がある。
+                    </td>
+                </tr>
+                <tr>
+                    <td>V<sub>BREF</sub></td>
+                    <td>P</td>
+                    <td>
+                        予約済みのピン。
+                        未接続(NC)にする必要がある。
+                    </td>
+                </tr>
+                <tr>
+                    <td>BS[2:0]</sub></td>
+                    <td>I</td>
+                    <td>
+                        MCUバスインターフェース選択ピン。
+                        設定の詳細は、表:MCUバスインターフェースピン選択を参照。
+                    </td>
+                </tr>
+                <tr>
+                    <td>I<sub>REF</sub></td>
+                    <td>I</td>
+                    <td>
+                        セグメント出力電流参照ピン。
+                        このピンとV<sub>SS</sub>の間に抵抗器を接続して、I<sub>REF</sub>電流を12.5μAに保つ必要がある。
+                        抵抗値の詳細については、図:抵抗値によるIREF電流設定を参照。
+                    </td>
+                </tr>
+                <tr>
+                    <td>FR</td>
+                    <td>O</td>
+                    <td>
+                        RAM書き込み同期信号を出力。
+                        MCUデータ書き込みとディスプレイタイミングの適切な同期を確保し、ティアリング効果を防ぐ。
+                    </td>
+                </tr>
+                <tr>
+                    <td>CL</td>
+                    <td>I</td>
+                    <td>
+                        外部クロック入力ピン。
+                        内部クロックが有効(CLSピンがHIGHの場合)、このピンは使用されず、V<sub>SS</sub>に接続する必要がある。
+                        内部クロックが無効(CLSピンがLOWの場合)、このピンは外部クロックソース入力ピンとなる。
+                    </td>
+                </tr>
+                <tr>
+                    <td>CLS</td>
+                    <td>I</td>
+                    <td>
+                        内部クロック有効化ピン。
+                        HIGHにすると(V<sub>DD</sub>に接続)、内部クロックが有効になる。
+                        LOWにすると、内部クロックが無効になり、外部クロックソースをCLピンに接続する必要がある。
+                    </td>
+                </tr>
+                <tr>
+                    <td>RES#</td>
+                    <td>I</td>
+                    <td>
+                        リセット信号入力。
+                        このピンがLOWになると、チップの初期化が実行される。
+                        通常の操作中は、このピンをHIGHに保つ必要がある(V<sub>DD</sub>に接続)。
+                    </td>
+                </tr>
+                <tr>
+                    <td>CS#</td>
+                    <td>I</td>
+                    <td>
+                        チップセレクト入力(アクティブLOW)。
+                    </td>
+                </tr>
+                <tr>
+                    <td>D/C#</td>
+                    <td>I</td>
+                    <td>
+                        データ/コマンド制御ピン。
+                        HIGH(つまりV<sub>DD</sub>に接続)にすると、D[7:0]のデータがデータとして扱われる。
+                        LOWにすると、D[7:0]のデータがコマンドレジスタに転送される。
+                        I<sup>2</sup>Cモードでは、このピンはスレーブアドレス選択のSA0として動作する。
+                        3ワイヤーシリアルインターフェースを使用する場合、このピンはV<sub>SS</sub>に接続する必要がある。
+                        <br>MCUインターフェース信号との詳細な関係については、タイミング特性図(図:6800シリーズMCUパラレルインターフェースの特性～図:I<sup>2</sup>Cインターフェースのタイミング特性)を参照。
+                    </td>
+                </tr>
+                <tr>
+                    <td>E(RD#)</td>
+                    <td>I</td>
+                    <td>
+                        6800シリーズマイクロプロセッサに接続する場合、このピンはイネーブル信号として使用される。
+                        このピンがHIGHに引かれ、読み取り/書き込み操作が開始され、チップが選択される。
+                        8080シリーズマイクロプロセッサに接続する場合、このピンはリード(RD#)信号を受け取る。
+                        このピンがLOWに引かれ、チップが選択されると、読み取り操作が開始される。
+                        シリアルI<sup>2</sup>Cインターフェースが選択されている場合、このピンはV<sub>SS</sub>に接続する必要がある。    
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        R/W#
+                        <br>(WR#)
+                    </td>
+                    <td>I</td>
+                    <td>
+                        MCUインターフェースに接続する読み取り・書き込み制御入力ピン。
+                        6800シリーズマイクロプロセッサに接続する場合、このピンは読み取り・書き込み(R/W#)選択入力として使用される。
+                        このピンがHIGH(V<sub>DD</sub>に接続)に引かれると、読み取り操作が実行され、LOWに引かれると書き込み操作が実行される。
+                        8080インターフェースモードが選択されると、このピンは書き込み(WR#)入力になる。
+                        このピンがLOWに引かれ、チップが選択されると、書き込み操作が開始される。
+                        シリアルI<sup>2</sup>Cインターフェースが選択されている場合、このピンはV<sub>SS</sub>に接続する必要がある。
+                    </td>
+                </tr>
+                <tr>
+                    <td>D[7:0]</td>
+                    <td>IO</td>
+                    <td>
+                        8ビット双方向データバスで、マイクロプロセッサのデータバスに接続される。
+                        シリアルインターフェースモードが選択されると、D0はシリアルクロック入力:SCKL、D1はシリアルデータ入力:SDINとして動作し、D2はNC(未接続)とする必要がある。
+                        I<sup>2</sup>Cモードが選択されると、D2とD1はまとめて接続し、SDA<sub>out</sub>、SDA<sup>in</sup>として機能する。
+                        D0はシリアルクロック入力であるSCLとして機能する。
+                    </td>
+                </tr>
+                <tr>
+                    <td>TR0-TR6</td>
+                    <td>-</td>
+                    <td>
+                        テスト用予約ピン。
+                        NC(未接続)にする必要がある。
+                    </td>
+                </tr>
+                <tr>
+                    <td>SEG0~SEG127</td>
+                    <td>O</td>
+                    <td>
+                        OLEDパネルへのセグメントスイッチ信号を提供する。
+                        ディスプレイがオフのとき、これらのピンはV_SS状態にある。
+                    </td>
+                </tr>
+                <tr>
+                    <td>COM0~COM63</td>
+                    <td>O</td>
+                    <td>
+                        OLEDパネルへの共通スイッチ信号を提供する。
+                        ディスプレイがオフのとき、これらのピンは高インピーダンス状態にある。
+                    </td>
+                </tr>
+                <tr>
+                    <td>NC</td>
+                    <td>-</td>
+                    <td>
+                        ダミーピン。
+                        NCピンをグループ化したり短絡させたりしない。
+                    </td>
+                </tr>
+            </table>
+            <br>
+            <table>
+                <caption>表:MCUバスインターフェースピン選択</caption>
+                <tr>
+                    <th>SSD1306ピン名</th>
+                    <th>I<sup>2</sup>C</th>
+                    <th>6800-parallel interface(8bit)</th>
+                    <th>8080-parallel interface(8bit)</th>
+                    <th>4-wire Serial interface</th>
+                    <th>3-wire Serial interface</th>
+                </tr>
+                <tr><td>BS0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+                <tr><td>BS1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td>BS2</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+            </table>
+            <br>
+            <strong style="color: black;">Note</strong>
+            <br><sup>(1)</sup>0 はV<sub>SS</sub>へ接続。
+            <br><sup>(2)</sup>1 はV<sub>DD</sub>へ接続。
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、36.6度。
+            <br>気合ですな（笑）
+            <br>準備を整え、いざ山へ。
+                家族と妻の実家から電車で途中まで一緒にきて、一人長野へ。
+            <br>楽しんできます☺️
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240817.html">
+                        2024年8月17日(土) 【C言語】ブロック図_SSD1306_Datasheet
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;C言語に、SD1306 ブロック図を追加。
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>344/663ページ 0ページ進捗 52%
+                    <br>第二部
+                    <br>第10章
+                    <br>10.13 ビジネスインダストリ
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.00kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

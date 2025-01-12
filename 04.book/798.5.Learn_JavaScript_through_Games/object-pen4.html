@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <script>
+            function Pen(backgroundColor,length,color){
+                this.backgroundColor=backgroundColor;
+                this.length=length;
+                this.color=color
+                this.draw=function(){
+                    this.length -= 0.01;
+                }
+            }
+            var penR=new Pen("red",15,"white");
+            var penG=new Pen("green",20,"white");
+            var penB=new Pen("blue",8,"white");
+            var pen=penR;
+
+            function stroke(){
+                pen.draw();
+                var pencill=document.getElementById("pencil");
+                pencil.style.width=pen.length + "cm";
+                pencil.style.backgroundColor=pen.backgroundColor;
+                pencil.style.color = pen.color;
+                pencil.textContent=" 色 = "+pen.color+";  長さ = "+pen.length.toFixed(2)+";";
+            }
+            function pickR(){pen=penR;}
+            function pickG(){pen=penG;}
+            function pickB(){pen=penB;}
+        </script>
+    </head>
+    <body>
+        <p>
+            <a href="./JavaScript.html">ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ 成果</a>
+        </p>
+        <button onclick="pickR()">赤を選ぶ</button>
+        <button onclick="pickG()">緑を選ぶ</button>
+        <button onclick="pickB()">青を選ぶ</button>
+        <button onclick="stroke()">書く</button>
+        <p id="pencil" style="background-color:red; width:5cm;"></p>
+    </body>
+</html>

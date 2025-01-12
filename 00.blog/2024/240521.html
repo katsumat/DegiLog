@@ -1,0 +1,318 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月21日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_第一章コンピューター構成要素</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240520.html">前のブログ</a> | <a href="./240523.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月21日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_第一章コンピューター構成要素</h1>
+            <h2>第一章 コンピューター構成要素</h2>
+            <h3 id="processor">
+                1.1 プロセッサ
+            </h3>
+            プロセッサの種類、構成・動作原理、割込み、高速化技術などについて解説する。
+            <h4 id="Composition_of_Embedded_Systems">
+                1.1.1 エンベデッドシステムの構成
+            </h4>
+            構成要素は、制御装置、演算装置、記憶装置、入力装置、出力装置からなる。
+            <br>入力装置はセンサーなど、出力装置はアクチュエーターなどを用いることで、実世界と直接相互作用を行う。
+            <br>本項では、制御装置と演算装置を構成するプロセッサとその関連技術を解説する。
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-1-1_embeddedsystem.png" alt="コンピュータの五大装置とエンベデッドシステム">
+            </p>
+            <h4 id="Types_of_Processors">
+                1.1.2 プロセッサの種類
+            </h4>
+            <ul>
+                <li>
+                    CPU
+                    <br>コンピュータの制御装置と演算装置を集積したプロセッサ。
+                    <br>CPUはメモリからプログラムを読み取り（フェッチ）、解析し（デコード）、実行し、結果をメモリに書き込む（ストア）という動作を繰り返すことで複雑な処理を行う。
+                    <br>この「フェッチ→デコード→実行→ストア」のサイクルを<strong>命令サイクル</strong>という。
+                    <br>CPU内部にはレジスタと呼ばれる高速にアクセスできる記憶領域が複数あり、演算やプログラムの実行管理に用いられる。
+                    <br>これらのうち、CPUが次に実行するべきプログラム（命令）が格納されているアドレス（番地）を保持しているレジスタを命令アドレスレジスタ（<strong>プログラムカウンター</strong>）という。
+                    <font size="-2">
+                    <br>CPUはMPU(Micor-Processor Unit)とも呼ばれる。
+                    <br>命令の種類により、デコードと実行の間に実行アドレス計算とオペランド読み出しが行われることがある。
+                    </font>
+                </li>
+                <li>
+                    DSP
+                    <br><strong>DSP</strong>(Digital Signal Processor:デジタル信号処理プロセッサ)は、音声や画像などの信号処理や、モーターの制御などの処理におけるデジタルフィルタの演算で大量に必要とされる積和演算を高速に実行できるように設計された演算装置である。
+                    <br>DSPには、固定小数点型と浮動小数点型がある。
+                    <br>ビット長が同じ場合、浮動小数点型のほうが扱える数値の範囲が広く使いやすいが、回路規模は大きい。
+                    <font size="-2">
+                        <br>積和演算:乗算した結果を次々と加算していく処理。
+                    </font>
+                </li>
+                <li>
+                    GPU
+                    <br><strong>GPU</strong>(Graphics Processing Unit)とは、動画再生や三次元グラフィックスのレンダリングなどの画像処理をCPUに変わって高速に実行する演算装置である。
+                    <br>数千のコア（演算ユニット）を並列に動作させるため、分岐が少なく単純で繰り返しの多い計算に適している。
+                    <br>処理性能の高速性を活かし、GPUをグラフィックス以外の用途で利用することを<strong>GPGPU</strong>（General Purpose computing on GPU）と呼ぶ。
+                    <font size="-2">
+                        <br>CPUとGPUを統合したプロセッサをAPU（Accelerated Processing Unit）と呼ぶことがある。
+                    </font>
+                </li>
+            </ul>
+            <h4 id="CPUArchitecture">
+                1.1.3 CPUアーキテクチャ
+            </h4>
+            <ul>
+                <li>
+                    並列処理の方式
+                    <br>・SISD(Single Instruction Single Data Stream)
+                    <br>一つの命令で一つのデータだけを処理する方式。
+                    <br>・SIMD(Single Instruction Single Data stream)
+                    <br>一つの命令で複数のデータを名列に扱う方式。
+                    <br>・MISD(Multiple Instruction Single Data stream)
+                    <br>複数の命令で単一のデータを扱う方式。
+                    <br>・MIMD(Multiple Instruction Multiple Data streams)
+                    <br>複数の命令で複数のデータを扱う方式。
+                    <font size="-2">
+                        <br>この4分類はマイケル・J・フリンによって提唱されたもので、<strong>フリンの分類</strong>と呼ばれている。
+                    </font>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">CISCとRISC</strong> 
+                    <br>プロセッサ設計上の考え方
+                    <br>・CISC(Complex Instruction Set Computer)
+                    <br>複雑な処理を行うための命令を多く持つ。命令長は可変。複雑な命令はCPU内部でマイクロコードと呼ばれる単純な命令の組み合わせに変換して実行される。
+                    <br>・RISC(Reduced Instruction Set Computer)
+                    <br>命令セットは少数の単純なものからなる。命令長は固定、命令は主にワイヤードロジックで直接実行。
+                    <br>代表的な命令セットアーキテクチャとして、オープン標準として提供されている<strong>RISC-V</strong>がある。
+                    <font size="-2">
+                        <br><strong>ワイヤードロジック</strong>
+                        <br>プロセッサでの命令を、内部の論理回路によって直接実行することをいう。
+                    </font>
+                </li>
+                <li>
+                    VLIW
+                    <br><strong>VLIW</strong>(Very Long Instruction Word)は、一つの命令後の中に複数の命令を構築し、同時に実行する方式。
+                    <br>同時に実行可能な命令の組み合わせには制約があるため、コンパイラによる最適化技術が必須。
+                </li>
+            </ul>
+            <h4 id="multiprocessorsystem">
+                1.1.4 マルチプロセッサシステム
+            </h4>
+            一つのシステム上で複数のCPUを動作させることで処理能力向上を図るシステム。
+            <ul>
+                <li>
+                    マルチプロセッサシステムの構成
+                    <br>密結合マルチプロセッサシステム
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-1-4_tightly_coupled_multiprocessor_system.png" alt="密結合マルチプロセッサシステム">
+                    </p>
+                    <br>疎結合マルチプロセッサシステム
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-1-4_loosely_coupled_multiprocessor_system.png" alt="疎結合マルチプロセッサシステム">
+                    </p>
+                </li>
+                <li>
+                    マルチプロセッサシステムの処理性能
+                    <br>プロセッサの個数がn個の場合、完全な並列処理ができれば処理性能はn倍となるが、実際にはコア間の協調などが必要なため処理性能はn倍よりも少なくなる。
+                    <br>一般にマルチプロセッサによる性能向上効果を表す式として、<strong>アムダールの法則</strong>が知られている。
+                    <br>性能向上比 = 
+                    <span class="fraction">
+                        <span class="numerator">1</span>
+                        <span class="denominator">
+                            (1 - 並列化可能部の割合) + 
+                            <span class="fraction">
+                                <span class="numerator">並列化可能部の割合</span>
+                                <span class="denominator">プロセッサ数</span>
+                            </span>
+                        </span>
+                    </span>
+                </li>
+                <li>
+                    マルチコアプロセッサ
+                    <br><strong>マルチコアプロセッサ（メニーコア</strong>ともいう）は、一つのチップ内に複数のプロセッサコアを集積したプロセッサ。
+                    <br>集積するコアがすべて同じ種類のものを<strong>ホモジニアス・マルチコア</strong>
+                    <br>異なる種類のコアを組み合わせるものを<strong>ヘテロジニアス・マルチコア</strong>
+                    <br>ヘテロジニアス・マルチコアの一種である<strong>bit.LITTLEテクノロジ</strong>は、消費電力が小さく処理能力が低いコアと、消費電力が大きく処理能力が高いコアを組み合わせたもの。
+                </li>
+            </ul>
+            <h4 id="I/O_Access_Method">
+                1.1.5 I/Oアクセス方式
+            </h4>
+            CPUから入出力装置へのアクセス方式にはメモリマップドI/O方式とI/OマップドI/O方式がある。
+            <ul>
+                <li>
+                    メモリマップドI/O方式
+                    <br><strong>メモリマップドI/O方式</strong>は、入出力装置とメモリを特に区別せず、両者に対して共通のアクセス信号を用いる。
+                    I/O空間にアクセスするプログラムをC言語で記述する場合、コンパイラによる最適化を抑止するために、volatile型修飾子を付けて宣言した変数へのポインタとしてアドレスを指定してアクセスする。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-1-5_Memory_Mapped_IO.png" alt="メモリマップドI/O方式の構成例とアドレス空間">
+                    </p>
+                </li>
+                <li>
+                    I/OマップドI/O方式
+                    <br>メモリアドレス空間とは別にI/Oアドレス空間を設け、それぞれに対して別のアクセス信号を用いる。
+                    <br>このため、同一のアドレス領域に対してメモリとI/Oの両方を混在させることができる。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-1-5_IO_Mapped_IO.png" alt="I/O_Mapped_I/O">
+                    </p>
+                </li>
+            </ul>
+            <h4 id="endian">
+                1.1.6 エンディアン
+            </h4>
+            エンディアンとは複数のデータを並べる順序を示す用語。
+            <br>上位のデータから順に並べる方式を<strong>ビッグエンディアン</strong>。
+            <br>下位のデータから順に並べる方式を<strong>リトルエンディアン</strong>。
+            <br>どちらのエンディアンをとるかはCPUの種類によって決まる。
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-1-6_endian.png">
+            </p>
+            <h4 id="interrupt">
+                1.1.7 割り込み
+            </h4>
+            割り込みは、実行中のプログラムを一時的に止めて別の処理を優先的に行わせるために利用される。
+            <ul>
+                <li>
+                    割り込みの種類
+                    <br>・外部割込み
+                    <br>CPUの集線装置から要因が発生する割込みを、外部割込みという。
+                    <br>外部割込みの代表的なものとしては、入出力インタフェースからの割込みや、割込み端子の状態変化による割込みなどがある。
+                    <br>・内部割込み
+                    <br>CPU自体が発生させる割込みを内部割込みという。
+                    <table>
+                        <tr><th>種類</th><th>発生要因</th></tr>
+                        <tr><td>0除算</td><td>演算命令において、0で除算しようとした場合</td></tr>
+                        <tr><td>オーバーフロー</td><td>演算の結果、桁あふれが発生した場合</td></tr>
+                        <tr><td>書き込み禁止領域への書き込み</td><td>あらかじめ定められた範囲以外のアドレス領域へアクセスしようとした場合</td></tr>
+                        <tr><td>割込み命令による割込み</td><td>割込みを発生させるための命令が実行された場合</td></tr>
+                        <tr><td>ページフォールト</td><td>仮想記憶においてアクセスしようとしたページが主記憶に存在しない場合</td></tr>
+                        <tr><td>特権命令違反</td><td>特別な権限が必要な命令を、権限のないプログラムが実行しようとした場合</td></tr>
+                    </table>
+                </li>
+                <li>
+                    割込みオーバーヘッド
+                    <br>割込みサービスルーチンの実行時には、割込みサービスルーチン本来の処理のほかに、レジスタの退避や復旧など、割込みを実行するために必要となる前処理や後処理などが必要となる。
+                </li>
+                <li>
+                    NMI(Non-Maskable interrupt)
+                    <br>ソフトウエアによって割り込みの禁止をすることができない割込み
+                    <br>・ウォッチドッグタイマーがタイムアウトし、システムをリセットする処理を行う場合
+                    <br>・電源電圧の低下に起因するシステムの誤動作を予防するために、システムをシャットダウンする場合。
+                </li>
+                <li>
+                    割込みの優先順位と多重割込み
+                    <br>多重割込みを許可しない場合/多重割込みを許可する場合
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-1-7_disabling_multiple_interrupt.png" alt="多重割込みを許可しない場合">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-1-7_enabling_multiple_interrupt.png" alt="多重割込みを許可する場合">
+                    </p>
+                </li>
+            </ul>
+            <font size="-1">
+                割込みとポーリング
+                <br>外部環境の変化を検出する主な方法として、ポーリングによる方法と割込みを用いる方法とがある。
+                <br>ポーリングによる方法では、一定時間間隔で変化の有無を確認する動作が必要である上、時間間隔以下のタイミングで事象が複数回発生した場合に取りこぼしが発生する可能性がある。
+            </font>
+            <h4 id="Speed up">
+                1.1.8 高速化技術
+            </h4>
+            <ul>
+                <li>
+                    パイプライン制御
+                    <br>プロセッサの処理を、フェッチ、デコード、実行、ストア（メモリへの書込み）など複数の処理ステージに細分化し、複数の命令を並列に実行することを特徴とする。
+                    <br>パイプラインの例/スーパーパイプラインの例
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-1-8_pipeline.png">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-1-8_superpipeline.png">
+                    </p>
+                    ・スーパスカラ
+                    <br>パイプラインを複数用意し、同時に複数の命令を実行できるようにしたもの。
+                </li>
+                <li>
+                    パイプラインハザード
+                    <br>・データハザード
+                    <br>直前の命令の実行結果を次の命令が使用するため、直前の命令の実行結果を待つ必要がある。
+                    これによるハザードをデータハザードという。
+                    <br>・構造ハザード
+                    <br>複数の命令スロットが、一つしかないCPU内部の資源(例えば算術演算器など)を同時に利用しようとしたために発生するハザードを構造ハザードという。
+                    <br>・制御ハザード
+                    <br>分岐命令によるハザードである。
+                    条件分岐命令では、命令の実行結果によって分岐が発生するかしないかが決まるため、次にフェッチすべき命令のアドレスが確定するタイミングが遅くなる。
+                    <br>
+                    <br>制御ハザードの対策
+                    <br>パイプラインは連続した命令を高速に処理することには向いているが、分岐命令があると、パイプライン上に残っている実行中の後続の命令を破棄品kれ場ならないため、これがスループットを落とす原因となる。
+                    <ul>
+                        <li>
+                            遅延分岐
+                            <br>分岐命令の後に続く、分岐の有無によらず実行される命令を先に実行した後、実際の分岐を行う方式である。
+                        </li>
+                        <li>
+                            アウトオブオーダ実行
+                            <br>命令実行効率を上げるために、プログラムに書かれた順番とは変えて実行する方式である。
+                        </li>
+                        <li>
+                            分岐予測と投機実行
+                            <br>分岐条件の結果が決定する前に分岐先を予測することを分岐予測といい、
+                            <strong>分岐予測</strong>
+                            に基づいて命令を実行することを
+                            <strong>投機実行</strong>
+                            という。
+                            予測の精度が高ければ処理が継続できるのでパイプラインの性能向上が期待できる。
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240521.html">
+                        2024年5月21日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_第一章コンピューター構成要素
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->更新なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>47/663ページ 15ページ進捗 7%
+                    <br>目次
+                    <br>読者特典データ
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 627/717ページ 0ページ進捗 87%
+                    <br>"Chapter5 実践：ゲームプログラミング"
+                    <br>5-7 Funky Blocks
+                    <br>5-7-1 | ソースコードの解説
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

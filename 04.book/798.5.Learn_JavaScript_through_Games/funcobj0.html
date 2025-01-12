@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script>
+        function add(a,b){
+            return a+b;
+        }
+        function mul(a,b){
+            return a*b;
+        }
+        var calculator = add;
+        var x = calculator(2,3); //=5
+        caluculator = mul;
+        var calculator = calculator(2,3);//=6
+        var calculator = function(a,b){
+            return a/b;
+        }
+        var z = calculator(3,2);//z=1.5
+        function Person(name,energy){
+            this.name = name;
+            this.energy = energy;
+            this.run = function(){this.energy -=10;}
+            this.sayHello = function(){console.log("Hi!"+this.name);}
+        }
+        var p = new Person("Tanaka",100);
+        p.run(); //energyが90に減る
+        p.sayHello(); //consoleに"Hi Tanaka"と表示される
+        </script>
+    </head>
+    <body>
+        関数オブジェクトのサンプルです。画面には何も表示されません。
+    </body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年12月16日(月) 【MCU】コードの変更_I2C_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./241215.html">前のブログ</a> | <a href="./241217.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年12月16日(月) 【MCU】コードの変更_I2C_WindowsではじめるSTM32</h1>
+            <h2>I2C</h2>
+            
+            <h3 id="Modification of the code">コードの変更</h3>
+            &nbsp;
+            I2C.iocを閉じると、Project Explorerになります。
+            I2C1を送信、I2C2を受信にしてI2C通信をするコードを作成します。
+            今回は前述のように割込みを使用します。
+            <br>
+            <br>
+            <caption>リスト:BEGIN Includeコード</caption>
+            <pre>
+                /* USER CODE BEGIN Includes */
+                #include &lt;string.h&gt;
+                /* USER CODE END Includes */
+            </pre>
+            <br>
+            <caption>リスト:BEGIN PDコード</caption>
+            <pre>
+                /* USER CODE BEGIN PD */
+                #define I2CBUF 10
+                /* USER CODE END PD */
+            </pre>
+            <br>
+            <caption>リスト:BEGIN PVコード</caption>
+            <pre>
+                const uint8_t TxBuf[] ={0,1,2,3,4,5,6,7,8,9};
+                uint8_t RxBuf[I2CBUF];
+                __IO uint8_t RxDone;
+            </pre>
+            <br>
+            <caption>リスト:BEGIN3コード</caption>
+            <pre>
+                /* USER CODE BEGIN 3 */
+                memset(RxBuf, 0, I2CBUF);
+                RxDone = 0;
+                HAL_I2C_Slave_Receive_IT(&hi2c2, RxBuf, I2CBUF);
+                HAL_I2C_Master_Transmit(&hi2c1, 0x10&lt;&lt;1, (uint8_t*)TxBuf, I2CBUF, 1000);
+                while(RxDone == 0)
+                    ;
+                __NOP();
+            }
+            /* USER CODE END 3 */
+            </pre>
+            <hr>
+            <strong style="color: black;">I2Cアドレスについて</strong>
+            <br>&nbsp;
+            I2Cアドレスは7ビットモードと10ビットモードがあります。
+            サンプルでは７ビットモードを使用しています。
+            ここでCubeMX Perspectiveでの設定したスレーブアドレスは[6:0]に7ビットを設定する必要があるのですが、HAL_I2C_Master_Transmitでのスレーブアドレスは[7:1]に7ビットを設定する必要があります。
+            なので、1ビットずらさないといけません。
+            ここは統一してほしかったですね。
+            <hr>
+            <br>
+            <caption>リスト:BEGIN4コード</caption>
+            <pre>
+                /* USER CODE BEGIN 4 */
+                void HAL_I2C_SlaveRxCpltCallback(I2C_HandleTypeDef *hi2c)
+                {
+                    if(hi2c == &hi2c2){
+                        RxDone = 1;
+                    }
+                }
+                /* USER CODE END 4 */
+            </pre>
+            <br>&nbsp;
+            これをそのままビルドすると、特にエラーはありません。
+
+            <h3 id="RUN">実行</h3>
+            &nbsp;
+            Run → DebugでコードをSTM32に書き込みます。
+            今回はブレークポイントを設定します。
+            __NOP()の行を右クリックして、Toggle breakpointでブレークポイントを設定します。
+            <p class="blog">
+                <caption>図:ブレークポイント</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/9.15_breakpoint.png" slot="ブレークポイント">
+            </p>
+            &nbsp;
+            ExpressionにRxBufを追加します。
+            最初は0で埋まっています、
+            <p class="blog_m">
+                <caption>図:RxBufの初期値</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/9.16_initial_values_RxBuf.png" alt="RxBufの初期値">
+            </p>
+            &nbsp;
+            Run → Resumeで実行します。
+            実行するとブレークポイントで停止します。
+            そのときのRxBufにTxBufの内容がコピー、、<s>されませんでした。。</s>されました！
+            <p class="blog_m">
+                <caption>図:RxBufの通信後の値</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/9.17_communication_values_RxBuf.png" alt="RxBufの通信後の値">
+            </p>
+            &nbsp;
+            <s>
+                I2C1から出力されたデータが、ジャンパー線を経由してI2C2に入力されるはずなのですが、デバガ線と同じpinを使ってしまっていたみたいで、別のI2Cで実施してみます。。
+            </s>
+            <br>I2C1をPB7,PA15に変更して成功しました。
+
+            <h3 id="EEPROM RW">EEPROMを読み出し、書き込みする場合</h3>
+            &nbsp;
+            EEPROMのような、最初にアドレスを送って、データを読み書きするデバイス用のHALです。
+            <br>&nbsp;
+            <ul>
+                <li>HAL_I2C_Mem_Read</li>
+                <li>HAL_I2C_Mem_Write</li>
+            </ul>
+            &nbsp;
+            このソースコードの中を見ると、かなり複雑なことをやっています。
+            これをスクラッチで組むと、相当大変なことがわかると思いますので、一度コードを追っかけるのをオススメします。
+
+            <h3 id="slave">I2Cで可変長のslaveができない</h3>
+            &nbsp;
+            HALのI2Cコードは、データの長さを最初に設定する関係上、STM32をslaveにしたときに、STOPで通信を停止する可変長のI2C通信ができません。
+            昔、STのコミュニティに、F0でそれを行うコードが融資の手で作られたのですが、掲示板が移動したときに消えてしまいました。
+            GS_I2Cというのですが、Google検索でも出てきません。
+        </p>        
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>いくつか課題が出てきました。。
+            <br>ひとつずつ解決していきたいと思います。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="241216.html">
+                        2024年12月16日(月) 【MCU】コードの変更_I2C_WindowsではじめるSTM32
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>9/23章 39%
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>32/694ページ 4ページ進捗 4%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;84.00kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

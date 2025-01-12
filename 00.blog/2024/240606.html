@@ -1,0 +1,136 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年6月6日 【JavaScript】変数定義の範囲"let""var"について</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240605.html">前のブログ</a> | <a href="./240607.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年6月6日 【JavaScript】変数定義の範囲"let""var"について</h1>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/Tiny2D.js">物理エンジン</a>の以下でコメントアウトの記述では動作しなかった。
+            <pre>
+                Vec.prototype.mul = function (x, y) {   // 掛算
+                    var y = y || x;
+                    //let y = y || x;動作しない。
+                    return new Vec(this.x * x, this.y * y);
+                }
+            </pre>
+            "let"を使用して変数"y"を宣言する方法が動作しない理由は、"let"キーワードがブロックスコープを持つため。
+            <br>JavaScriptの関数スコープ内で"let"を使用して変数を宣言すると、その変数はブロックスコープに限定され、同じスコープ内の既存の変数を再宣言できない。
+            <br>このコードでは、すでに引数として"y"が宣言されている。このため"let y=y||x;"と書くと、"let"キーワードにより新しいスコープが作成され、既存の"y"変数を再定義しようとするためエラーとなる。
+
+            <h3>ブロックスコープとは</h3>
+            ブロックスコープ(block scope)は、変数が特定のブロック内（例えば、'{}'で囲まれた部分）でのみ有効となるスコープのことを指す。
+            Javascriptでは、'let'及び'const'キーワードを使用して宣言された変数がブロックスコープを持つ。
+            これに対して、'var'キーワードを使用して宣言された変数は関数スコープを持つ。
+            <h4>ブロックスコープの例</h4>
+            このコードでは'let x = 1;'はブロック（'{}'）内で宣言されているため、そのブロックの外では'x'にアクセスできない。
+            <pre>
+                {
+                    let x = 1;
+                    console.log(x); // 1
+                }
+                console.log(x); // ReferenceError: x is not defined
+            </pre>
+
+            <h4>関数スコープの例</h4>
+            このコードでは、'var x = 1;'は関数'example'内で宣言されているため、その関数の外では'x'にアクセスできない。
+            <pre>
+                function example() {
+                    var x = 1;
+                    console.log(x); // 1
+                }
+                console.log(x); // ReferenceError: x is not defined
+            </pre>
+
+            <h4>'let'と'var'の違い</h4>
+            'let'で宣言された'y'はブロック内でのみ有効だが、'var'で宣言された'z'は関数スコープ内で有効。
+            このため、'if'文の外でも'z'にアクセスできる。
+            <br>'let'を使用した場合
+            <pre>
+                if (true) {
+                    let y = 2;
+                    console.log(y); // 2
+                }
+                console.log(y); // ReferenceError: y is not defined                
+            </pre>
+            'var'を使用した場合
+            <pre>
+                if (true) {
+                    var z = 3;
+                    console.log(z); // 3
+                }
+                console.log(z); // 3
+                
+            </pre>
+
+            <h3>ブロックスコープの利点</h3>
+            <ol>
+                <li>
+                    <strong style="color:black;">変数の衝突を防ぐ</strong>:変数がそのブロック内でのみ有効であるため、同じ名前の変数をほかのブロック内で安全に使用できる。
+                </li>
+                <li>
+                    <strong style="color: black;">可読性の向上</strong>:変数の有効範囲が限定されるため、コードの可読性が向上し、バグの発生を減らせる。
+                </li>
+            </ol>
+
+            <br>
+            <br>まとめると、ブロックスコープは'{}'で囲まれた特定のブロック内でのみ有効な変数スコープを指し、'let'や'const'を使用して変数を宣言する際に適用される。
+            これにより、変数のスコープを制限し、コードの安全性と可読性を高めることができる。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240606.html">
+                        2024年6月6日 【JavaScript】変数定義の範囲"let""var"について
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->更新なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>53/663ページ 0ページ進捗 7%
+                    <br>第一部 分野別解説
+                    <br>第一章 コンピュータ構成要素
+                    <br>1.2 メモリ
+                    <br>1.2.2 大容量化技術
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 /717ページ 0ページ進捗 %
+                    <br>"Chapter6 物理エンジンを使ったゲーム"
+                    <br>6-2 物理エンジンを使ったゲーム例
+                    <br> | (.html)
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

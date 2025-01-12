@@ -1,0 +1,49 @@
+<mxfile host="Electron" modified="2024-04-12T23:10:03.046Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.1.0 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="FmWGK_9KgnBbVMkRIlN4" version="24.1.0" type="device">
+  <diagram name="ページ1" id="79Lv9rdpWVIUduPfdBZ3">
+    <mxGraphModel dx="1098" dy="790" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="YdtoiQ6yovVdPW7jvUIq-1" value="" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" vertex="1" parent="1">
+          <mxGeometry x="40" y="294" width="80" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="YdtoiQ6yovVdPW7jvUIq-2" value="読み込み開始" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="265" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YdtoiQ6yovVdPW7jvUIq-3" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.533;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="YdtoiQ6yovVdPW7jvUIq-2">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="390" y="430" as="sourcePoint" />
+            <mxPoint x="600" y="281" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YdtoiQ6yovVdPW7jvUIq-4" value="HTML文書の読み込み・解釈完了" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="179" y="288" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YdtoiQ6yovVdPW7jvUIq-5" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;startArrow=oval;startFill=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="280" y="280" as="sourcePoint" />
+            <mxPoint x="280" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YdtoiQ6yovVdPW7jvUIq-6" value="DOMContentLoaded" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="217" y="170" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YdtoiQ6yovVdPW7jvUIq-7" value="" style="endArrow=classic;html=1;rounded=0;dashed=1;startArrow=oval;startFill=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="279" as="sourcePoint" />
+            <mxPoint x="600" y="199" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YdtoiQ6yovVdPW7jvUIq-8" value="onload" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="572" y="169" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YdtoiQ6yovVdPW7jvUIq-9" value="画像などの読み込み" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="365" y="240" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YdtoiQ6yovVdPW7jvUIq-11" value="文書全体の読み込み完了" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="520" y="288" width="160" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,183 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月18日 【JavaScript】ブロックゲーム_メインループ</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240517.html">前のブログ</a> | <a href="./240519.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>
+                2024年5月18日 【JavaScript】ブロックゲーム_メインループ
+            </h1>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/funkyblocks.html" target="_blank">ブロックゲーム</a>
+            <h3>④ go()</h3>
+            ゲームを開始する関数。STARTボタンの押下で呼び出される
+            <br>まず、canvasにマウスやタッチのイベントハンドラを登録
+            <pre>
+                function go(){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・4
+                    var canvas = document.getElementById("canvas");
+                    canvas.onmousedown = mymousedown;
+                    canvas.onmouseup = mymouseup;
+                    canvas.addEventListener('touchstart', mymousedown);
+                    canvas.addEventListener('touchmove', mymousemove);
+                    canvas.addEventListener('touchend', mymouseup);
+            </pre>
+            そして、メインループtickを開始し、STARTボタンを非表示にして、BGMの再生を開始しています。
+            <pre>
+                    startTime = new Date();
+                    timer = setInterval(tick, 25);
+    
+                    document.body.addEventListener('touchmove',function(event){
+                        event.preventDefault();
+                    },false);
+                    document.getElementById("START").style.display = "none";
+                    document.getElementById("bgm").play();
+                }
+            </pre>
+            <h3>⑤ tick()</h3>
+            メインループ。25ms毎に呼び出される。
+            <br>まず、メッセージフェードアウト効果を演出。mCountは連鎖時に表示されるメッセージの色の濃さ。
+            <br>Math.max(0, mCount -1)はマイナスにならないようにしている。
+            <br>mCountが0になった時はメッセージが消えたときなので、mIndexを0にして連鎖をクリア。
+            <pre>
+                /* メインープ */
+            function tick(){
+                //メッセージフェードアウト効果
+                mCount = Math.max(0,mCount - 1);
+                if(mCount == 0){
+                    mIndex=0;
+                }
+            </pre>
+            次のif文の条件式「(moves.length>-0)」は移動中のタイルの有無を判定。
+            「moves[i].update()」ですべてのタイルの状態を更新。
+            <pre>
+                if(moves.length &gt; 0){
+                    for(var i=0;i&lt;moves.length;i++){ // タイル移動
+                        moves[i].update();
+                    }
+            </pre>
+            移動中のタイルのみを抽出。
+            <br>Arrayオブジェクトのfilterメソッドは、引数の関数がtrueを返した要素を選択（フィルタリング）して、配列として戻す。
+            <br>つまり、タイルのcountが0でないもの、すなわち、まだ移動中のタイルが配列としてmovesに戻される。
+            <pre>
+                    moves = moves.filter(function(t){ return t.count != 0});
+            </pre>
+            「(moves.length) == 0」がtrueの場合は、すべてのタイルが移動を完了したので、removeTile()を呼び出して3つ以上連続したタイルの消去処理を行う。
+            この関数は消去したタイルの枚数を返す。
+            <br>その数が0より大きい場合は連鎖となるので、音を鳴らしメッセージのフェードアウトカウンタmCountを初期化し、スコアを加算。
+            <pre>
+                    if(moves.length == 0){ //移動完了
+                        var s = removeTile(); //タイル消去
+                        if(s>0){
+                            // 初回 or 連鎖
+                            mIndex = Math.min(message.length - 1, mIndex + 1);
+                            mCount = 50;
+                            score += s*10+mIndex*s*100;
+                            sound.pause();
+                            sound.currentTime = 0;
+                            sound.play();
+                        }
+                        fail();
+                    }
+                }
+            </pre>
+            あとは、ゲーム開始からの経過時間を以下の式で求め、69秒(BGMの再生時間)を超えたときにゲーム終了としている。
+            <pre>
+                elapsed = ((new Date()).getTime() - startTime) / 1000;
+                if(elapsed &gt; 69){
+                    clearInterval(timer);
+                    timer = NaN;
+                }
+                repaint();
+            }
+            </pre>
+            <h3>⑥ setColor(x,y,c)</h3>
+            初期化時に色を設定する関数。
+            <br>上下左右に3つ以上同じ色が隣り合わない場合にtrueを、同じ色が3つ以上隣り合った場合にfalseを返す。
+            <br>「flag &= !(c0 == c1 && c1 == c)」は、引数の色がc、隣の色がc1、さらに隣の色がc0。
+            <br>この３つの色が同じとき「(c0 == c1 && c1 == c)」がtrueとなり、否定演算子「!」で、
+            <br>3つの色が同じときにfalseに逆転する。
+            <br>&はAND演算子で、両方がtrueの場合のみtrueとなり、それ以外はfalseとなる。
+            <br>この比較を4方向について行い、すべての方向で3ついろがそろっていないときのみtrueを返すようになっている。
+            <pre>
+                function setColor(x,y,c){ //・・・・・・・・・・・・・・・・・・・・・・・・・6
+                    var flag = true;
+                    if(1 &lt; x){ //左
+                        var c0 = tiles[x - 2][y].color;
+                        var c1 = tiles[x - 1][y].color;
+                        flag &= !(c0 == c1 && c1 == c);
+                    }
+                    if(1 &lt; 8){ //右
+                        var c0 = tiles[x + 2][y].color;
+                        var c1 = tiles[x + 1][y].color;
+                        flag &= !(c0 == c1 && c1 == c);
+                    }
+                    if(1 &lt; y){ //上
+                        var c0 = tiles[y - 2].color;
+                        var c1 = tiles[y - 1].color;
+                        flag &=!(c0 == c1 && c1 == c);
+                    }
+                    if(y &lt; 8){ //下
+                        var c0 = tiles[x][y + 2].color;
+                        var c1 = tiles[x][y + 1].color;
+                        flag &=!(c0 == c1 && c1 == c);
+                    }
+                    return flag;
+                }
+            </pre>
+            
+            <pre>
+            
+            </pre>
+            
+            <pre>
+            </pre>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240518.html">
+                        2024年5月18日 【JavaScript】ブロックゲーム_メインループ
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>32/663ページ 0ページ進捗 4%
+                    <br>目次
+                    <br>読者特典データ
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 618/717ページ 4ページ進捗 86%
+                    <br>"Chapter5 実践：ゲームプログラミング"
+                    <br>5-7 Funky Blocks
+                    <br>5-7-1 | ソースコードの解説
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

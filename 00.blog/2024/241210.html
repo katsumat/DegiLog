@@ -1,0 +1,119 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年12月10日(火) 【MCU】割込みとは_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./241209.html">前のブログ</a> | <a href="./241211.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年12月10日(火) 【MCU】割込みとは_WindowsではじめるSTM32</h1>
+            <h2>割り込み</h2>
+            &nbsp;C言語の教科書などのコンソールで動作するC言語と違って、組込みシステムでは割り込みというのが重要です。
+            WikiPediaによると
+            「割り込み(わりこみ)とは、コンピュータがその周辺機器などから受け取る要求の一種である。
+            <br>&nbsp;
+            現在の多くのCPUは、割り込みを処理するための機能を備えている。<sup id="1"><a href="#note_1">1)</a></sup> 」と書いてあります。
+
+            <h3>割り込みとは</h3>
+            &nbsp;
+            日常生活でも「列に割り込まれた」とか「割り込んですみません」と使います。
+            同様に「何かの処理をしているときに、突然ほかの処理を行う」ことを割り込みといいます。
+            それに対して、処理をずっと見ていることをポーリングといいます。
+            割り込みとポーリングの違いを図にします。
+            <p class="blog_s">
+                <caption>図:割り込みでの掃除と洗濯</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/8.1_Interrupt.bmp" alt="割り込みでの掃除と洗濯">
+            </p>
+            <p class="blog_s">
+                <caption>図:ポーリングで掃除と洗濯</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/8.2_polling.png" alt="ポーリングで掃除と洗濯">
+            </p>
+            &nbsp;
+            感覚的にわかるように、割り込みの方が全体的な処理時間が短くなります。
+
+            <hr>
+            <ol class="note">
+                <li id="note_1"><a href="#1">^</a>https://ja.wikipedia.org/wiki/割り込み_(コンピュータ)</li>
+            </ol>
+        </p>
+        
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>委託先の人が2日お休み。私の方で解析、、やっぱり時間かかりますね。。
+            <br>日々精進。PAT案作成。
+            <br>
+            <br>次男発熱。。
+            <br>明日は妻が休んで看病。解熱後24時間は幼児園に行けないため、明後日はおそらく私が次男の遊び相手になるかな。。。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="241210.html">
+                        2024年12月10日(火) 【MCU】割込みとは_WindowsではじめるSTM32
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;表:特殊な文字表示に&rpar;、脚注の書き方追加。
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>8/23章 34%
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>32/694ページ 4ページ進捗 4%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.5kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

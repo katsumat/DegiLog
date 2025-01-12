@@ -1,0 +1,120 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年6月30日 【情報処理技術者試験】同期制御_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240629.html">前のブログ</a> | <a href="./240701.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年6月30日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_同期制御</h1>
+            <h2>リアルタイムOS</h2>
+            <h3 id="Synchronous Control">同期制御</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">イベントフラグ</strong>
+                    <br>最も基本的なタスク間同期方法である。
+                    タスクは、イベントフラグがクリア（値は0）された状態で、イベントフラグがセットされるのを待つシステムコールを実行すると、
+                    タスクは「実行状態」から「待ち状態に遷移し、実行は中断される。
+                    他のタスクがイベントフラグをセット（値は1）すると、タスクの待ち状態は解除されて「実行可能状態」となり、タスクの実行が再開される。
+                    イベントフラグでは、複数のタスクが同時に一つのイベントフラグのセットを持つことができる。
+                    すなわち、フラグがセットされると、このフラグがセットされるのを待っていたすべてのタスクが実行可能状態に遷移する。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-6_Concept_of_EventFlags.png" alt="イベントフラグの概念図">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color:black">メールボックス</strong>
+                    <br>直接的なタスク間通信の機能である。
+                    メールボックスでは、宛先タスクを指定すると同時に、メッセージにデータも含めて転送することが可能である。
+                    また、受信したメールをキューに登録することで複数のタスクから複数のメールを受信することができ、受信側ではメールを受信した順に処理する仕組みもある。
+                    ただし、メールボックスはイベントフラグよりもカーネルに負荷をかけることに注意する必要がある。
+                    <br>メールボックスが空の状態でメール受信のシステムコールを実行すると、タスクは「待ち状態」となる。
+                    メールボックスにメールが受信されるとタスクの待ち状態は解除されて「実行可能状態」となり、実行が再開される。
+                    なお、メールボックスの状態をチェックするシステムコールでは待ち状態は発生しない。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-6_MailBox.png" alt="メールボックスの概念図">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color:black">セマフォ</strong>
+                    <br>排他的な制御が必要な資源の管理に用いられる同期制御方式である。
+                    複数のタスクが同じ資源を利用するときには、資源の獲得と開放を排他的に制御する仕組みが必要であり、セマフォはこの目的で利用される。
+                    <br>タスクがある資源を使いたいとき、まずその資源に対応するセマフォを獲得する。
+                    このとき、ほかのタスクがセマフォを獲得していなければ、タスクはそのままセマフォを獲得して処理を続行する。
+                    もしほかのタスクがセマフォを獲得済みであれば、タスクは「待ち状態」となり、セマフォが解放されるのを待つ。
+                    他タスクがそのセマフォを解放したとき、タスクはセマフォを獲得して「実行可能状態」となり処理を続行する。
+                    資源を獲得する操作を
+                    <strong>P操作</strong>、
+                    資源を解放する操作を
+                    <strong>V操作</strong>
+                    という。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-6_Semaphore.png" alt="セマフォの概念図">
+                    </p>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は妻が仕事で、子供3人とトヨタ車の試乗へ。
+            <br>次男の機嫌がよくて、ほっとした。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240630.html">
+                        2024年6月30日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_同期制御
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>98/663ページ 3ページ進捗 15%
+                    <br>第一部 分野別解説
+                    <br>第三章 ソフトウエア
+                    <br>3.1 リアルタイムOS
+                    <br>3.1.6.同期制御
+                </li>
+                <li>
+                    <br>-&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.2kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

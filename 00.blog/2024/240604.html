@@ -1,0 +1,96 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年6月4日 【Git】branch作成と共有リポジトリへの送信</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240603.html">前のブログ</a> | <a href="./240605.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年6月4日 【Git】branch作成と共有リポジトリへの送信</h1>
+            <a href="./240601.html">物理エンジン</a>の内容をスマホで編集してマージできるように
+            ブランチを作成。
+            <pre>
+&gt; git checkout -b physics
+Switched to a new branch 'physics'
+            </pre>
+            ブランチが作成されていることを確認
+            <pre>
+&gt; git branch -a
+  Create_Tab
+  main
+* physics
+  remotes/origin/Create_Tab
+  remotes/origin/main
+            </pre>
+            作成したbranchを共有リポジトリへの送信。
+            <br>新規に作成したリポジトリやブランチをプッシュする際に、"-u"をつけると、ローカルリポジトリのブランチとプッシュ先リポジトリのブランチの対応付けを行う。
+            <br>対応付けを行うと、プッシュ時にブランチ名を省略できる。
+            <pre>
+&gt; git push -u origin physics
+            </pre>
+            ブランチが共有リポジトリに追加されたことを確認。
+            <pre>
+&gt; git branch -a       
+    Create_Tab
+    main
+    peg_game
+  * physics
+    remotes/origin/Create_Tab
+    remotes/origin/main
+    remotes/origin/physics
+            </pre>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240604.html">
+                        2024年6月4日 【Git】branch作成と共有リポジトリへの送信
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->更新なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>51/663ページ 0ページ進捗 7%
+                    <br>第一部 分野別解説
+                    <br>第一章 コンピュータ構成要素
+                    <br>1.2 メモリ
+                    <br>1.2.1 メモリの種類
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 681/717ページ 0ページ進捗 94%
+                    <br>"Chapter6 物理エンジンを使ったゲーム"
+                    <br>6-2 物理エンジンを使ったゲーム例
+                    <br>6-2-3 | ペグ(Peg.html)
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

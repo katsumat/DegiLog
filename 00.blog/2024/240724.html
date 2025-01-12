@@ -1,0 +1,223 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年7月24日(水) 【Visual C#】デバグ</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240723.html">前のブログ</a> | <a href="./240725.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年7月24日(水)【Visual C#】デバグ</h1>
+            dllファイルを、..\IO-Link_TOOL\bin\Debugフォルダに格納することで、wakeupまでは動作するようになりました。
+            <br>
+            <pre>
+                using System;
+                using System.Collections.Generic;
+                using System.ComponentModel;
+                using System.Data;
+                using System.Drawing;
+                using System.Linq;
+                using System.Text;
+                using System.Threading.Tasks;
+                using System.Windows.Forms;
+                using ***IOLUSBIF**_DOTNET;
+                
+                namespace IO_Link_TOOL
+                {
+                    public partial class Form1 : Form
+                    {
+                        //==============================================================================
+                        // Global
+                        //==============================================================================
+                        cls***IOLUSBIF** IF** = null;
+                        cls***IOLUSBIF**.clsUSBIOLMaster IOLM = null;
+                
+                        public Form1()
+                        {
+                            /* デザイナ */
+                            InitializeComponent();
+                
+                            /* ***DLL群のクラスインスタンス生成 */
+                            IF** = new cls***IOLUSBIF**();
+                
+                            /* IO-Link Master存在確認 */
+                            cls***IOLUSBIF**.clsUSBIOLMaster[] IOLMList = IF**.GetUSBMaster();
+                            if ((IOLMList.Length != 0))
+                            {
+                                /* ***マスタの指定 */
+                                IOLM = IOLMList[Constants.***_MASTER_PORT];
+                            }
+                            else
+                            {
+                                outputLogText("*** Master Not Found.");
+                                MessageBox.Show("*** Master Not Found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                //return; /* Error */
+                            }
+                            outputLogText("*** Master Found.");
+                        }
+                
+                        private void Form1_Load(object sender, EventArgs e)
+                        {
+                
+                        }
+                
+                        private void button1_Click(object sender, EventArgs e)
+                        {
+                            if (IOLM == null)
+                            {
+                                MessageBox.Show("*** Master Not Found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                return;
+                            }
+                
+                            /* IO-Link 接続 */
+                            if (!IOL_connect(IOLM))
+                            {
+                                outputLogText("IO-Link Connection ERROR");
+                            }
+                            else
+                            {
+                                outputLogText("IO-Link Connection OK");
+                            }
+                
+                            /* IO-Link未接続 */
+                            if (IOLM == null || IOLM.Port[Constants.***_MASTER_PORT] == null)
+                            {
+                                MessageBox.Show(Constants.ErrMsg1);
+                                return;
+                            }
+                
+                        }
+                
+                        /// &lt;summary&gt;
+                        /// ログ出力関数
+                        /// &lt;/summary&gt;
+                        /// &lt;param name="txt"&gt;ログ内容&lt;/param&gt;
+                        public void outputLogText(string txt)
+                        {
+                            //textBox_Log.Text += DateTime.Now.ToString() + " " + txt + System.Environment.NewLine;
+                        }
+                
+                        /// &lt;summary&gt;
+                        /// IO-Link接続(Wake-UP)
+                        /// &lt;/summary&gt;
+                        /// &lt;returns&gt;0:正常終了 / -1:異常終了&lt;/returns&gt;
+                        private static bool IOL_connect(cls***IOLUSBIF**.clsUSBIOLMaster iolm)
+                        {
+                            /* 指定された***マスタのCOMポートを開き、データ構造を初期化する */
+                            if (iolm.IOL_Create() == cls***IOLUSBIF**.eError.OK)
+                            {
+                                iolm.Port[Constants.***_MASTER_PORT].Configuration.Clear();
+                
+                                /* IO-Link OPモードに設定 */
+                                iolm.Port[Constants.***_MASTER_PORT].Configuration.ConfiguredMode = cls***IOLUSBIF**.eConfiguredMode.IOLINK_OP;
+                
+                                if (iolm.Port[Constants.***_MASTER_PORT].Configuration.IOL_SetPortConfig() != cls***IOLUSBIF**.eError.OK)
+                                {
+                                    return false;
+                                }
+                
+                                /* IO-Linkマスターがデバイスを見つけるまで待つ */
+                                System.Threading.Thread.Sleep(1000);
+                
+                                /* Read Info from Device with Directparameterpage */
+                                iolm.Port[Constants.***_MASTER_PORT].Mode.IOL_GetMode(false);
+                                if (iolm.Port[Constants.***_MASTER_PORT].Mode.SensorState.found == cls***IOLUSBIF**.eSensorFound.lost)
+                                {
+                                    /* センサーが見つからない */
+                                    return false;
+                                }
+                
+                                /* 正常終了 */
+                                return true;
+                            }
+                            else
+                            {
+                                /* ***マスタエラー */
+                                return false;
+                            }
+                        }
+                
+                
+                    }
+                }                
+            </pre>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>新規テーマの初回の打ち合わせに参加。
+            1人のメンバと私が進め方でぶつかりそうな危うさを感じた。。
+            なんでぶつかりそうになるのか、、
+            多分わかってもらえそうなのに、わかってもらえないというわだかまりがあるんだと思いました。
+            全然わかってもらえそうにない人にはあきらめて腹も立たない気がしたので。
+            つまり、私自身が気に入っている人で私と同じ方向を見て仕事をしてほしいのに、わかってもらえないから、ぶつかりそうになると。。
+            自覚したうえで、つまりその人に嫌われたくはないのだと自分の中で理解したので、、、気を付けよう。。
+            <br>長男の夏休みの宿題は工作になりそう。
+            扇風機付きの日傘を構想していました。
+            ちょっと難しそうですが、形になるように頑張ろう。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240724.html">
+                        2024年7月24日(水) 【Visual C#】デバグ
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;Visual C++に"2024年7月24日(水) 【Visual C#】デバグ"追加
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>208/663ページ 0ページ進捗 32%
+                    <br>第一部 分野別解説
+                    <br>第七章 システム開発技術
+                    <br>7.4 統合・テスト
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.5kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

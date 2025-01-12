@@ -1,0 +1,313 @@
+﻿<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月3日 【JavaScript】オセロゲーム</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240502.html">前のブログ</a> | <a href="./240505.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月3日 【JavaScript】オセロゲーム</h1>
+            <h2>オセロゲーム</h2>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/ReversiblePiece.html">ReversiblePiece.html</a>
+            <h3>1 init()</h3>
+            「2」で縦軸をi、横軸をjとして二重のfor文を使ってtd要素とdataを初期化。
+            2次元配列dataは、石が置かれていない場所は0、黒が置かれた場所は1、白が置かれた場所は2として管理。
+            <pre>
+            /* 初期化関数 */
+            function init(){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・1
+                var b=document.getElementById("board");
+    
+                for(var i=0;i&lt;8;i++){  //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・2
+                    var tr=document.createElement("tr");{
+                    data[i]=[0,0,0,0,0,0,0,0];
+                    for(var j=0;j&lt;8;j++){
+                        var td=document.createElement("td");
+                        td.className = "cell";
+                        td.id="cell"+i+j;  //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・30
+                        td.onclick=clicked;  //・・・・・・・・・・・・・・・・・・・・・・・・・・・・31
+                        tr.appendChild(td);
+                    }
+                    b.appendChild(tr);
+                }
+            </pre>
+            「3」では、最初の4つの石を配置してupdate()を呼び出している。
+            <pre>
+                put(3,3,BLACK);  //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・3
+                put(4,4,BLACK);
+                put(3,4,WHITE);
+                put(4,3,WHITE);
+                update();
+            }
+            </pre>
+            <h3>4 update()</h3>
+            このゲームは人間とコンピュータが交互に石を配置するのを基本に、以下の場合にゲームオーバーとなる。
+            <ul>
+                <li>
+                    石が置けない場合は、相手に順番を譲る。
+                </li>
+                <li>
+                    すべての石が置かれる。
+                </li>
+                <li>
+                    双方が同時に石を置けなくなる
+                </li>
+            </ul>            
+            このように様々な状況に対処しながら処理するのが、update()関数。
+            <br>update()関数は、初期化直後や石を配置したときに呼び出される。
+            <br>5で、盤に置かれた白の数numWhiteと黒の数numBlackを数え、「document.getElementById("numBlack").txtContent=numBlack」と続く行で、枚数を画面に表示している。
+            <pre>
+                function update(){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・4
+                    var numWhite=0,numBlack=0; //・・・・・・・・・・・・・・・・・・・・・・・・・・・5
+                    for(var x=0;x&lt;;x++){
+                        for(var y=0;y&lt;8;y++){
+                            if(data[x][y]==WHITE){
+                                numWhite++;
+                            }
+                            if(data[x][y]==BLACK){
+                                numBlack++;
+                            }
+                        }
+                    }
+                }
+            }
+            document.getElementById("numBlack").textContent = numBlack;
+            document.getElementById("numWhite").textContent = numWhite;
+            </pre>
+            canFlipは引数の石を盤に置くことができるか（＝ほかの色を挟むことができるか）を返す関数「22」。
+            <br>たとえば、黒を配置できる状態であればblackFlipがtrueとなる。
+            <pre>
+            var blackFlip = canFlip(BLACK);  //・・・・・・・・・・・・・・・・・・・・・・・・・・・・6
+            var whiteFlip = canFlip(WHITE);
+            </pre>
+            「７」では、ゲームオーバー、スキップの判定を行う。           
+            <br>白と黒の数の合計が64になる、もしくは、白も黒も置けない場合は、ゲームオーバー。
+            <pre>
+            if(numWhite + numBlack==64 || (!blackFlip && !whiteFlip)){ //・・・・・・・・・・・・・・・7
+                showMessage("ゲームオーバー");
+            }
+            </pre>
+            「８」は、石を置く順番を判定する処理。
+            <br>もし、blackFlipがfalseであれば、黒が置けないので黒がスキップとなり相手の番(「myTurn = false」)となる。
+            <br>逆に、白が置けなければ、自分の番（「myTrun=true」）となる。
+            <br>それ以外の場合は、順番を交代。「!」は論理否定を行う演算子で、trueはfalseに、falseはtrueに変換される。
+            <pre>
+            else if(!blackFlip){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・8
+                showMessage("黒スキップ");
+                myTurn=false;
+            }else if(!whiteFlip){
+                showMessage("白スキップ");
+                myTurn=true;
+            }else{
+                myTurn = !myTurn;
+            }
+            if(!myTurn){
+                setTimeout(think,1000);
+            }
+            </pre>
+            <h3>9 showMessage</h3>            
+            引数で与えられた文字列を2秒間表示。
+            <pre>
+            function showMessage(str){//・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・9
+                document.getElementById("message").textContent = str;
+                setTimeout(function(){
+                    document.getElementById("message").textContent = "";
+                },2000)
+            }
+            </pre>
+            <h3>10 clicked(e)</h3>
+            この関数は「１」のinit関数でtd要素のイベントハンドラとして登録されたもの「31」。
+            <br>myTurnがfalseのとき(!myTurn)は、PCに思考中のフリをさせているため、何もせずに戻る「１１」。
+            <br>「１２」の「var id = e.target.id」では、どのtdがクリックされたか調べるためのidを取得。これは、init関数の「３０」で設定された内容。
+            <br>「１３」の処理で縦・横の座標を求め、そこに黒を置いたときに反転する意思を配列で求めている。
+            <br>続くif文で、反転する石が０より多い場合（＝反転する石があった場合）、その意思を反転させ、黒石を置いている。
+            <pre>
+            /* 盤上のセルクリック時のコールバック関数 */
+            function clicked(e){//・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・10
+                if(!myTurn){  //PC考え中・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・11
+                    return;
+                }
+                var id = e.target.id; //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・12
+                var i = parseInt(id.charAt(4)); //・・・・・・・・・・・・・・・・・・・・・・・・・・13
+                var j = parseInt(id.charAt(5));
+    
+                var flipped = getFlipCells(i,j, BLACK)
+                if(flipped.length&gt;0){
+                    for(var k = 0;k&lt;flipped.length;k++){
+                        put(flipped[k][0],flipped[k][l],BLACK);
+                    }
+                    put(i,j,BLACK);
+                    update()
+                }
+            }
+            <h3>14 put(i,j,color)</h3>
+            座標(i,j)にcolor色の駒を置く。
+            </pre>
+            /* (i,j)にcolor色の駒を置く */
+            function put(i,j,color){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・14
+                var c = document.getElementById("ce;ll"+i+j);
+                c.textContent = "●";
+                c.className = "cell" + (color = BLACK ? "black":"white");
+                data[i][j] = color;
+            }
+            <h3>15 think()</h3>
+            コンピュータは白で、思考ルーチンの概要は以下のとおり。
+            <ol>
+                <li>
+                    64マス中で白を置ける場所を探し、そこに白石を置いたときの状態を再現する
+                    <br>６４マスすべてをfor文の二重ループで調べる。
+                    <br>"A"のcopyData()は現在のdataをコピーしたものを返す。
+                    <br>"B"は、（x,y）座標に白を置いたときに反転する意思の配列を求める。
+                    <br>石がある場合（flipped.length&gt;0）、仮データtmpDataに値を設定。
+                </li>
+                <li>
+                    その状態において優先順位の合計値（白石のある場所の点の合計）を求める
+                    <br>「１８」で合計点を計算。
+                </li>
+                <li>
+                    優先順位の合計値が最大になった場所に石を置く
+                    <br>「１６」で、「px=-1,py=-1」と初期化しているため、両方が０以上ということは（）どこかに石を置けたことを意味する。
+                </li>
+            </ol>
+            <pre>
+            /* コンピュータ思考関数 */
+            function think(){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・15
+                var highScore = -1000;
+                var px = -1, py = -1; //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・16
+                for(var x=0;x&lt;8;x++){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・17
+                    for(var y=0;y&lt;8;y++){
+                        var tmpData = copyData(); ・・・・・・・・・・・・・・・・・・・・・・A
+                        var flipped = getFlipCells(x,y,WHITE);・・・・・・・・・・・・・・・・B
+                        if(flipped.length&gt;0){
+                            for(var i=0;i&lt;flipped.length;i++){
+                                var p = flipped[i][0];
+                                var q = flipped[i][1];
+                                tmpData[p][q]=WHITE;
+                                tmpData[x][y]=WHITE;
+                            }
+                            var score = calcWeightData(tmpData);  //・・・・・・・・・・・・・・・・・18
+                            if(score&gt;highScore){
+                                highScore=score;
+                                px=x,py=y;
+                            }
+                        }
+                        if(px&gt;=0 && py&gt;=0){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・19
+                            var flipped = getFlipCells(px,py,WHITE);
+                            if(flipped.length&gt;0){
+                                for(var k=0;k&lt;flipped.length;k++){
+                                    put(flipped[k][0],flipped[k][1],WHITE);
+                                }
+                            }
+                        }
+                    }
+                    put(px,py,WHITE);
+                }
+                update();
+            }
+            </pre>
+            <h3>20 calcWeightData(tmpData)</h3>
+            引数で与えられた盤面データ（２次元配列）の優先順位の合計値を求めて返す関数。
+            <pre>
+            /* 重みづけ計算 */
+            function calcWeightData(tmpData){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・20
+                var score=0;
+                for(var x=0;x&lt;8;x++){
+                    for(var y = 0;y&lt;8;y++){
+                        if(tmpData[x][y]==WHITE){
+                            score +=WeightData[x][y];
+                        }
+                    }
+                }
+                return score;
+            }
+            </pre>
+            <h3>21 copyData()</h3>
+            優先順位の合計値を計算するために、一度白を置いたときに、それによって石がひっくり返った状態を再現するためにdata配列をtmpData配列にコピー。
+            <pre>
+            /* 駒テーブルデータをコピー */
+            function copyData(){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・21
+                var tmpData = [];
+                for(var x=0;x&lt;8;x++){
+                    tmpData[x]= [];
+                    for(var y=0;y&lt;8;y++){
+                        tmpData[x][y]=data[x][y];
+                    }
+                }
+                return tmpData;
+            }
+            </pre>
+            <h3>22 canFlip(color)</h3>
+            盤面に引数の色の石を置けるか否かをtrueかfalseで返す。
+            <pre>
+            /* 挟める駒があるか？ */
+            function canFlip(color){
+                for(var x=0;x&lt;8;x++){
+                    for(var y=0;y&lt;8;y++){
+                        var flipped = getFlipCells(x,y, color);
+                        if(flipped.length>0){
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
+            </pre>
+            <h3>23 getFlipCells(i,j,color)</h3>
+            (i,j)座標にcolorの意思を置いたときに反転する石の配列を返す。
+            <br>「２４」すでに石が置かれている場合は挟めないので、空の配列[]を返す。
+            <br>「２５」は、石を置ける場合の処理。石を置いたときには冷める方向は８方位。
+            <pre>
+            /* (i,j)に駒を置いたときに駒を挟めるか？ */
+            function getFlipCells(i,j,color){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・23
+                if(data[i][j]==BLACK||data[i][j]==WHITE){ //すでに駒がある・・・・・・・・・・・・・・・24
+                    return[];
+                }
+
+                //相手を挟めるか、左上、上、右上、左、右、左下、下、右下と順番に調査
+                var dirs=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]]; //・・・・・・・・・・・25
+                var result=[];
+                for(var p=0;p&lt;dirs.length;p++){
+                    var flipped=getFlipCellsOneDir(i,j,dirs[p][0],dirs[p][1],color);
+                    result=result.concat(flipped)
+                }
+                return result;
+            }
+            </pre>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240503.html">2024年5月3日 【JavaScript】オセロゲーム</a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ Kindle版</a>
+                    <br>"Chapter5 実践：ゲームプログラミング"@全6章 524/717ページ 34ページ進捗 73%
+                    <br>5-4 Reversible Piece
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

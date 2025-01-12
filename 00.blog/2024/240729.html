@@ -1,0 +1,185 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年7月29日(月) 【情報処理技術者試験】システム企画_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240728.html">前のブログ</a> | <a href="./240730.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年7月29日(月)【情報処理技術者試験】システム企画_エンベデッドシステムスペシャリスト</h1>
+            <h2>システム企画</h2>
+            <h3 id="Systematization Planning">
+                システム化計画
+            </h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        投資効果評価
+                    </strong>
+                    <br>システム導入の検討に当たっては、投資に見合う効果が得られるかどうかを予測し、妥当性を判断する。
+                    また、導入後にも随時、どの程度の効果が得られているか検証する。
+                    ただし、システム導入によるものかどうか判断が難しい間接的効果や、金額では評価できない効果もあることに留意する。
+                    <br>
+                    
+                    <strong style="color: black;">
+                        回収期間法(PBP法:Payback Period)
+                    </strong>
+                    <br>投資額の回収に要する(キャッシュフロー累計額が0以上になる)期間の長短によって投資効果を評価する手法である。
+                    <br>次の例では、最初に500万円を投資して情報システムを導入し、2年目までに500万円のキャッシュイン(現金収入の増加)が生じて投資額を回収できたので、PBPは2年となる。
+                    <table>
+                        <caption style="text-align: right;">単位 万円</caption>
+                        <tr><th>年目</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+                        <tr><td>キャッシュイン</td><td>-500</td><td>300</td><td>200</td><td>100</td><td>50</td><td>50</td></tr>
+                        <tr><td>キャッシュフロー累計額</td><td>-500</td><td>-200</td><td>0</td><td>100</td><td>150</td><td>200</td></tr>
+                    </table>
+                    
+                    <strong style="color: black;">
+                        正味現在価値法(NPV法:Net Present Value)
+                    </strong>
+                    <br>年ごとのキャッシュインを現在価値(PV)に換算して合計して、その合計の大小によって投資効果を評価する手法である。
+                    一般にインフレ(物価上昇)などにより、年月とともに貨幣価値は下がる。
+                    割引率を5%(貨幣価値が1年ごとに100／105になる)とすれば、1年後に得られる10,000円のPVは10,000&div;1.05 ≒ 9,524円となる。
+                    さらに、2年後の10,000円のPVは、10,000 &div; 1.05 &div; 1.05 ≒ 9,070円となる。
+                    <br>次の例では、最初に400万円を投資して情報システムを導入すると、1~5年目に毎年100万円のキャッシュインが生じると予想し、割引率を5%とすればNPVは約33万円となる。
+                    単純なキャッシュフロー累計額は100万円であるが、NPVはそれより少なくなる。
+                    <table>
+                        <caption style="text-align: right;">単位 万円</caption>
+                        <tr><th>年目</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>合計</th></tr>
+                        <tr><td>キャッシュイン</td><td>-400</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+                        <tr><td>現在価値(PV)</td><td>-400</td><td>95.2</td><td>90.7</td><td>86.4</td><td>82.3</td><td>78.4</td><td>33.0</td></tr>
+                    </table>
+                    
+                    <strong style="color: black;">
+                        投資利益率法(ROI法:Return On Investment)
+                    </strong>
+                    <br>投資額に対して得られた利益の割合(利益&div;投資額)の大小によって投資効果を評価する手法である。
+                    1,000万円の投資によって、合計1,200万円のキャッシュインが生じるとすれば、利益は200万円であるから、ROIは20%となる。
+                </li>
+            </ul>
+
+            <h3 id="Requirements Definition">
+                要件定義
+            </h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        機能要件・非機能要件
+                    </strong>
+                    <br>機能要件は、システムで実現しなければならない利用者の業務及びサービスである。
+                    したがって、機能要件が満たされなければ、契約不適合であり納品、検収できない。
+                    <br>非機能要件は、利用者の業務及びサービス以外の要件で、具体的には性能、信頼性、セキュリティ、拡張性、保守性、安全性、運用性等である。
+                    非機能要件が満たされなくても、システムとして利用はできるが、利用上の不便や運用上の不都合を生じる可能性がある。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        BABOK
+                    </strong>
+                    <br>BABOK(ビジネスアナリシス知識体系:Business Analysis Body Of Knowledge)は、ビジネスアナリシスのプラクティスを集めたグローバルスタンダードである。
+                    組織・業務・システムが実現すべき機能要求と非機能要求を、ビジネス要求、ステークホルダ要求、ソリューション要求、移行要求に分類して定義している。
+                </li>
+            </ul>
+
+            <h3 id="Procurement Planning and Execution">
+                調達計画・実施
+            </h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        ファブレス・ファウンドリー・EMS
+                    </strong>
+                    <br>ファブレスは、製品(特に半導体関連製品)の企画開発や営業販売を行う企業であって、自社では生産設備を持たず、生産をすべて外部委託している企業である。
+                    生産設備の初期投資や固定費(維持費)が不要である、資金が固定資産として固定化せず流動性を保てる(現預金を多く持って、研究開発に投資しやすい)、需要変動に対応しやすいといったメリットがある。
+                    <br>ファウンドリーは、製品(特に半導体関連製品)の生産設備を保有して、もっぱら他社から生産を請け負う企業である。
+                    また、EMS(電子機器製造サービス)は、自社ブランドを持たず、もっぱら他社から受託して大規模かつ専門的に電子機器を製造するビジネスモデルである。
+                    複数の企業から製造受託することで、受注平準化、生産設備の稼働率向上、コスト削減などのメリットがある。
+                    ファウンドリー、EMSとも開発製造ノウハウを蓄積できることから、委託基に対して企画や設計の提案を行うこともある点で、単なる下請けとは異なる。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        RFP・RFI
+                    </strong>
+                    <br>提案依頼書:Request For Proposalは、システムの調達のために、調達側からベンダーに技術的要件、サービスレベル要件、契約条件などを提示し、指定した期限内で実現策の提案を依頼する文書である。
+                    <br>情報提供依頼書:Request For Informationは、システム化にあたって、調達側からベンダーに、現在の状況において利用可能な技術・製品、ベンダーにおける導入実績など実現手段に関する情報提供を依頼する文書である。
+                    RFPには必要とするシステムの内容が記載されるが、調達側は必ずしもシステムの専門知識を持たないため、独力でRFPを作成できないことがある。
+                    そこで、調達側がベンダーにRFIを発行して、RFP作成に必要な情報の提供を依頼する。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は在宅勤務。
+            <br>難しい問い合わせがあり悩む。。
+            結局あまり理解できなかった。
+            同期の考え方や図示をもっと勉強する必要があることを痛感・・。
+            <br>
+            <br>子供も妻も今日は学童と幼児園と会社へ。
+            次男の便が柔らかいのが数週間続いていたので病院を予約していたが、今日は大分便が通常に戻っていたので一旦取りやめ。
+            とりあえず、よかった。
+            本人はずっと元気なんだけどね・・
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240729.html">
+                        2024年7月29日(月) 【情報処理技術者試験】システム企画_エンベデッドシステムスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;HTML-CSS-JavaScript 表:特殊な文字列に&div;を追加
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>224/663ページ 4ページ進捗 34%
+                    <br>第一部 分野別解説
+                    <br>第九章 ストラテジ系
+                    <br>9.1 システム企画
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.1kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

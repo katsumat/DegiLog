@@ -1,0 +1,174 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年12月31日(火) 【情報処理技術者試験】午前&#8544;設問1_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./241230.html">前のブログ</a> | <a href="../2025/1_January/250101.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年12月31日(火) 【情報処理技術者試験】午後&#8544;設問1_解答と解説_エンベデッドシステムスペシャリスト</h1>
+            <h2>午後&#8544;復習</h2>
+            <h3>解答例</h3>
+            <a href="https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_pm1_ans.pdf" target="_blank">
+                令和6年度 エンベデッドシステムスペシャリスト 午後&#8544;解答
+            </a>
+
+            <h3>出題趣旨</h3>
+            &nbsp;
+            近年、過疎化などによる耕作放棄地の増加や狩猟者の高年齢化による減少などによって、害獣被害の増加が社会問題となっている。
+            <br>&nbsp;
+            本問では、害獣被害を抑制するためのシステムを題材として、要求仕様の理解力、要求仕様に基づいてリアルタイムOSを使用して最適に設計する能力、及び機能追加を検討する能力を問う。
+
+            <h3>問2 | 63点</h3>
+            <h4>設問1 監視システムについて答えよ</h4>
+            <ol>
+                <li>
+                    制御装置が "害獣情報通知" を受信し、害獣が緩衝エリアから追い返しエリアへ移動したと判断したとき、電気柵ユニットのワイヤに通電が行われるまでに、監視システムの構成要素の動作時間や通信時間を含めて0.9秒必要となる。
+                    害獣の移動速度を54km&frasl;時以下とした場合、追い返しエリアへ侵入した害獣の農地への侵入を防ぐために電気柵ユニット1のワイヤを通電した状態にするには、エリア境界線と電気柵ユニット1の間は直線で最短何m距離置開ける必要があるか。
+                    答えは少数第2位を切り上げて、少数第1位まで求めよ。
+                    <hr>
+                    解答:21m
+                    <br>正解
+                    <hr>
+                    解説
+                    <br>下図にある通り、害獣識別装置から制御装置には0.5s毎に検出した頭数分の害獣情報を送信している。
+                    また、問題文の「監視システムの構成要素の動作時間や通信時間を含めて0.9s必要」とのことから、制御装置から電気柵ユニットの通電指示には0.9sかかることがわかる。
+                    <br>つまり、0.5s+0.9s=1.4s害獣が進む距離分エリア境界線と電気柵ユニットの間をあける必要がある。
+                    <br>54km&frasl;時=54&times;10<sup>3</sup>m/h
+                    <br> = 54&times;10<sup>3</sup>m &frasl; 3600s
+                    <br> = 15m&frasl;s &times; 1.4s = 21m
+                    <br>となる
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/Afternoon1_statemachine_diagram.png" alt="構成要素間の状態遷移図">
+                        <br>
+                        <caption>図:監視システムの構成要素間の状態遷移図</caption>
+                    </p>
+                    <hr>
+                </li>
+                <br>
+                <li>
+                    [制御装置の動作概要]について、下線(ア)の判断をするために、制御装置が地図情報と害獣商法から行う判定処理の内容を、30字以内で答えよ。
+                    <hr>
+                    解答:一定時間以上捕獲ユニット内にいるかを判定する。
+                    <br>多分正解。。
+                    <hr>
+                </li>
+                <br>
+                <li>
+                    1頭の害獣が緩衝エリアに現れた後、撒き餌ユニットに接近したが、捕獲ユニットへは誘導されず、追い返しエリアに進入して、威嚇ユニットに接近し、電気柵ユニット1と1回接触した後、緩衝エリアに退去した。
+                    このとき、制御装置と各ユニット、PC端末との間では、図4の順でメッセージの送受信を行った。
+                    <div class="boxed-text">f</div>
+                    ~
+                    <div class="boxed-text">i</div>
+                    に入れる適切なメッセージ名を答えよ。
+                    ここで、この間緩衝エリア及び追い返しエリアにいた害獣は、当該の害獣1頭だけとする。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/Afternoon1_Message_transmittion_and_reception_between_the_control_unit_eacth_unit_and_the_PC_terminal.png" alt="制御装置と各ユニット、PC端末との間のメッセージ送受信">
+                        <br>
+                        <caption>図4 制御装置と各ユニット、PC端末との間のメッセージ送受信</caption>
+                    </p>
+                    <hr>
+                    解答:
+                    <br>f:通電制御指示
+                    <br>g:威嚇実行指示
+                    <br>h:柵接触検知通知
+                    <br>i:通電制御指示
+                    <br>g,iは正解。f,hはたぶん間違い。。
+                    <hr>
+                    解説
+                    <br>問1-1にて電気柵ユニット1のワイヤを通電した状態にするには、エリア境界線と電気柵ユニット1の間は直線で21m開ける必要があることが分かったため、"威嚇実行指示"より"通電指示"が先になると考えられ、fは、"通電指示"で通電の開始を実行している。
+                    <br>[制御装置の動作概要]2 追跡処理の
+                    <br>- 威嚇の実行を決定する範囲内に害獣が入ると、威嚇の実行をユニット制御処理に依頼する。
+                    <br>とあることから、gは"威嚇実行指示"。
+                    <br>- 害獣が緩衝エリアから追い返しエリアに移動した場合に、獣種及び大きさに応じたワイヤの通電の開始をユニット制御処理に依頼する。
+                    <br>通電後電気柵ユニットから制御装置にhの"柵接触検知通知"が送信され、その後制御装置からPC端末に"3.柵接触検知通知"が送信される。
+                    <br>- 害獣が追い返しエリアから緩衝エリアに移動した場合に、獣種及び大きさに応じたワイヤの通電の停止をユニット制御処理に依頼する
+                    <br>問題文に「緩衝エリアに退去した」とあるため、最後のiは"通電制御指示"で通電の停止を実行している。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/Afternoon1_statemachine_diagram_at_Q1_3.png" alt="問1_3解説">
+                        <br>
+                        <caption>図:問1_3解説</caption>
+                    </p>
+                </li>
+            </ol>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、朝8時ごろ起床。
+            <br>弟の奥さんの両親のマンションのゲストルームを9時過ぎに出て、越谷にある日本一大きいイオンへ。
+            <br>長女がディズニーショップでプーさんのバッグを購入していました。
+            <br>長男はホビーやマイクラショップを見ていましたが、ボトルマンがほしかったらしく、結局別で購入することに。
+            <br>
+            <br>午後15時ごろにやっと埼玉の私の実家に到着ししばしゆっくり。
+            <br>ただ次男の体調（おそらく熱があった模様）が悪かったので、17:30頃には出発。
+            <br>秋葉原のベストウエスタンホテルフィーノには20時ごろに到着し、疲れていたのか逃走中を見ながら家族全員就寝しました。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./241231.html">
+                        2024年12月31日(月) 【情報処理技術者試験】午後&#8544;設問1_解答と解説_エンベデッドシステムスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>11/23章 47%
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>32/694ページ 4ページ進捗 4%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;--.--kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

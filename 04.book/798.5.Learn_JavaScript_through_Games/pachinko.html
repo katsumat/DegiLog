@@ -1,0 +1,233 @@
+<!-- 「このHTML文書は、HTML5を意識して作られたもの」と宣言するためのもの。 -->
+<!DOCTYPE html>
+<!-- HTML全体を囲む開始タグ -->
+<html>
+    <!-- タイトルなどのホームページ全体を囲む開始タグ -->
+    <head>
+        <!-- ファイルの文字コードを指定 -->
+        <meta charset="UTF-8">
+        <!-- CSS style属性開始タグ -->
+        <style>
+            /* canvasの指定 */
+            #canvas{
+                width: 500px; height: 600px;
+                /* デフォルトのタッチジェスチャー操作無効 */
+                touch-action: none;
+            }
+        /* CSS style属性終了タグ */
+        </style>
+        <!-- 外部のJavaScriptファイルである物理エンジンをscript要素で取得 -->
+        <script src="Tiny2D.js"></script>
+        <!-- JavaScript開始タグ -->
+        <script>
+            // より厳密なエラーチェックが行われるように定義
+            "use strict"
+            // 左からグラフィックコンテキスト、物理エンジンオブジェクト、円の発射力、左右に動くターゲット、現在の点数:0で初期化、マウス押下フラグ
+            var ctx, timer, engine, offset = 0, catcher, score = 0, isMouseDown = false;
+
+            // 壁配置テーブル
+            var walls =[
+                [-100,-100,100,800],
+                [-100,-100,800,100],
+                [500,-100,100,800],
+            ];
+
+            var lines = [
+                [150,-50,-50,150],
+                [350,-50,550,150],
+                [450,200,450,800]
+            ];
+
+            // 初期化関数　ページ読み込み時にonloadで呼び出される
+            function init(){
+                // エンジン初期化＆イベントハンドラ設定。
+                // Engineオブジェクトのコンストラクタを実行。
+                // 左上座標（x:-100,y:-100)、幅:700,高さ:800、x方向の重力:0,y方向の重力:9.8
+                engine = new Engine(-100,-100,700,800,0,9.8);
+                // canvas要素の定義
+                var canvas = document.getElementById("canvas");
+                // マウスが押下された座標を取得
+                canvas.onmousedown = mymousedown;
+                // マウスが離された座標を取得
+                canvas.onmouseup = mymouseup;
+                // touchstartイベント発生時に、mymousedown関数を呼び出すように設定
+                canvas.addEventListener('touchstart',mymousedown);
+                // touchendイベント発生時に、mymouseup関数を呼び出すように設定。
+                canvas.addEventListener('touchend',mymouseup);
+                // canvas上でコンテキストメニュー（右クリックメニュー）が表示されるのを防ぐ処理。
+                canvas.oncontextmenu = function(e){ e.preventDefault();};
+
+                // 壁
+                // walls配列の要素を順番に取り出し、その値を引数として処理を実行。
+                walls.forEach(function(w){
+                    // x,y,width,heightで矩形オブジェクト登録
+                    r = new RectangleEntity(w[0],w[1],w[2],w[3]);
+                    // 色はグレー
+                    r.color = "gray";
+                    // 物理世界に追加
+                    engine.entities.push(r);
+                });
+
+                // 線。lines配列要素を順番に取り出し、その値を引数として処理を実行。
+                lines.forEach(function(w){
+                    // 始点(w[0],w[1])から終点(w[2],w[3])。反発係数:0.8
+                    r = new LineEntity(w[0],w[1],w[2],w[3],0.8);
+                    // グレー
+                    r.color = "gray";
+                    // 物理世界の追加
+                    engine.entities.push(r);
+                });
+
+                // 釘
+                // x方向に9行に釘を配置。
+                for(var i = 0; i < 9; i++){
+                    // y方向に偶数列は9個、奇数列は8個釘を配置。
+                    for(var j = 0; j < 8 + i % 2; j++){
+                        // 偶数列は50の倍数。奇数列は50の倍数から25減算した位置に設置
+                        var x = (j*50+50)-25*(i%2);
+                        // 円オブジェクトの登録。中心位置(x,i*50+100)、半径:5、固定、反発係数1。
+                        var r = new CircleEntity(x, i*50 + 100, 5, BodyStatic, 1);
+                        // 色はブルー
+                        r.color = "blue";
+                        // 物理世界に追加。
+                        engine.entities.push(r);
+                    }
+                }
+
+                // 画面下部を左右に移動するターゲット。ここに球が当たるとスコアが加算される。
+                // 矩形オブジェクトの登録。左上座標(0,550)から幅:150、高さ:25の位置に矩形描画。
+                catcher = new RectangleEntity(0, 550, 150, 25);
+                // 色はゴールド
+                catcher.color = "gold";
+                // catcherオブジェクトのsignプロパティに1を格納。
+                catcher.sign = 1;
+                // catcherオブジェクトを物理世界に追加。
+                engine.entities.push(catcher);
+
+                // その他(Canvas, Timer)の初期化
+                ctx = canvas.getContext("2d");
+                // フォントの大きさと書体を指定。
+                ctx.font = "20pt Arial";
+                // 線や輪郭の色は青
+                ctx.strokeStyle = "blue";
+                // 50ms毎にtick:メインループ実行
+                timer = setInterval(tick,50);
+            }
+
+            // メインループ
+            function tick(){
+                // マウス押下時やtouchstartイベント発生時、
+                if(isMouseDown){
+                    // offset+5と200の小さいほうをoffsetに採用。
+                    offset = Math.min(offset + 5, 200);
+                }
+                // catcherオブジェクトが右か左どちらに動くか決める。
+                // 位置xが300より大きいもしくは0未満の場合-1を乗算し動く方向を反転する。
+                // 位置xが0以上300未満の場合は1を乗算し同じ方向に動く。
+                catcher.sign *= (catcher.x > 300 || catcher.x < 0)? -1:1;
+                // 50ms毎に5ピクセル移動させる
+                catcher.x = catcher.x + 5 * catcher.sign;
+
+                engine.step(0.01); //物理エンジンの時刻を進める
+                repaint(); //再描画
+            }
+
+            // マウス押下時、touchstartイベント発生時
+            function mymousedown(e){
+                // trueにしておく
+                isMouseDown = true;
+            }
+
+            // マウスが離された場合、touchendイベント発生時
+            function mymouseup(e){
+                // マウス押下時のフラグはfalseにしておく。
+                isMouseDown = false;
+                // 中心位置(475,400)、半径10、固定指定の円オブジェクト
+                var r = new CircleEntity(475,400,10,BodyDynamic);
+                // 色は黄色
+                r.color = "yellow";
+                // yベクトルをoffset量に従い指定。
+                r.velocity.y = -offset / 5;
+                // ボールが衝突した際の処理を登録
+                r.onhit = function(me,peer){
+                    // 相手がターゲットだった場合
+                    if(peer == catcher){
+                        // meの場合は削除。me以外はreturn == 削除しない。
+                        engine.entities = engine.entities.filter(function(e){
+                            return e!=me;
+                        });
+                        // スコアを+1
+                        score++;
+                    }
+                }
+                // offsetを0で初期化。
+                offset = 0;
+                // 円オブジェクトを物理世界に追加。
+                engine.entities.push(r);
+            }
+
+            function repaint(){
+                // 背景クリア
+                // 緑色指定
+                ctx.fillStyle = "#006600";
+                // キャンパス全体を緑色で塗りつぶす
+                ctx.fillRect(0,0,500,600);
+
+                // ボール・壁の描画
+                // 物理エンジンのプロパティに格納されている円、矩形、線オブジェクト数分、for文で取り出す。
+                for(var i = 0; i < engine.entities.length; i++){
+                    // 現在のエンティティをeに格納。
+                    var e = engine.entities[i];
+                    // 現在のエンティティの色プロパティを格納
+                    ctx.fillStyle = e.color;
+                    // 現在のエンティティの形状毎に処理を実施。
+                    switch(e.shape){
+                        // 円のエンティティの場合
+                        case ShapeCircle:
+                            ctx.beginPath();
+                            // 円の描画。中心座標(e.x,e.y),半径,0～2πr描画
+                            ctx.arc(e.x,e.y,e.radius,0,Math.PI * 2);
+                            ctx.closePath();
+                            ctx.fill();
+                            break;
+                        // 長方形の描画 
+                        case ShapeRectangle:
+                            // 左上座標(e.x,e.y)から幅:e.w,高さe.hで長方形を描画。
+                            ctx.fillRect(e.x,e.y,e.w,e.h);
+                            break;
+                        // 線の描画
+                        case ShapeLine:
+                            ctx.beginPath();
+                            // 左上座標(e.x0,e.y0)に移動
+                            ctx.moveTo(e.x0,e.y0);
+                            // 座標(e.x1,e.y1)まで線を引く。
+                            ctx.lineTo(e.x1,e.y1);
+                            ctx.stroke();
+                            break;
+                    }
+                }
+
+                // スコアの表示
+                ctx.fillText("score:" + score,200,30);
+                ctx.fillStyle = "yellow";
+                ctx.beginPath();
+                // 中心座標(475,390+offset),半径:10,0~2πrまで円を描画。
+                ctx.arc(475,390+offset,10,0,Math.PI*2);
+                ctx.closePath();
+                ctx.fill();
+
+                // 発射台の描画
+                ctx.fillStyle = "gray";
+                ctx.fillRect(455, 400 + offset, 40, 200);
+            }
+        //JavaScript終了タグ
+        </script>
+    <!-- タイトルなどのホームページ全体を囲む終了タグ -->
+    </head>
+    <!-- ページ読み込み時にinit()を実施。 -->
+    <body onload="init()">
+        <!-- canvasを幅500,高さ600に描画 -->
+        <canvas id = "canvas" width="500" height="600"></canvas>
+    </body>
+<!-- HTML全体を囲む終了タグ -->
+</html>

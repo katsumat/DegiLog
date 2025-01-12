@@ -1,0 +1,642 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年7月14日(日) 【情報処理技術者試験】通信プロトコル_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240713.html">前のブログ</a> | <a href="./240715.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年7月14日(日)【情報処理技術者試験】エンベデッドシステムスペシャリスト_通信プロトコル</h1>
+            <h2>通信プロトコル</h2>
+            <h3 id="Transmission Control Technologies">伝送制御方式</h3>
+            <strong>無手順、基本型伝送制御手順、HDLC</strong>
+            (High-Level Data Link Control producer)
+            <strong>手順</strong>
+            がある。
+            次の表にそれぞれの特徴をまとめる。
+            <br>最も効率及び信頼性に優れるHDLCは、CRC(Cyclic Redundancy Check)
+                による誤りの検出機能と、フレーム再送による誤り訂正プロトコルを備え、
+                フラグ同期方式のため任意のビット列の通信が可能である。
+            <table>
+                <caption>表:伝送制御手順</caption>
+                <tr><th>伝送制御手順</th><th>同期方式</th><th>誤り検出方式</th><th>通信の確立</th></tr>
+                <tr>
+                    <td>無手順</td>
+                    <td>調歩同期</td>
+                    <td>なし</td>
+                    <td>コネクションレス方式</td>
+                </tr>
+                <tr>
+                    <td>基本型伝送制御手順</td>
+                    <td>キャラクタ同期</td>
+                    <td>パリティ</td>
+                    <td>コネクション方式</td>
+                </tr>
+                <tr>
+                    <td>HDLC手順</td>
+                    <td>フラグ同期</td>
+                    <td>CRC</td>
+                    <td>コネクション方式</td>
+                </tr>
+            </table>
+
+            <h3 id="Error Detection">誤り検出</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">ビット誤り率</strong>
+                    <br>データを送受信したとき、受信したデータに誤りが含まれている確率を
+                    <strong>ビット誤り率</strong>
+                    という。
+                    <strong>符号誤り率、ビットエラーレート</strong>
+                    (Bit Error Rate:BER)とも呼ばれる。
+                    ビット誤り率は通信システムの主要な品質判定基準の一つであり、
+                    下記の式で定義される。
+                    <br>
+                    ビット誤り率=
+                    <span class="fraction">
+                        <span class="numerator">誤りが生じたビット数</span>
+                        <span class="denominator">受信したデータの総ビット数</span>
+                    </span>
+                </li>
+                <li>
+                    <strong style="color: black;">パリティ</strong>
+                    <br>データビット列に1ビットの冗長ビットを付加し、全体で"1"の数が偶数又は奇数となるようにする方式である。
+                    <br>符号ビット列単位にパリティを付加する方式を
+                    <strong>水平パリティ</strong>
+                    といい、
+                    ビット列中に1ビットの誤りがあることが検出できる。
+                    時間軸方向に同様のことを行う方式を
+                    <strong>垂直パリティ</strong>という。
+                    水平パリティと垂直パリティを組み合わせることで、
+                    1ビットの誤りについて、その位置を検出することができる。
+                </li>
+                <li>
+                    <strong style="color: black;">CRC</strong>
+                    <br>Cyclic Redundancy Check:巡回冗長検査　方式では、
+                        伝送データを特定の数で除算したときの余りを検査用の符号として、
+                        送信する際、伝送データに付加する。
+                        受信側では、受信データを同じ特定の数で除算し、割り切れれば誤りはなかったと判断する。
+                        <br>連続したビットの誤り(
+                            <strong>バースト誤り</strong>
+                            )を検出することができるが、誤りを訂正する機能はない。
+                </li>
+            </ul>
+
+            <h3 id="Error Collection">誤り訂正</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">ハミング符号</strong>
+                    <br>データビットに複数の冗長ビットを付加し、2ビットの誤り検出と、1ビットの誤り検出を可能とした方式である。
+                        <br>受信側では、データビットが取りうるすべての組み合わせに対して、
+                            冗長ビットも含めたビット列を用意し、これらと比較することで
+                            ハミング距離が最小となるものを選択する。
+                    <br><strong style="color: black;">符号の生成方法</strong>
+                    <br>以下にデータビットが4ビット、冗長ビットが3ビットの例を示す。
+                    <br>データビットをB0、B1、B2、B3、とすると、付加するハミング符合ビットH0、H1、H2次ページの式で表すことができる。
+                        ここでの加算はmod2(排他的論理和:&oplus;)による計算である。
+                    <br>
+                    <br>H0=B1&oplus;B2&oplus;B3 H1=B0&oplus;B1&oplus;B3 H2=B0&oplus;B1&oplus;B3
+                    <br>
+                    <br>上の式を用いて、4ビットの全ての組み合わせに対するハミング符合を付加したものは下図中の表の通りである。
+                    <table style="border: none;">
+                        <tr>
+                            <td style="border: none;"></td><th colspan="4">データビット</th>
+                            <th colspan="3">ハミング符号ビット</th>
+                            <td style="text-align: left; border: none;">"1001 000"とのハミング距離</td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;"></td><th>B3</th><th>B2</th><th>B1</th><th>B0</th>
+                            <th>H2</th><th>H1</th><th>H0</th>
+                            <td style="text-align: left; border: none;">↓</td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(1)</td>
+                            <td>0</td><td>0</td><td>0</td><td>0</td>
+                            <td>0</td><td>0</td><td>0</td>
+                            <td style="text-align: left; border: none;">
+                                2
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(2)</td>
+                            <td>0</td><td>0</td><td>0</td><td>1</td>
+                            <td>1</td><td>1</td><td>0</td>
+                            <td style="text-align: left; border: none;">
+                                3
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(3)</td>
+                            <td>0</td><td>0</td><td>1</td><td>0</td>
+                            <td>1</td><td>0</td><td>1</td>
+                            <td style="text-align: left; border: none;">
+                                5
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(4)</td>
+                            <td>0</td><td>0</td><td>1</td><td>1</td>
+                            <td>0</td><td>1</td><td>1</td>
+                            <td style="text-align: left; border: none;">
+                                4
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(5)</td>
+                            <td>0</td><td>1</td><td>0</td><td>0</td>
+                            <td>0</td><td>1</td><td>1</td>
+                            <td style="text-align: left; border: none;">
+                                5
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(6)</td>
+                            <td>0</td><td>1</td><td>0</td><td>1</td>
+                            <td>1</td><td>0</td><td>1</td>
+                            <td style="text-align: left; border: none;">
+                                4
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(7)</td>
+                            <td>0</td><td>1</td><td>1</td><td>0</td>
+                            <td>1</td><td>1</td><td>0</td>
+                            <td style="text-align: left; border: none;">
+                                6
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(8)</td>
+                            <td>0</td><td>1</td><td>1</td><td>1</td>
+                            <td>0</td><td>0</td><td>0</td>
+                            <td style="text-align: left; border: none;">
+                                3
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(9)</td>
+                            <td>1</td><td>0</td><td>0</td><td>0</td>
+                            <td>1</td><td>1</td><td>1</td>
+                            <td style="text-align: left; border: none;">
+                                4
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(10)</td>
+                            <td>1</td><td>0</td><td>0</td><td>1</td>
+                            <td>0</td><td>0</td><td>1</td>
+                            <td style="text-align: left; border: none;">
+                                1←ハミング距離が最小
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(11)</td>
+                            <td>1</td><td>0</td><td>1</td><td>0</td>
+                            <td>0</td><td>1</td><td>0</td>
+                            <td style="text-align: left; border: none;">
+                                3
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(12)</td>
+                            <td>1</td><td>0</td><td>1</td><td>1</td>
+                            <td>1</td><td>0</td><td>0</td>
+                            <td style="text-align: left; border: none;">
+                                2
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(13)</td>
+                            <td>1</td><td>1</td><td>0</td><td>0</td>
+                            <td>1</td><td>0</td><td>0</td>
+                            <td style="text-align: left; border: none;">
+                                3
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(14)</td>
+                            <td>1</td><td>1</td><td>0</td><td>1</td>
+                            <td>0</td><td>1</td><td>0</td>
+                            <td style="text-align: left; border: none;">
+                                2
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(15)</td>
+                            <td>1</td><td>1</td><td>1</td><td>0</td>
+                            <td>0</td><td>0</td><td>1</td>
+                            <td style="text-align: left; border: none;">
+                                4
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;">(16)</td>
+                            <td>1</td><td>1</td><td>1</td><td>1</td>
+                            <td>1</td><td>1</td><td>1</td>
+                            <td style="text-align: left; border: none;">
+                                5
+                            </td>
+                        </tr>
+                        <caption>表:ハミング符号を使った1ビットの誤り訂正の例</caption>
+                        <br>たとえば、受信したデータが"1001 000"であったとする。
+                            このとき、10番目のデータ"1001 001"とのハミング距離は1であるが、
+                            それ以外は全て2以上である。
+                            よって、送信されたデータが、"1001 001"であったことがわかる。
+                    </table>
+                </li>
+            </ul>
+
+            <h3 id="TCP/IP">TCP/IP</h3>
+            インターネットをはじめ、コンピュータ同士の通信において最も多く使われているプロトコルである。
+            <br>下図に、TCP/IPのプロトコル階層とOSI基本参照モデルの対応関係を示す。
+                TCP/IPではOSIでの第5層〜第7層は細かく区分せず、各アプリケーションに含まれる形となっている。
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram5-3-4_Correspondence_Between_the_OSI_Basic_Reference_Model_and_TCP_IP.png" alt="OSI基本参照モデルとTCP/IPの対応関係">
+            </p>
+            <ul>
+                <li>
+                    <strong style="color: black;">TCP/IPの代表的なプロトコル</strong>
+                    <br><strong style="color: black;">
+                        アプリケーション
+                        <br>&lt;WEB・メール・ニュース
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                HTTP(HyperText Transfer Protocol)
+                            </strong>
+                            <br>WebサーバーとWebブラウザとの間で主にHTML文書などのハイパーテキストをやり取りするためのプロトコルである。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                SMTP(Simple Mail Transfer Protocol)
+                            </strong>
+                            <br>メールサーバーに電子メールの送信を依頼するためのプロトコルである。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                POP3(Post Office Protocol version 3)
+                            </strong>
+                            <br>メールサーバーから電子メールを受信するためのプロトコルである。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                IMAP4(Internet Message Access Protocol version 4)／IMAPS(IMAP over SSL)
+                            </strong>
+                            <br>メールサーバーから電子メールを受信するためのプロトコルである。
+                                メールのデータはサーバー上に残すという考え方に基づき、選択したメールだけを利用者端末へ転送する機能、
+                                サーバー上のメールを検索する機能、メールのヘッダだけを取り出す機能などを持つ。
+                                IMAPSは、IMAP4とSSL/TTSを組み合わせ、サーバーとの通信をメール本文を含めて暗号化するプロトコルである。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                MQTT(Message Queuing Telemetry Transport)
+                            </strong>
+                            <br>パブリッシュ／サブスクライブ(Publish/Subscribe)型のモデルを採用したデータ通信プロトコルである。
+                                通信メッセージはブローカと呼ばれるサーバーを介してパブリッシャからサブスクライバに送られる。
+                                アプリケーション層のプロトコルヘッダが最小2バイトと軽量であり、IoTにおける機器間の情報のやり取りに用いられる。
+                        </li>
+                    </ul>
+                    <br>
+                    <strong style="color: black;">
+                        &lt;端末アプリ&gt;
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                TELNET(Teletype Network)
+                            </strong>
+                            <br>リモートホストと通信するためのプロトコルである。
+                                通信が暗号化されていないため、セキュリティ上問題があるとされている。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                SSH(Secure Shell)
+                            </strong>
+                            <br>暗号化技術を利用した、リモートホストと通信するためのプロトコルである。
+                                パスワードによる認証部分も含め、通信全体を暗号化する機能がある。
+                        </li>
+                    </ul>
+                    <br>
+                    <strong style="color: black;">
+                        &lt;ファイル転送&gt;
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                FTP(File Transfer Protocol)
+                            </strong>
+                            <br>任意のホストとの間でファイル転送を行うためのプロトコルである。
+                                データ転送用と制御用の二つのコネクションを用いてデータ転送を行うため、
+                                データ転送中でも制御コマンドの送受信が可能である。
+                        </li>
+                    </ul>
+                    <br>
+                    <strong style="color: black;">
+                        &lt;設定・管理&gt;
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                NTP(Network Time Protocol)
+                            </strong>
+                            <br>ネットワークに接続された機器の時計を正しい時刻に合わせるためのプロトコルである。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                SNMP(Simple Network Management Protocol)
+                            </strong>
+                            <br>ネットワークを管理するためのプロトコルである。
+                                構成機器や障害時の情報収集などに利用される。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                DHCP(Dynamic Host Configuration Protocol)
+                            </strong>
+                            <br>ネットワーク内のIPアドレスを一元管理し、
+                                動的にIPアドレスを割り当てるプロトコルである。
+                                DHCPによる自動設定を行うPCは、サブネットマスク、
+                                デフォルトゲートウェイ、DNSサーバのアドレスなどの情報を得られるので、
+                                DHCPサーバのアドレスをあらかじめ設定しておく必要はない。
+                        </li>
+                    </ul>
+                    <strong style="color: black;">
+                        トランスポート層
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                TCP(Transmission Control Protocol)
+                            </strong>
+                            <br>エラー訂正機能を持つコネクション型のプロトコルである。
+                                HTTPやFTPなど、データの完全性が要求されるアプリケーションで使用される。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                UDP(User Datagram Protocol)
+                            </strong>エラー訂正機能を持たないコネクションレス型のプロトコルである。
+                            データの完全性は保証されないが、オーバーヘッドは少ないため、画像や音声のストリーミングなどに用いられる。
+                            <br>
+                        </li>
+                    </ul>
+                    <strong style="color: black;">
+                        ネットワーク層
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                IP(Internet Protocol)
+                            </strong>
+                            <br>IPアドレスに基づいて送信元から宛先のホストへデータを送信するためのプロトコルである。
+                                32ビットのアドレス空間をもつ
+                                <strong>IPv4</strong>
+                                が広く使われているが、アドレスの枯渇が問題となっており、128ビットのアドレス空間を持つ
+                                <strong>IPv6</strong>
+                                の利用も拡大している。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                IPsec(IP Security)
+                            </strong>
+                            <br>主にIPv6を利用した通信において、ネットワーク層で通信を保護するプロトコルである。
+                                認証ヘッダ(AH:Authentication Header)、暗号ペイロード(ESP:Encapsulated Security Payload)、
+                                鍵交換(IKE:Internet Key Exchange)などのプロトコルである。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                ICMP(Internet Control Message Protocol)
+                            </strong>
+                            <br>IP通信においてエラーや通信に関する情報の通知に用いられるプロトコルである。
+                        </li>
+                    </ul>
+                    <strong style="color: black;">
+                        データリンク層、物理層
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                PPP(Point to Point Protocol)
+                            </strong>
+                            <br>認証機能や圧縮機能を持ち、2点間を接続する通信プロトコルである。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                ARP(Address Resolution Protocol)
+                            </strong>
+                            <br>IPv4においてIPアドレスからMACアドレスに変換するためのプロトコルである。
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        TCP/IPの関連技術
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                NAT(Network Address Translation)
+                            </strong>
+                            <br>インターネットのグローバルIPアドレスと、ローカルネットワーク内のプライベートIPアドレスを変換する技術である。
+                                IPアドレスが1対1で紐づいているので、インターネット側から内部へのアクセスも可能である。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                NAPT(Network Address Port Translation)
+                            </strong>
+                            NATに加えポート番号を組み合わせることで、グローバルIPアドレスと
+                            プライベートIPアドレスを変換する技術である。
+                            ポート番号を組み合わせるため、多数の機器で同一のグローバルIPアドレスを共有できる。
+                            また、基本的にインターネット側からプライベートネットワーク内の機器を指定してもアクセスできない。
+                            IPマスカレードとも呼ばれる。
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h2>アクセス制御</h2>
+            <h3 id="Transmission Right Control">送信権制御</h3>
+            コンテンション方式とポーリング・セレクション方式がある。
+            <br><strong>コンテンション方式</strong>
+            は、先に送信した方が送信権をとる方式である。
+            これに対し、
+            <strong>ポーリング・セレクティング方式</strong>
+            では、接続されているいずれかの局が主局となり、接続されているほかの局(従局)に対して
+            一定時間間隔で送信要求があるかを問い合わせて(ポーリング)、受信を行う。
+            主局からの送信時には、従局が受信可能であるか主局が確認し、
+            可能であれば送信(セレクティング)を行う。
+
+            <h3 id="Access Control Methods for Wired Communication">有線通信のアクセス制御方式</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        CSMA/CD方式
+                    </strong>
+                    <br>Carrier Sense Multiple Access with Collision
+                        は、有機LANで用いられるアクセス制御方式である。
+                    <br>送信側はネットワークの通信状態を監視し、空きがあることを確認して送信するが、
+                        同時に複数の通信が行われるとデータの衝突が発生する。
+                        衝突発生時の再送動作によって衝突の頻度が増すとスループットが低下するので、
+                        再送時には乱数に基づいた時間間隔をおくことで、再送時の衝突を避けるような工夫が行われている。
+                        <br>CSMA/CD方式では、回線の利用率が30%を超えると急激に待ち時間が長くなるという特徴がある。
+                        CSMA/CDにおける利用率と待ち時間の関係を次図に示す。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram5-4-2_Relationship_Between_Utilization_and_Waiting_Time.png" alt="CSMA/CDにおける利用率と待ち時間の関係">
+                        <br>図:CSMA/CDにおける利用率と待ち時間の関係
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        トークンパッシング方式
+                    </strong>
+                    <br>ネットワーク上に、
+                    <strong>トークン</strong>
+                    と呼ばれる送信権を与えるメッセージを流し、これを得たノードがデータを送信する方法である。
+                    送信権がトークンによって管理されているためネットワーク上でのデータの衝突を防ぐことができる。
+                    FDDIやトークンリングで用いられているアクセス制御方式である。
+                </li>
+            </ul>
+
+            <h3 id="Access Control Methods for Wireless Communication">無線通信のアクセス制御方式</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        CSMA/CA
+                    </strong>
+                    <br>Carrier Sense Multiple Access with Collision Avoidanceは、無線LANの規格であるIEEE 802.11a/b/g/nで採用されているアクセス制御方式である。
+                    <br>衝突を回避する仕組みは有線LANにおけるCSMA/CDと類似しているが、CSMA/CDがネットワークの空きがあればすぐにデータを送信するのに対し、
+                    CSMA/CAでは空きがあっても、乱数に基づいた時間間隔を置いてから送信する点が異なる。
+                    無線通信では電波が微弱であり、衝突の検出が困難なことから、この方式がとられている。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        多元接続方式
+                    </strong>
+                    <br>携帯電話やWi-Fiなどの無線通信では、同時に多数の端末と通信を行うために、以下に示す多元接続の技術が使われている。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                FDMA
+                            </strong>
+                            (Frequencey Division Multiple Access、周波数分割多重アクセス)
+                            <br>通信相手ごとに異なる周波数帯を使うことにより、同時に複数の相手と通信を行う方式である。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                TDMA
+                            </strong>
+                            (Time DIvision Multiple Access, 時分割多重アクセス)
+                            <br>短い時間ごとに通信相手を切り替えることにより、同じ周波数帯を用いて同時に複数の相手と通信を行う方式である。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                CDMA
+                            </strong>
+                            (Code Division Multiple Access, 符号分割多重アクセス)
+                            <br>同時に同じ周波数帯を使うが、通信の相手ごとに異なる符号化コードを用いることで、同時に複数の相手と通信を行う方式である。
+                            受信側では混ざり合った神郷の中から自分あての信号のみを取り出すことができる。
+                            秘匿性が高く、電波の干渉による影響を受けにくいというメリットがある。
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <h2>ネットワーク管理</h2>
+            <h3 id="Network Virtualisation">ネットワークの仮想化</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        SDN
+                    </strong>
+                    <br>(Software-Defined Networking)は、データを転送するネットワーク機器とは分離したソフトウエアによって、
+                    ネットワーク機器を集中的に制御、管理するアーキテクチャである。
+                    物理的な配線を変更することなく、ネットワークの行使を変更することができる。
+                    <br>SDNの実装技術の一つにOpenFlowがある。
+                    <strong>OpenFlow</strong>
+                    では、経路を制御するOpen-Flowコントローラーと、データ転送を行うOpenFlowスイッチを用いてネットワークを構成する。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        NFV
+                    </strong>
+                    <br>ETSI(欧州電気通信標準化機構)によって提案された
+                    <strong>NFV</strong>
+                    (Network Functions Virtualisation)は、仮想化技術を利用し、ネットワーク機能を汎用サーバ上にソフトウエアとして実現したコンポーネントを用いることによって、柔軟なネットワーク基盤を構築する技術である。
+                    例えば、ロードバランサやファイアウォールなどの機能をサーバ上のソフトウエアで実現することで、専用の機器を用意することと比較してシステム構築にかかる時間やコストの削減が可能となる。
+                </li>
+            </ul>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は長男のロボット教室に2人で行った。
+            <br>来週は発表会とのことで、改造元のロボットをくみ上げてから、長男と電車とリハビリを兼ねて徒歩で教室まで。
+            最初に考えていた改造がうまく動かず、先生から説明を受けても納得できなかったようだが、最終的には動くものができていた。
+            頑固者、、
+            <br>ロボット教室終わってから妻の妹の赤ちゃんを見に、長男と電車で向かう。
+            合計3時間くらいの電車の旅となったが、まあなんとかなった。
+            <br>赤ちゃんはかわいかったぁ～
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240714.html">
+                        2024年7月14日(日) 【情報処理技術者試験】エンベデッドシステムスペシャリスト_通信プロトコル
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;HTML:表組で一部の枠線を消す、一部セルの文字位置を変更する方法 追加
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>167/663ページ 11ページ進捗 25%
+                    <br>第一部 分野別解説
+                    <br>第五章 ネットワーク
+                    <br>5.5.ネットワーク管理
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.55kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

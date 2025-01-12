@@ -1,0 +1,140 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月29日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_メモリの種類</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240528.html">前のブログ</a> | <a href="./240530.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月29日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_メモリの種類</h1>
+            <h3 id="Types of memories">
+                1.2.1 メモリの種類 
+            </h3>
+            
+            <br>
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-2-1_Types_of_memories.png" alt="メモリの種類と特徴">
+            </p>
+            <ul>
+                <li>
+                    <strong style="color:black">SRAM</strong>
+                    <br>ランダムアクセス可能な揮発性メモリ。
+                    <br>バッテリバックアップによるデータ保持や、キャッシュメモリなどに用いられる。
+                    <ul>
+                        <li>メモリセルがフリップフロップ</li>
+                        <li>書き込み及び読み出しが高速</li>
+                        <li>データ保持のための消費電流が極めて少なく、リフレッシュ動作不要</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong style="color: black;">DRAM,SDRAM</strong>
+                    <br><strong>DRAM</strong>
+                    <br>ランダムアクセスが可能な揮発性メモリ。
+                    <br>PCの主記憶として用いられる。
+                    <ul>
+                        <li>メモリセルはコンデンサ</li>
+                        <li>SRAMと比較すると書込み及び呼び出しが遅い</li>
+                        <li>データ保持のためにリフレッシュ動作を必要</li>
+                        <li>データ保持に要する消費電流が大きい</li>
+                        <li>ビット当たりの面積が小さいため、高集積化に適している</li>
+                        <li>ビット当たりの単価はSRAMよりも安価</li>
+                    </ul>
+                    <strong>SDRAM</strong>
+                    <br>システムバスのクロックと同期して動作するように改良されたDRAMの一つ。
+                    <br>指定したアドレスを先頭にして1クロックにつき1つのデータを読み出すことができる。
+                    <br>
+                    <br><strong>DRAMのリフレッシュ</strong>
+                    DRAMは、チップ上に形成した微小なコンデンサ上に電荷を蓄えることでデータを保持しており、時間とともに電荷が失われるので、リフレッシュが必要。
+                    <br>リフレッシュ周期の計算は以下の通り。
+                    <br>
+                    <span class="fraction">
+                        <span class="numerator">51.2ミリ秒</span>
+                        <span class="denominator">
+                            2<sup>10</sup>アドレス
+                        </span>
+                    </span>
+                    =
+                    <span class="fraction">
+                        <span class="numerator">51.2ミリ秒</span>
+                        <span class="denominator">1,024アドレス</span>
+                    </span>
+                    = 0.05 ミリ秒 = 50マイクロ秒
+                </li>
+                <li>
+                    <strong style="color: black;">マスクROM</strong>
+                    <br>データ書き込みを製造段階で行うメモリでユーザにより書き換えはできない。
+                    <br>ROM(Read-Only-Memory)とは読み出しのみが可能なメモリという意味。
+                    <br>以下のEEPROMのように書き換えができるものも存在するため、ユーザーによる書き換えができないROMを特にマスクROMと呼ぶ。
+                </li>
+                <li>
+                    <strong style="color: black;">EEPROM</strong>(Electronically Erasable and Programmable ROM)
+                    <br>バイト単位でデータの書き込み及び消去ができる不揮発性メモリ。
+                    <br>電源遮断時にもデータ保持が必要な用途に用いられる。
+                </li>
+                <li>
+                    <strong style="color: black;">フラッシュメモリ</strong>
+                    <br>消去機能をブロック単位に制限することにより大容量化を可能とした不揮発性メモリ。
+                </li>
+                <li>
+                    <strong style="color: black;">FeRAM</strong>
+                    <br>強誘電体メモリとも呼ばれ、セルとなるキャパシタの電極の間に強誘電体材料を用いた不揮発性メモリ。
+                    <br>フラッシュメモリよりも書き換え可能回数が多く、書き換え速度も速い。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240529.html">
+                        2024年5月29日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_メモリの種類
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->更新なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>51/663ページ 4ページ進捗 7%
+                    <br>第一部 分野別解説
+                    <br>第一章 コンピュータ構成要素
+                    <br>1.2 メモリ
+                    <br>1.2.1 メモリの種類
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 675/717ページ 0ページ進捗 94%
+                    <br>"Chapter6 物理エンジンを使ったゲーム"
+                    <br>6-2 物理エンジンを使ったゲーム例
+                    <br>6-2-2 | ビリヤード(billiard.html)
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

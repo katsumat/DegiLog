@@ -1,0 +1,117 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年6月5日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_大容量化技術</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240604.html">前のブログ</a> | <a href="./240606.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年6月5日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_大容量化技術</h1>
+            <h3 id="Memories Capacity Expansion Technology">
+                1.2.2 大容量化技術
+            </h3>
+            <ul>
+                <li>
+                    <strong style="color:black;">オーバーレイ方式</strong>
+                    <br>プログラムをセグメントと呼ばれる単位に分割し、実行に必要なセグメントのみ外部記憶(ディスク装置など)から主記憶に読み込んで実行する方式。
+                </li>
+                <li>
+                    <strong style="color: black;">仮想記憶</strong>
+                    <br><strong>仮想記憶</strong>は、細切れになったメモリ空間を一つの連続した空間としてアプリケーションに提供する技術。
+                    <br>外部記憶も仮想記憶の領域として使うことができ、主記憶の物理容量を超える記憶空間を提供できる。
+                    <br>主記憶の割当てを
+                    <br>固定長の区画に区切った単位で行う方法を<strong>ページング方式</strong>。
+                    <br>プログラムごとに可変の大きさで行う方法<strong>セグメント方式</strong>
+                    <br>複数のページを合わせてセグメントを形成し、セグメントに含まれるページの情報をセグメントテーブルで管理する方法を<strong>セグメンテーションページング方式</strong>。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">ページング方式</strong>
+                            <br>仮想記憶のアドレスと主記憶のアドレスの対応をページテーブルと呼ばれるデータで管理しており、個々の対応づけをエントリという。
+                            <br>プログラムがアクセスするページだけをその都度主記憶にロードする方式を<strong>デマンドページング</strong>
+                            <br>将来必要と想定されるページをあらかじめ主記憶にロードしておく方式を<strong>プリページング</strong>
+                            <br> アクセスしようとしたページが主記憶に存在しなかったとき、<strong>ページフォールト</strong>の割込みが発生し、これを契機にページをロードするのに必要な領域が主記憶に割り当てられる。
+                            ページフォールトが頻繁に発生しシステムの処理能力が急激に低下する現象は、<strong>スラッシング</strong>と呼ばれる。
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <strong style="color: black;">ページ置き換えアルゴリズム</strong>
+                    <br>仮想領域やキャッシュの制御などで用いられるメモリ領域管理のアルゴリズム。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">LFU方式(Least Frequently used)</strong>
+                            <br>利用頻度の低いデータから順に置き換える方式
+                        </li>
+                        <li>
+                            <strong style="color: black;">LRU方式(Least Recently used)</strong>
+                            <br>最も長い間アクセスされなかったデータから順に置き換える方式。
+                            <br>最もヒット率が高いとされている
+                        </li>
+                        <li>
+                            <strong style="color: black;">FIFO方式(First in First out)</strong>
+                            <br>登録が最も古いデータから順に置き換える方式
+                        </li>
+                        <li>
+                            <strong style="color: black;">LIFO方式(Last in First out)</strong>
+                            <br>登録の新しい順に置き換える方式
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240605.html">
+                        2024年6月5日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_大容量化技術
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->更新なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>53/663ページ 2ページ進捗 7%
+                    <br>第一部 分野別解説
+                    <br>第一章 コンピュータ構成要素
+                    <br>1.2 メモリ
+                    <br>1.2.2 大容量化技術
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 681/717ページ 0ページ進捗 94%
+                    <br>"Chapter6 物理エンジンを使ったゲーム"
+                    <br>6-2 物理エンジンを使ったゲーム例
+                    <br>6-2-3 | ペグ(Peg.html)
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

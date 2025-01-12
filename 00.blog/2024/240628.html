@@ -1,0 +1,162 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年6月28日 【情報処理技術者試験】リアルタイムOS_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240627.html">前のブログ</a> | <a href="./240629.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年6月28日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_リアルタイムOS</h1>
+            <h2>リアルタイムOS</h2>
+            <h3 id="features of Real-Time OS">リアルタイムOSの特徴</h3>
+            <br>リアルタイムシステムを構築する目的で利用されるOS。
+            リアルタイムOSは、次の点で汎用OSと共通している。
+            <ul>
+                <li>ハードウエアの抽象化とソフトウェアの移植性向上</li>
+                <li>複数プログラムの並列処理</li>
+                <li>処理負荷の最適化</li>
+            </ul>
+            
+            相違点としては汎用OSがパソコンやワークステーション(WS)などで利用され、
+            機能が多いためにメモリなど多くのリソースを要するのに対し、リアルタイムOSはエンベデッド機器で利用され、
+            限られたリソースで動作し、即時応答性が高い。
+            また、リアルタイムOSは航空機や自動車など、非常に高い信頼性か求められるシステムでも利用される。さらに、対象となるシステムによってハードウェア構成が異なるため、
+            OSがサポートする入出力機器の構成を変更することができなくてはならない。
+            <br>汎用OSとの相違点という観点におけるリアルタイムOSの主な特徴(要件)は次の通りである。
+            <ul>
+                <li>限定されたメモリサイズ</li>
+                <li>ディスクレス起動のサポート</li>
+                <li>リアルタイム性(実時間性)</li>
+                <li>高信頼性</li>
+                <li>OSを構成する要素のカスタマイズが可能</li>
+            </ul>
+            
+            <h3 id="structure of Real-Time OS">リアルタイムOSの構成</h3>
+            カーネルとドライバから構成される。
+            <strong>カーネル</strong>は複数タスクの実行管理を行うことで、
+            システム全体としてのアプリケーションの並列処理を実現する。
+            <strong>ドライバ</strong>は、各種入出力の制御やファイルシステム、
+            ネットワークプロトコルなどを含み、主にハードウェアへのアクセス機能を提供する。
+            リアルタイムOSが利用される製品分野は非常に幅が広いため、
+            利用目的に応じて必要なドライバを組み合わせてリアルタイムOSを構築できることが必要である。
+            <br>なお、リアルタイムOSはアプリケーションから保護されており、
+            アプリケーションがOSの内部を直接制御することはできない。
+            アプリケーションは、<strong>システムコール</strong>と呼ばれる関数群を介して、
+            カーネルおよびドライバのサービスを利用する。
+            <p class="blog_m">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-2_structure_of_Real_Time_OS.png" alt="リアルタイムシステムの構成">
+            </p>
+            <ul>
+                <li>
+                    <strong style="color:black">システムコール</strong>
+                    <br>アプリケーションプログラムがリアルタイムOSのサービスを利用するときのAPI
+                        (Application Programming Interface)関数群である。
+                        リアルタイムOSのシステムコールは以下の4種類に分けられる。
+                        <ul>
+                            <li>
+                                <strong style="color:black">タスク管理</strong>
+                                <br>タスクの生成/消滅/起動/停止/状態以降といった、タスク自体の制御を行う機能を提供する。
+                            </li>
+                            <li>
+                                <strong style="color:black">同期・通信制御</strong>
+                                <br>イベントフラグ/メールボックス/セマフォといったタスク間での同期制御及びタスク間通信を実現する機能を提供する。
+                            </li>
+                            <li>
+                                <strong style="color:black">時間管理</strong>
+                                <br>システムタイマーの設定/取得、周期起動タスクの管理、タスクの実行遅延など
+                                時間管理に関する機能を提供する。
+                            </li>
+                            <li>
+                                <strong style="color:black">メモリ管理</strong>
+                                <br>メモリ領域の確保/解放といったメモリ管理に関する機能を提供する。
+                            </li>
+                        </ul>
+                        リアルタイムOSを用いたシステム開発では、これらのシステムコールを
+                        使って複数タスク間の同期の関係を設計することになる。
+                        したがって、システムコールの中でも同期・通信制御(イベントフラグ/メールボックス/セマフォ)の利用方法が特に重要になる。
+                        これらについては、(「同期制御」〜「デッドロック」)で解説する。
+                </li>
+            </ul>
+            <h3 id="Task State Transitions">タスクの状態遷移</h3>
+            リアルタイムOSは、並列に動作させる複数のプログラムを「タスク」という形で管理する。
+            下図にリアルタイムOSにおける一般的なタスクの状態遷移を示す。
+            <p class="blog_m">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram3-1-4_Task_State_Transisions.png" alt="タスクの状態遷移">
+            </p>
+            起動しているタスクは、実行可能状態、実行状態、待ち状態という状態の間を遷移する。
+            OSが複数タスクの間で実行権を移すために、タスクの状態を実行状態と実行可能状態との間で遷移させることを
+            <strong>ディスパッチ</strong>という。
+            いかにこれらの状態について説明する。
+            <ul>
+                <li>
+                    <strong style="color:black">実行可能状態(Ready)</strong>
+                    <br>優先度の高いタスク、または同じ優先度を持つほかのタスクが実行状態にあるため、
+                    タスクを実行できず、待たされている状態である。
+                </li>
+                <li>
+                    <strong style="color: black;">実行状態(Running)</strong>
+                    <br>CPUを割り当てられ、タスクを実行している状態である。
+                </li>
+                <li>
+                    <strong style="color: black;">待ち状態(Waitine)</strong>
+                    <br>外部からのイベントを持っていたりして、実行が止まっている状態である。
+                    待ち状態を解除するイベントの種類としては、イベントフラグ、メールボックス、セマフォ、タイマーなどがある。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240628.html">
+                        2024年6月28日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_リアルタイムOS
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>88/663ページ 3ページ進捗 13%
+                    <br>第一部 分野別解説
+                    <br>第三章 ソフトウエア
+                    <br>3.1 リアルタイムOS
+                    <br>3.1.4.タスクの状態遷移
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

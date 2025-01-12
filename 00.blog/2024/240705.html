@@ -1,0 +1,353 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年7月5日 【情報処理技術者試験】電気・電子回路_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240704.html">前のブログ</a> | <a href="./240706.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年7月5日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_電気・電子回路</h1>
+            <h2>電気・電子回路</h2>
+            <h3 id="Quantization and Sampling">量子化と標本化</h3>
+            アナログ信号をデジタル信号に変換することを
+            <strong>A/D変換</strong>
+            という。
+            元のアナログ信号を一定の周期でアナログ信号のまま切り出す処理を
+            <strong>標本化</strong>
+            (又は
+            <strong>サンプリング</strong>
+            )といい、標本化されたアナログ値からデジタル値に変換することを
+            <strong>量子化</strong>
+            という。
+            <ul>
+                <li>
+                    <strong style="color: black;">量子化</strong>
+                    <br>量子化処理において、識別する電圧変化の最小値を
+                        <strong>分解能</strong>
+                        という。
+                        分解能が高いほど細かい電圧変化が識別できる。
+                        元のアナログ値に含まれている分解能未満の端数は切捨て又は切上げとなる。
+                        量子化後のデジタル値ともとのアナログ値には差が生じる。
+                        この差を
+                        <strong>量子化誤差</strong>
+                        という。
+                        また、量子化誤差が原因で発生するノイズを
+                        <strong>量子化ノイズ</strong>
+                        という。
+                </li>
+                <li>
+                    <strong style="color: black;">標本化</strong>
+                    <br>標本化を行う周期を
+                        <strong>標本化周期</strong>、
+                        その周波数を
+                        <strong>標本化周波数</strong>
+                        という。
+                        標本化周期が短い(=標本化周波数が高い)ほど、高い周波数の信号まで変換できる。
+                        元の信号の2倍以上の周波数で標本化を行えば、元のアナログ値を再現することができる。
+                        このことを
+                        <strong>標本化定理</strong>
+                        という。
+                        標本化周波数の1/2の周波数を
+                        <strong>ナイキスト周波数</strong>
+                        と呼ぶ。
+                        <br>ナイキスト周波数を超えた周波数成分を含む信号を標本化すると、
+                            ナイキスト周波数から超越分を引いた周波数のところにノイズが発生する。
+                            この現象を
+                            <strong>エリアシング</strong>
+                            といい、発生するノイズを
+                            <strong>エリアシングノイズ</strong>
+                            (又は
+                            <strong>折返しノイズ</strong>
+                            )という。
+                            エリアシングノイズの発生を防ぐためには、
+                            低域ノイズフィルタなどでナイキスト周波数以上の成分を
+                            あらかじめ除去してから標本化するのが一般的である。
+                            <br>必要とする標本化周波数の数倍の周波数でA/D変換やD/A変換の処理を行うことを
+                            <strong>オーバーサンプリング</strong>
+                            という。
+                </li>
+            </ul>
+
+            <h3 id="filter">フィルタ</h3>
+            信号に含まれる周波数成分の中から、必要な周波数成分をもつ信号のみを取り出す仕組みを
+            <strong>フィルタ</strong>
+            という。
+            フィルタは、不要な周波数成分をカットする目的でも利用される。
+            以下に代表的なフィルタについて理想的な周波数特性を示す。
+            <ul>
+                <li>
+                    <strong style="color: black;">ローパスフィルタ</strong>
+                    <br>遮断周波数より低い周波数成分のみを通過するフィルタである。
+                        <strong>低域通過フィルタ</strong>とも呼ばれる。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-2_Frequency_Characteristics_of_a_Low_Pass_Filter.png" alt="図:ローパスフィルタの周波数特性">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">ハイパスフィルタ</strong>
+                    <br>遮断周波数より高い周波数成分の信号のみを通過するフィルタである。
+                        <strong>高域通過フィルタ</strong>
+                        とも呼ばれる。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-2_Frequency_Characteristics_of_a_High_Pass_Filter.png" alt="図:ハイパスフィルタの周波数特性">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">バンドパスフィルタ</strong>
+                    <br>中心周波数から一定の範囲にある周波数成分の信号を通過するフィルタである。
+                        <strong>帯域通過フィルタ</strong>とも呼ばれる。                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-2_Frequency_Characteristics_of_a_Band_Pass_Filter.png" alt="図:バンドパスフィルタの周波数特性">
+                    </p>
+                </li>
+            </ul>
+
+            <h3 id="ADC and DAC">A/D変換器とD/A変換器</h3>
+            <strong>A\D変換器(A/Dコンバータ)</strong>
+            <ul>
+                <li>
+                    <strong style="color: black;">A/D変換器</strong>
+                    <br> 入力されたアナログ電圧信号をデジタル信号に変換して出力する。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">並列比較方式(フラッシュコンバータ)</strong>
+                            <br>コンパレータを分解能の数だけ並列に配置し、同時に比較を行う方式である。
+                                変換速度は最も高速である。
+                        </li>
+                        <li>
+                            <strong style="color: black;">追従比較方式</strong>
+                            <br>内部にもつD/Aコンバータの出力を段階的に変化させながら、
+                                その出力と入力電圧を順次比較する方式である。
+                                仕組みは簡単であるが、変換に時間がかかる。
+                                また、入力電圧によって変換時間が異なる。
+                        </li>
+                        <li>
+                            <strong style="color: black;">逐次比較方式</strong>
+                            <br>追従比較方式における電圧の比較を二分探索的に上位ビットから
+                                順に確定していくことで高速化した方式である。
+                                変換時間は入力電圧によらず一定である。
+                        </li>
+                        <li>
+                            <strong style="color: black;">二重積分方式</strong>
+                            <br>入力電圧を内部のコンデンサに電荷として蓄積し、蓄積された電荷の放電時間を測定することにより
+                                電圧を求める方式である。
+                                高精度の変換が可能であるが、一般に変換速度は逐次比較方式より遅い。
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <strong style="color: black;">D/A変換器</strong>
+                    <br>入力されたデジタル値をアナログ電圧信号に変換して出力する。
+                    <br>下図にD/A変換器の入力と出力の関係の例を示す。
+                        分解能がnビットのD/A変換器では、入力の最大値は2<sup>n</sup>、最小値は0となる。
+                        入力の最大値に対応する出力電圧を基準電圧V<sub>ref</sub>とすると、
+                        入力値がNのとき、出力電圧V<sub>out</sub>は基準電圧2<sup>n</sup>等分した電圧
+                        (V<sub>ref</sub>/2<sup>n</sup>)を最小値として、これに入力値Nを掛けた値となるので、
+                        D/A変換器の出力電圧V<sub>out</sub>は、N×(V<sub>ref</sub>/2<sup>n</sup>)と表すことができる。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-3_Example_of_Input_Values_and_Output_Voltages_of_DAC.png" alt="図:D/A変換器の入力値と出力電圧の例">
+                    </p>
+                </li>
+            </ul>
+            
+            <h3 id="Differentiation and Integration Circuit">微分回路と積分回路</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">微分回路</strong>
+                    <br>入力電圧の時間変化の大きさに応じた出力電圧が得られる回路である。
+                    矩形波の入力信号に対しては、電圧の変化したタイミングに対応してパルス状の出力信号が得られる。
+                    次図に、抵抗とコンデンサを用いたパッシブの微分回路の例及び入力と出力の信号波形を示す。
+                    微分回路は、周波数の高い信号に対してはバイパスフィルタとしても機能する。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-4_Configuration_and_Signal_Waveform_of_a_Differentiation_Circuit.png" alt="図:微分回路の構成と信号波形">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">積分回路</strong>
+                    <br>入力信号を蓄積した出力電圧が得られる回路である。
+                        矩形波の入力信号に対しては少し遅れた出力電圧が得られるため、
+                        <strong>遅延回路</strong>とも呼ばれる。
+                        次図に、抵抗とコンデンサを用いたパッシブの積分回路の例及び入力と出力の信号波形を示す。
+                        抵抗値Rとコンデンサ容量Cの積であるRCを積分回路の時定数といい、
+                        時定数が大きいほど、入力に対する出力の時間的な遅延は大きくなる。
+                        積分回路は、周波数の低い信号に対してはローパスフィルタとしても機能する。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-4_Configuration_and_Signal_Waveform_of_a_Integration_Circuit.png" alt="図:積分回路の構成と信号波形">
+                    </p>
+                </li>
+            </ul>
+
+            <h3 id="Operational Amplifier">演算増幅器</h3>
+            二つの入力(非反転入力と反転入力)と一つの出力を持つアナログ電子回路モジュールであり、
+            回路図では次図の記号で表される。
+            <p class="blog_m">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-5_opeamp.png" alt="図:演算増幅器の回路記号">
+            </p>
+            外部に抵抗やコンデンサなどの素子を付与することにより、
+            様々な用途のアナログ回路に応用ができる。
+            <ul>
+                <li>
+                    <strong style="color: black;">反転増幅回路</strong>
+                    <br>入力に対して出力の極性が反転する増幅回路である。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-5_configuration_of_an_Inverting_Amplifier_Circuit.png" alt="図:反転増幅回路の構成と出力電圧を示す式">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">非反転増幅回路</strong>
+                    <br>入力と出力の極性が同じとなる増幅回路である。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-5_configuration_of_an_non_Inverting_Amplifier_Circuit.png" alt="図:非反転増幅回路の構成と出力電圧を示す式">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">差動増幅回路</strong>
+                    <br>2本の入力の差分を増幅する回路である。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-5_Differential_Amplifier_Circuit.png" alt="図:差動増幅回路の構成と出力電圧を示す式">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">微分回路</strong>
+                    <br>演算増幅器を用いたアクティブの微分回路である。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-5_Differentiation_Circuit.png" alt="図:微分回路の構成と出力電圧を示す式">
+                    </p>
+                </li>
+                <li>
+                    <strong style="color: black;">積分回路</strong>
+                    <br>演算増幅器を用いたアクティブの積分回路である。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-5_Integration_Circuit.png" alt="図:積分回路の構成と出力電圧を示す式">
+                    </p>
+                </li>
+            </ul>
+            
+            <h3 id="PLL">PLL</h3>
+            Phase Locked Loop:位相ロックループ は、入力された周波数を逓倍する回路である。
+            分周期の設定で出力周波数を変えることができるため、ソフトウェアで制御するのが容易である。
+            <br>携帯電話など無線装置の周波数制御に用いられるほか、
+                高速クロックを用いるプロセッサ内部のクロック発生器にも用いられる。
+                フィードバックをもつクローズドループ構成であるため、出力周波数が安定するまでの時間(安定化時間)が必要である。
+                <br>PLLにおける出力周波数f<sub>out</sub>は、基準周波数<i>f</i><sub>out</sub>と分周期の分周比<i>N</i>を用いて下式で表される。
+                <br><i>f</i><sub>out</sub>=<i>Nf</i><sub>ref</sub>
+                <p class = "blog_m">
+                    <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-6_Configuration_of_PLL.png" alt="PLLの構成図">
+                </p>
+            
+            <h3 id="Timer">タイマー</h3>
+            あらかじめ定めた時間間隔(インターバル)で事象を発生させる仕組みである。
+            <br>次図にハードウエアタイマーの構成図を示す。
+                タイマー設定レジスタには、あらかじめタイマーカウントの
+                カウント終了値を設定しておき、タイマーカウンターはクロックの入力に同期して一つずつインクリメント(加算)される。
+                比較器は常にタイマー設定レジスタとタイマーカウンターの値を比較し、
+                両者が一致したときに一致信号を出力する。
+                その後、次の周期のために、タイマーカウンターを初期化し、同様の動作を続ける。
+                一致信号は周期的トリガを発生させるためのタイマー割込み要求信号などに用いられる。
+                <br>なお、タイマーカウンターとしてダウンカウントのタイマーを用いる方法もある。
+                ダウンカウントのカウンターは、動作前に初期値を設定し、クロックの入力に同期してカウンター値が1ずつデクリメント(減算)される。
+                終了の判定はタイマーカウンターが0になったことで行う。
+            <p class = "blog_m">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-1-7_Hardware_Timer.png" alt="ハードウエアタイマーの構成例">
+            </p>
+            <ul>
+                <li>
+                    <strong style="color:black">ウォッチドッグタイマー</strong>
+                    <br>Watch Dog Timer:WDT とは、タイマーの利用形態の一つであり、
+                        システムに誤動作や異常が発生したときにシステムをリセットできるようにするために用いられる。
+                        <br>正常動作時には、タイマーのオーバーフローを起こさないよう、
+                            プログラムで周期的にカウンターをリセットするが、なんらかの異常が発生してカウンターをリセットが行われなくなると、
+                            タイマーがオーバーフローを起こしてシステムをリセットする。
+                </li>
+                <li>
+                    <strong style="color: black;">ハードウエアタイマーとソフトウエアタイマー</strong>
+                    <br>MPUに名移譲されるハードウエアタイマーは、システムクロックなど比較的高い周波数のクロックをクロックソースとしているため、精度の高い時間制御が可能である。
+                    <br>リアルタイムOSの機能を用いて実現されるソフトウエアタイマーが、通常数ミリ秒から数十ミリ秒の誤差を持つのに対して、
+                    ハードウエアタイマーでは誤差がマイクロ秒もしくはそれ未満となるような高い精度で事象を発生させることができるため、
+                    これらは用途によって使い分けられる。
+                    <br>なお、リアルタイムOS自体の定期的な処理の起動には、ハードウエアタイマーが用いられる。
+                </li>
+            </ul>
+            
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は出社。
+            <br>1日かけて、MCUのペリフェラルが誤出力する不備の原因解析し、何とか納得がいく修正をできた。
+            <br>結局大掛かりな図を書かないと理解できなかった、、
+            <br>できる人はこれを頭の中でできてしまうようだが、頭の中どうなってるんだろう？と思うぐらい私には難しかった。。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240705.html">
+                        2024年7月5日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_電気・電子回路
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;HTML-CSS-JavaSctipt
+            <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;斜体文字、上付き・下付き文字の追加
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>124/663ページ 11ページ進捗 19%
+                    <br>第一部 分野別解説
+                    <br>第四章 ハードウエア
+                    <br>4.1 電気・電子回路
+                    <br>4.1.7 タイマー 
+                </li>
+                <li>
+                    <a href="../../04.book/Y94.homepage_master/homepage_master.html">
+                        ホームページ作成 マスターブック
+                    </a>
+                    <br>-&gt;Chapter6 テキスト
+                    <br>文字を斜体にするには
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.95kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

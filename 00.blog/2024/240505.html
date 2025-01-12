@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月5日 【JavaScript】迷路・Dungeon_棒倒し法による迷路作成</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240503.html">前のブログ</a> | <a href="./240506.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月5日 【JavaScript】迷路・Dungeon_棒倒し法による迷路作成</h1>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/dungeon.html" target="_blank">迷路</a>
+            使用している広域変数
+            <table>
+                <tr><th>変数</th><th>説明</th></tr>
+                <tr><td>ctx</td><td>グラフィックコンテキスト</td></tr>
+                <tr><td>keyCode</td><td>現在どのキーが押されているか</td></tr>
+                <tr><td>maze</td><td>迷路を保持する2元配列</td></tr>
+                <tr><td>player</td><td>主人公オブジェクト</td></tr>
+                <tr><td>aliens</td><td>敵オブジェクトを含む配列</td></tr>
+                <tr><td>timer</td><td>タイマー</td></tr>
+                <tr><td>status</td><td>ゲームの状態、クリア=1、ゲームオーバー =2</td></tr>
+                <tr><td>scroller</td><td>スクロール処理するオブジェクト、PlayerとAlienのプロトタイプ</td></tr>
+            </table>
+            <h2>棒倒し法による迷路作成</h2>
+            格子状の柱をたてて、その柱を4方向のどちらかへ倒していくことで迷路を作成。
+            <br>乱数を使用し、実行するたびに異なる迷路を生成。
+            <br>迷路データは2次元配列として格納し、壁を1通路を0とした。
+            <br>
+            <br>「８」のfor文で、上下左右の壁を1にする。
+            <pre>
+                /**
+                * 幅:w、高さ:hの迷路生成
+                */
+               function createMaze(w, h) { //・・・・・・・・・・・・・・・・・・・7
+                   for (var y = 0 ; y &lt; h ; y++) {
+                       maze[y] = [];
+                       for (var x = 0 ; x &lt; w ; x++) { //・・・・・・・・・・・・・・・・・8
+                           maze[y][x] = (x == 0||x == w-1||y == 0||y == h-1) ? 1 : 0;
+                       }
+                   }
+            </pre>
+
+            「９」のfor文で、以下のように一つ置きに柱を立てていく。
+            <pre>
+                   for (var y = 2 ; y &lt; h-2 ; y += 2) { //・・・・・・・・・・・・・・・・・・9
+                       for (var x = 2 ; x &lt; w - 2 ; x += 2) {
+                           maze[y][x] = 1;
+            </pre>
+            最上段の柱（「y == 2」のとき）は上下左右4方向のどちらか、それ以外は下・左・右の3方向どちらかに柱を倒す。
+            <br>柱を倒した場所は壁にする。
+            <pre>
+                           // 最上段は上下左右、それ以外は下左右
+                           var dir = random((y == 2) ? 4 : 3);
+                           var px = x, py = y;
+                           switch (dir) {
+                               case 0: py++; break;
+                               case 1: px--; break;
+                               case 2: px++; break;
+                               case 3: py--; break;
+                           }
+                           maze[py][px] = 1;
+                       }
+                   }
+               }
+            </pre>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240505.html">2024年5月5日 【JavaScript】迷路・Dungeon_棒倒し法による迷路作成</a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>"Chapter5 実践：ゲームプログラミング"@全6章 542/717ページ 2ページ進捗 75%
+                    <br>5-5 dungeon
+                    <br>5-5-1 | ソースコードの解説
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

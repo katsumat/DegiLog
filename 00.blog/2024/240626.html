@@ -1,0 +1,173 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年6月26日 【情報処理技術者試験】信頼性設計と評価_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240625.html">前のブログ</a> | <a href="./240627.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年6月26日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_信頼性設計と評価</h1>
+            <h2>信頼性設計と評価</h2>
+            <h3 id="reliability design">信頼性設計</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">フォールトトレランス</strong>
+                    <br>故障などの予期せぬ事態が発生しても、装置としてはその影響を受けずに正常な動作を続けられるようにすることをいう。
+                    JIS Z 8115:2019においては、「いくつかのフォールトが存在しても、機能し続けることができるシステムの能力。」と定義されている。
+                    また、こうした特性を持つシステムを<strong>フォールトトレラントシステム</strong>という。
+                    この考え方には、フェールセーフ、フェールソフト、フールプルーフがある。
+                    <br>
+                    <br><strong>フェールセーフ</strong>
+                    <br>装置が故障した場合に、利用者にとって安全な動作をするように設計することをいう。
+                    JIS Z 8115:2019においては、「故障時に、安全を保つことができる性質。」と定義されている。
+                    停電時に手順通りにシステムを停止できるようにし、データを保全するためのUPSは、フェールセーフを実現する手段の一つである。
+                    <br>
+                    <br><strong>フェールソフト</strong>
+                    <br>システムを多重化し、故障発生時に不具合の発生した個所を自動的に切り離し、これによって機能や性能が低下したとしても、
+                    正常に動作する部分での動作を続けるようにすることをいう。
+                    JIS Z 8115:2019においては、「故障状態にあるか、または故障が差し迫る場合に、その影響を受ける機能を、優先順位をつけて徐々に終了することができるシステムの性質。」と定義されている。
+                    <br>
+                    <br><strong>フールプルーフ</strong>
+                    <br>利用者の誤操作やご入力を未然に防ぐことで、システムの誤動作を防止できるようにすることをいう。
+                    JIS Z 8115:2019においては、「人為的に不適切な行為、過失などが起こっても、システムの信頼性及び安全性を保持する性質。」と定義されている。
+                    ハードウエアでの対策例としては、コネクタを誤った方向に挿入できないよう、コネクタの形状を工夫するなどがある。
+                    ソフトウエアでの対策例としては、入力されるデータが正しいかどうかを入力時にチェックし、誤っているデータであれば再入力を促すようにするといった入力データチェックがある。
+                    <br>
+                    <br><strong>フォールトアボイダンス</strong>
+                    <br>故障などの対応に着目するフォールトトレランスに対し、そもそも故障が起きにくく設計する考え方を
+                    <strong>フォールトアボイダンス</strong>という。
+                    信頼性の高い部品を用いる、ソフトウエアの信頼性を高めるといった対策がこれに相当する。
+                    JIS Z 8115:2019においては、「フォールトになるのを防ぐことを目的とした技法及び手順。」と定義されている。
+                </li>
+            </ul>
+
+            <h3 id="Reliability Evaluation">信頼性評価</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">稼働率</strong>
+                    <br>故障が発生するまでの稼働時間の平均を<strong>平均故障間動作時間</strong>
+                    (Mean Time Between Failure:<strong>MTBF</strong>)、
+                    故障が発生してから修理が完了するまでの平均時間を<strong>平均修復時間</strong>
+                    (Mean TIme To Restoration:<strong>MTTR</strong>)という。
+                    システムの稼働率は、運用期間においてシステムが稼働している割合であり、
+                    MTBFとMTTRを用いて次のように表すことができる
+                    <br>=稼働率
+                    <span class="fraction">
+                        <span class="numerator">MTBF</span>
+                        <span class="denominator">MTBF+MTTR</span>
+                    </span>
+                    <br>複数のシステムで構成される阿合の稼働率については次の表の式で求められる。
+                    <table>
+                        <caption>表:複数のシステムで構成される場合の稼働率</caption>
+                        <tr><th>システム</th><th>直列</th><th>並列</th></tr>
+                        <tr>
+                            <td>構成図</td>
+                            <td>
+                                <p class="blog_s">
+                                    <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram2-3-2_series.png" alt="直列">
+                                </p>
+                            </td>
+                            <td>
+                                <p class="blog_s">
+                                    <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram2-3-2_parallel.png" alt="並列">
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+                </li>
+                <li>
+                    <strong style="color: black;">信頼度</strong>
+                    <br>ある時間がたった時点において、危機が故障せずに動いている確率のことである。
+                    故障した機器を修理しないものとしたとき、信頼度Rは故障発生率λ、経過時間tを用いて下記の式で表される。
+                    <br>
+                    <br>&nbsp;&nbsp;&nbsp;&nbsp;R = exp(-λ<i>t</i>)
+                    <br>
+                    <br>機器がN台稼働しているとき、経過時間<i>t</i>の後の故障していない機器の平均台数は、N×Rで得られる。
+                </li>
+                <li>
+                    <strong style="color: black;">信頼性ブロック図</strong>
+                    <br>システムを構成する各要素の故障が、システム全体にどう影響するかを示す図。
+                    構成要素のいずれか一つが故障してもシステムの故障につながる場合を直列、構成要素のすべてが故障して初めてシステムの故障につながる場合を並列として、
+                    構成要素間の関係を表現する。
+                    例えば数において、構成要素A,B,(CとD),Eは直列の関係にあり、このうちCとDは並列の関係を表している。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram2-3-2_reriability_diagram.png" alt="図:信頼性ブロック図における並列と直列の表現">
+                    </p>
+                </li>
+            </ul>
+
+            <h3 id="Failure Analysis Technology">故障解析技術</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">FMEA</strong>
+                    <br>Failure Mode and Effect Analysisとは、設計の不完全性や潜在的な結果を見出すために、
+                    システムの各構成要素の故障モードと、それが上位アイテムに及ぼす影響について示したものである。
+                    FMEAにおける故障モードとは、故障そのものを指すのではなく、構成要素に発生する望ましくない技術的な事象をいう。
+                    FMEAではこうした事象を出発点として、そこから発生する故障や災害などをボトムアップ的に明らかにする。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">FTA</strong>
+                    <br>Fault Tree Analysisとは、信頼性または安全性の面から発生が好ましくない事象について、
+                    その発生要因、発生経路及び発生確率を、論理記号を用いた樹形図に図示して解析する手法である。
+                    設計フェーズにおいて発生させてはならない重大な事故などをトップ事象として想定し、その要因を解析することで設計にフィードバックする場合や、
+                    すでに発生した事故などの事象に関して発生要因や発生経路を探る場合などに用いられる。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240626.html">
+                        2024年6月26日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_信頼性設計と評価
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>82/663ページ 4ページ進捗 12%
+                    <br>第一部 分野別解説
+                    <br>第二章 システム構成要素
+                    <br>2.3 信頼性設計と評価
+                    <br>2.2.3.故障解析技術
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

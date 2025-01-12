@@ -1,0 +1,170 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年6月24日 【情報処理技術者試験】性能評価_システム構成技術_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240623.html">前のブログ</a> | <a href="./240625.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年6月24日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_性能評価_システム構成技術</h1>
+            <h2 id="Performance Evaluation">性能評価</h2>
+            <ul>
+                <li>
+                    <strong style="color: black;">性能評価手法</strong>
+                    <br>コンピュータシステムの性能評価には、<strong>解析的な方法</strong>と<strong>シミュレーションを用いた方法</strong>がある。
+                    解析的な方法は、待ち行列などを用いてシステムをモデル化し、性能データを得るやり方である。
+                    計算量は比較的少なく、高精度の解が得られる。
+                    これに対してシミュレーションを用いた方法では、解析的に解が求められないモデルに対しても数値的に解が得られる。
+                    また、シミュレーションは解析的に買いが求められるモデルの検証にも利用される。
+                    計算精度はモデルの制度に依存するが、計算時間が課題にならないよう、必要に応じて簡略化することも必要である。
+                </li>
+                <li>
+                    <strong style="color: black;">性能評価指標</strong>
+                    <br>システムの処理性能を評価するための主な指標を下表に示す。
+                    <table>
+                        <caption>表:主な性能指標</caption>
+                        <tr><th>性能指標</th><th>説明</th></tr>
+                        <tr><td>CPU時間</td><td>CPUが処理を実行している時間</td></tr>
+                        <tr><td>待ち時間</td><td>命令を受けてから処理が開始されるまでの時間</td></tr>
+                        <tr><td>入出力時間</td><td>処理に関連する入出力にかかる時間</td></tr>
+                        <tr>
+                            <td>
+                                ターンアラウンドタイム
+                                <br>(Turn Around Time:TAT)
+                            </td>
+                            <td>
+                                命令を受けてから処理結果をすべて出し終わるまでの時間
+                                <br>ターンアラウンドタイム
+                                <br>=待ち時間＋CPU時間＋入出力時間
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                応答時間
+                                <br>(response time)
+                            </td>
+                            <td>
+                                命令を受けてから処理結果を出し始めるまでの時間
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                スループット
+                                <br>(throughput)
+                            </td>
+                            <td>
+                                単位時間当たりの処理件数
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                CPU使用率
+                            </td>
+                            <td>
+                                システム稼働時間に対するCPU利用時間
+                                <br>CPU使用率=
+                                <span class="fraction">
+                                    <span class="numerator">CPU利用時間</span>
+                                    <span class="denominator">システム稼働時間</span>
+                                </span>
+                                <br>リアルタイムOSを用いたシステムでは、各タスクのCPU時間合計がCPU利用時間に相当する。
+                            </td>
+                        </tr>
+                    </table>
+                </li>
+            </ul>
+
+            <h2 id="System Configuration Technology">システム構成技術</h2>
+            <ul>
+                <li>
+                    <strong style="color: black;">RAID</strong>
+                    Redundant Arrays of Inexpensive Drives又はRedundant Arrays of Independent Disksとは、
+                    磁気ディスク装置やSSDの応答速度や信頼性を高めるため、データを分割して複数の磁気ディスク装置やSSDに分散して保存する方式である。
+                    RAIDはその構成により、RAID0~RAID6に分類されるが、実際にはRAID0、RAID1、RAID5及びこれらの組み合わせたもの
+                    (RAID10,RAID01,RAID50など)が利用される。
+                    <br>
+                    <br><strong>RAID0(ストライピング)</strong>
+                    <br>複数のドライブにデータを分散して格納することでデータ入出力の高速化を図る方式である。
+                    故障時に復旧する機能はない。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram2-1-4_RAID0.png" alt="RAID0の概念図">
+                    </p>
+                    <br>
+                    <br><strong>RAID1(ミラーリング)</strong>
+                    <br>同一のデータを複数のドライブに保存することで、故障時の復旧を可能にしたものである。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram2-1-4_RAID1.png" alt="RAID1の概念図">
+                    </p>
+                    <br>
+                    <br><strong>RAID4(ストライピング＋パリティ)</strong>
+                    <br>RAID0と同様、複数のドライブにデータを分散して格納するが、別のドライブにパリティを保存することで、
+                    故障時の復旧を可能としたものである。
+                    RAID4では、パリティドライブへアクセスが集中するため、これが速度や信頼性上のボトルネックになるという問題がある。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram2-1-4_RAID4.png" alt="RAID4の概念図">
+                    </p>
+                    <br>
+                    <br><strong>RAID5(ストライピング＋分散パリティ)</strong>
+                    <br>RAID4で問題となっていたパリティドライブへのアクセス集中を避けるため、パリティデータの書き込み先を分散するようにしたものである。
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram2-1-4_RAID5.png" alt="RAID5の概念図">
+                    </p>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240624.html">
+                        2024年6月24日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_性能評価_システム構成技術
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>76/663ページ 3ページ進捗 10%
+                    <br>第一部 分野別解説
+                    <br>第二章 システム構成要素
+                    <br>2.1 システムの構成
+                    <br>2.1.4.システム構成技術
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

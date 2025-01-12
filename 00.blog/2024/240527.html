@@ -1,0 +1,189 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月27日 【JavaScript】ピンポンゲーム</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240524.html">前のブログ</a> | <a href="./240528.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月27日 【JavaScript】ピンポンゲーム</h1>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/demo.html" target="_blank">ピンポンゲーム</a>
+            <h3>物理エンジン</h3>
+            物理エンジンはいろいろなファイルから参照するため別ファイルとした。
+            <pre>&lt;script src="Tiny2D.js"&gt;&lt;/script&gt;</pre>
+            <br>広域変数は、engine(物理エンジンオブジェクト)、ctx(グラフィックコンテキスト)、colors(色の配列)の3つ。
+            <br>関数rand(v)は整数の乱数を返す。
+            <h3>① init()</h3>
+            物理世界を作成し、オブジェクトを配置。
+            <br>物理世界はEngineオブジェクトとして実装。
+            <br>世界のx座標、y座標、幅、高さ、x方向の重力、y方向の重力。
+            左座標(0,0)、幅600、高さ800で下方向に重力がある世界を作っている。
+            <br>Tiny2Dでサポートしている物理オブジェクト。
+            <ul>
+                <li>
+                    RectangleEntity(x,y,width,height)
+                    <br>(x,y)を左上座標とする幅width、高さheightの矩形を作成
+                </li>
+                <li>
+                    CircleEntity(x,y,radius,type,restitution,deceleration)
+                    <br>(x,y)を中心座標とする半径radiusの円を作成。
+                    <br>typeはBodyStatic(円が固定されている)か、BodyDynamic(動的に動くか)を指定。
+                    <br>デフォルトは、BodyDynamic。restitutionは反発係数。decelerationは省略可。
+                </li>
+                <li>
+                    LineEntity(x0,y0,x1,y1,restitution)
+                    <br>(x0,y0)から(x1,y1)への線を引く。
+                </li>
+            </ul>
+            <pre>
+                function init(){//・・・・・・・・・・・・・・・1
+                    var r;
+                    engine = new Engine(0,0,600,800,0,9.8);・・・A
+            </pre>
+            矩形、円、セント作成。それぞれのオブジェクトのコンストラクタを呼び出してオブジェクトを作成。
+            <br>作成したオブジェクトはengine.entities.push(r)で物理世界に追加。
+            <br>
+            <pre>
+                    r=new RectangleEntity(500,50,50,400);
+                    r.color="green";
+                    engine.entities.push(r);・・・・・・・・・・・B
+            
+                    r= new RectangleEntity(0,50,50,400);
+                    r.color="yellow";
+                    engine.entities.push(r);
+                    
+                    r=new LineEntity(50,300,400,350);
+                    r.color="orange";
+                    engine.entities.push(r);
+                    
+                    r = new LineEntity(500,400,100,450);
+                    r.color="orange";
+                    engine.entities.push(r);
+            </pre>
+            4のengine.step()で物理世界の時計を進めると、オブジェクトが動き始める。
+            円オブジェクトの所属度を2で設定。
+            <pre>        
+                    for(var i = 0; i &lt; 7; i++){
+                        for(var j = 0; j &lt; 3; j++){
+                            r=new CircleEntity(i*60+100,j*60+100,5,BodyStatic);
+                            r.color=colors[j];
+                            engine.entities.push(r);
+                        }
+                    }
+                    
+                    for(var i=0; i &lt; 20; i++){
+                        r=new CircleEntity(rand(400)+50, rand(200), 10, BodyDynamic);
+                        r.color=colors[rand(5)];
+                        r.velocity.x=rand(10) - 5; //・・・・・・・・・・・・・・・・・・・・・・・2
+                        r.velocity.y=rand(10) - 5;
+                        engine.entities.push(r);
+                    }
+            </pre>
+            最後にグラフィックコンテキストを取得し、setIntervalでメインループを開始。
+            <pre>
+                    ctx=document.getElementById("canvas").getContext("2d");
+                    setInterval(tick,50);
+                }        
+            </pre>
+            <h3>3 tick()</h3>
+            エンジンの時間を0.01進め、再描画を行う処理。
+            <h3>5 repaint()</h3>
+            再描画。
+            <br>まずはAで画面全体を黒で塗りつぶしてクリア。
+            <br>物理背景にあるオブジェクトは物理エンジンのentitiesプロパティ(配列)に格納されているので、for文で要素を順番に取り出している。
+            <pre>
+                function repaint(){ //・・・・・・・・・・・・・・5
+                    ctx.fillStyle = "black"; //・・・・・・・・6
+                    ctx.fillRect(0,0,600,600);
+                    for(var i = 0; i &gt; engine.entities.length; i++){
+                        var e=engine.entities[i];
+                        ctx.fillStyle = e.color;・・・・・・・・・・・・・・・・・・・・A
+                        ctx.strokeStyle = e.color;
+            </pre>
+            AでコンテキストのfillStyle(塗りつぶし色)とstrokeStyle(描画色)をその要素のcolorプロパティで設定し、Bのswitch文を使って、形状に応じた処理を呼び出している。
+            <pre>
+                        switch(e.shape){・・・・・・・・・・・・・・・・・・・・・・・・・・B
+            </pre>
+            ShapeRectangle(矩形)のときはfillRectを使って矩形を描画。
+            <pre>
+                            case ShapeRectangle:
+                                ctx.fillRect(e.x,e.y,e.w,e.h);
+                                break;
+            </pre>
+            ShapeCircle(円)のときはarcを使って描画
+            <pre>
+                            case ShapeCircle:
+                                ctx.beginPath();
+                                ctx.arc(e.x,e.y,e.radius,0,Math.PI*2);
+                                ctx.closePath();
+                                ctx.fill();
+                                break;
+            </pre>
+            ShapeLine(線)の時はmoveToとlineToで線を描画。
+            <pre>
+                            case ShapeLine:
+                                ctx.beginPath();
+                                ctx.moveTo(e.x0,e.y0);
+                                ctx.lineTo(e.x1, e.y1);
+                                ctx.stroke();
+                                break;
+                        }
+                    }
+                    
+                }
+            </pre>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240527.html">
+                        2024年5月27日 【JavaScript】ピンポンゲーム
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->更新なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>47/663ページ 0ページ進捗 7%
+                    <br>目次
+                    <br>読者特典データ
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 662/717ページ 35ページ進捗 92%
+                    <br>"Chapter6 物理エンジンを使ったゲーム"
+                    <br>6-2 物理エンジンを使ったゲーム例
+                    <br>6-2-1 | デモ(demo.html)
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

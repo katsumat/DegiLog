@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device=width,initial=scale=1">
+<title>2024年3月4日 文字コード</title>
+<link rel="stylesheet" type="text/css" href="../../mystyle.css">
+<a href="./240303.html">前のブログ</a> | <a href="./240305.html">次のブログ</a>
+</head>
+<body>
+<h1>2024年3月4日 文字コードによる文字化け解消方法</h1>
+<p>htmlの文字コードをShift JISに指定して作成していました。
+<br><img src="20240304_Shift_JIS.jpg" alt="Shift JIS">
+<br>過去仕事でソースコードのコメントがShift JISで書かれていて、新しいツールを導入したときにUTF-8に変換できず、コメント文字化けしている事態に遭遇したことがあるので変更。
+<br><img src="20240304_UTF-8.jpg" alt="UTF-8">
+<br>めっちゃ化けた。。
+<br><img src="20240304_ChangeToUTF-8.jpg" alt="ChangeToUTF-8">
+<br>とりあえずChatGPT先生に聞いてみる。
+<br><img src="20240304_ChatgptAdvice.jpg" alt="ChatGPT先生！">
+<br>terapadの文字コードを変更することで解消。
+<br><img src="20240304_set_UTF-8.jpg" alt="文字コードの設定">
+<br>以前、業務でShift JISで書かれたコメントが、新しく導入した構造解析ツールがShift JISに対応しておらず、文字化けして読めなくなったことを思い出す。
+pythonでファイルの文字コードをShift JISからUTF-8に変更するスクリプトを作成して実施してみたところ、コンパイルできなくなった。。
+今度何が原因だったか見てみようと思った今日この頃でした。
+</p>
+</body>
+</html>

@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年3月27日 【JavaScript】変数のスコープ</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <a href="./240326.html">前のブログ</a> | <a href="./240328.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年3月27日 【JavaScript】変数のスコープ</h1>
+            <h2>ローカル変数とグローバル変数</h2>
+            <h3>現象</h3>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/date1.html">date1.html</a>
+            <br>ストップウォッチを作成したところ、完了時間と開始時間の差分が表示されない現状が発生。
+            <br><img src="./240327_variable_scope/240327_phenomenon.jpg" alt="現象">
+            <h3>原因</h3>
+            ローカル変数を別の関数で使用していたため。
+            <h3>対策</h3>
+            グローバル変数に変更。
+            <br><img src="./240327_variable_scope/240327_local_variables.jpg" alt="ローカル変数">
+            <br>以下のように正しく完了時間と開始時間の差分が表示されるようになりました。
+            <br><img src="./240327_variable_scope/240327_operation_after_modification.bmp" alt="グローバル変数">
+            <h3>参考</h3>
+            <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ Kindle版</a>
+                <br>3-5 関数
+                <br>->3-5-1 | 関数の定義
+                <br>->->変数のスコープ
+                <br><br>変数が使える範囲を「スコープ」と呼びます。変数はどこで宣言するかによって、使用できる範囲が変わってきます。
+                        関数の中で宣言した変数は関数の中からしか使用できません。一方、関数の外で宣言した変数は、どこからでも使用することができます。
+                        このような変数を「広域変数」もしくは「グローバル変数」と呼びます。
+                        <br>・・・
+                        広域変数はどこからでも使えるので便利なのですが、プログラムの規模が大きくなってくると、どこで何が行われるのか把握するのが困難になってしまいます。
+                        広域変数の使用はできるだけ控え、主な作業はローカル変数で済ませるのが、堅牢なプログラムを作成するコツの一つです。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240327.html">2024年3月27日 【JavaScript】変数のスコープ</a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ Kindle版</a>
+                    <br>"3-7 オブジェクト"@全6章 295/717ページ 10ページ進捗 38%
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/date0.html">date0.html</a>
+                    ->新規作成
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/date1.html">date1.html</a>
+                    ->新規作成
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/timer.html">timer.html</a>
+                    ->新規作成
+                </li>
+                <li>
+                    <a href="https://www.amazon.co.jp/Git%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9-%E5%B2%A1%E6%9C%AC-%E9%9A%86%E5%8F%B2/dp/477415184X/" target="_blank">
+                        Git ポケットリファレンス</a>
+                    <br>"Chapter2 Gitリファレンス"@全Chapter3 219/264ページ 進捗なし
+                </li>
+            </ul>
+        </p>
+    </body>
+</html>

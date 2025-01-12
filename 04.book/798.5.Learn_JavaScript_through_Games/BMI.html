@@ -1,0 +1,29 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <a href="./JavaScript.html">ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ 成果</a>
+        <script>
+            function calcBMI(){
+                var a=document.getElementById("i0").value; //身長(m)
+                var b=document.getElementById("i1").value; //体重(kg)
+                var bmi = b/(a*a)
+                document.getElementById("BMI").textContent = bmi
+                if( bmi >= 25 ){
+                    document.getElementById("result").textContent="肥満気味"
+                }else if( bmi < 18.5 ){
+                    document.getElementById("result").textContent="やせすぎ"
+                }else{
+                    document.getElementById("result").textContent="標準"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <h2>BMI計算機</h2>
+        身長(m):<input id="i0" value="1.7"/>
+        体重(kg):<input id="i1" value="65"/>
+        <button onclick="calcBMI()">check</button>
+        <p id="BMI"></p>
+        <p id="result"></p>
+    </body>
+</html>

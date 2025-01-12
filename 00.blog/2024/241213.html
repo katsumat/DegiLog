@@ -1,0 +1,333 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年12月13日(金) 【MCU】深堀り_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./241212.html">前のブログ</a> | <a href="./241214.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年12月13日(金) 【MCU】深堀り_WindowsではじめるSTM32</h1>
+            <h2>割り込み</h2>
+            <h3 id="explore in depth">深堀り</h3>
+            &nbsp;Cortex-M4の割り込みは実際にはどうやって動いているのでしょうか。
+            コードを見ながら深堀します。
+            <br>&nbsp;
+            Thumb2のコードは最初は割り込みベクターテーブルというものが、特定のFLASHのメモリアドレスに置かれるようにリンクします。
+            STM32F401REの場合、ソースコードのstartup_stm32g491retx.sというアセンブラコードが0x08000000アドレスに配置されます。
+            <p class="blog_s">
+                <caption>図:startup.s</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/8.3_startup_s.png" alt="startup.s">
+            </p>
+            <br>&nbsp;
+            .section .isr_vector
+            <br>&nbsp;
+            というのが、割り込みベクターテーブルの本体です。
+            <br>
+            <caption>リスト:割り込みベクターテーブル</caption>
+            <pre>
+                .section	.isr_vector,"a",%progbits
+                .type	g_pfnVectors, %object
+            
+            
+            g_pfnVectors:
+                .word	_estack
+                .word	Reset_Handler
+                .word	NMI_Handler
+                .word	HardFault_Handler
+                .word	MemManage_Handler
+                .word	BusFault_Handler
+                .word	UsageFault_Handler
+            </pre>
+
+            <br>&nbsp;
+            ここが、RM0386のtable38をコードで書いたものです。
+
+            <p class="blog">
+                <caption>図:割り込みベクターテーブルその1</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/8.4_interrupt_vector_table1.png" alt="割り込みベクターテーブルその1">
+            </p>
+
+            <br>&nbsp;
+            SPIの割り込みは、コードとtable38では、次になります。
+
+            <br><caption>リスト:SPI2割り込みベクターテーブル</caption>
+            <pre>
+                .word	SPI2_IRQHandler
+            </pre>
+
+            <p class="blog">
+                <caption>図:SPI2割り込みベクターテーブル</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/8.6_SPI2_intterupt_vector_table.png" alt="SPI2割り込みベクターテーブル">
+            </p>
+
+            <br>&nbsp;
+            割り込みベクターテーブルに関数のアドレスが書かれていて、ハードウエア割り込みが入ると、このアドレスの関数にジャンプします。
+            レジスタのStack pointerへの退避はPC、xPSR、R0からR3、R12、LRがハードウエアで自動的に行われます<sup id="2"><a href="#note_2">2)</a></sup>。
+            <br>&nbsp;
+            SPI2_IRQHandler本体はどこにあるか探します。
+            SPIのProjectで、startup_stm32g491retx.sをひらき、SPI2_IRQHandlerを選択&コピー、メニューのsearch→searchをクリック。
+            File Searchから、Search StringにSPI2_IRQHandlerをペースト、Case sensitiveにチェックを入れて、Workspaceからサーチします。
+            <p class="blog_m">
+                <caption>図:Search view</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/8.7_Search_view.png" alt="Search view">
+            </p>
+            &nbsp;
+            結果が次のように出てきます。
+            <p class="blog_m">
+                <caption>図:Search result</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/8.8_Search_result.png" alt="Search result">
+            </p>
+            &nbsp;
+            5箇所でみつかり、本体はstm32g4xx_it.cの中にあります。
+
+            <caption>リスト:SPI2割込み関数</caption>
+            <pre>
+                void SPI2_IRQHandler(void)
+                {
+                    /* USER CODE BEGIN SPI2_IRQn 0 */
+
+                    /* USER CODE END SPI2_IRQn 0 */
+                    HAL_SPI_IRQHandler(&hspi2);
+                    /* USER CODE BEGIN SPI2_IRQn 1 */
+
+                    /* USER CODE END SPI2_IRQn 1 */
+                }
+            </pre>
+            &nbsp;
+            この中で、HAL_SPI_IRQHandlerがコールされているので右クリックして、Search text→Projectを選択し、stm32g4xx_hal_spi.c内のHAL_SPI_IRQHandlerをクリックします。
+            これが、HALで使用している割り込みハンドラ本体です。
+            <br>&nbsp;
+            SPI2は受信で使っているので、HAL_SPI_IRQHandler内の、次のパスを通ります。
+            <caption>リスト:SPI2受信関数</caption>
+            <pre>
+                /* SPI in mode Receiver ----------------------------------------------------*/
+                if ((SPI_CHECK_FLAG(itflag, SPI_FLAG_OVR) == RESET) &&
+                    (SPI_CHECK_FLAG(itflag, SPI_FLAG_RXNE) != RESET) && (SPI_CHECK_IT_SOURCE(itsource, SPI_IT_RXNE) != RESET))
+                {
+                  hspi->RxISR(hspi);
+                  return;
+                }              
+            </pre>
+            &nbsp;
+            RxISRは関数ポインタなので、実際にどの関数が定義されているか調べます。
+            RxISRを選択した後、右クリックでReference→Projectを選びます。
+            RxISRの設定されている箇所が表示されます。
+            <p class="blog_m">
+                <caption>図:RxISR Search</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/8.9_RxISR_Search.png" alt="RxISR Search">
+            </p>
+            <p class="blog_m">
+                <caption>図:RxISR Search結果</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/8.10_RxISR_Search_Result.png" alt="RxISR Search結果">
+            </p>
+            &nbsp;
+            HAL_SPI_Receive_ITを使ったので、そこをクリックしてみます。
+            <caption>リスト:SPI2受信関数</caption>
+            <br>
+            <pre>
+                /* Check the data size to adapt Rx threshold and the set the function for IT treatment */
+                if (hspi->Init.DataSize > SPI_DATASIZE_8BIT)
+                {
+                    /* Set RX Fifo threshold according the reception data length: 16 bit */
+                    CLEAR_BIT(hspi->Instance->CR2, SPI_RXFIFO_THRESHOLD);
+                    hspi->RxISR = SPI_RxISR_16BIT;
+                }
+                else
+                {
+                    /* Set RX Fifo threshold according the reception data length: 8 bit */
+                    SET_BIT(hspi->Instance->CR2, SPI_RXFIFO_THRESHOLD);
+                    hspi->RxISR = SPI_RxISR_8BIT;
+                }
+            </pre>
+            &nbsp;
+            8bitで通信する設定だったので、SPI_RxISR_8BITが割り込み本体なのが分かります。
+            さらに追っていきます。
+            <caption>リスト:SPI2受信関数</caption>
+            <br>
+            <pre>
+                static void SPI_RxISR_8BIT(struct __SPI_HandleTypeDef *hspi)
+                {
+                    *hspi->pRxBuffPtr = (*(__IO uint8_t *)&hspi->Instance->DR);
+                    hspi->pRxBuffPtr++;
+                    hspi->RxXferCount--;
+                    
+                    #if (USE_SPI_CRC != 0U)
+                    /* Enable CRC Transmission */
+                    if ((hspi->RxXferCount == 1U) && (hspi->Init.CRCCalculation == SPI_CRCCALCULATION_ENABLE))
+                    {
+                        SET_BIT(hspi->Instance->CR1, SPI_CR1_CRCNEXT);
+                    }
+                    #endif /* USE_SPI_CRC */
+                    
+                    if (hspi->RxXferCount == 0U)
+                    {
+                        #if (USE_SPI_CRC != 0U)
+                        if (hspi->Init.CRCCalculation == SPI_CRCCALCULATION_ENABLE)
+                        {
+                            hspi->RxISR =  SPI_RxISR_8BITCRC;
+                            return;
+                        }
+                        #endif /* USE_SPI_CRC */
+                        SPI_CloseRx_ISR(hspi);
+                    }
+                }
+            </pre>
+
+            <caption>リスト:SPI2受信関数</caption>
+            <br>
+            <pre>
+                static void SPI_CloseRx_ISR(SPI_HandleTypeDef *hspi)
+                {
+                  /* Disable RXNE and ERR interrupt */
+                  __HAL_SPI_DISABLE_IT(hspi, (SPI_IT_RXNE | SPI_IT_ERR));
+                
+                  /* Check the end of the transaction */
+                  if (SPI_EndRxTransaction(hspi, SPI_DEFAULT_TIMEOUT, HAL_GetTick()) != HAL_OK)
+                  {
+                    SET_BIT(hspi->ErrorCode, HAL_SPI_ERROR_FLAG);
+                  }
+                  hspi->State = HAL_SPI_STATE_READY;
+                
+                #if (USE_SPI_CRC != 0U)
+                  /* Check if CRC error occurred */
+                  if (__HAL_SPI_GET_FLAG(hspi, SPI_FLAG_CRCERR) != RESET)
+                  {
+                    SET_BIT(hspi->ErrorCode, HAL_SPI_ERROR_CRC);
+                    __HAL_SPI_CLEAR_CRCERRFLAG(hspi);
+                    /* Call user error callback */
+                #if (USE_HAL_SPI_REGISTER_CALLBACKS == 1U)
+                    hspi->ErrorCallback(hspi);
+                #else
+                    HAL_SPI_ErrorCallback(hspi);
+                #endif /* USE_HAL_SPI_REGISTER_CALLBACKS */
+                  }
+                  else
+                  {
+                #endif /* USE_SPI_CRC */
+                    if (hspi->ErrorCode == HAL_SPI_ERROR_NONE)
+                    {
+                      /* Call user Rx complete callback */
+                #if (USE_HAL_SPI_REGISTER_CALLBACKS == 1U)
+                      hspi->RxCpltCallback(hspi);
+                #else
+                      HAL_SPI_RxCpltCallback(hspi);
+                #endif /* USE_HAL_SPI_REGISTER_CALLBACKS */
+                    }
+                    else
+                    {
+                      /* Call user error callback */
+                #if (USE_HAL_SPI_REGISTER_CALLBACKS == 1U)
+                      hspi->ErrorCallback(hspi);
+                #else
+                      HAL_SPI_ErrorCallback(hspi);
+                #endif /* USE_HAL_SPI_REGISTER_CALLBACKS */
+                    }
+                #if (USE_SPI_CRC != 0U)
+                  }
+                #endif /* USE_SPI_CRC */
+                }                
+            </pre>
+            &nbsp;
+            上記ふたつの関数から、
+            <ul>
+                <li>転送バイト数が終わらないうちはデータを受信し続ける</li>
+                <li>転送バイト数だけデータを受信したら、終了処理をして、</li>
+            </ul>
+            HAL_SPI_RxCpltCallbackをこーるする
+            <br>というのが分かります。
+            <br>流れをまとめますと、次のようになります。
+            <ul>
+                <li>HAL_SPI_Receive_ITで受信割込み用の関数設定</li>
+                <li>ハードウエア割り込みが入ると、最終的にSPI_RxISR_8BITが実行される</li>
+                <li>転送バイト数が終わったら、HAL_SPI_RxCpltCallbackが実行される</li>
+            </ul>
+
+            <hr>
+            <ol class="note">
+                <li id="note_2"><a href="#2">^</a>https://www.aps.web.jp/academy/cm/258/</li>
+            </ol>
+        </p>        
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>処理負荷検討が進み、やろうとしていることは難しそうだということが分かりました( ;∀;)
+            <br>
+            <br>長女が外国人に地元を紹介するプレゼンをする授業で、クラス投票で1番となったとのこと(*'ω'*)
+            <br>見せてもらいましたが、とても上手でした。私には無理かもと思えるレベルでした。。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="241213.html">
+                        2024年12月13日(金) 【MCU】深堀り_WindowsではじめるSTM32
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>8/23章 34%
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>32/694ページ 4ページ進捗 4%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.45kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

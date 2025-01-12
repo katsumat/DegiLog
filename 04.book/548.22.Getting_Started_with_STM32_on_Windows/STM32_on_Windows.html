@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <a href="../book.html">book</a>
+    </head>
+    <body>
+        <h1>Windows出始めるSTM32 | 2024/11/7~// day</h1>
+        <p>
+            <h1>はじめに</h1>
+            <table>
+                <tr><th>節名</th><th>実施日</th><th>期間</th></tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241104.html">
+                            この本を読むとこれができるようになります。
+                        </a>
+                    </td>
+                    <td>2024/11/7~2024/11/8</td>
+                    <td>1day</td>
+                </tr>
+            </table>
+
+            <h1>
+                <a href="../../00.blog/2024/241105.html">
+                    第1章 ボードの購入方法
+                </a>
+                 | 2024/11/8~2024/11/9 1day
+            </h1> 
+            
+            <h1>
+                <a href="../../00.blog/2024/241106.html">
+                    第2章 開発環境のインストール
+                </a>
+                 | 2024/11/9~2024/11/9 1day
+            </h1>
+
+            <h1>第3章 Lチカ | 2024/11/9~2024/11/14 5day</h1>
+            <table>
+                <tr><th>節名</th><th>実施日</th><th>期間</th></tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241107.html">
+                            3.1 STM32CubeIDEの起動
+                        </a>
+                    </td>
+                    <td>2024/11/9-2024/11/9</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241108.html">
+                            3.2 デバイスの選択
+                        </a>
+                    </td>
+                    <td>2024/11/9-2024/11/9</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241109.html">
+                            3.3 ピン配置
+                        </a>
+                    </td>
+                    <td>2024/11/9-2024/11/11</td>
+                    <td>2day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241110.html">
+                            3.4 クロック設定
+                        </a>
+                    </td>
+                    <td>2024/11/12-2024/11/12</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241111.html">
+                            3.5 機能設定
+                        </a>
+                    </td>
+                    <td>2024/11/12-2024/11/12</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241112.html">
+                            3.6 テストビルド
+                        </a>
+                    </td>
+                    <td>2024/11/13-2024/11/13</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241113.html">
+                            3.7 コードの追加&ビルド
+                        </a>
+                    </td>
+                    <td>2024/11/13-2024/11/13</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241114.html#debug">
+                            3.8 STM32CubeIDEでソースコードレベルデバッグ
+                        </a>
+                    </td>
+                    <td>2024/11/14-2024/11/14</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241114.html#End of the project">
+                            3.9 プロジェクトの終了
+                        </a>
+                    </td>
+                    <td>2024/11/14-2024/11/14</td>
+                    <td>1day</td>
+                </tr>
+            </table>
+
+            <h1>第4章 HALの勉強方法 | 2024/11/14~2024/11/16 2day</h1>
+            <table>
+                <tr><th>節名</th><th>実施日</th><th>期間</th></tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241115.html#What's HAL?">
+                            4.1 HALってなに?
+                        </a>
+                        <td>2024/11/14~2024/11/15</td>
+                        <td>2day</td>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241115.html#Sample Project">
+                            4.2 サンプルプロジェクトについて
+                        </a>
+                    </td>
+                    <td>2024/11/16~2024/11/16</td>
+                    <td>1day</td>
+                </tr>
+            </table>
+
+            <h2>第5章 ゆっくり光るLチカ(TIM PWM) | 2024/11/16~2024/11/30 14day</h2>
+            <table>
+                <tr><th>節名</th><th>実施日</th><th>期間</th></tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241116.html">
+                            5.1 TIM(タイマ)
+                        </a>
+                    </td>
+                    <td>2024/11/16~2024/11/16</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241117.html#Template">
+                            5.2 STM32CubeIDEでテンプレート作成
+                        </a>
+                    </td>
+                    <td>2024/11/17~2024/11/17</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241118.html">
+                            5.3 コードの変更
+                        </a>
+                    </td>
+                    <td>2024/11/18~2024/11/20</td>
+                    <td>2day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241120.html">
+                            5.4 CMSIS-DSPを使ったプロジェクトのビルド
+                        </a>
+                    </td>
+                    <td>2024/11/21~2024/11/26</td>
+                    <td>5day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241126.html">
+                            5.5 ボードの設定
+                        </a>
+                    </td>
+                    <td>2024/11/26-2024/11/27</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241127.html">
+                            5.6 実行
+                        </a>
+                    </td>
+                    <td>2024/11/27~2024/11/27</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241128.html">
+                            5.7 TIMの詳細
+                        </a>
+                    </td>
+                    <td>2024/11/28~2024/11/28</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241129.html#counter compare">
+                            5.8 CC(カウンタコンペア)によるDutyの作成
+                        </a>
+                    </td>
+                    <td>2024/11/29~2024/11/29</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241129.html#PWM frequency">
+                            5.9 PWM周波数の選び方
+                        </a>
+                    </td>
+                    <td>2024/11/30~2024/11/30</td>
+                    <td>1day</td>
+                </tr>
+            </table>
+
+            <h2>第6章 UART | 2024/11/30~2024/12/3 3day</h2>
+            <table>
+                <tr><th>節名</th><th>実施日</th><th>期間</th></tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241130.html#Signal line">
+                            6.1 信号線
+                        </a>
+                    </td>
+                    <td>2024/11/30~2024/11/30</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241201.html#Nucleo-G491RE UART">
+                            6.2 Nucleo-G491REでのUART
+                        </a>
+                    </td>
+                    <td>2024/11/30-2024/12/1</td>
+                    <td>2day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241201.html#Templete">
+                            6.3 STM32CubeIDEでテンプレート作成
+                        </a>
+                    </td>
+                    <td>2024/12/1-2024/12/1</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241202.html">
+                            6.4 コードの変更
+                        </a>
+                    </td>
+                    <td>2024/12/2-2024/12/2</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241203.html#serial terminal">
+                            6.5 シリアルターミナル
+                        </a>
+                    </td>
+                    <td>2024/12/3-2024/12/3</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241203.html#Run">
+                            6.6 実行
+                        </a>
+                    </td>
+                    <td>2024/12/3-2024/12/3</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241203.html#signal format">
+                            6.7 信号フォーマット
+                        </a>
+                    </td>
+                    <td>2024/12/3-2024/12/3</td>
+                    <td>1day</td>
+                </tr>
+            </table>
+
+            <h2>第7章 SPI | 2024/12/4~2024/12/20 16day</h2>
+            <table>
+                <tr><th>節名</th><th>実施日</th><th>期間</th></tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241204.html#Signal line">
+                            7.1 信号線
+                        </a>
+                    </td>
+                    <td>2024/12/4-2024/12/4</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241205.html#Template">
+                            7.2 STM32CubeIDEでテンプレート作成
+                        </a>
+                    </td>
+                    <td>2024/12/5-2024/12/5</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241206.html#SPI Connection">
+                            7.3 NucleoでSPI接続
+                        </a>
+                    </td>
+                    <td>2024/12/6-2024/12/6</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241207.html#Code Modification">
+                            7.4 コードの変更
+                        </a>    
+                    </td>
+                    <td>2024/12/7-2024/12/7</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241207.html#RUN">
+                            7.5 実行
+                        </a>    
+                    </td>
+                    <td>2024/12/7-2024/12/20</td>
+                    <td>13day</td>
+                </tr>
+            </table>
+
+            <h2>第8章 割り込み | 2024/12/10-2024/12/14 4day</h2>
+            <table>
+                <tr><th>節名</th><th>実施日</th><th>期間</th></tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241210.html">
+                            8.1 割り込みとは
+                        </a>
+                    </td>
+                    <td>2024/12/10-2024/12/10</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241212.html#hardware interrupt">
+                            8.2 ハードウエア割り込み
+                        </a>
+                    </td>
+                    <td>2024/12/12-2024/12/12</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241212.html#__IO">
+                            8.3 __IO
+                        </a>
+                    </td>
+                    <td>2024/12/12-2024/12/12</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241213.html">
+                            8.4 深堀り
+                        </a>
+                    </td>
+                    <td>2024/12/13-2024/12/14</td>
+                    <td>1day</td>
+                </tr>
+            </table>
+
+            <h2>第9章 I2C | 2024/12/14-2024/12/26 12day</h2>
+            <table>
+                <tr>
+                    <th>節名</th><th>実施日</th><th>期間</th>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241214.html#wire">
+                            9.1 信号線
+                        </a>
+                    </td>
+                    <td>2024/12/14-2024/12/14</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241214.html#template">
+                            9.2 STM32CubeIDEでテンプレート作成
+                        </a>
+                    </td>
+                    <td>2024/12/14-2024/12/15</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241215.html#I2C Connection">
+                            9.3 NucleoでI2C接続
+                        </a>
+                    </td>
+                    <td>2024/12/16-2024/12/16</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241216.html#Modification of the code">
+                            9.4 コードの変更
+                        </a>
+                    </td>
+                    <td>2024/12/16-2024/12/26</td>
+                    <td>10day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241216.html#RUN">
+                            9.5 実行
+                        </a>
+                    </td>
+                    <td>2024/12/16-2024/12/26</td>
+                    <td>10day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241216.html#EEPROM RW">
+                            9.6 EEPROMを読み出し、書き込みする場合
+                        </a>
+                    </td>
+                    <td>2024/12/16-2024/12/26</td>
+                    <td>10day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241216.html#slave">
+                            9.7 I2Cで可変長のslaveができない
+                        </a>
+                    </td>
+                    <td>2024/12/16-2024/12/26</td>
+                    <td>10day</td>
+                </tr>
+            </table>
+
+            <h2>第10章 ADC | 2024/12/22-2024/12/27 5day</h2>
+            <table>
+                <tr><th>節名</th><th>実施日</th><th>期間</th></tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241221.html">
+                            10.1 STM32CubeIDEでテンプレート作成
+                        </a>
+                    </td>
+                    <td>2024/12/22-2024/12/22</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241222.html">
+                            10.2 NucleoでADC接続
+                        </a>
+                    </td>
+                    <td>2024/12/22-2024/12/27</td>
+                    <td>5day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241223.html">
+                            10.3 コードの変更
+                        </a>
+                    </td>
+                    <td>2024/12/23-2024/12/27</td>
+                    <td>4day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241223.html">
+                            10.4 実行
+                        </a>
+                    </td>
+                    <td>2024/12/23-2024/12/27</td>
+                    <td>4day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241223.html">
+                            10.5 ADCの説明
+                        </a>
+                    </td>
+                    <td>2024/12/23-2024/12/27</td>
+                    <td>4day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241223.html">
+                            10.6 Cadcへの充電
+                        </a>
+                    </td>
+                    <td>2024/12/23-2024/12/27</td>
+                    <td>4day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241223.html">
+                            10.7 Cadcをコンパレータ(比較器)に
+                        </a>
+                    </td>
+                    <td>2024/12/23-2024/12/27</td>
+                    <td>4day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241223.html">
+                            10.8 DACを動作させてコンパレータで比較
+                        </a>
+                    </td>
+                    <td>2024/12/23-2024/12/27</td>
+                    <td>4day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241223.html">
+                            10.9 注意点
+                        </a>
+                    </td>
+                    <td>2024/12/23-2024/12/27</td>
+                    <td>4day</td>
+                </tr>
+            </table>
+
+            <h2>
+                <a href="../../00.blog/2024/241224.html">
+                    第11章 ADCキャリブレーション
+                </a>
+                 | 2024/12/28-2024/12/  day
+            </h2>
+            <table>
+                <tr>
+                    <th>節名</th><th>日付</th><th>期間</th>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241225.html">
+                            11.1 STM32CubeIDEでテンプレート作成
+                        </a>    
+                    </td>
+                    <td>2024/12/28-2024/12/28</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241226.html">
+                            11.2 コードの変更
+                        </a>
+                    </td>
+                    <td>2024/12/28-2024/12/28</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241227.html">
+                            11.3 実行
+                        </a>
+                    </td>
+                    <td>2024/12/28-2024/12/</td>
+                    <td>day</td>
+                </tr>
+            </table>
+
+            <h2>第23章 Tips</h2>
+            <table>
+                <tr>
+                    <th>節名</th><th>日付</th><th>期間</th>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2024/241217.html#support">
+                            23.17 サポート
+                        </a>
+                    </td>
+                    <td>2024/12/18-2024/12/</td>
+                    <td>day</td>
+                </tr>
+            </table>
+        </p>
+    </body>
+</html>

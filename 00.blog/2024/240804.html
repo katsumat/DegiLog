@@ -1,0 +1,241 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年8月4日(日) 【情報処理技術者試験】システム構成要素_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240803.html">前のブログ</a> | <a href="./240805.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年8月4日(日)【情報処理技術者試験】システム構成要素_エンベデッドシステムスペシャリスト</h1>
+            <h2 id="component of system">システム構成要素</h2>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        主記憶を共有するコンピュータシステムの構成
+                    </strong>
+                    <br>正解:
+                    <br>密結合マルチプロセッサ
+                    複数のプロセッサが共有バスを介して主記憶を共有し、一つのOSですべてのプロセッサを制御する。
+                    <br>
+                    <br>
+                    <strong>疎結合マルチプロセッサ</strong>
+                    は、複数のプロセッサ間を共有バスで結合し、各プロセッサが個別にOSと手記を苦を持つ構成のシステム。
+                    <br>
+                    <br>
+                    <strong>オーバドライブプロセッサ</strong>
+                    インテル社が1950年代に販売していたPCの性能向上用のプロセッサである。
+                    基のプロセッサと差し替えるか、追加用のCPUソケットに取り付けて使用した。
+                    <br>
+                    <br>
+                    <strong>コプロセッサ</strong>
+                    は、浮動小数点演算、メモリアクセス、画像処理など特定の処理を高速化するための補助的なプロセッサで、本来のプロセッサに付加して用いる。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        性能改善手法適用後の性能比
+                    </strong>
+                    <br>正解:
+                    <span class="fraction">
+                        <span class="numerator">1</span>
+                        <span class="denominator">
+                            (1-R)+
+                            <span class="fraction">
+                                <span class="numerator">R</span>
+                                <span class="denominator">A</span>
+                            </span>
+                        </span>
+                    </span>
+                    <br>システムの性能改善前の処理時間を<i>t</i>とする。
+                    そのうち性能改善手法を適用した部分の処理時間は<i>Rt</i>から
+                    <i>
+                        <span class="fraction">
+                            <span class="numerator">Rt</span>
+                            <span class="denominator">A</span>
+                        </span>
+                    </i>
+                    に短くなる。
+                    性能改善手法が適用されない部分の処理時間は、
+                    (1 - <i>R</i>)<i>t</i>
+                    のまま変化しない。
+                    したがって、性能改善手法適用後の全体の処理時間は、
+                    {
+                        <i>
+                            <span class="fraction">
+                                <span class="numerator">R</span>
+                                <span class="denominator">A</span>
+                            </span>
+                            t
+                        </i>
+                        + (1-<i>R</i>)<i>t</i>
+                    }
+                    となり、
+                    適用前後の性能比は
+                    <i>
+                        <span class="fraction">
+                            <span class="numerator">t</span>
+                            <span class="denominator">
+                                <span class="fraction">
+                                    <span class="numerator">R</span>
+                                    <span class="denominator">A</span>
+                                </span>
+                                t+(1-R)t
+                            </span>
+                        </span>
+                        =
+                        <span class="fraction">
+                            <span class="numerator">1</span>
+                            <span class="denominator">
+                                (1-R)+
+                                <span class="fraction">
+                                    <span class="numerator">R</span>
+                                    <span class="denominator">A</span>
+                                </span>
+                            </span>
+                        </span>
+                    </i>
+                    <br>この式は、<strong>性能向上率に関するアムダールの法則</strong>と呼ばれる。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        コンピュータの性能評価方法
+                    </strong>
+                    <br>正解:
+                    <br>解析的に解が求められないモデルに対しても、数値的に解が求まる。
+                    <br>
+                    <strong>解析的な方法</strong>
+                    とは、評価対象システムをモデル化して数学的な方程式などで表現し、解を求めて分析し、その性能を評価する方法である。
+                    モデル化が適切で、数学的に溶ければ厳密に正しいので、有効な性能評価方法となりうる。
+                    <br>数学的に解を求められれば、シミュレーションのような膨大な計算が不要であり、効率的に解が求まる
+                    <br>
+                    <strong>シミュレーションを用いた方法</strong>
+                    とは、評価対象システムをモデル化してコンピュータ上で挙動を模擬的に再現し、その結果から性能を評価する方法である。
+                    正しく性能評価するには、適切にモデル化を行ったうえで、乱数を用いて多数回の試行を行うなど、膨大な計算が必要となる。
+                    <br>モデルを方程式で表現できない場合や、方程式で表現できても数学的に溶けない場合もあり、常に解析的な方法が使えるとは限らない。
+                    シミュレーションを用いた方法なら、その場合でも数値的に解が得られる。
+                    <br>
+                    <br>乱数を用いるのはシミュレーションを用いた方法であるが、解析的な方法のように厳密ではなく、解の精度は劣る。
+                    解析的に買いが求められるモデルでも、シミュレーションを用いた方法で性能評価することは可能である。
+                    両者の結果を突き合せれば、モデル化やシミュレーションが適切であるかどうか、検証もできる。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        故障していない機器の平均台数
+                    </strong>
+                    <br>不正解:
+                    <br>故障発生率は1.0&times;10<sup>-6</sup>回/秒である機器10,000台が稼働していて、330時間経過後に、故障していない機器の平均台数を求める。
+                    <br>機器の故障は独立に発生する事象である。
+                    ある時点<i>t</i>で稼働している機器の台数を<i>N</i>とすれば、その直後に新たに故障する機器の台数は<i>N</i>に比例する。
+                    つまり、微小時間<i>dt</i>が経過する間の稼働中機器の台数の変化を<i>dN</i>として、
+                    <i>
+                        <span class="fraction">
+                            <span class="numerator">dN</span>
+                            <span class="denominator">dt</span>
+                        </span>
+                        = -λN
+                    </i>
+                    が成り立つ。
+                    最初(<i>t</i>=0の時点)の稼働台数を<i>N<sub>0</sub></i>台としてこの微分方程式を解けば
+                    N=N<sub>0</sub>e<sup>-λt</sup>となる。
+                    λは故障率である。
+                    <br>最初の稼働台数
+                    <i>N<sub>0</sub></i>=10,000,
+                    故障率λ=1.0&times;10<sup>-6</sup>回/秒,
+                    稼働時間<i>t</i>=330[時間]=1.188&times;10<sup>6</sup>[秒]を代入すれば、330時間後に稼働している(故障していない)機器の台数<i>N</i>は、
+                    <i>N</i>=10,000exp(-(1.0&times;10<sup>-6</sup>)&times;(1.188&times;10<sup>6</sup>))=10,000<i>e</i><sup>-1.188</sup>
+                    ≒10,000&times;0.3=<strong>3000</strong>
+                    である。
+                    なお、グラフより<i>λt</i>=1.188のとき<i>F(t)</i>≒0.3と読み取れるので、<i>e</i><sup>-1.188</sup>≒0.3である。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、長女の10歳の誕生日。
+            <br>AMは私と長男で、マイクラのプログラミング教室の体験へ。
+            隣町に壊れたスマフォと子供携帯を子供から借りていく。。
+            不安だったが、、、不安どおり場所を間違える。。
+            何とかたどり着いたが、10分の遅刻。。ごめん、長男。。。
+            <br>PMはイオンで長女のウィンドウショッピング。
+            私は大体次男を抱っこして、妻と長女が店に入るごとに椅子で待っていました。
+            次男が途中で寝て汗がすごかった・・
+            長女はいろんな服を買っていて、大きくなったんだなと実感。。
+            <br>夜は長女の好きなお寿司屋さんへ。
+            高い高いと長男が騒いでいて、妻と少しはいいところに連れて行かないといけないと内省。
+            小藪は小さいころごくたまに高いお店に連れて行ってもらっていたらしい。
+            高い高いと騒いだり作法が分からない大人にならないように。。
+            <br>家に着いたのは9時ごろで私たちとしてはだいぶん遅い時間。
+            バルーンのHappy Birthdayをやったけど、Happy Birthdayの歌は歌わなかった・・
+            また、金曜日にやろうか・・
+            <br>夜寝る前に昨日頼んだスマホがsimありで、間違っていることに気づく。。
+            とりあえず問い合わせしてみる。
+            新しいスマホができる限り早く手に入りますように🥺
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240804.html">
+                        2024年8月4日(日) 【情報処理技術者試験】システム構成要素_エンベデッドシステムスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>270/663ページ 4ページ進捗 41%
+                    <br>第二部
+                    <br>第10章
+                    <br>10.2 システム構成要素
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.85kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

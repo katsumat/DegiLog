@@ -1,0 +1,31 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <a href="./JavaScript.html">ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ 成果</a>
+        <script>
+            function check(){
+                var a = document.getElementById("i0").value;
+                var b = document.getElementById("il").value;
+                document.getElementById("r0").textContent=(a==b);
+                document.getElementById("r1").textContent=(a!=b);
+                document.getElementById("r2").textContent=(a<b);
+                document.getElementById("r3").textContent=(a>b);
+                document.getElementById("r4").textContent=(a<=b);
+                document.getElementById("r5").textContent=(a>=b);
+            }
+        </script>
+    </head>
+    <body>
+        a:<input id="i0" value="3" />
+        b:<input id="il" value="5" />
+        <button onclick="check()">check</button>
+        <ul>
+            <li>a==b:<span id="r0"></span></li>
+            <li>a!=b:<span id="r1"></span></li>
+            <li>a＜b:<span id="r2"></span></li>
+            <li>a＞b:<span id="r3"></span></li>
+            <li>a＜=b:<span id="r4"></span></li>
+            <li>a＞=b:<span id="r5"></span></li>
+        </ul>
+    </body>
+</html>

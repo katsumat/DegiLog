@@ -1,0 +1,318 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年7月8日 【情報処理技術者試験】論理回路_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240707.html">前のブログ</a> | <a href="./240709.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年7月8日【情報処理技術者試験】エンベデッドシステムスペシャリスト_論理回路</h1>
+            <h2>論理回路</h2>
+            <h3 id="Combinational Circuit">組合せ論理回路</h3>
+            <p class="blog_m">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-3-1_NOT_AND_OR_XOR.png" alt="図:NOT、AND、OR、XORの記号と真理値表">
+            </p>
+            <ul>
+                <li>
+                    <strong style="color: black;">NOT(否定)</strong>
+                    <br>入力を反転して出力する。
+                    <table>
+                        <caption>NOT</caption>
+                        <tr><th>I</th><th></th><th>O</th><tr>
+                        <tr><td>0</td><td></td><td>1</td></tr>
+                        <tr><td>1</td><td></td><td>0</td></tr>
+                    </table>
+                </li>
+                <li>
+                    <strong style="color: black;">AND(論理積)</strong>
+                    <br>全ての入力が1のとき1を出力し、それ以外のときは0を出力する。
+                    <table>
+                        <caption>AND</caption>
+                        <tr><th>A</th><th>B</th><th></th><th>O</th></tr>
+                        <tr><td>0</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td></td><td>1</td></tr>
+                    </table>
+                    <table>
+                        <caption>AND(3入力)</caption>
+                        <tr><th>A</th><th>B</th><th>C</th><th></th><th>O</th></tr>
+                        <tr><td>0</td><td>0</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>0</td><td>0</td><td>1</td><td></td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td>1</td><td></td><td>1</td></tr>
+                    </table>
+                </li>
+                <li>
+                    <strong style="color: black;">OR(論理和)</strong>
+                    <br>入力のうち1が一つでもあれば1を出力し、すべての入力が0のときは、0を出力する。
+                    <table>
+                        <caption>OR</caption>
+                        <tr><th>A</th><th>B</th><th></th><th>O</th></tr>
+                        <tr><td>0</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td></td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td></td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td></td><td>1</td></tr>
+                    </table>
+                    <table>
+                        <caption>OR(3入力)</caption>
+                        <tr><th>A</th><th>B</th><th>C</th><th></th><th>O</th></tr>
+                        <tr><td>0</td><td>0</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>0</td><td>0</td><td>1</td><td></td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td>0</td><td></td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td>0</td><td></td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td><td></td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td><td></td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td><td></td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>1</td><td></td><td>1</td></tr>
+                    </table>
+                </li>
+                <li>
+                    <strong style="color: black;">XOR(排他的論理和)</strong>
+                    <br>入力信号において1の個数が偶数のとき出力は0、奇数のとき出力は1となる。
+                        例えば全ての入力が1のとき、3入力XORでは1が、4入力XORでは0が出力される。
+                    <table>
+                        <caption>XOR</caption>
+                        <tr><th>A</th><th>B</th><th></th><th>O</th></tr>
+                        <tr><td>0</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td></td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td></td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td></td><td>0</td></tr>
+                    </table>
+                    <table>
+                        <caption>XOR(3入力)</caption>
+                        <tr><th>A</th><th>B</th><th>C</th><th></th><th>O</th></tr>
+                        <tr><td>0</td><td>0</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>0</td><td>0</td><td>1</td><td></td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td>0</td><td></td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td>0</td><td></td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td>1</td><td></td><td>1</td></tr>
+                    </table>
+                </li>
+            </ul>
+            <ul>
+                <li>
+                    <strong style="color: black;">負論理</strong>
+                    <br>論理的に1の状態をアクティブな信号として扱う
+                    <strong>正論理</strong>
+                    に対して、0の状態をアクティブな信号として扱う論理を
+                    <strong>負論理</strong>
+                    という。
+                    トランジスタで構成される論理回路では、ANDやORなどの正論理の回路に比べて
+                    NANDやNORといった出力反転型の方が回路規模を小さくできるため、
+                    負論理が用いられることが多い。
+                    論理記号における先端の小さな丸は、出力が反転されることを意味している。
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-3-1_NAND_NOR_XNOR.png" alt="図:NAND、NOR、XNORの記号と真理値表">
+                    </p>
+                    <table>
+                        <caption>XOR</caption>
+                        <tr><th>A</th><th>B</th><th></th><th>O</th></tr>
+                        <tr><td>0</td><td>0</td><td></td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td></td><td>1</td></tr>
+                    </table>
+                    <table>
+                        <caption>NAND</caption>
+                        <tr><th>A</th><th>B</th><th></th><th>O</th></tr>
+                        <tr><td>0</td><td>0</td><td></td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td></td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td></td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td></td><td>0</td></tr>
+                    </table>
+                    <table>
+                        <caption>NOR</caption>
+                        <tr><th>A</th><th>B</th><th></th><th>O</th></tr>
+                        <tr><td>0</td><td>0</td><td></td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td></td><td>0</td></tr>
+                    </table>
+                </li>
+                <li>
+                    <strong style="color: black;">交換法則、結合法則、分配法則、ド・モルガンの法則</strong>
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-3-1_De_Morgan_Laws.png" alt="図:ド・モルガンの法則による等価回路変換">
+                    </p>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">交換法則</strong>
+                            <br> A・B = B・A
+                            <br> A + B = B + A
+                            <br> A &oplus; B = B &oplus; A
+                        </li>
+                    </ul>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">結合法則</strong>
+                            <br> A・(B・C) = (A・B)・C
+                            <br> A + (B + C) = (A + B) + C
+                            <br> A &oplus; (B &oplus; B) = (A &oplus; B) &oplus; C
+                        </li>
+                    </ul>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">分配法則</strong>
+                            <br>A・(B+C)=A・B+A・C
+                        </li>
+                    </ul>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">ド・モルガンの法則</strong>
+                            <br>&not;A・B = &not;A + &not;B
+                            <br>&not;A + B = &not;A・&not;B
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <strong style="color: black;">スリートステートバッファ</strong>
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-3-1_Three_State_Buffer.png" alt="スリーステートバッファの回路記号と真理値表">
+                    </p>
+                    <table>
+                        <caption>スリーステートバッファの真理値表</caption>
+                        <tr><th>I</th><th>ENB</th><th></th><th>O</th></tr>
+                        <tr><td>0</td><td>0</td><td></td><td>Z</td></tr>
+                        <tr><td>0</td><td>1</td><td></td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td></td><td>Z</td></tr>
+                        <tr><td>1</td><td>1</td><td></td><td>1</td></tr>
+                    </table>
+                    <br>入力と出力の他に、出力の可否を制御する端子を持つゲートである。
+                        制御信号を非アクティブとすることで、出力端子は内部回路と電気的に切り離され出力を行わない状態となる。
+                        この状態を
+                        <strong>ハイインピーダンス状態</strong>
+                        といい、真理値表では、"Hi-Z"、又は"Z"で表す。
+                        一つの信号線に複数の出力が接続される場合や、双方向の信号線などにおいて、
+                        信号の衝突を避けるために用いられる。
+                </li>
+                <li>
+                    <strong style="color: black;">ダイオードの抵抗による入力の拡張</strong>
+                    <p class="blog_m">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-3-1_Extending_2_input_to_3_input.png" alt="2入力のANDとORを3入力に拡張">
+                    </p>
+                    TTLレベルの論理回路では、ダイオードと抵抗を用いて、入力部の回路を拡張することができる。
+                    <br>図に2入力のANDとORの入力を3入力に増やす場合の例を示す。
+                    ANDの拡張例では、ノードAがHighレベルになるのは入力X1とX2の両方がHighの時に限られるので、全体としては3乳直ともHighの時だけANDゲートの出力YはHighレベルとなる。
+                    ORの拡張例では、ノードAがHighレベルになるのは、入力X1とX2の少なくとも一つがHighであればよいので、
+                    全体としては3入力のいずれか一つがHighであればORゲートの出力YはHighレベルとなる。
+                </li>
+            </ul>
+
+            <h3 id="Sequential Logic Circuit">順序論理回路</h3>
+            論理的な状態を保持する機能を持つことを特徴とし、基本構成単位としてはラッチやフリップフロップがある。
+            状態を保持する機能はコンピュータシステムを構成する回路の中で極めて重要である。
+            データを保持する目的のほか、カウンターやタイマー、シリアルーパラレル変換などにも用いられる。
+            <ul>
+                <li>
+                    <strong style="color: black;">RSラッチ</strong>
+                    <br>最小の回路構成で作ることのできるラッチである。
+                    <br>NANDで構成するRSラッチは、入力端子として&not;R及び&not;S(=Set)を、
+                    出力端子としてQ及びその反転である&not;Qを持つ。
+                    このRSラッチでは、入力&not;Sを0とすることで出力Q=1、&not;Rを0とすることでQ=0となる。
+                    &not;Sと&not;Rを同時に0とすることは禁止である。
+                    なお、RSラッチは2個のNORで構成することもできる。
+                </li>
+                <li>
+                    <strong style="color: black;">Dフリップフロップ</strong>
+                    <br>同期式回路ではクロックが変化するタイミングでデータを保持する場合が多い。
+                    <strong>Dフリップフロップ</strong>は、クロック信号（CK入力）の立ち上がり又は立下りのタイミングで入力Dの状態を保持する回路である。
+                </li>
+                <li>
+                    <strong style="color: black;">Dラッチ</strong>
+                    <br>Dラッチは、ゲート信号Gが1の時入力Dをそのまま出力し、Gが0の機関ではGが1→0へと変化したときの値を保持する動作をする。
+                    Dフリップフロップ十動作上の違いは、Gが1のとき、すなわちゲートが開いているときは入力の値をそのまま出力する点である。
+                </li>
+                <li>
+                    <strong style="color: black;">フリップフロップについて</strong>
+                    <br>フリップフロップは、エッジトリガタイプのものを指す場合が一般的だが、レベルトリガタイプのものを含めてさす場合もある。
+                    <strong>エッジトリガタイプ</strong>ではクロックの立ち上がりでデータを保持できるが、
+                    <strong>レベルトリガタイプ</strong>ではクロックがHigh期間中に入力が変化すると出力も変化してしまう。
+                    エッジトリガタイプのものを「フリップフロップ」、レベルトリガタイプのものを「ラッチ」と表記している。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は出社。
+            <br>クラウドセキュリティの件はルールを再度確認し、来年度まで猶予ができた。
+            <br>Y社向け商品の追加修正を実施。
+            <br>夜は久しぶりに私の好きな番組「プレバト」をみた。
+            <br>子供に優先権があるので、なかなか見させてもらえないが、子供たちもちょっとかわいそうとなったのか今日は見せてくれた（笑）
+            <br>途中で、長男が最近はまっているドラえもんに結局とられてしまったが、、
+            <br>就寝までドラえもんの「Stnd By Me」を見て過ごした。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240708.html">
+                        2024年7月8日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_論理回路
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;HTMLの特殊文字に、排他的論理和と否定を追加
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>134/663ページ 8ページ進捗 21%
+                    <br>第一部 分野別解説
+                    <br>第四章 ハードウエア
+                    <br>4.3 論理回路
+                    <br>4.3.2 順序論理回路
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.85kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

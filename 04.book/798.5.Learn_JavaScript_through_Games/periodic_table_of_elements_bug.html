@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            h1{text-align:center;}
+            h2{
+                color: white;
+                background-color: blue;
+            }
+            #periodic{
+                border:1px solid blue;
+                width: 600px;
+            }
+            span.elements{
+                
+                color: red;
+            }
+            tr{
+                text-align: center;
+            }
+            tr:nth-child(2n){
+                
+                background-color: lightblue;
+            }
+        </style>
+        <script>
+            window.onload=init;
+            function init(){
+                var elements = document.querySelectorAll("span.elements");
+                for(var i=0; i<elements.length; i++){
+                    var el=elements[i];
+                    el.answer=el.textContent;
+                    el.textContent="__";
+                }
+                el.onclick=function(e){
+                        e.target.textContent=e.target.answer;
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <h1>元素周期表</h1>
+        <!-- <h2>元素周期表</h2> -->
+        <table id="periodic">
+            <tr>
+                <td></td>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+                <td>4</td>
+                <td>5</td>
+                <td>6</td>
+                <td>7</td>
+                <td>8</td>
+                <td>9</td>
+                <td>10</td>
+                <td>11</td>
+                <td>12</td>
+                <td>13</td>
+                <td>14</td>
+                <td>15</td>
+                <td>16</td>
+                <td>17</td>
+                <td>18</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td><span class="elements">H</span></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><span class="elements">He</span></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><span class="elements">Li</span></td>
+                <td><span class="elements">Be</span></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><span class="elements">B</span></td>
+                <td><span class="elements">C</span></td>
+                <td><span class="elements">N</span></td>
+                <td><span class="elements">O</span></td>
+                <td><span class="elements">F</span></td>
+                <td><span class="elements">Ne</span></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td><span class="elements">Na</span></td>
+                <td><span class="elements">Mg</span></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><span class="elements">Al</span></td>
+                <td><span class="elements">Si</span></td>
+                <td><span class="elements">P</span></td>
+                <td><span class="elements">S</span></td>
+                <td><span class="elements">Cl</span></td>
+                <td><span class="elements">Ar</span></td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><span class="elements">K</span></td>
+                <td><span class="elements">Ca</span></td>
+                <td><span class="elements">Sc</span></td>
+                <td><span class="elements">Ti</span></td>
+                <td><span class="elements">V</span></td>
+                <td><span class="elements">Cr</span></td>
+                <td><span class="elements">Mn</span></td>
+                <td><span class="elements">Fe</span></td>
+                <td><span class="elements">Co</span></td>
+                <td><span class="elements">Ni</span></td>
+                <td><span class="elements">Cu</span></td>
+                <td><span class="elements">Zn</span></td>
+                <td><span class="elements">Ga</span></td>
+                <td><span class="elements">Ge</span></td>
+                <td><span class="elements">As</span></td>
+                <td><span class="elements">Se</span></td>
+                <td><span class="elements">Br</span></td>
+                <td><span class="elements">Kr</span></td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td><span class="elements">Rb</span></td>
+                <td><span class="elements">Sr</span></td>
+                <td><span class="elements">Y</span></td>
+                <td><span class="elements">Zr</span></td>
+                <td><span class="elements">Nb</span></td>
+                <td><span class="elements">Mo</span></td>
+                <td><span class="elements">Tc</span></td>
+                <td><span class="elements">Ru</span></td>
+                <td><span class="elements">Rh</span></td>
+                <td><span class="elements">Pd</span></td>
+                <td><span class="elements">Ag</span></td>
+                <td><span class="elements">Cd</span></td>
+                <td><span class="elements">In</span></td>
+                <td><span class="elements">Sn</span></td>
+                <td><span class="elements">Sb</span></td>
+                <td><span class="elements">Te</span></td>
+                <td><span class="elements">I</span></td>
+                <td><span class="elements">Xe</span></td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td><span class="elements">Cs</span></td>
+                <td><span class="elements">Ba</span></td>
+                <td></td>
+                <td><span class="elements">Hf</span></td>
+                <td><span class="elements">Ta</span></td>
+                <td><span class="elements">W</span></td>
+                <td><span class="elements">Re</span></td>
+                <td><span class="elements">Os</span></td>
+                <td><span class="elements">Ir</span></td>
+                <td><span class="elements">Pt</span></td>
+                <td><span class="elements">Au</span></td>
+                <td><span class="elements">Hg</span></td>
+                <td><span class="elements">TI</span></td>
+                <td><span class="elements">Pb</span></td>
+                <td><span class="elements">Bi</span></td>
+                <td><span class="elements">Po</span></td>
+                <td><span class="elements">At</span></td>
+                <td><span class="elements">Rn</span></td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td><span class="elements">Fr</span></td>
+                <td><span class="elements">Ra</span></td>
+                <td></td>
+                <td><span class="elements">Rf</span></td>
+                <td><span class="elements">Db</span></td>
+                <td><span class="elements">Sq</span></td>
+                <td><span class="elements">Bh</span></td>
+                <td><span class="elements">Hs</span></td>
+                <td><span class="elements">Mt</span></td>
+                <td><span class="elements">Ds</span></td>
+                <td><span class="elements">Rg</span></td>
+                <td><span class="elements">Cn</span></td>
+                <td><span class="elements">Nh</span></td>
+                <td><span class="elements">FI</span></td>
+                <td><span class="elements">Mc</span></td>
+                <td><span class="elements">Lv</span></td>
+                <td><span class="elements">Ts</span></td>
+                <td><span class="elements">Og</span></td>
+            </tr>
+            <tr>
+                <td colspan="18">　</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>6</td>
+                <td><span class="elements">La</span></td>
+                <td><span class="elements">Ce</span></td>
+                <td><span class="elements">Pr</span></td>
+                <td><span class="elements">Nd</span></td>
+                <td><span class="elements">Pm</span></td>
+                <td><span class="elements">Sm</span></td>
+                <td><span class="elements">Eu</span></td>
+                <td><span class="elements">Gd</span></td>
+                <td><span class="elements">Tb</span></td>
+                <td><span class="elements">Dy</span></td>
+                <td><span class="elements">Ho</span></td>
+                <td><span class="elements">Er</span></td>
+                <td><span class="elements">Tm</span></td>
+                <td><span class="elements">Yb</span></td>
+                <td><span class="elements">Lu</span></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>7</td>
+                <td><span class="elements">Ac</span></td>
+                <td><span class="elements">Th</span></td>
+                <td><span class="elements">Pa</span></td>
+                <td><span class="elements">U</span></td>
+                <td><span class="elements">Np</span></td>
+                <td><span class="elements">Pu</span></td>
+                <td><span class="elements">Am</span></td>
+                <td><span class="elements">Cm</span></td>
+                <td><span class="elements">Bk</span></td>
+                <td><span class="elements">Cf</span></td>
+                <td><span class="elements">Es</span></td>
+                <td><span class="elements">Fm</span></td>
+                <td><span class="elements">Md</span></td>
+                <td><span class="elements">No</span></td>
+                <td><span class="elements">Lr</span></td>
+            </tr>
+        </table>
+    </body>
+</html>

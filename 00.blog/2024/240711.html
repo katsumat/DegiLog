@@ -1,0 +1,368 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年7月11日 【情報処理技術者試験】ネットワーク方式_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240710.html">前のブログ</a> | <a href="./240712.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年7月11日【情報処理技術者試験】エンベデッドシステムスペシャリスト_ネットワーク方式</h1>
+            <h2>ネットワーク方式</h2>
+            
+            <h3 id="LAN and WAN">LANとWAN</h3>
+            その規模によって建物内や企業内などの局所的な通信を行う
+            <strong>LAN</strong>
+            (Local Area Network)と、
+            LANの範囲を超えた広域の通信を行う
+            <strong>WAN</strong>
+            (Wide Area Network)に分類される。
+            <br>WANのうち、一つの都市や地域の内部を高速な回線で繋いだものを
+            <strong>MAN</strong>
+            (Metropolitan Area Network)と呼ぶことがある。
+            一般に、LANは利用者によって所有・管理され、WANは通信業者によってサービツが提供されている。
+            
+            <h3 id="Wired LAN">有線LAN</h3>
+            ケーブルを用いて接続するネットワーク方式。
+            ケーブルの配線の手間を要するが、安定した通信が可能である。
+            通信媒体として、ツイストペアケーブル、光ファイバケーブルが用いられる。
+            <table>
+                <caption>表:有線LANの伝送規格</caption>
+                <tr>
+                    <th>通信規格</th>
+                    <th>ケーブル</th>
+                    <th>ケーブルの種類</th>
+                    <th>最大伝送距離</th>
+                    <th>最大通信速度</th>
+                </tr>
+                <tr>
+                    <td>10BASE-T</td>
+                    <td rowspan=7>ツイストペア</td>
+                    <td>カテゴリ3</td>
+                    <td>100m</td>
+                    <td>10Mbps</td>
+                </tr>
+                <tr>
+                    <td>100BASE-T</td>
+                    <td>カテゴリ5</td>
+                    <td>100m</td>
+                    <td>100Mbps</td>
+                </tr>
+                <tr>
+                    <td>1000BASE-T</td>
+                    <td>カテゴリ5e</td>
+                    <td>100m</td>
+                    <td>1Gbps</td>
+                </tr>
+                <tr>
+                    <td>100BASE-TX</td>
+                    <td>カテゴリ6</td>
+                    <td>100m</td>
+                    <td>1Gbps</td>
+                </tr>
+                <tr>
+                    <td>10GBASE-T</td>
+                    <td>カテゴリ6A/6e/7/7A</td>
+                    <td>100m</td>
+                    <td>10Gbps</td>
+                </tr>
+                <tr>
+                    <td>25GBASE-T</td>
+                    <td>カテゴリ8</td>
+                    <td>100m</td>
+                    <td>25Gbps</td>
+                </tr>
+                <tr>
+                    <td>40GBASE-T</td>
+                    <td>カテゴリ8</td>
+                    <td>100m</td>
+                    <td>40Gbps</td>
+                </tr>
+                <tr>
+                    <td>10GBASE-SR</td>
+                    <td rowspan=3>光ファイバ</td>
+                    <td>マルチモード</td>
+                    <td>300m</td>
+                    <td>10Gbps</td>
+                </tr>
+                <tr>
+                    <td>10GBASE-LR</td>
+                    <td>シングルモード</td>
+                    <td>10km</td>
+                    <td>10Gbps</td>
+                </tr>
+                <tr>
+                    <td>10GBASE-ER</td>
+                    <td>シングルモード</td>
+                    <td>40km</td>
+                    <td>10Gbps</td>
+                </tr>
+            </table>
+            
+            <ul>
+                <li>
+                    <strong style="color:black;">LANのトポロジ</strong>
+                    <p class="blog">
+                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram5-1-1_Topology_of_LAN.png" alt="スター型・リング型・バス型の構成図">
+                        <br>図:スター型・リング型・バス型の構成図
+                    </p>
+                </li>
+            </ul>
+
+            <h3 id="Wireless LAN">無線LAN</h3>
+            無線通信を利用するLANネットワークの方式である。
+            ケーブルの配線は不要だが、通信速度は有線LANに比べると遅く、
+            電波の届かない場所ができる場合がある。
+            また、電波を使って情報をやり取りするため、適切なセキュリティ対策を講じないと
+            悪意ある第三者に通信を傍受されるおそれがある。
+            <br>下表に無線LANの規格の一覧を示す。
+                IEEE 802.11n以降では、通信を高速化させる技術として、
+                複数の通信チャネルをまとめて一つの通信として利用する
+                <strong>チャネルボンディング(マルチチャネル</strong>
+                ともいう)や、送受信側それぞれが複数のアンテナを用いて通信する
+                <strong>MIMO</strong>
+                (Multiple-input and Multiple-Output)が採用される。
+                <table>
+                    <caption>表:無線LANの伝送規格の一部</caption>
+                    <tr><th>通信規格</th><th>周波数帯域</th><th>最大通信速度</th></tr>
+                    <tr>
+                        <td>IEEE 802.11a</td>
+                        <td>5GHz</td>
+                        <td>54Mbps</td>
+                    </tr>
+                    <tr>
+                        <td>IEEE 802.11b</td>
+                        <td>2.4GHz</td>
+                        <td>11Mbps</td>
+                    </tr>
+                    <tr>
+                        <td>IEEE 802.11g</td>
+                        <td>2.4GHz</td>
+                        <td>54Mbps</td>
+                    </tr>
+                    <tr>
+                        <td>IEEE 802.11n (Wi-Fi 4)</td>
+                        <td>2.4GHz/5GHz</td>
+                        <td>600Mbps</td>
+                    </tr>
+                    <tr>
+                        <td>IEEE 802.11ac (Wi-Fi 5)</td>
+                        <td>5GHz</td>
+                        <td>6.9Gbps</td>
+                    </tr>
+                    <tr>
+                        <td>IEEE 802.11ac (Wi-Fi 6)</td>
+                        <td>2.4GHz/5GHz</td>
+                        <td>9.6Gbps</td>
+                    </tr>
+                    <tr>
+                        <td>IEEE 802.11ac (Wi-Fi 6E)</td>
+                        <td>2.4GHz/5GHz/6GHz</td>
+                        <td>9.6Gbps</td>
+                    </tr>
+                </table>
+                <font size="-2">
+                    括弧内はWiFi Allianceによって命名された表記法である。
+                </font>
+                
+            <h2>データ通信と制御</h2>
+            <h3 id="Open System Interconnect">OSI基本参照モデル</h3>
+            Open System Interconnect基本参照モデルとは、
+            国際標準化機構(ISO)によって策定された。
+            通信機能を階層的に分割したモデルである。
+            <table>
+                <caption>表:OSI基本参照モデルの7階層
+                <tr><th>レイヤ</th><th>名称</th><th>規定内容</th></tr>
+                <tr>
+                    <td>第7層</td>
+                    <td>アプリケーション層</td>
+                    <td>アプリケーション固有の通信プロトコル</td>
+                </tr>
+                <tr>
+                    <td>第6層</td>
+                    <td>プレゼンテーション層</td>
+                    <td>文字コードなどデータの表現形式</td>
+                </tr>
+                <tr>
+                    <td>第5層</td>
+                    <td>セッション層</td>
+                    <td>相手先との論理的な通信路の確立・切断プロトコル</td>
+                </tr>
+                <tr>
+                    <td>第4層</td>
+                    <td>トランスポート層</td>
+                    <td>エラー訂正、フロー制御などによる通信品質の確保</td>
+                </tr>
+                <tr>
+                    <td>第3層</td>
+                    <td>ネットワーク層</td>
+                    <td>外部ネットワークとの通信プロトコル</td>
+                </tr>
+                <tr>
+                    <td>第2層</td>
+                    <td>データリンク層</td>
+                    <td>隣接した機器の間での通信プロトコル</td>
+                </tr>
+                <tr>
+                    <td>第1層</td>
+                    <td>物理層</td>
+                    <td>情報ビット(0,1)と物理的な信号の対応及びコネクタの形状
+                </tr>
+            </table>            
+
+            <h3 id="Line Connection Devices">回線接続装置</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">リピータ</strong>
+                    <br>OSI基本参照モデルの第1層(物理層)での中継装置。
+                        スイッチング機能を持たないハブはこれに該当する。
+                        リピータは全てのパケットを相互に伝送する。
+                </li>
+                <li>
+                    <strong style="color: black;">ブリッジ</strong>
+                    <br>OSI基本参照モデルの第2層(データリンク層)での中継装置。
+                        入力されたパケット上の宛先MACアドレスを参照し、適切な出力ポートに転送する。
+                        スイッチング機能を持つ
+                        <strong>スイッチングハブ(レイヤ2(1.2)スイッチ)</strong>
+                        はブリッジの一種である。
+                </li>
+                <li>
+                    <strong style="color: black;">ルータ</strong>
+                    <br>OSI基本参照モデルの第3層(ネットワーク層)での中継装置を
+                    <strong>ルータ</strong>
+                    という。
+                    LANとLANの間を中継するものを
+                    <strong>ローカルルータ</strong>、
+                    LANとWANの間を中継するものを
+                    <strong>リモートルータ</strong>
+                    という。
+                    ダイヤルアップルータはリモートルータに属する。
+                </li>
+                <li>
+                    <strong style="color: black;">レイヤ3(L3)スイッチ</strong>
+                    <br>ルータと同じく、OSI基本参照モデルの第3層(ネットワーク層)での中継装置であるが、
+                    ルータがパケットの中継処理をソフトウエアで行うのに対し、L3スイッチでは中継処理を
+                    専用のハードウエアで行うことによって高速化が図られている。
+                </li>
+            </ul>
+
+            <h3 id="Various Communication-Related Technologies">各種通信関連技術</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">PLC</strong>
+                    <br>
+                    <strong>電力線通信</strong>
+                    (Power Line Communication:
+                    <strong>PLC</strong>
+                    )とは、電力共有用の電気配線を用いてデータ通信を行う技術である。
+                    主として家庭内や事業所内などで、コンセントにアダプタを挿すことで、離れた場所との通信ができる。
+                    <br>LANの配線を行う必要がない点がメリットであるが、電力線を用いるためノイズが発生しやすく、
+                    また、外部からのノイズの影響も受けやすいというデメリットがある。
+                </li>
+                <li>
+                    <strong style="color: black;">PoE</strong>
+                    <br>
+                    <strong>PoE</strong>
+                    (Power over Ethernet)とは、LANケーブルを使って電力供給する技術である。
+                    電源コンセントがない場所に無線LANのアクセスポイントや監視カメラを設置する場合などに利用される。
+                    <br>IEEE 802.11af及びIEEE 802.11atとして規格が定められており、最大で30Wの電力を供給することができる。
+                </li>
+                <li>
+                    <strong style="color: black;">EnOcean</strong>
+                    <br>EnOceanとは、エネルギーはーべスティングを用いた無線通信技術である。
+                    電源としては小型ソーラーパネルやスイッチを押す力を電気エネルギーに変えるなどして得られた電力が用いられる。
+                    電池などの宮殿手段を必要としないため、設置・運用コストを節約することができる。
+                </li>
+            </ul>  
+
+            <h3 id="Low Power Wide Area Network">LPWA</h3>
+            Low Power Wide Area Networkとは、少ない電力で、少量のデータを、広範囲（長距離）に通信するための技術である。
+            <br>通信速度は遅いが、多くのデバイスを同時に接続することができる。
+            IoTシステムでは、例えばセンサーデータの定期的な送信など、ごく少量のデータを低頻度でやり取りする場合が多い。
+            また、バッテリー駆動のデバイスでは特に、消費電力が少ないことも重要である。
+            既存の公衆無線通信サービスは高速であるが、消費電力や通信コストの面で課題があった。
+            <br>LPWAの企画には、セルラー通信を用いる
+            <strong>LTE-M,NB-IoT</strong>
+            などと、920MHz帯の電波を用いる
+            <strong>LoRaWAN,SiGfox,ZETA,Wi-Fi HaLow,Wi-SUN,ELTRES</strong>
+            などがある。
+            後者は無線局免許が不要であり数キロメートル～100キロメートル程度までの距離で通信が可能である。
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は出社。
+            <br>配列を順番にDMA転送している処理を修正したところ、配列外アクセスを発生させてしまった。。
+            <br>最初に修正した機種は配列外アクセスした値と配列の最初の値がたまたま同じで現象としては何も出ず、
+            <br>別の機種を修正したところ、異なる値となり現象が現れて気づいた。
+            <br>これ別の機種修正してなかったら、最初に修正した機種は追加修正した後に現象現れるような不具合になったかと思うとぞっとした・・
+            <br>帰宅時に駅から自宅まで歩いているときに会社の先輩とであう。
+            <br>奥さんが歩いて駅までお迎えに来て一緒に帰っていた。
+            <br>妻と次男と私の家の前であったので少し立ち話。先輩の奥さん駅まで迎えに来たらしいぞ！と伝えたら、いい奥さんねエ～とのこと。
+            <br>お前もたまには迎えに来い！！
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240711.html">
+                        2024年7月11日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_ネットワーク方式
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>156/663ページ 6ページ進捗 23%
+                    <br>第一部 分野別解説
+                    <br>第五章 ネットワーク
+                    <br>5.2.データ通信と制御
+                    <br>5.2.4.LPWA 
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.05kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

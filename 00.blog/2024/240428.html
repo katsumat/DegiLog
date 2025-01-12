@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年4月28日 【Pythom】iphoneヘルスケアデータの抽出と整理</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240427.html">前のブログ</a> | <a href="./240429.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年4月28日 【Python】iphoneヘルスケアデータの抽出と整理</h1>
+            <h2>ヘルスケアデータのエクスポート方法</h2>
+            <a href="http://me-byo.change-jp.com/send_data.php" target="_blank">iphone ヘルスケアデータのエクスポート方法</a>
+            <br>このサイトの方法ではエクスポートできず、、
+            <br>ヘルスケアアプリを立ち上げて右上の自分のアイコンを選択。
+            <br>こちらでエクスポートできました。アプリが更新されたらまたやり方が変わるかもですね。。
+            <p class="blog">
+                <img src="./240428_data_shaping/export.jpg" alt="ヘルスケアデータのエクスポート">
+            </p>
+            <h2>データの確認</h2>
+            iphoneよりGoogl Driveでデータを共有しました。
+            <br>Google Drive上では重たくて開かなかったため、Localにダウンロードしてから開くとうまくいきました。
+            <h2>Pythonコードの作成</h2>
+            <h3>pipインストール</h3>
+            pipが使用できなかったため、以下サイトを参考にpipコマンドをインストール
+            <br></pre><a href="https://qiita.com/celeron5576/items/9ba3588a97fea46c6946">
+                pip install等のpipコマンドが使えない時の対処法
+            </a>
+            <h3>ファイルの整形</h3>
+            <pre> &lt;Record type="HKQuantityTypeIdentifierBodyMass" sourceName="ヘルスケア" sourceVersion="14.4.1" unit="kg" creationDate="2021-03-26 06:25:59 +0900" startDate="2021-03-26 06:25:00 +0900" endDate="2021-03-26 06:25:00 +0900" value="78.25"&gt;</pre>
+            1セルにいろいろ記載されてしまっているので、まずは空白で分離して各セルに記載。Excelの区切り位置と同じですね。
+<pre>
+#体重データを整形しOUTPUT資料に転記
+def weight_input(OUT):
+    # XMLファイルをパース
+    tree = ET.parse('export.xml')
+    root = tree.getroot()
+    # 曜日名を定義
+    weekdays = ["月", "火", "水", "木", "金", "土", "日"]
+    # ヘッダーを追加
+    OUT.append(["作成日", "曜日", "体重(kg)"])
+    for record in root.findall('.//Record[@type="HKQuantityTypeIdentifierBodyMass"]'):
+        creation_date = record.get('creationDate')
+        weight = record.get('value')
+        # 日付の形式を変更
+        date_obj = datetime.strptime(creation_date, "%Y-%m-%d %H:%M:%S %z")
+        formatted_date = date_obj.strftime("%Y/%m/%d").lstrip('0').replace('/0', '/')
+        weekday_name = weekdays[date_obj.weekday()]
+        # Excelにデータを書き込み
+        OUT.append([formatted_date, weekday_name, weight])
+        
+    return OUT
+</pre>
+        <h3>曜日ごとに整理</h3>
+<pre>
+    #ライブラリの設定
+    import xml.etree.ElementTree as ET
+    import openpyxl as px
+    from datetime import datetime, date, timedelta
+    #OUTPUT資料
+    OUT_filepath = "./曜日別_体重まとめ.xlsx"
+    OUT_wb = px.load_workbook(filename=OUT_filepath, data_only=True) #文字列・値の取得　数式が消える
+    OUT_wb1 = px.load_workbook(filename=OUT_filepath) #数式の取得　文字列・値にならない
+    OUT_ws0 = OUT_wb['曜日ごとに整理']
+    OUT_ws1 = OUT_wb1['曜日ごとに整理']
+    #OUTPUT資料のエクセルの最終行や最終列の取得
+    lastrow1=OUT_ws0.max_row
+    lastcol1=OUT_ws0.max_column
+    print('曜日ごとに整理',lastrow1,lastcol1)
+    #OUTPUT資料「データ」シートを読み込み、2次元配列values0として取得
+    values1=[[cell.value for cell in row1] for row1 in OUT_ws0]
+    values_debug=[[cell.value for cell in row1] for row1 in OUT_ws1]
+    
+    def main():
+        OUT_ws2 = OUT_wb1['体重']
+        #体重データを整形しOUTPUT資料に転記
+        OUT_ws2 = weight_input(OUT_ws2)
+        values2=[[cell.value for cell in row1] for row1 in OUT_ws2]
+        lastrow2=OUT_ws2.max_row
+        lastcol2=OUT_ws2.max_column
+        print('体重',lastrow2,lastcol2)
+        #曜日別_体重まとめシートに天気
+        Num_weight(values2,values1,lastrow2)
+        #保存
+        OUT_filepath = "output_" + datetime.now().strftime("%Y%m%d_%H%M%S") + '.xlsx'
+        OUT_wb1.save(OUT_filepath)
+        OUT_wb1.close()
+    
+    #体重データを整形しOUTPUT資料に転記
+    def weight_input(OUT):
+        # XMLファイルをパース
+        tree = ET.parse('export.xml')
+        root = tree.getroot()
+        # 曜日名を定義
+        weekdays = ["月", "火", "水", "木", "金", "土", "日"]
+        # ヘッダーを追加
+        OUT.append(["作成日", "曜日", "体重(kg)"])
+        for record in root.findall('.//Record[@type="HKQuantityTypeIdentifierBodyMass"]'):
+            creation_date = record.get('creationDate')
+            weight = record.get('value')
+            # 日付の形式を変更
+            date_obj = datetime.strptime(creation_date, "%Y-%m-%d %H:%M:%S %z")
+            formatted_date = date_obj.strftime("%Y/%m/%d").lstrip('0').replace('/0', '/')
+            weekday_name = weekdays[date_obj.weekday()]
+            # Excelにデータを書き込み
+            OUT.append([formatted_date, weekday_name, weight])
+        
+        return OUT
+    
+    def  Num_weight(Readcell,writecell,lastrow2):
+        l = 0
+        words = ["月","火","水","木","金","土","日"]
+        for i in words:
+            l += 1
+            for j in range(1, lastrow2-1):
+                if i == Readcell[j][1]: #曜日
+                    for k in range(1, lastrow1-1):
+                        weekday = datetime.strptime(Readcell[j][0], '%Y/%m/%d').date() - timedelta(days=l-1)
+                        
+                        try: 
+                            date_obj = writecell[k][1]
+                            if ( weekday.year == date_obj.year )&( weekday.month == date_obj.month )&( weekday.day == date_obj.day ) : # 日付
+                                OUT_ws1.cell(k+1, 3+l-1).value = float(Readcell[j][2])
+                        except:
+                            print('日付の形式が正しくありません。', writecell[k][1])
+    
+    
+            if l == 7: l=0
+    
+    #main関数実行
+    if __name__ == "__main__":
+        main()
+</pre>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240428.html">2024年4月28日 【Python】iphoneヘルスケアデータの抽出と整理</a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ Kindle版</a>
+                    <br>"Chapter4 Canvasの基本"@全6章 425/717ページ 1ページ進捗 59%
+                    <br>4-2 さまざまな図形の描画
+                    <br>4-2-2 | 矩形
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            <ul>
+                <li>
+                    <a href="../../05.height/weight.jpg">私の体重</a>
+                </li>
+            </ul>
+        </p>
+    </body>
+</html>

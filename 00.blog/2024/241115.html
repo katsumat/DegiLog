@@ -1,0 +1,147 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年11月15日(金) 【MCU】HALの勉強方法_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./241114.html">前のブログ</a> | <a href="./241116.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年11月15日(金) 【MCU】HALの勉強方法_WindowsではじめるSTM32</h1>
+            
+            <h2>HALの勉強方法</h2>
+            
+            <h3 id="What's HAL?">HALってなに?</h3>
+            &nbsp;
+            HALはSTM32のレジスタを直接たたくことなく、ソフトウエアのラッパーをかませて、ソフトウエアが作りやすくなっている。
+            このソフトは賛否両論なので、利点と欠点を述べている。
+            
+            <h4>HALの利点</h4>
+            <ul>
+                <li>レジスタを直接触る必要がない</li>
+                <li>コードを再利用することで、いわゆる車輪の再発名をする必要がなくなる</li>
+                <li>デバイスのエラッタも含まれる</li>
+                <li>同じSTMシリーズ(G040やG070など)でほぼ同一のAPIを使用できる</li>
+                <li>違うSTM32シリーズ(F1とF4)でも同様のAPIを使用できる</li>
+                <li>STのリファレンスマニュアルにも記載されていない安堵きゅめんてっどな使い方が含まれている</li>
+            </ul>
+
+            <h4>HALの欠点</h4>
+            <ul>
+                <li>コードサイズが大きくなる</li>
+                <li>実行時間も若干遅くなる</li>
+                <li>痒い所に手が届く使い方が難しい</li>
+                <li>使い方を理解するのにソースコードを読まないといけない</li>
+                <li>バグがたまにある</li>
+            </ul>
+            &nbsp;
+            個人で使うなら、HALを使ってもいいし、HALなしで害が理レジスタをたたいてもいいと思う。
+            仕事で使うなら、HALがいいと思う。
+            なぜならSTのサポートが速いから。
+            HALを使ってないと、下手をすると自分の作ったソースコードをまるまるSTに渡す必要があり、会社で作っている場合、そもそも渡せないというジレンマに陥る。
+            HALの場合、切り出して渡すのも簡単。
+            <br>&nbsp;
+            HALを使っても使わなくても、データシート、リファレンスマニュアル、エラッタは目を通す必要があるので、結局、簡単なハードウエアの勉強は必要。
+            <br>&nbsp;
+            また、HALはGitHubに
+            <a href="https://github.com/STMicroelectronics/STM32CubeG4" target="_blank">
+                ソースコード
+            </a>
+            を公開しているので、バグを見つけたら積極的にプルリクしよう。
+
+            <h2>HALの勉強方法</h2>
+            <h3 id="Sample Project">サンプルプロジェクトについて</h3>
+            &nbsp;
+            STのHPに英語のドキュメントの
+            <br>
+            <a href="https://www.stmcu.jp/design/document/users_manual/53059" target="_blank">
+                https://www.stmcu.jp/design/document/users_manual/53059
+            </a>
+            <br>&nbsp;
+            などはあるのですが、まあこれはわかりにくい。
+            おすすめはSTM32CubeG4などのターゲットデバイスのHALをダウンロードした後、Projectsフォルダの中にある、STM32CubeProjectsList.htmlをブラウザで開く。
+            Windowsの場合は
+            <br>&nbsp;
+            $\Users\user\STM32Cube\Repository\STM32Cube_FW_G4_V1.6.1\Projects
+            <br>&nbsp;にある。
+            <br>&nbsp;
+            これは各ペリフェラルのサンプルコードがどこにあるかの一覧。
+            これで、使いたいHALのサンプルがすぐに見つかる。
+            縦だけでなく、横にも長いので、見落としのないように注意。
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>今まで出た課題の整理をしました。
+            <br>やっと色々動けそう。
+            <br>
+            <br>明日は妻が奥様会、だんなと子供はうちに集まるので少し片づけ。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="241115.html">
+                        2024年11月15日(金) 【MCU】HALの勉強方法_WindowsではじめるSTM32
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし。
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし。
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>4/23章 17%
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>15/694ページ 0ページ進捗 2%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.5kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年7月9日 【情報処理技術者試験】LSI_エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240708.html">前のブログ</a> | <a href="./240710.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年7月9日【情報処理技術者試験】エンベデッドシステムスペシャリスト_LSI</h1>
+            <h2>LSI</h2>
+            <h3 id="Types and Characteristics of LSI">LSIの種類と特徴</h3>
+            Large Scale Integrated circuitは、大きく標準デバイスとカスタムデバイスに分けられる。
+            <br>標準デバイスには、マイクロプロセッサやメモリのほかにASSP(Application Specific Standard Products、特定用途向け標準集積回路)、
+            <strong>プログラマブルロジック</strong>がある。
+            <br>カスタムデバイスは特定の顧客向けに開発されるLSIであり、
+            <strong>ASIC</strong>(Application Specific Integrated Circuit:特定用途向け集積回路)とも呼ばれる。
+            ASICには、その構造により、ゲートアレイ、セルベースLSI、エンベデッドアレイなどがある。
+            <br>近年では、複数のLSIで実現していたCPU、メモリ、ロジックなどの機能をワンチップに集約した
+            <strong>SoC</strong>(System on a Chip)も普及している。
+            ワンチップで実現しているため、小型で低消費電力のシステムを開発することができる。
+            SoCなど大規模なLSIの設計では一般に、IP(Intellectual Property)と呼ばれる機能単位（コア）にまとめられた回路情報が利用される。
+            IPコアを利用することによって、全体を一から設計するよりも開発期間を短縮することができる。
+
+            <h3 id="Design method of LSI">LSIの設計手法</h3>
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-4-2_LSI_Design_Methods.png" alt="各設計手法の抽象度と設計期間の長さの比較">
+                <br><caption>図:各設計手法の抽象度と設計期間の長さの比較</caption>
+            </p>
+            LSIの設計手法には、設計の抽象度によって、複数の手法がある。
+            <ul>
+                <li>
+                    <strong style="color: black;">フルカスタム</strong>
+                    <br>個々のトランジスタ回路レベルから設計する手法である。
+                    設計工数が多くかかるため、メモリなど集積度や性能要求の高い製品以外にはほとんど用いられない。
+                </li>
+                <li>
+                    <strong style="color: black;">ゲートレベル設計</strong>
+                    <br>ANDやNOR、フリップフロップといった基本ゲート（物理的な構成要素）を回路図の上で組み合わせて設計する手法である。
+                </li>
+                <li>
+                    <strong style="color: black;">レジスタ転送レベル</strong>
+                    <br>回路ブロックの構成要素や入出力の関係をハードウエア記述言語(Hardware Description Language:HDL)
+                    を用いて記述する設計手法である。
+                    一般にRTL(Register Transfer Level)と呼ばれている。
+                </li>
+                <li>
+                    <strong style="color: black;">ビヘイビアレベル設計</strong>
+                    <br>回路ブロックのふるまいをハードウエア記述言語やC言語をベースとした言語
+                    (System C)などで記述する設計手法である。
+                </li>
+                <li>
+                    <strong style="color: black;">コデザインとコベリフィケーション</strong>
+                    <br>新規LSI開発において、ソフトウエアとハードウエアを計画的に強調して設計し、最適化を行うことを
+                    <strong>コデザイン</strong>(co-design)という。
+                    また、ハードウエアとソフトウエアとは合わせて動作検証することを、
+                    <strong>コベリフィケーション</strong>(co-verfification)という。
+                    これらは、システム設計の早い段階でハードウエアとソフトウエアの動作確認を行うことで、
+                    上流工程での設計の完成度を高めることを目的としている。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">Column・・・ファブレスとファウンドリー</strong>
+                    <br>半導体製品は従来、企画・設計から製造までを一貫して行い、それを自社ブランドで販売する方式が一般的であった。
+                    しかし近年、製造技術の微細化・高度化に伴い、製造には莫大な投資が必要とされるようになってきたため、
+                    製造については製造に特化した企業に委託する事例が増えている。
+                    このように、製造に特化した企業を
+                    <strong>ファウンドリー</strong>といい、ファウンドリーが他社からの製造委託を受けて半導体製品の製造を行うサービスを、ファウンドリーサービスという。
+                    逆に、自社では製造設備を持たず、半導体製品の企画・設計及び開発を専門に行う企業を
+                    <strong>ファブレス</strong>、またはファブレスメーカーという。
+                </li>
+            </ul>
+
+            <h3 id="Programmable Logic">プログラマブルロジック</h3>
+            <p class="blog_m">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-4-3_Design_Flow_of_Programmable_Logic.png" alt="プログラマブルロジックの設計フロー">
+                <br><caption>図:プログラマブルロジックの設計フロー</caption>
+            </p>
+            ユーザー（システム設計者が回路の機能を定義することのできるLSIをいう。
+            基本論理回路で構成された論理モジュールがあらかじめチップ上に配置されており、これらの接続方法を指示することで機能を定義する。
+            ユーザーによる設計フローはおおむね上記のとおりである。
+            <br>プログラマブルロジックには回路の規模により
+            <strong>PLD</strong>(Programmable Logic Device、～数十ゲート)、
+            <strong>CPLD</strong>(Complex Programmable Logic Device、数百～数千ゲート)、
+            <strong>FPGA</strong>(Field Programmable Gate Array、数万ゲート以上)がある。
+            金券ではFPGAがASICに代わるカスタムLSIとして広く利用されている。
+            <br>FPGAのプログラムには次の方式がある。
+            <ul>
+                <li>
+                    <strong style="color: black;">フラッシュ方式</strong>:FPGA自体にフラッシュメモリを内臓しており、
+                    電源投入時に毎回コンフィギュレーションをする必要がない。    
+                </li>
+                <li>
+                    <strong style="color: black;">アンチフューズ方式</strong>:1解だけプログラム可能である。
+                </li>
+                <li>
+                    <strong style="color: black;">SRAM方式</strong>:起動時に外部の記憶デバイスから内臓の
+                    SRAMメモリに読み込む。製造コストや集積度に優れ、書き換え回数に制限がないため、もっとも一般的である。
+                </li>
+            </ul>
+
+            SRAM方式では、論理セルまたは論理ブロックと呼ばれる回路ブロックにおける入出力の対応を真理値表の形でメモリに記憶しておき、これに基づいて出力を行う。
+            この入出力の対応を
+            <strong>ルックアップテーブル</strong>(Look Up Table:<strong>LUT</strong>)といい、ファウンドリーが他社からの製造委託を受けて半導体製品の製造を行うサービスを、ファウンドリーサービスという。
+            下記にマルチプレクサをLUTで実現する例を示す。
+            マルチプレクサは二つの入力のうち一つを選択して出力する回路である。
+            入力とA及びBと選択信号Cのすべての組み合わせに対する真理値表を作成することで、マルチプレクサの機能を実現する。
+            <p class="blog">
+                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-4-3_LUT.png" alt="LUTを用いたマルチプレクサの例">
+            </p>
+
+            <h3 id="Power Saving Technologies">省電力化技術</h3>
+            プロセッサの消費電力の見積もり、LSI及びプロセッサの省電力化技術について解説する。
+            <ul>
+                <li>
+                    <strong style="color: black;">消費電力の見積もり</strong>
+                    <br>CPUなどでプロセッサでは動作モード（通常動作、待機、停止など）によって消費電流は大きく変化する。
+                    このためある機関における平均消費電力は、モードごとの「動作電圧×消費電流×動作時間」の挿話を求め、総動作時間で割ることで得られる。
+                </li>
+                <li>
+                    <strong style="color: black;">クロックゲーティング</strong>
+                    <br>動作する必要のないブロックに供給しているクロックを停止することで消費電力を抑制する方法である。
+                    デジタル回路の消費電力は動作クロック周波数にほぼ比例するため、クロックを停止することで消費電力を抑制することができる。
+                    クロックを停止している間もレジスタの値など回路の内部状態は保持される。
+                    ただし、クロック停止中でもリーク電流と呼ばれるわずかな電流が流れる。
+                    半導体製造プロ背卯の微細化によって、リーク電流は増大する傾向がある。
+                </li>
+                <li>
+                    <strong style="color: black;">パワーゲーティング</strong>
+                    <br>電源供給の制御を機能ブロックごとに行うことで電力消費を抑制する方法である。
+                    動作する必要のないブロックへの電源を遮断するためクロックゲーティングと比較してリーク電流をも減らすことがd系る。
+                    機能ブロックの特性によっては、電源を投入してから使用可能になるまでに復帰時間を要するものがある。例えば、無線通信ユニットのように起動後に通信プロトコル確立が必要なものは、これにかかる時間を考慮に入れる必要がある。
+                </li>
+                <li>
+                    <strong style="color: black;">電圧・周波数制御</strong>
+                    <br>ピーク時に性能確保のために性能の高いプロセッサを採用した場合、ピーク時以外には性能が過剰となることがある。
+                    消費電力は電源電圧の二乗に比例するため、電源電圧を下げることで消費電力を大幅によく背卯することができる。
+                    一般に電源電圧とプロセッサが動作可能な最大周波数は比例関係にあるので、電圧を下げると同時に動作クロック周波数も下げる必要がある。
+                </li>
+                <li>
+                    <strong style="color: black;">CPU休止命令による制御</strong>
+                    <br>休止命令を持つCPUを用いたシステムでは、CPUを動作させる処理がないときには休止命令を実行することで電力消費を抑えることができる。
+                    休止命令が実行されると、CPUは休止モードとなり、新たな命令の実行を停止する。
+                    休止モードからの復帰には、割込みが利用される。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は在宅勤務。
+            <br>クラウドセキュリティの件は別の後輩のところで火が吹いたよう。。幸か不幸か数名体制で対応できるようになった
+            <br>Y社向け商品の追加修正・修正要綱を作成。同じ機種なのに実装が違って手間取った。
+            <br>妻が妻の家族と電話しながら晩御飯を作る。
+            <br>妻の父がコロナにかかり、妻の妹が出産で帰省中のため電話で妻がハッスルしていた。
+            <br>元気があってよい。
+            <br>子供たちはドラえもんの「stand by me」を仲良くみていた。そのせいで次男がご飯を食べず、、
+            <br>私の好きな「プレバト」の続きはいつ見れることやら、、
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240709.html">
+                        2024年7月9日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_LSI
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>140/663ページ 6ページ進捗 21%
+                    <br>第一部 分野別解説
+                    <br>第四章 ハードウエア
+                    <br>4.4 LSI
+                    <br>4.4.4 省電力化技術
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.95kg 目標:75kg 
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

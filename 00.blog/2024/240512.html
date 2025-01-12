@@ -1,0 +1,190 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月12日 【JavaScript】土星探検ゲーム_go()関数</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240511.html">前のブログ</a> | <a href="./240513.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月12日 【JavaScript】土星探検ゲーム_go()関数</h1>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/saturnvoyager.html" target="_blank">土星探検ゲーム</a>
+            <h2>8 go()</h2>
+            21のSTARTボタンで呼び出される関数。
+            <br>ゲームを開始する関数で、canvasにマウスやタッチのイベントハンドラを設定。
+            <pre>
+                function go(){//・・・・・・・・・・・・・・・・・・・・・・・・・・・・・8
+                    var space = document.getElementById("space");
+                    space.onmousedown = mymousedown;
+                    space.onmouseup = mymouseup;
+                    space.oncontextmenu = function (e){ e.preventDefault();};
+                    space.addEventListener('touchstart', mymousedown);
+                    space.addEventListener('touchend', mymouseup);
+            </pre>
+            タッチで指を動かしたときに、ブラウザによっては、ゲームの操作ではなく、ゲーム画面を移動する操作と解釈するものがあったため、９のコードを追加。
+            <pre>
+                    document.body.addEventListener('touchmove', function(event){//・・9
+                        event.preventDefault();
+                    }, false);
+            </pre>
+            10でSTARTボタンを非表示にし、BGMの再生を開始し、メインループtickを開始している。
+            <pre>
+                    document.getElementById("START").style.display = "none"; //・・・・１０
+                    document.getElementById("bgm").play();
+                    timer = setInterval(tick, 50);
+                }
+            </pre>
+            <h2>11 mymousedown(e)</h2>
+            マウスの押下される場所に応じて上下左右キーが押下された場合と同じ処理を実施。
+            <pre>
+                function mymousedown(e){//・・・・・・・・・・・・・・・・・・・・・・・・１１
+                    var mouseX = (!isNaN(e.offsetX) ? e.offsetX : e.touches[0].clientX) - 400;
+                    var mouseY = (!isNaN(e.offsetY) ? e.offsetY : e.touches[0].clientY) - 400;
+                    if(Math.abs(mouseX)>Math.abs(mouseY)){
+                        keymap[mouseX > 0 ? 37:39] = true;
+                    }else{
+                        keymap[mouseY > 0 ? 38:40] = true;
+                    }
+                }
+                
+                function mymouseup(e){
+                    keymap=[];
+                }
+            </pre>
+            <h2>12 tick()</h2>
+            ゲームの心臓部ともいえるメインループ。
+            <br>まず、13で隕石のz方向の値をspeed分減らす。すなわち自機へ隕石を使づけている。
+            <br>次に、14で隕石を回転させる。
+            <pre>
+                function tick(){//・・・・・・・・・・・・・・・・・・・・・・・・・・・・・12
+                    for(var i=0;i &lt; 200;i++){
+                        var star = stars[i];
+                        star.z -= speed; //・・・・・・・・・・・・・・・・・・・・・・・・１３
+                        star.r += star.w; //・・・・・・・・・・・・・・・・・・・・・・・・14
+            </pre>
+            次の15で衝突判定を実施。
+            <br>「star.z &lt; 64」で隕石がほぼ自分と同じ平面に到達したか判定。
+            <br>さらにx座標とy座標が至近であれば衝突したことになる。
+            <br>自機とx,y座標の差がともに50未満の時を衝突とみなす。
+            <br>衝突した場合は、タイマーとBGMを止めてゲームオーバーとする。
+            <br>衝突しなかった場合は、自機の動く平面を通り過ぎたことになるので、乱数を使って一番奥へ隕石を配置している。
+            <pre>
+                if(Math.abs(star.x - ship.x) &lt; 50 && Math.abs(star.y - ship.y) &lt; 50){//・・15
+                    //衝突→ゲームオーバー
+                    clearInterval(timer);
+                    timer = NaN;
+                    document.getElementById("bgm").pause();
+                    break;
+                }
+                // 通過→奥へ再配置
+                star.x = random(800 * 4) - 1600;
+                star.y = random(800 * 4) - 1600;
+                star.z = 4095;
+            }
+        }
+            </pre>
+            メインループでの残りの処理は以下の通りシンプル。
+            <br>scoreを増やして10の倍数になったらspeedを増やす。
+            <br>これによりゲームを継続すると徐々にスピードが増加する。
+            <br>あとはship.move()で自機を移動させ、repaint()で画面を再描画する。
+            <pre>
+                if(score++ % 10 == 0){ //・・・・・・・・・・・・・・・・・・・・・・・・１６
+                    speed ++;
+                }
+                ship.move();
+                repaint();
+            }
+            </pre>
+            <h2>17 repaint()</h2>
+            まず背景をクリア。
+            <pre>
+                function repaint(){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・１７
+                    ctx.fillStyle = "black";
+                    ctx.fillRect(0,0,800,800);
+            </pre>
+            隕石を遠い順番に並べている。
+            <br>starsには200個の隕石が格納されるが並び順はランダム。奥のものから描画していけば、自然な感じに描画することができる。
+            <br>そこで、Z軸の値順に並び替えた。
+            <pre>
+                    stars.sort(function(a,b){ //・・・・・・・・・・・・・・・・・・・・・・１８
+                        return b.z - a.z;
+                    });
+            </pre>
+            隕石を描画する処理。
+            <pre>
+                //隕石の描画
+                for(var i = 0;i&lt;200;i++){ //・・・・・・・・・・・・・・・・・・・・・・１９
+                    var star = stars[i];
+                    var z = star.z;
+            </pre>
+            まず、「star.x - ship.x」で隕石と自機との差分を求める。
+            <br>ただ、モデルとする空間は、-1600から1600までの範囲という範囲なので、そのままピクセルとして描画しても広がりが生まれない。
+            <br>そこで、「((star.x - ship.x)&lt;&lt;9)」として拡大（512倍）する。
+            <pre>
+                    var x = ((star.x - ship.x)&lt;&lt;9)/z + 400; //A
+                    var y = ((star.y - ship.y)&lt;&lt;9)/z + 400;
+                    var size = (50 &lt;&lt; 9)/z;
+            </pre>
+            Bは遠くの隕石ほど暗く描画するための処理。
+            <br>globalAlphaはこれからcanvasに描画する内容の透明度（α値）を設定するプロパティ。
+            <br>隕石が近くにある場合zは小さな値になるため、globalAlphaは1に近づく。すなわち、オリジナルの画像に近い状態で描画される。
+            <br>一方、遠くにある場合、globalAlphaは0に近づき、ほとんど透明（背景の黒に溶け込む感じ）に描画される。
+            <br>あとは、照準器の画像とスコア、ゲームオーバー時のテキストを描画。
+            <pre>
+                    ctx.save();
+                    ctx.translate(x,y); //B
+                    ctx.globalAlpha = 1 - (z/4096);
+                    ctx.rotate(star.r*Math.PI/180);
+                    ctx.drawImage(rockImg, -size/2,-size/2,size,size); 
+                    ctx.restore();
+                }                
+            </pre>
+            スコアの描画処理。
+            <pre>
+                // スコア
+                ctx.drawImage(scope,0,0,800,800);
+                ctx.fillStyle = "green";
+                ctx.fillText(('0000000' + score).slice(-7),670,60); //・・・・・・・・２０
+                if(isNaN(timer)){
+                    ctx.fillText("GAME OVER",315,350);
+                }
+            }
+            </pre>
+        <p>
+            <h2>今日の進捗</h2>
+        </p>
+        <p>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240512.html">2024年5月12日 【JavaScript】土星探検ゲーム_go()関数</a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>"Chapter5 実践：ゲームプログラミング"@全6章 591/717ページ 14ページ進捗 82%
+                    <br>5-6 saturn voyager
+                    <br>5-5-2 | ソースコードの解説
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>

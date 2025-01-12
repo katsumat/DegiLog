@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年3月19日 キャッシュ </title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <a href="./240318.html">前のブログ</a> | <a href="./240320.html">次のブログ</a>
+    </head>
+    <body>
+        <h1>2024年3月19日 キャッシュ</h1>
+        <h2>iphoneのchromeで反映される変更がsafariで反映されなかった現象について</h2>
+        <h3>現象</h3>
+        iphoneのブラウザで見た際に、chromeだと変更が反映され、safariだと反映されない現象が発生。
+        <p class="blog">
+            <img src="./240319_cache/phenomenon.jpg" alt="現象">
+        </p>
+        <h3>原因</h3>
+        iphoneのブラウザに残っていたキャッシュが原因。
+        <br><br>
+        数日後に再度safariで確認したところ正しく反映されていました。
+        現象発生してから数日の間にVScodeを導入して、開始タグや終了タグが抜けているところを修正していたので、当初該当ファイルのタグの抜けが原因かと想定し、
+        タグを一つずつ削除して再現するか確認しましたが、再現せず。。
+        <br>現象改善したしまあいいかと、1週間程度放置していましたが、やっぱり気持ち悪い、、と再度再現確認を実施。
+        <br>該当ファイルをいくらいじっても再現しないので、CSSの&lt;h2&gt;と&lt;h3&gt;をコメントアウトしアップロード実施、、
+        <br>、、、、、、近い現象が再現！PCブラウザのchromeには変更が反映されて、今回はiphoneはchromeもsafariも変更が反映されませんでした。
+        <p class="blog">
+            <img src="./240319_cache/reproduce.jpg" alt="再現">
+        </p>
+        <br><br>
+        google先生にiphoneのブラウザでデータが更新されないときの確認事項を聞いてみたところ、
+        <br>下記サイトを発見。キャッシュをクリアすることで無事反映されました。
+        <li>
+            <a href="https://ep.mqm.co.jp/BlogDetail.aspx?id=57f744aa-e17f-4eb0-bbda-a7b0c45c7cbd" target="_blank">
+                データが更新しない（反映されない）ときの確認事項</a>
+        </li>
+        <h3>対策</h3>
+        類似の現象が発生した場合は以下サイトのキャッシュクリアを実施する。
+        <li>
+            <a href="https://iphonet.info/archives/4707#:~:text=iPhone%E3%81%A7%E3%81%AEchrome%E3%81%AE%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%82%92%E3%82%AF%E3%83%AA%E3%82%A2%E3%81%99%E3%82%8B%E6%89%8B%E9%A0%86%E3%81%BE%E3%81%A8%E3%82%81%201%20%E3%80%8CChrome%E3%80%8D%E3%82%A2%E3%83%97%E3%83%AA%E3%82%92%E9%96%8B%E3%81%8F%E3%80%82%202%20%E4%B8%8B%E3%81%AE%E3%83%90%E3%83%BC%E3%81%AB%E3%81%82%E3%82%8B%E3%80%8C%E2%80%A6%E3%80%8D%E3%82%92%E3%82%BF%E3%83%83%E3%83%97%E3%80%82%203%20%E3%80%8C%E5%B1%A5%E6%AD%B4%E3%80%8D%E3%82%92%E3%82%BF%E3%83%83%E3%83%97,4%20%E3%80%8C%E9%96%B2%E8%A6%A7%E5%B1%A5%E6%AD%B4%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E5%89%8A%E9%99%A4%E2%80%A6%E3%80%8D%E3%82%92%E3%82%BF%E3%83%83%E3%83%97%E3%80%82%205%20%E3%80%8C%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%81%95%E3%82%8C%E3%81%9F%E7%94%BB%E5%83%8F%E3%81%A8%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%80%8D%E3%82%92%E9%81%B8%E6%8A%9E%206%20%E3%80%8C%E9%96%B2%E8%A6%A7%E5%B1%A5%E6%AD%B4%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E5%89%8A%E9%99%A4%E3%80%8D%E3%82%92%E3%82%BF%E3%83%83%E3%83%97%E3%80%82%207%20%E3%80%8C%E9%96%B2%E8%A6%A7%E5%B1%A5%E6%AD%B4%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E5%89%8A%E9%99%A4%E3%80%8D%E3%82%92%E3%82%BF%E3%83%83%E3%83%97%E3%80%82" target="_blank">
+                iPhoneでのchromeのキャッシュをクリアする方法</a>
+        </li>
+        <li>
+            <a href="https://appllio.com/iphone-cache-delete" target="_blank">
+                iPhoneでのsafariのキャッシュを削除する方法</a>
+        </li>
+        <br><br>
+        なんだ、こんなことか、、という感触ですが、とりあえず、もやもやが解決してよかったです。
+        <br><br>
+    
+        <p>
+            <h2>今日の進捗</h2>
+            <ul>
+                <li>
+                    <a href="../../mystyle.css">mystyle.css</a>
+                    <br>->h2 背景色と文字色変更
+                    <br>->h3 背景色と文字色変更
+                    <br>->blog用の画像定義追加
+                    <br>->リファクタリング。インデントとタブ修正。
+                </li>
+                <li>
+                    <a href="../blog.html">ブログ</a>
+                    <br>2024年3月18日、2024年3月17日
+                    <br>->リンク間違いを修正
+                    <br><a href="240319.html">2024年3月19日 キャッシュ</a>
+                    <br>->新規作成
+                    <br><a href="240318.html">2024年3月18日 本日の進捗</a>
+                    <br>->ゲームで学ぶJavaScript入門 進捗更新忘れを修正。
+                    <br>->3/17分のcssファイル修正内容が残っていたため削除。
+                </li>
+                <li>
+                    <a href="https://www.amazon.co.jp/%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%A7%E5%AD%A6%E3%81%B6JavaScript%E5%85%A5%E9%96%80-HTML5-CSS%E3%82%82%E8%BA%AB%E3%81%AB%E3%81%A4%E3%81%8F%EF%BC%81-%E7%94%B0%E4%B8%AD-%E8%B3%A2%E4%B8%80%E9%83%8E-ebook/dp/B019WTE1FE" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく！ Kindle版</a>
+                    <br>"3-5 関数"@全6章 221/717ページ　8ページ進捗
+                    <br><a href="../../04.book/798.5.Learn_JavaScript_through_Games/c2f.html">c2f.html</a>
+                    <br>->新規作成
+                </li>
+                <li>
+                    <a href="https://www.amazon.co.jp/Git%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9-%E5%B2%A1%E6%9C%AC-%E9%9A%86%E5%8F%B2/dp/477415184X/" target="_blank">
+                        Git ポケットリファレンス</a>
+                    <br>"Chapter2 Gitリファレンス"@全Chapter3 219/264ページ　　進捗なし
+                </li>
+            </ul>
+        </p>
+    </body>
+</html>

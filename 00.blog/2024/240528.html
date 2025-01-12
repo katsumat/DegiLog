@@ -1,0 +1,236 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2024年5月28日 【JavaScript】ビリヤードゲーム</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./240527.html">前のブログ</a> | <a href="./240529.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2024年5月28日 【JavaScript】ビリヤードゲーム</h1>
+            <a href="../../04.book/798.5.Learn_JavaScript_through_Games/billiard.html" target="_blank">ビリヤードゲーム</a>
+            <br>手玉の上でマウスを押してドラッグし、マウスを離すとそのボールが動き出す。
+            <h3>1 init()</h3>
+            まず各種イベントハンドラを設定。
+            <pre>
+                function init(){ //・・・・・・・・・・・・・・・・・・・・・1
+                    //エンジン初期化＆イベントハンドラ設定
+                    engine = new Engine(-100,-100,1000,650,0,0);
+                    var canvas = document.getElementById("canvas");
+                    canvas.onmousedown = mymousedown;
+                    canvas.onmousemove = mymousemove;
+                    canvas.addEventListener('touchstart',mymousedown);
+                    canvas.addEventListener('touchmove',mymousemove);
+                    canvas.addEventListener('touched',mymouseup);
+            </pre>
+            wallsの要素をforEach文を使って順番に取り出し、RectangleEntityオブジェクトを作って壁を構築。
+            <pre>
+                    //壁
+
+                    walls.forEach(function(w){ //・・・・・・・・・・・・・2
+                        var r = new RectangleEntity(w[0],w[1],w[2],w[3]);
+                        r.color = "gray";
+                        engine.entities.push(r);
+                    });
+            </pre>
+            ボールも同様にオブジェクトを作成。
+            <pre>
+                    // ボール
+
+                    balls.forEach(function(b){ //・・・・・・・・・・・・・・３
+            </pre>
+            以下半径15を大きくすることで玉が大きくなる。玉が大きくなると操作性改善になるかもしれない。
+            <br>rはCircleEntityオブジェクトで物理背景の玉に該当。
+            <br>forEachでは配列の個々の要素が関数の引数bとして渡される。
+            <br>b.entityプロパティに物理世界のオブジェクトを格納している。
+            <pre>
+                        var r = new CircleEntity(b.x,b.y,15,BodyDynamic,0.9,0.99);
+            </pre>
+            <pre>
+                        r.color = b.c;
+                        b.entity = r;
+                        engine.entities.push(r);
+                    });
+            </pre>
+            穴だけは衝突処理が必要。
+            <pre>
+                    holes.forEach(function(h){
+                        var r = new CircleEntity(h[0],h[1],20,BodyStatic);
+                        r.color = "rgba(255,255,255,0)";
+            </pre>
+            rは穴のオブジェクト。onhitメソッドを追加してく。
+            <br>このメソッドは自身がほかのオブジェクトと衝突したときに呼び出される。
+            <br>引数のmeは自分、peerは衝突相手のオブジェクト。
+            <br>Array.filterを使いpeer以外の要素、すなわち衝突相手以外の要素を抽出。
+            <br>filterの引数に関数を指定し、配列内要素がpeerでないとき（「e != peer」）にtrueを返す。
+            <br>こうすると、衝突した要素のみがエンジンのentitiesから取り除かれ、物理世界からなくなる。
+            <pre>
+                        r.onhit = function(me,peer){ //・・・・・・・・・・・・・・・・・・４
+                            engine.entities = engine.entities.filter(function(e){
+                                return e != peer;
+                            });
+                        }
+                    });
+            </pre>
+            グラフィックコンテキストを取得しメインループを開始。
+            <pre>
+                    //その他(Canvas, Timer)の初期化
+                    ctx = canvas.getContext("2d");
+                    ctx.font = "20pt Arial";
+                    ctx.strokeStyle = "blue";
+                    setInterval(tick, 50);
+                }
+            </pre>
+            <h3>5 mymousedown(e)</h3>
+            マウス押下時のコールバック関数。
+            <br>玉の上でマウスが押された時は、その玉を手玉として覚えておき、マウスが移動した場所までの線を描画。
+            <br>マウスがはなされた時に、その距離と向きをもとに手玉の初速度を与える。
+            <pre>
+                function mymousedown(e){ //・・・・・・・・・・・・・・・・・5
+            </pre>
+            マウス押下時の座標は「(e.offsetX,e.offsetY)」で取得し、タッチの場合は「e.touches[0].clientX」で取得。
+            <pre>
+                    var mouseX = !isNaN(e.offsetX) ? e.offsetX : e.touches[0].clientX; //・・・・・６
+                    var mouseY = !isNaN(e.offsetY) ? e.offsetY : e.touches[0].clientY;
+            </pre>
+            この座標に球が含まれているかを「balls[i].entity.isHit(mouseX,mouseY)」で判定。
+            <br>init()の3でb.entityプロパティに物理世界のオブジェクトを格納しているので、物理世界の玉オブジェクトはballs[i].entityで参照できる。
+            <br>マウスを含む円が見つかった場合、その円を手玉として、広域変数targetに格納し、マウス押下時の座標をmousePosに保存する。
+            <pre>
+                    for(var i = 0;i &lt; balls.length; i++){
+                        if(balls[i].entity.isHit(mouseX,mouseY)){ //・・・・・・・・・・・・・７
+                            target = balls[i].entity;
+                            mousePos = { x:mouseX, y:mouseY };
+                            break;
+                        }
+                    }
+                }
+            </pre>
+            <h3>8 mymousemove(e)</h3>
+            マウス移動時のコールバック関数。手玉があるときはmousePosを更新。
+            <pre>
+                function mymousemove(e){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・８
+                    var mouseX = !isNaN(e.offsetX) ? e.offsetX : e.touches[0].clientX;
+                    var mouseY = !isNaN(e.offsetY) ? e.offsetY : e.touches[0].clientY;
+                    if(target){
+                        mousePos = {x:mouseX,y:mouseY};
+                    }
+                }
+            </pre>
+            <h3>9 mymouseup(e)</h3>
+            マウスリリース時のコールバック関数。
+            <pre>
+                function mymouseup(e){ //・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・９
+            </pre>
+            手玉があるときは
+            <pre>
+                    if(target){
+            </pre>
+            現在のマウス位置mousePosと手玉targetの座標の差分から
+            <pre>
+                        var dx = mousePos.x - target.x;
+                        var dy = mousePos.y - target.y;
+            </pre>
+            手玉に初速度を与える。
+            <pre>
+                        target.velocity.x = dx / 10;
+                        target.velocity.y = dy / 10;
+                    }
+                    target = null;
+                }
+            </pre>
+            再描画。
+            まずは、bodyで定義したbilliard.pngで背景クリア。
+            <pre>
+                function repaint(){
+                    //背景クリア
+                    ctx.drawImage(billiard,0,0,800,450);
+            </pre>
+            ボールと壁のオブジェクトは物理エンジンのプロパティに格納されているので、for文で要素を取り出して描画している。
+            <br>コンテキストのfillStyle(塗りつぶし色)をその要素のcolorプロパティで設定し
+            <pre>
+                    //ボール・壁の描画
+                    for(var i=0; i&lt;engine.entities.length; i++){
+                        var e = engine.entities[i];
+                        ctx.fillStyle = e.color;
+            </pre>
+            switch文を使って、形状に応じた処理を呼び出している。
+            <pre>
+                        switch(e.shape){
+            </pre>
+            今回は、円のみ。
+            <br>ShapeCircle(円)で、arcを使って描画。
+            <pre>
+                            case ShapeCircle:
+                                ctx.beginPath();
+                                ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);
+                                ctx.closePath();
+                                ctx.fill();
+                                break;
+                        }
+                    }
+            </pre>
+            手玉targetとmousePosがあるときは、それらを結ぶ線を描画。
+            <pre>
+                    if(target && mousePos){
+                    	ctx.beginPath();
+                        ctx.moveTo(target.x, target.y);
+                        ctx.lineTo(mousePos.x,mousePos.y);
+                        ctx.stroke();
+                    }
+                }
+            </pre>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="240528.html">
+                        2024年5月28日 【JavaScript】ビリヤードゲーム
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;->更新なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>->更新なし
+                </li>
+                <li>
+                    <a href="../../04.book/007.6079.EmbeddedSystemSpecialist/embedded.html" target="_blank">
+                        情報処理教科書 エンベデッドシステムスペシャリスト 2024->2025年度版
+                    </a>
+                    <br>47/663ページ 0ページ進捗 7%
+                    <br>目次
+                    <br>読者特典データ
+                </li>
+                <li>
+                    <a href="../../04.book/798.5.Learn_JavaScript_through_Games/JavaScript.html" target="_blank">
+                        ゲームで学ぶJavaScript入門 HTML5&CSSも身につく! Kindle版</a>
+                    <br>全6章 675/717ページ 13ページ進捗 94%
+                    <br>"Chapter6 物理エンジンを使ったゲーム"
+                    <br>6-2 物理エンジンを使ったゲーム例
+                    <br>6-2-2 | ビリヤード(billiard.html)
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長</h3></a>
+            ->なし
+        </p>
+    </body>
+</html>
