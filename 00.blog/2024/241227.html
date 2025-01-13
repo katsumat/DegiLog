@@ -46,6 +46,34 @@
             <a href="https://community.st.com/t5/stm32-mcus-boards-and-hardware/how-to-use-adc-on-nucleo-g491/td-p/756959" target="_blank">
                 How to use ADC on Nucleo-G491
             </a>
+            <hr>
+            2025/1/13(月) 解決しました！
+            <br>完全に理解できているわけではないのですが、
+            <br>main.cの246行目以降に生成された設定コードを確認し、それを可能な限り自分の設定に正確にコピーしたところ解決しました。
+            <br>ADC_REGULAR_RANK_1は単なる「1」ではなく、オフセットフィールドも初期化する必要があるようです。
+            <br>
+            <caption>リスト:main.c 246行目</caption>
+            <pre>
+/** Configure Regular Channel
+  */
+  sConfig.Channel = ADC_CHANNEL_1;
+  sConfig.Rank = ADC_REGULAR_RANK_1;
+  sConfig.SamplingTime = ADC_SAMPLETIME_2CYCLES_5;
+  sConfig.SingleDiff = ADC_SINGLE_ENDED;
+  sConfig.OffsetNumber = ADC_OFFSET_NONE;
+  sConfig.Offset = 0;
+            </pre>
+            <p class="blog_s">
+                <caption>図:更新した変数一覧</caption>
+                <br>
+                <img src="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/11.6_List_of_Variables.png" alt="更新した変数一覧">
+            </p>
+            <hr>
+            <br>&nbsp;
+            このキャリブレーションは電源投入時に毎回行うのが望ましいですが、一度測定して、その値を使いまわしても構いません。
+            各ボード及びSTM32に依存しますので、ボードごとに行った方がいいでしょう。
+            いくつかのSTM32シリーズには、オートキャリブレーションというレジスタに1bitたてるだけで、この機能を行うものもあります。
+            STM32G491にはその機能がないので、自分で行う必要があります。
         </p>
         <p>
             <h1>今日の出来事</h1>

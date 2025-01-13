@@ -335,55 +335,300 @@
                             <strong>ESS</strong>
                             の二つに大別される。
                             <ul>
-                            <li>
-                            <strong style="color:black;">BSS(Basic Service Set)</strong>
-                            インストラクチャーモードにおいては、1台のAPがカバーする無線LANのセグメントである。
-                            <br>
-                            アドホックモードにおいては、通信し合う1対の端末のみで構成された無線LANのセグメントである。
-                            IBSS(Independent BSS)
-                            とも呼ばれる。
-                            <br>
-                            BSSを識別するため、48ビットの長さをもつBSS IDが自動的に設定される。
-                            <br>
-                            インフラストラクチャモードでは、APのMACアドレスがBSS IDに採用される。
-                            アドホックモードではAPを使用しないため、ユニークなBSS IDを生成する。
-                            </li>
-                            <hr>
-                                <p style="font-size:12px">
-                                    アドホックモードで自動生成されるBSS IDは、 I&frasl;G
-                                    (Individual&frasl;Group)
-                                    ビットが「0」で、G&frasl;L
-                                    (Grobal&frasl;Local)
-                                    ビットが「1」にセットされ、残り46ビットを乱数が占める。
-                                    端末のMACアドレスはI&frasl;Gビットが「0」,G&frasl;Lビットが「0」であり、マルチキャストアドレスがI&frasl;Gビットが「1」,G&frasl;Lビットが「0」なので、BSS IDはどのアドレスとも重複しない値になる
-                                 </p>
-                            <hr>
-                            <li>
-                                <strong style="color:black;">ESS(Extended Servic Set)</strong>
-                                <br>1台のAPだけでは電波の到達距離に限界がある。
-                                そこで、AP同士を有線LANで接続し、より広い範囲をカバーできるように無線LANセグメントを構成する。
-                                これを
-                                <strong>ESS</strong>
-                                という。
-                                <br>AP同士を結んだネットワークをDS
-                                (Distribution System)
-                                という。
-                                なおDSは一般に有線LANだがらAP同士が無線LANで通信し合うWireless DS
-                                (WDS)
-                                も構成可能である。
-                                <br>
-                                同一環境に複数のESSを構築することができる。
-                                そこで、ネットワークを構築する際、ESSを識別するために
-                                <strong>ESS ID</strong>
-                                を設定する。
-                                ESS IDは、最大32文字までの英数字で表される。
-                                なお、ESS IDを
-                                <strong>SSID</strong>
-                                (Service Set ID)
-                                と呼ぶことがい多い。
-                                
-                            </li>
+                                <li>
+                                    <strong style="color:black;">BSS(Basic Service Set)</strong>
+                                    <br>インストラクチャーモードにおいては、1台のAPがカバーする無線LANのセグメントである。
+                                    <br>
+                                    アドホックモードにおいては、通信し合う1対の端末のみで構成された無線LANのセグメントである。
+                                    IBSS(Independent BSS)
+                                    とも呼ばれる。
+                                    <br>
+                                    BSSを識別するため、48ビットの長さをもつBSS IDが自動的に設定される。
+                                    <br>
+                                    インフラストラクチャモードでは、APのMACアドレスがBSS IDに採用される。
+                                    アドホックモードではAPを使用しないため、ユニークなBSS IDを生成する。
+                                </li>
+                                <hr>
+                                    <p style="font-size:12px">
+                                        アドホックモードで自動生成されるBSS IDは、 I&frasl;G
+                                        (Individual&frasl;Group)
+                                        ビットが「0」で、G&frasl;L
+                                        (Grobal&frasl;Local)
+                                        ビットが「1」にセットされ、残り46ビットを乱数が占める。
+                                        端末のMACアドレスはI&frasl;Gビットが「0」,G&frasl;Lビットが「0」であり、マルチキャストアドレスがI&frasl;Gビットが「1」,G&frasl;Lビットが「0」なので、BSS IDはどのアドレスとも重複しない値になる
+                                    </p>
+                                <hr>
+                                <li>
+                                    <strong style="color:black;">ESS(Extended Servic Set)</strong>
+                                    <br>1台のAPだけでは電波の到達距離に限界がある。
+                                    そこで、AP同士を有線LANで接続し、より広い範囲をカバーできるように無線LANセグメントを構成する。
+                                    これを
+                                    <strong>ESS</strong>
+                                    という。
+                                    <br>AP同士を結んだネットワークをDS
+                                    (Distribution System)
+                                    という。
+                                    なおDSは一般に有線LANだがらAP同士が無線LANで通信し合うWireless DS
+                                    (WDS)
+                                    も構成可能である。
+                                    <br>
+                                    同一環境に複数のESSを構築することができる。
+                                    そこで、ネットワークを構築する際、ESSを識別するために
+                                    <strong>ESS ID</strong>
+                                    を設定する。
+                                    ESS IDは、最大32文字までの英数字で表される。
+                                    なお、ESS IDを
+                                    <strong>SSID</strong>
+                                    (Service Set ID)
+                                    と呼ぶことが多い。
+                                </li>
                             </ul>
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                端末によるAPの検知と接続
+                            </strong>
+                            <br>&nbsp;
+                            APは、
+                            <strong>ビーコン信号</strong>
+                            を定期的に発信し、近辺の端末に自らの存在を知らしめている。
+                            通常、そのビーコン信号の中に自分のSSIDを格納しているので、端末は近辺のAPが発信しているSSIDを受信し、利用者に表示している。
+                            <br>&nbsp;
+                            このように、端末がSSIDを受動的に入手する方法を、
+                            <strong>パッシブスキャン</strong>
+                            と呼ぶ。
+                            通常、この方法が用いられる。
+                            <br>&nbsp;
+                            端末は、複数のAPからそれぞれ異なるSSIDを受信することがあるので、利用者は自分のSSIDを指定してAPに接続する。
+                            その後、PSK認証やRADIUS認証など、APに設定された認証の手続きに成功すれば、同APを経由して無線LAN通信を行うことができる。
+                            <br>&nbsp;
+                            SSIDを指定せずに、通信状態が最も良いAPに接続することも可能である。
+                            これを
+                            <strong>ANY接続</strong>
+                            という。
+                            このANY接続を端末が試みた場合、APがこの接続を許可したときは、当該端末はそのAPのESSに収容された上で通信ができる。
+                            一方、APがこの接続を拒否したときは、当然ながらそのAPを介した通信ができないので、適切なSSIDに設定しなおしてから接続を試みなければならない。
+                            <br>&nbsp;
+                            APは、正当な端末だけが節是くできるようにするアクセス制御機能を備えている。
+                            これには、SSID隠蔽、ANY接続拒否、MACアドレスフィルタリングといった複数の方法があり、それらを組み合わせて用いることができる。
+                            <br>&nbsp;
+                            アクセス制御機能について詳しくは「
+                            <a href="../2024/241218.html" target="_blank">
+                                APと無線LANコントローラ
+                            </a>
+                            」の「●アクセス制御機能」で解説しているので、参照していただきたい。
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        CSMA&frasl;CA
+                    </strong>
+                    <br>&nbsp;
+                    無線LANは
+                    <strong>媒体共有型</strong>
+                    のネットワークであるため、複数の端末が同時にフレームを送信すると衝突が発生してしまう。
+                    しかし、無線通信の場合は受信レベルが不安定であるため、衝突を検出できない可能性がある。
+                    そこで、無線LANではアクセス制御方式として
+                    <strong>CSMA&frasl;CA</strong>
+                    (Carrier Sense Multiple Access with Collision Avoidance, 搬送波感知多重アクセス&frasl;衝突回避)方式を採用している。
+                    <br>&nbsp;
+                    簡単に説明すると、これは衝突を検出するのではなく、衝突を回避する方法を採っている。
+                    CSMA&frasl;CA方式では、
+                    <strong>ACK</strong>
+                    (Acknowledgement, 確認応答)制御方式と
+                    <strong>RTS&frasl;CTS</strong>
+                    (Request To Send&frasl;Clear To Send)制御方式の二つの方式が規格化されている。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        媒体共有型の通信である以上、多数の端末一斉に通信すれば、当然ながら各端末の実行転送速度が低下し、通信遅延も発生するはずである。
+                    </p>
+                    <hr>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                ACK制御方式
+                            </strong>
+                            <br>&nbsp;
+                            ACK制御方式では、次の手順に従って通信を行う。
+                            <br>
+                            <ol>
+                                <li>
+                                    送信端末は、通信中の端末がほかにないことを確認する。
+                                </li>
+                                <li>
+                                    端末は、送信前にランダム時間待つ。
+                                    この期間を「コンテンションウィンドウ」または「バックオフウィンドウ」という。
+                                    この仕組みにより、直前の通信が終了してから一定時間が経過した後で、複数の端末が一斉に送信する事態を防ぐことができる。
+                                </li>
+                                <li>
+                                    送信端末は、データフレームを送信する。
+                                    フレームのデュレーション領域には通信を予約する時間が格納される。
+                                    この時間をNAV(Network Allocation Vector, ネットワーク割当てベクタ)という。
+                                    他の端末は、フレームを受信するとNAV値を更新し、その予約期間が満了するまで送信を行わない。
+                                    この仕組みにより、送信が完了するまで衝突が回避される。
+                                </li>
+                                <li>
+                                    正常に通信できたら、APはACKフレームを送信端末に返信する。
+                                    なお、ACKフレームのNAV値には「0」がセットされる。
+                                    <hr>
+                                    <p style="font-size: 12px;">
+                                        ACKフレームのNAV値に「0」がセットされるのは、フラグメンテーションが発生しないときである。
+                                        通常は「0」がセットされる。
+                                    </p>
+                                    <hr>
+                                </li>
+                                <li>
+                                    送信端末はACKフレームを受信する。
+                                    一定期間内にACKフレームを受信できなかった場合、通信障害が発生したと判断してフレームを再送する。
+                                </li>
+                            </ol>
+                            <br>&nbsp;
+                            次の図は、ACK制御方式において、端末Aがフレームを送信し、次に端末Bが送信するまでの様子を示している。
+                            NAVにはACKフレームの送信が終わる時間までが含まれている。
+                            よって、端末Aの送信が完了するまで、他の端末に邪魔されることはない。
+                            <p class="blog">
+                                <img src="../../04.book/007.6079.NetworkSpecialist/1.3.1_The_Process_of_transmission_using_the_ACK_control_method.png" alt="ACK制御方式で送信が行われる様子">
+                                <br>
+                                <caption>図:ACK制御方式で送信が行われる様子</caption>
+                            </p>
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                隠れ端末問題
+                            </strong>
+                            <br>&nbsp;
+                            次の図に示すように、端末Aと端末Bの間に遮蔽物があったり、端末Aと端末Bの距離が離れていたりする場合、端末Aから送信された電波はAPに届くが端末Bには届かない。
+                            これを「
+                            <strong>端末問題</strong>
+                            」という。
+                            このとき、衝突回避が行えなくなる。
+                            <p class="blog">
+                                <img src="../../04.book/007.6079.NetworkSpecialist/1.3.1_Hidden_terminal_problem.png" alt="隠れ端末問題">
+                                <br>
+                                <caption>図:隠れ端末問題</caption>
+                            </p>
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                RTS&frasl;CTS制御方式
+                            </strong>
+                            <br>&nbsp;
+                            隠れ端末問題を抱えている無線LAN環境では、フレームのサイズが大きくなるにしたがって衝突する可能性が高くなり、伝送効率が低下する。
+                            この問題を解決するため、データサイズが一定の値を超えたときには、RTS&frasl;CTS方式を用いて通信を行う。
+                            これは、次の手順に従って行われる。
+                            <ol>
+                                <li>
+                                    送信端末は、通信中の端末がほかにないことを確認する。
+                                </li>
+                                <li>
+                                    送信する前に、端末はコンテンション振動の時間、待機する。
+                                </li>
+                                <li>
+                                    送信端末は、RTSフレームを送信し、APに対しての送信権の獲得を要求する。
+                                    フレームのデュレーション領域には、RTSフレーム用のNAV値が格納されている。
+                                </li>
+                                <li>
+                                    APは当該端末に送信権を割り当てる。
+                                    それをすべての端末に通知するため、CTSフレームを送信する。
+                                    すべての端末は、APとは通信できるので、CTSフレームを受信する。
+                                    フレームのデュレーション領域には、CTSフレーム用のNAV値が格納されている。
+                                </li>
+                                <li>
+                                    送信端末はCTSフレームを受信し、自分が送信権を獲得したことを確認する。
+                                    残りの端末は、当該端末が送信権を獲得したことを知る。
+                                </li>
+                                <li>
+                                    送信端末は、データフレームを送信する。
+                                </li>
+                                <li>
+                                    正常に通信できたら、APはACKフレームを送信端末に返信する。
+                                </li>
+                                <li>
+                                    送信端末はACKフレームを受信する。
+                                </li>
+                            </ol>
+                            <br>&nbsp;
+                            ACK方式と異なるのは、データフレームの送信に先立ち、RTSフレームとCTSフレームをやり取りして、送信権を獲得することである。
+                            <br>&nbsp;
+                            次の図は、RTS &frasl; CTS方式において、端末Aがフレームを送信し、次に端末Bが送信する様子を示している。
+                            隠れ端末問題は端末同士の位置関係に起因しており、すべての端末はAPとは通信できる。
+                            よって、少なくともCTSフレームを受信できるので、そのNAV値が満了するまでの間、衝突を回避することができる。
+                            <p class="blog">
+                                <img src="../../04.book/007.6079.NetworkSpecialist/1.3.1_The_Process_of_transmission_using_the_RTS_CTS_method.png" alt="RTS &frasl; CTS方式で送信が行われる様子">
+                                <br>
+                                <caption>RTS &frasl; CTS方式で送信が行われる様子</caption>
+                            </p>
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                さらし端末問題
+                            </strong>
+                            <br>&nbsp;
+                            次の図に示すように、端末間の距離が近い場合、CSMA &frasl; CAによる衝突回避が生じやすくなる。
+                            図の中で、AP1、AP2は同じチャンネルを使用し、端末Aは最近傍のAP1に接続し、端末Bは最近傍のAP2に、それぞれ接続している。
+                            <br>&nbsp;
+                            端末Aと端末Bの距離が近いとき、互いに相手の伝播を検知できる。
+                            両端末は同じチャネルを使用して通信するので、端末AがAP1にデータを送信している間、端末Bはこれを検知し、AP2への送信を抑制する。
+                            <p class="blog">
+                                <img src="../../04.book/007.6079.NetworkSpecialist/1.3.1_Exposed_terminal_problem.png" alt="さらし端末問題">
+                                <br>
+                                <caption>図:さらし端末問題</caption>
+                            </p>
+                            &nbsp;
+                            ここで、端末AとAP2間の距離が十分離れているとしよう。
+                            このとき、端末AからAP1へ送信している電波がAP2に伝播したとしても、それが極めて弱ければ、AP2は端末B空の伝播を問題なく受信できる。
+                            受信側で鑑賞が問題視されなければ、通信を行えるからだ。
+                            <br>&nbsp;
+                            つまり端末AがAP1にデータを送信している間、端末BはAP2にデータを送信しても構わないのに、CSMA &frasl; CAによる衝突回避を行うので、無駄なスループット低下を招いてしまうという問題が発生する。
+                            これを「
+                            <strong>さらし端末問題</strong>
+                            という。
+                            多数の端末が密集している環境では、この問題が深刻化することがある。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                BSSカラー
+                            </strong>
+                            <br>&nbsp;
+                            さらし端末問題を解決し、多数端末の同時利用性を高めるため、Wi-Fi6は
+                            <strong>BSSカラー</strong>
+                            を標準化した。
+                            これは、APを識別する技術、言い換えれば、
+                            <strong>BSS</strong>
+                            (1台のAPがカバーする無線LANセグメント)
+                            を識別する技術である。
+                            <br>&nbsp;
+                            BSSカラーは、フレームの先頭部分
+                            (プリアンブル)
+                            埋め込まれている。
+                            端末は、APに接続した時点で、自分が所属するBSSカラーを認識している。
+                            さらに、ビーコン信号やフレームを受信することで、近傍のAPや端末のBSSからーを知ることができる。
+                            <br>&nbsp;
+                            CSMA &frasl; CAの衝突回避を行う際、他端末が送信したフレームのBSSカラーが自分と同じであれば、自分とその端末は同じAPを使用しているわけだから、従来通り衝突を回避する。
+                            一方、BSSカラーが異なれば、その必要がないと判断する。
+                            BSSカラーはフレームの先頭部分を読み取ればわかるので、その判断を即座に行うことができる。
+                            <br>&nbsp;
+                            今の説明を、上記の「図：さらし端末問題」で説明した状況に当てはめてみよう。
+                            <br>&nbsp;
+                            端末AはAP1に接続し、端末BはAP2に接続し、それぞれが自分のBSSカラーを認識している。
+                            端末AがAP1にデータを送信している間、端末Bはこの電波を受信する。
+                            このとき、端末Bは、端末AのBSSカラーが自分とは異なることを識別できるので、CSMA &frasl; CAの衝突回避を行わない。
+                            したがって、端末Bは、送信Aが送信している最中にAP2にデータを送信することができるので、無駄なスループットの低下が生じなくなる。
+                            <hr>
+                            <p style="font-size: 12px;">
+                                端末は、異なるBSSカラーのフレームを受信した際、衝突回避の要否をしきい値によって判断している。
+                                このしきい値を適宜調整しながら通信を行う。
+                                <br>
+                                端末は、自BSSの接続先APに送信する電波の出力を自動的に小さくする仕組みを備えており、周辺の他BSSに対して「さらし端末問題」を引き起こさないようにしている。
+                                これは自端末の省電力化にも役立っている。
+                            </p>
+                            <hr>
                         </li>
                     </ul>
                 </li>
