@@ -1,0 +1,140 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年1月7日(火) 【MCU】HALでのDMA_DMA_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250106.html">前のブログ</a> | <a href="./250108.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年1月7(火) 【MCU】HALでのDMA_DMA_WindowsではじめるSTM32</h1>
+            <h2>DMA</h2>
+            <h3>HALでのDMA</h3>
+            &nbsp;
+            STM32のHALでは関数名に、HAL_Peripheral_DMAと、最後にDMAが付く関数が内部でDMAを読み出しています。
+            ADCの例では、後述の関数を使っていました。
+            <br>
+            <br>
+            <caption>リスト:ADC DMA</caption>
+            <pre>
+                HAL_ADC_Start_DMA(&hdc1, (uint32_t*)&ADCValue, 1);
+            </pre>
+            <br>
+            <br>&nbsp;
+            CubeMX Perspectiveで、DMA Contious RequestをEnableにしましたが、これは
+            「ADCの変換が終わるたびにDMAを行う」
+            ということを意味します。
+            また、Mode → Circularというのは、
+            「DMA転送が終わっても最初に戻って繰り返す」
+            ということを意味。
+            Data width → Wordというのは、
+            「DMAの転送サイズをWord(32ビット幅)にする」
+            という意味。
+            <br>MemoryのIncrement addressのチェックを外すというのは、
+            「DMA転送先のアドレスを同じアドレスに固定する」
+            という意味です。
+            先ほどのHAL_ADC_Atart_DMAは
+            「ADCの変換が終わったら、1WordをADCValueのアドレスに転送する。それも繰り返し行う」
+            という意味が詰まった一行になります。
+            <br>&nbsp;
+            ほかにも後述のDMAを使用した関数が用意されています。
+            <br>
+            <br>
+            <caption>リスト:UART DMA</caption>
+            <pre>
+                HAL_UART_Transmit_DMA(handle, *buf, length);
+                HAL_SPI_Transmit_DMA(handle, *buf, length);
+            </pre>
+            <br>
+            <br>&nbsp;
+            DMAを使った関数の利点は、CPUが介在しないことです。
+            DMA終了時に後述のようなDMA終了コールバックが発生しますので、そこまではCPUはケアする必要がありません。
+            <br>
+            <br>
+            <caption>リスト:DMA終了コールバック</caption>
+            <pre>
+                HAL_UART_TxCpltCallBack(UART_Handle TypeDef *huart);
+            </pre>
+            <br>
+            <br>&nbsp;
+            欠点は、事前に転送する数が分かっていないといけないところです。
+            「1ブロック188バイトを転送」
+            など決まっていればいいですが、
+            「最初に転送バイト数が送られてきて、そのバイト数を転送」
+            という場合は1回の転送ではできませんので、複数回に分ける必要があり、その分コードが複雑化します。
+            割り込みの関数と使い分けるのが大切です。
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日も、高熱。。
+            <br>仕事始めでしたが、寝てました、、
+            <br>寝ていてもなんかよくならない気がしてきましたが、、体中痛い。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250107.html">
+                        2025年1月7日(火) 【MCU】HALでのDMA_DMA_WindowsではじめるSTM32
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>44/694ページ 5ページ進捗 6%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.00kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
