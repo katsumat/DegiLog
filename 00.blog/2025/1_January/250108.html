@@ -1,0 +1,282 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年1月8日(水) 【情報処理技術者試験】スイッチの様々な機能_スイッチ_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250106.html">前のブログ</a> | <a href="./250109.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年1月8日(水) 【情報処理技術者試験】スイッチの様々な機能_スイッチ_ネットワークスペシャリスト</h1>
+
+            <h2>スイッチ</h2>
+
+            <h3>スイッチの様々な機能</h3>
+            &nbsp;ここでは、フレーム転送記号の様々な機能について解説する。
+            
+            <ul>
+                <li>
+                    <strong style="color:black;">
+                        フロー制御
+                    </strong>
+                    <br>&nbsp;
+                    イーサネットの全二重モードにおけるフロー制御方式を規定したのがIEEE802.3xである。
+                    <ruby>輻輳 <rp>(</rp><rt>ふくそう</rt><rp>)</rp></ruby>
+                    を検知したスイッチングハブは、フレームを送信している端末やスイッチングハブに対し、
+                    <strong>PAUSEフレーム</strong>
+                    を送出する。
+                    PAUSEフレームを受け取ったら、一定時間フレームの送信を延期する仕組みになっている
+                    (フレームの中に、停止時間が格納されている)。
+                    こうして、輻輳中のスイッチングハブのバッファからフレームがあふれて廃棄されてしまうことを防ぐ。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        PAUSEフレームのフォーマットはDIX規格である。
+                        宛先MACアドレスは
+                        「01-80-02-00-00-01」
+                        (フラッディングされないマルチキャストアドレス)、
+                        送信元MACアドレスは送信元端末のMACアドレス、タイプ領域の値は
+                        「0x8808」
+                        である。
+                    </p>
+                </li>
+                <br>
+                <li>
+                    <strong style="color:black;">
+                        ミラーリング
+                    </strong>
+                    <br>&nbsp;
+                    <strong>ミラーリング</strong>
+                    機能とは、あるポートを経由するフレームを、特定のポートにコピー
+                    (ミラーリング)
+                    して出力する機能である。
+                    <br>&nbsp;
+                    ミラーリングしたフレームは、
+                    <strong>ミラーポート</strong>
+                    から出力する。
+                    <br>&nbsp;
+                    ミラーリング機能は通信フレームを収集する目的で主に使用され、フレームを取り込む端末をミラーポートに接続する。
+                    <hr>
+                    <p style="font-size:12px;">
+                        ミラーリング機能を利用したフレームの収集。
+                    </p>
+                    <hr>
+                    <br>&nbsp;
+                    この端末のNIC
+                    (Network Interface Card)
+                    は、
+                    <strong>プロミスキャスモード</strong>
+                    に設定しておく必要がある。
+                    通常のNICは、自分をあて先としないユニキャストフレームを破棄する仕様になっている。
+                    しかし、ミラーポートから出力されたフレームを取り込む場合、自分をあて先としないユニキャストフレームを含め、すべてのフレームを受信するように動作させる必要がある。
+                    このようなNICの動作をプロミスキャスモードという。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        プロミスキャスモードについて
+                    </p>
+                    <hr>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        認証スイッチ
+                    </strong>
+                    <br>&nbsp;
+                    IEEE802.1X規格に準拠したスイッチは、ポートに割り当てるVLANを動的に切り替える機能を持っている。
+                    切り替えるVLAN IDは、認証サーバから受け取る仕組みになっている。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        IEEE802.1X認証機能をもつスイッチ
+                        (無線LANのAPを含む)
+                        について
+                    </p>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        MACアドレスフィルタリング
+                    </strong>
+                    <br>&nbsp;
+                    特定のMACアドレスを送信元とするフレームだけを転送するアクセス制御機能を、MACアドレスフィルタリング機能という。
+                    これにより、あらかじめ登録された端末だけがLANを利用できるように制限できる。
+                    <p style="font-size: 12px;">
+                        MACアドレスフィルタリング
+                    </p>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        ループ防止
+                    </strong>
+                    <br>&nbsp;
+                    経路がループしているとブロードキャストストームが発生するので、ネットワーク障害の原因となる。
+                    <br>&nbsp;
+                    そこで、ブロードキャストフレームの巡回を検知すると、そのブロードキャストフレームを破棄してブロードキャストストームの発生を未然に防ぐ機能をもつスイッチがある。
+                    この機能を
+                    <strong>ループ防止</strong>
+                    機能という。
+                    <br>&nbsp;
+                    ループを検知する方法は、全zy津のもののほかにもいくつか存在し、例えば次に示すものがある。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                ループ検知用フレームの定期送信
+                            </strong>
+                            <br>
+                            スイッチは、ループ検知用のフレームを定期的に送信する。
+                            これを自分が再び受信すると、ループしていると判断する。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                フラッピングの検知
+                            </strong>
+                            <br>
+                            経路がループしていると、
+                            「同じMACアドレスを送信元とするフレームを複数のポートからほぼ同時に受信する」
+                            という現象がみられることがある。
+                            <br>
+                            スイッチは、別のポートから受信するたびに、アドレス学習機能によりMACアドレステーブルを更新する。
+                            経路がループしているとき、この更新が短時間のうちに頻発してしまう。
+                            この現象を
+                            <strong>フラッピング</strong>
+                            や
+                            <strong>スラッシング</strong>
+                            という現象がみられることがある。フラッピングが発生すると、ループしていると判断する。
+                            <hr>
+                            <p style="font-size: 12px;">
+                                フラッピングについて
+                            </p>
+                            <hr>
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        SNMPエージェント
+                    </strong>
+                    <br>&nbsp;
+                    SNMPの監視対象とする場合、スイッチは
+                    <strong>SNMPエージェント</strong>
+                    機能をもつ。
+                    SNMPマネージャと通信するため、IPアドレス、サブネットマスク、デフォルトゲートウェイをスイッチに設定する。
+                    <br>&nbsp;
+                    このようにIPアドレスをもつスイッチを、
+                    <strong>インテリジェントスイッチ</strong>
+                    という。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        L2スイッチが監視対象となることについて
+                    </p>
+                    <hr>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        PoE
+                    </strong>
+                    <br>&nbsp;
+                    PoE
+                    (Power over Ethernet)
+                    は、イーサネットのLANケーブルを介して、あるネットワーク機器から別のネットワーク機器に電力を供給する技術である。
+                    <br>&nbsp;
+                    給電側のネットワーク機器をPSE
+                    (Power Source Equipment)
+                    と呼び、受電側のネットワーク機器をPD
+                    (Powered Device)
+                    という現象がみられることがある。
+                    あるネットワーク機器がPSEに接続されると、PSEはまず検出用の弱電圧をかけて電気抵抗を計測し、当該機器がPoEに対応しているか否かを確認する仕組みになっている。
+                    PoE対応のL2SWにPoE未対応の機器を接続したとき、当該機器に給電は行わず、通常のL2SWと同様にイーサネット通信を行う。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        PoE対応のL2SWにPoE未対応の機器を接続したとき当該機器に給電しないことについて
+                    </p>
+                    <hr>
+                    <br>&nbsp;
+                    PDとして製品化されているネットワーク機器は低消費電力のものに限られるが、無線LANのアクセスポイント、IP電話機、Webカメラなど、その種類は多岐にわたる。
+                    LANケーブルを敷設するだけで電力を供給できるという導入容易性から、無線LANやIP電話網の普及とともに、PoE対応機器の導入も広がりを見せている。
+                    <br>&nbsp;
+                    2003年に標準化されたIEEE802.3af規格は、1ポート当たり最大15.4Wの電力を供給できる。
+                    2009年に標準化されたIEEE802.3at規格は、PoE+という通商で知られており、1ポート当たり最大30Wの電力を供給できる。
+                    2018年に標準化された最新規格のIEEE802.3btは、PoE++という通商で知られており、2.5G&frasl;5G&frasl;10GBイーサネットに対応している。
+                    1ポート当たり90Wの電力を供給できる。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        供給電力の計算について
+                    </p>
+                    <hr>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日が、仕事始め。。
+            <br>まだ、ふらふらです。。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250106.html">
+                        2025年1月8日(水) 【情報処理技術者試験】スイッチの様々な機能_スイッチ_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>44/694ページ 5ページ進捗 6%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.30kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
