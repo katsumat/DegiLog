@@ -58,7 +58,7 @@
                 </li>
                 <br>
                 <li>
-                    <strong style="color:black;>
+                    <strong style="color:black;">
                         タグVLAN
                     </strong>
                     <br>&nbsp;
@@ -100,22 +100,119 @@
                     その後、スイッチングハブ内の各VLANのアドレステーブルの値に従い、フレームが転送される。
                     <hr>
                     <p style="font-size:12px;">
-                    IEEE802.1Qトンネリングは、IEEE802.1QのVLANタグフレームを、さらに別のVLANタグをつけることによってカプセル化する技術である。
-                    これは、IEEE802.1adによって標準化されている。
-                    <br>
-                    IEEE802.1adのVLANタグは、IEEE802.1QのVLANタグの前に挿入される。
-                    (IEEE802.1QのVLANタグがないフレームであれば、タイプ領域の前に挿入される)。
-                    <br>
-                     VLANタグの構造は、IEEE802.1Qと同じである。
-                    すなわち、2バイトのタグプロトコル識別子
-                    (TPID)
-                    と、2バイトのタグ制御識別子
-                    (TCI)
-                    で構成される。
-                    VLANタグの各領域の意味もIEEE802.1Qと同じである。
-                    異なるのは、TPIDの値である。
+                        IEEE802.1Qトンネリングは、IEEE802.1QのVLANタグフレームを、さらに別のVLANタグをつけることによってカプセル化する技術である。
+                        これは、IEEE802.1adによって標準化されている。
+                        <br>
+                        IEEE802.1adのVLANタグは、IEEE802.1QのVLANタグの前に挿入される。
+                        (IEEE802.1QのVLANタグがないフレームであれば、タイプ領域の前に挿入される)。
+                        <br>
+                        VLANタグの構造は、IEEE802.1Qと同じである。
+                        すなわち、2バイトのタグプロトコル識別子
+                        (TPID)
+                        と、2バイトのタグ制御識別子
+                        (TCI)
+                        で構成される。
+                        VLANタグの各領域の意味もIEEE802.1Qと同じである。
+                        異なるのは、TPIDの値である。
+                        IEEE802.1adは、TPIDの値を「0x88A8」と定めている。
+                        TPID領域の位置は、VLANタグがないときのタイプ領域の位置に該当する。
+                        それゆえ、「0x88A8」というTPIDの値は、事実上、フレームのタイプが「IEEE802.1ad規格のVLANタグ付きフレーム」であることを意味している。
+                        このVLANタグフレームを受信したネットワーク機器は、TPIDの値を見て、後続の2バイトをTCIとして科委縮することになる。
+                        このTCIの中に格納されているVIDが、トンネルの識別子となる
                     </p>
                     <hr>
+                    <p class="blog_m">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/1.4.1_tag_VLAN.png" alt="タグVLAN">
+                        <br>
+                        <caption>図:タグVLAN</caption>
+                    </p>
+                    <br>&nbsp;
+                    タグVLANのフレームフォーマットを次に示す。
+                    <p class="blog_m">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/1.4.1_the_format_of_VLANtag_frame.png" alt="VLANタグフレームのフォーマット">
+                        <br>
+                        <caption>図:VLANタグフレームのフォーマット</caption>
+                    </p>
+                    <br>&nbsp;
+                    DIC規格ではタイプ領域の前にVLANタグが挿入される。
+                    VLANタグのバイト長は4バイトであり、2バイトの
+                    <strong>タグプロトコル識別子</strong>
+                    (TPID:Tag Protocol Identifier)
+                    と、2バイトの
+                    <strong>タグ制御識別子</strong>
+                    (TCI:Tag Control Identifier)
+                    で構成される。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        VLAN IDのビット数について
+                    </p>
+                    <hr>
+                    <br>&nbsp;
+                    前半2バイトのタグプロトコル識別子は、フレームのタイプが
+                    「IEEE802.1Qタグフレーム」
+                    であることを意味している。
+                    これにより、端末は後続の2バイトをタグ制御識別子として解釈することになる。
+                    <br>&nbsp;
+                    イーサネットフレームは最大1,518バイトであるため、VLAN月がつくことにより、最大1,522バイトになる。
+                    <br>&nbsp;
+                    タグ制御識別子の中身は、先頭ビットから順に、次の表のとおりになっている。
+                    VLANを識別する12ビットの
+                    <strong>VLAN ID</strong>、
+                    QoS制御に使用される
+                    <strong>優先度</strong>
+                    などがある。
+                    優先度に設定される値は
+                    <strong>CoS</strong>
+                    (Class of Service)
+                    と呼ばれている。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        VLANタグに優先度が格納されていること
+                    </p>
+                    <hr>
+                    <table>
+                        <caption>表:タグ制御識別子の中身</caption>
+                        <tr><th>領域</th><th>ビット数</th><th>中身</th></tr>
+                        <tr>
+                            <td>優先度</td>
+                            <td>3</td>
+                            <td>
+                                優先度は0~7(十進数表記)の8段階ある。
+                                特定のVLANには属さないが優先度を設定したいとき、VLAN IDを「0」に設定する。
+                                <hr>
+                                <p style="font-size: 12px;">
+                                    優先度は、デフォルトが「0」で、最高が「7」だが、値が大きいほど優先度が高いわけではない。
+                                    また、デフォルトより低い優先度も規定されている。
+                                </p>
+                                <hr>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                DEI
+                                <br>(Drop Eligible indicator)
+                            </td>
+                            <td>1</td>
+                            <td>
+                                「1」であるとき、輻輳時に優先的に破棄してもよいフレームとなる
+                                <hr>
+                                <p style="font-size: 12px;">
+                                    ネットワークや通信において、複数のデータが同時に流れ込むことで帯域が逼迫し、通信が滞る状態を表します。これを「ネットワークの輻輳」と呼びます。
+                                    例: 「輻輳制御(Congestion Control)」は、ネットワークの過負荷を防ぐための技術です。
+                                </p>
+                                <hr>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>VLAN ID</td>
+                            <td>12</td>
+                            <td>
+                                VLANを識別する番号。
+                                「1」~「4094」までを使用する。
+                                「0」の場合、「優先度タグ」と呼ばれる
+                            </td>
+                        </tr>
+                    </table>
                 </li>
             </ul>
         </p>
