@@ -1,0 +1,110 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年1月9日(木) 【MCU】DMAハードウエアブロックについて_DMA_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250108.html">前のブログ</a> | <a href="./250110.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年1月9日(木) 【MCU】DMAハードウエアブロックについて_DMA_WindowsではじめるSTM32</h1>
+
+            <h2>DMA</h2>
+
+            <h3>DMAハードウエアブロックについて</h3>
+            &nbsp;RM0440によると、STM32G491のDMAは次のような接続になっています。
+            <p class="blog">
+                <caption>図:DMAの接続</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/12.3-1_DMAMUX_assignment_of_multiplexer_inputs_to_resources_0.png" alt="DMA接続0">
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/12.3-1_DMAMUX_assignment_of_multiplexer_inputs_to_resources_1.png" alt="DMA接続1">
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/12.3-1_DMAMUX_assignment_of_multiplexer_inputs_to_resources_2.png" alt="DMA接続2">
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/12.3-1_DMAMUX_assignment_of_multiplexer_inputs_to_resources_3.png" alt="DMA接続3">
+            </p>
+            <br>&nbsp;
+            STM32のDMAはサイクルスチールアクセスという、CPUとDMAを交互にどうさせるようなアクセス方法を採用しています。
+            そのため、DMAが長時間連続で動作しても、CPUがストールしてしまうことはありません。
+            ただ、DMA同士では、そのサイクルスチールアクセスは有効ではないので、高頻度、長時間アクセスが多いDMAは、低頻度、短時間アクセルのDMAよりプライオリティを下げることが望ましいです。
+            <br>&nbsp;
+            NDTという転送データ数を書き込むレジスタがあるのですが
+            (HALだとHAL_ADC_Start_DMAのときの第3パラメータ)、
+            ここは転送サイクル数を入れます。
+            ADCの例の場合、32bitデータを1回転送するので、1を入力します。
+            8bitデータを4回転送する場合は、4を入力します。
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>まだ本調子ではないですが、なんとかパフォーマンスが出てきた気がしています。。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250109.html">
+                        2025年1月9日(木) 【MCU】DMAハードウエアブロックについて_DMA_WindowsではじめるSTM32
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>44/694ページ 5ページ進捗 6%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.00kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
