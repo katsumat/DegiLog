@@ -7,6 +7,52 @@
         <link rel="stylesheet" type="text/css" href="../mystyle.css">
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+
+        <title>Google Charts - 折れ線グラフ</title>
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            // Google Chartsを読み込む
+            google.charts.load('current', { packages: ['corechart'] });
+    
+            // グラフを描画する関数をコールバックとして登録
+            google.charts.setOnLoadCallback(drawChart);
+        
+            function drawChart() {
+                // データを作成
+                const data = google.visualization.arrayToDataTable([
+                    ['日付', '予定', '計画', '実績'], // ヘッダー行
+                    [new Date(2025, 0, 1), 5, 5, 4], // 1月1日
+                    [new Date(2025, 0, 2), 10, 9, 8],
+                    [new Date(2025, 0, 3), 15, 14, 12],
+                    [new Date(2025, 0, 4), 20, 18, 16],
+                    [new Date(2025, 0, 5), 25, 23, 20],
+                    [new Date(2025, 0, 6), 30, 28, 27], // 1月6日
+                ]);
+        
+                // オプションを設定
+                const options = {
+                    title: '日別進捗状況',
+                    hAxis: {
+                        title: '日付',
+                        format: 'yyyy/MM/dd', // 日付のフォーマット
+                        gridlines: { count: 6 },
+                    },
+                    vAxis: {
+                        title: 'ページ数',
+                        minValue: 0,
+                    },
+                    colors: ['#4285F4', '#FBBC05', '#34A853'], // 線の色（予定、計画、実績）
+                    curveType: 'function', // 曲線
+                    legend: { position: 'bottom' },
+                };
+        
+                // グラフを描画するDOM要素を指定
+                const chart = new google.visualization.LineChart(document.getElementById('curve_chart'));
+        
+                // グラフを描画
+                chart.draw(data, options);
+            }
+        </script>
     </head>
     <body>
         
@@ -152,6 +198,67 @@
                 &lt;li id="note_1"&gt;&lt;a href="#1"&gt;^&lt;&frasl;a&gt;https://ja.wikipedia.org/wiki/割り込み_(コンピュータ)&lt;&frasl;li&gt;
             &lt;&frasl;ol&gt;
         </pre>
+        
         <h1>JavaScript</h1>
+        <h2>進捗状況の折れ線グラフ</h2>
+        <!-- グラフを表示する領域 -->
+        <div id="curve_chart" style="width: 900px; height: 500px;"></div>
+        <pre>
+            &lt;!DOCTYPE html&gt;
+            &lt;html&gt;
+            &lt;head&gt;
+                &lt;title&gt;Google Charts - 折れ線グラフ&lt;/title&gt;
+                &lt;script src="https://www.gstatic.com/charts/loader.js"&gt;&lt;/script&gt;
+                &lt;script&gt;
+                    // Google Chartsを読み込む
+                    google.charts.load('current', { packages: ['corechart'] });
+                
+                    // グラフを描画する関数をコールバックとして登録
+                    google.charts.setOnLoadCallback(drawChart);
+                
+                    function drawChart() {
+                        // データを作成
+                        const data = google.visualization.arrayToDataTable([
+                            ['日付', '予定', '計画', '実績'], // ヘッダー行
+                            [new Date(2025, 0, 1), 5, 5, 4], // 1月1日
+                            [new Date(2025, 0, 2), 10, 9, 8],
+                            [new Date(2025, 0, 3), 15, 14, 12],
+                            [new Date(2025, 0, 4), 20, 18, 16],
+                            [new Date(2025, 0, 5), 25, 23, 20],
+                            [new Date(2025, 0, 6), 30, 28, 27], // 1月6日
+                        ]);
+
+                        // オプションを設定
+                        const options = {
+                            title: '日別進捗状況',
+                            hAxis: {
+                                title: '日付',
+                                format: 'yyyy/MM/dd', // 日付のフォーマット
+                                gridlines: { count: 6 },
+                            },
+                            vAxis: {
+                                title: 'ページ数',
+                                minValue: 0,
+                            },
+                            colors: ['#4285F4', '#FBBC05', '#34A853'], // 線の色（予定、計画、実績）
+                            curveType: 'function', // 曲線
+                            legend: { position: 'bottom' },
+                        };
+
+                        // グラフを描画するDOM要素を指定
+                        const chart = new google.visualization.LineChart(document.getElementById('curve_chart'));
+
+                        // グラフを描画
+                        chart.draw(data, options);
+                    }
+                &lt;/script&gt;
+            &lt;/head&gt;
+            &lt;body&gt;
+                &lt;h1&gt;進捗状況の折れ線グラフ&lt;/h1&gt;
+                &lt;!-- グラフを表示する領域 --&gt;
+                &lt;div id="curve_chart" style="width: 900px; height: 500px;"&gt;&lt;/div&gt;
+            &lt;/body&gt;
+            &lt;/html&gt;
+        </pre>
     </body>
 </html>
