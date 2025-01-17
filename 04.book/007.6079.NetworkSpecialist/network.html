@@ -6,6 +6,67 @@
         <title>情報処理教科書ネットワークスペシャリスト</title>
         <link rel="stylesheet" type="text/css" href="../../mystyle.css">
         <a href="../book.html">書籍</a>
+
+        <title>進捗グラフ</title>
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            // Google Chartsを読み込む
+            google.charts.load('current', { packages: ['corechart'] });
+            
+            // グラフを描画する関数をコールバックとして登録
+            google.charts.setOnLoadCallback(drawChart);
+            
+            function drawChart() {
+                // データを作成
+                const data = google.visualization.arrayToDataTable([
+                    ['日付', '予定', '計画', '実績'], // ヘッダー行
+                    [new Date(2025, 0, 11), 0, 0, 16], // 1月11日
+                    [new Date(2025, 0, 12), 0, 0, 16],
+                    [new Date(2025, 0, 13), 0, 0, 29],
+                    [new Date(2025, 0, 14), 0, 0, 38],
+                    [new Date(2025, 0, 15), 0, 0, 38],
+                    [new Date(2025, 0, 16), 0, 0, 45], 
+                    [new Date(2025, 0, 17), 9, 6, 52], // 1月17日
+                    [new Date(2025, 0, 18), 18, 16, 53], 
+                    [new Date(2025, 0, 19), 27, 38, 53], 
+                    [new Date(2025, 0, 20), 36, 49, 53],
+                    [new Date(2025, 0, 21), 45, 64, 53], 
+                    [new Date(2025, 0, 22), 54, 75, 53], 
+                    [new Date(2025, 0, 23), 63, 92, 53], 
+                    [new Date(2025, 0, 24), 72, 108, 53], 
+                    [new Date(2025, 0, 25), 81, 121, 53], 
+                    [new Date(2025, 0, 26), 90, 121, 53], 
+                    [new Date(2025, 0, 27), 99, 121, 53], 
+                    [new Date(2025, 0, 28), 108, 121, 53], 
+                    [new Date(2025, 0, 29), 117, 121, 53], 
+                    [new Date(2025, 0, 30), 126, 121, 53], 
+                    [new Date(2025, 0, 31), 135, 121, 53], 
+                    [new Date(2025, 1, 1), 144, 181, 53],
+                ]);
+
+            // オプションを設定
+            const options = {
+                title: '日別進捗状況',
+                hAxis: {
+                    title: '日付',
+                    format: 'yyyy/MM/dd', // 日付のフォーマット
+                    gridlines: { count: 6 },
+                },
+                vAxis: {
+                    title: 'ページ数',
+                    minValue: 0,
+                },
+                colors: ['#4285F4', '#FBBC05', '#34A853'], // 線の色（予定、計画、実績）
+                curveType: 'function', // 曲線
+                legend: { position: 'bottom' },
+            };
+            
+            // グラフを描画するDOM要素を指定
+            const chart = new google.visualization.LineChart(document.getElementById('curve_chart'));
+            // グラフを描画
+            chart.draw(data, options);
+        }
+        </script>
     </head>
     <body>
         <h1>午前&#8544;_&#8545;</h1>
@@ -24,6 +85,12 @@
         期間:2025/1/17~2025/4/20 86日間
         <br>全694ページ
         <br>8.1ページ/日 = ページ ÷ 日間
+
+
+        <h3>進捗グラフ</h3>
+        <!-- グラフを表示する領域 -->
+        <div id="curve_chart" style="width: 900px; height: 500px;"></div>
+
         <p>
             <h1>目次 | 2024/10/18-2024/10/18 | 1day | 0ページ</h1>
             
@@ -154,7 +221,7 @@
                             2.2.2 WANサービス
                         </a>
                     </td>
-                    <td>2025/1/17-2025/1/</td><td>day</td><td>53</td>
+                    <td>2025/1/17-2025/1/18</td><td>1day</td><td>53</td>
                 </tr>
                 <tr>
                     <td>
