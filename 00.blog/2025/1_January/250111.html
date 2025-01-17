@@ -1,0 +1,266 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年1月11日(土) 【情報処理技術者試験】WANサービス_WAN_特定用途向けのネットワーク_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250110.html">前のブログ</a> | <a href="./250112.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年1月11日(土) 【情報処理技術者試験】WANサービス_WAN_特定用途向けのネットワーク_ネットワークスペシャリスト</h1>
+            <h2>特定用途向けのネットワーク</h2>
+            <h3>WAN</h3>
+            <h4>WANサービス</h4>
+            &nbsp;
+            国内で利用されているWANサービスは、
+            <strong>IP-VPN網、広域イーサ網</strong>
+            などがある。
+            IP-VPNや広域イーサネットを利用したネットワークが問われることはあまりない。
+            <br>&nbsp;
+            ここでは、両サービスの一般的な特徴、通信業者が提供するWANサービスのプランについて、簡単に解説する。
+
+            <ul>
+                <li>
+                    <h5>IP-VPN網</h5>
+                    &nbsp;
+                    IP-VPNサービスは、ネットワーク層プロトコルとしてIP
+                    (Internet Protocol)
+                    を使用し、通信事業者の提供する閉域網を利用してVPNを実現するサービスである。
+                    <br>&nbsp;
+                        IP-VPNサービスの特徴を次に示す。
+                    <ul>
+                        <li>
+                            <h6>レイヤ3サービス</h6>
+                            IPを用いてVPNを構築するサービスである。
+                            ネットワーク層プロトコルがIPに限定されるため、IP以外のプロトコルを用いる場合は、カプセル化が必要になる。
+                        </li>
+                        <li>
+                            <h6>VPN通信</h6>
+                            IP-VPN網内は、RFC3031で標準化されている
+                            <strong>MPLS</strong>
+                            技術を用いてパケットを転送している。
+                            MPLSでは、
+                            <strong>ラベル</strong>
+                            と呼ばれる。
+                            利用者を識別する固有のVPN情報が、網に入るときにパケットに付与される。
+                            網を出るときにこれは除去される。
+                            それゆえ、利用者はその存在を意識する必要がない。
+                            <br>網内では、このVPN情報に基づいて利用者ごとにルーティングテーブルが作られる。
+                            これによりVPNが実現され、専用線と同等のセキュリティが保たれる。
+                            <hr>
+                                <strong>MPLS</strong>
+                                <br>Multi-Protocol Label Switching。
+                                IP-VPN網などLSR
+                                (Label Switching Router:MPLS対応ルータ)
+                                で構成された網では、
+                                「ラベルヘッダ」
+                                と呼ばれる固定長のヘッダをIPパケットに付与してカプセル化し、網内を高速に転送する。
+                                網の入口にあるルータ
+                                (PE:Provider Edge)
+                                がラベルヘッダを挿入し、出口にあるPEがこれを取り去る。
+                                ラベルヘッダは32ビットであり、このうち20ビットが
+                                「ラベル」
+                                と呼ばれる識別子である。
+                                MPLSを利用したIP-VPN網ではラベルヘッダを二つ挿入し、網内の経路を識別するラベルと、利用者を識別するラベルを用いている。
+                            <hr>
+                        </li>
+                    </ul>
+
+                    <br>&nbsp;
+                    IP-VPN網を利用するときは、各拠点からIP-VPN網に接続する構成を採る。
+                    <br>&nbsp;
+                    IP-VPNサービスに接続している全拠点は、仮想的にフルメッシュで接続される。
+                    <br>&nbsp;
+                    利用者の拠点からIP-VPN網に接続するために用いるルータをカスタマーエッジルーター
+                    (Customer Edge Router:以下、CEと称する)、
+                    IP-VPN網に設置されるルーターをプロバイダエッジルータ
+                    (Provider Edge Router:以下、PEと称する)
+                    という。
+                    <hr>
+                    <p style="font-size:12px;">
+                        顧客拠点のルータをカスタマエッジルータと呼ぶことについて
+                    </p>
+                    <hr>
+                    CEとPE間はアクセス回線で接続される。
+                    <br>&nbsp;
+                    このように構成されたネットワークは、あたかも PE間がフルメッシュで接続しているように利用者には見える。
+                    IP-VPN網の内奥にあるプロバイダルータ
+                    (Provider Router)
+                    の存在は、利用者に意識されない。
+                    <p class="blog">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/2.2.2_A_Network_Configuration_using_an_IP_VPN.png" alt="IP-VPN網を用いたネットワーク構成の例">
+                        <br>
+                        <caption>図:IP-VPN網を用いたネットワーク構成の例</caption>
+                    </p>
+                    <br>&nbsp;
+                    利用者が拠点間の経路制御を行う場合、IP-VPN網を介し、CE間でダイナミックルーティングプロトコル
+                    (例:BGP)
+                    を設定することができる。
+                    <br>&nbsp;
+                    拠点数が少なければCEにスタティックルートを設定してもよいだろう。
+                    他拠点を宛先とする経路情報を設定する際、ネクストホップには、CEの対向側に位置するPEを設定する。
+                    IP-VPN網内の経路情報は透過的に行われるので、利用者は気にしなくてよい。
+                    <hr>
+                    <p style="font-size:12px;">
+                        CE,PEという呼び方はIP-VPN網以外の閉域網でも使われる。
+                    </p>
+                    <hr>
+                </li>
+                <br>
+                <li>
+                    <h5>広域イーサ網</h5>
+                    &nbsp;
+                    広域イーサネットサービスは、通信事業者の提供するイーサネット閉域網を利用してVPNを実現するサービスである。
+                    <br>&nbsp;
+                    広域イーサネットサービスの特徴を次に示す。
+                    <ul>
+                        <li>
+                            <h6>レイヤ2サービス</h6>
+                            イーサネットを用いてVPNを構築するレイヤ2
+                            (第2層)
+                            のサービスである。
+                            <br>
+                            IP-VPNと異なり、ネットワーク層プロトコルがIPに限定されることはない。
+                        </li>
+                        <li>
+                            <h6>VPN通信</h6>
+                            広域イーサ網内のVLAN技術を用いてパケットを転送している。
+                            網に入るときに独自のVLANタグ
+                            (<strong>拡張VLANタグ</strong>)
+                            をパケットに付与し、網を出るときにこれを除去する。
+                            よって利用者はその存在を意識する必要がない。
+                            <br>網内では、拡張VLANタグ内のVLAN IDが、利用者を識別する固有のVPN情報として用いられる。
+                            これに基づいて利用者ごとにVLANが作られ、VPNが実現される。
+                            なお、この拡張VLANタグは、利用者が使用するIEEE802.1QのVLANタグより前の位置に挿入されるため、利用者側は自由にVLANを用いることができる。
+                        </li>
+                    </ul>
+                    
+                    <br>&nbsp;
+                    広域イーサ網を利用するときは、各拠点から広域イーサ網に接続する構成を採る。
+                    <br>&nbsp;
+                    通常、各拠点にルータを設置して、ブロードキャストドメインを分割する。
+                    この時、各拠点のルーティング設計は利用者が行う必要がある。
+                    <br>&nbsp;
+                    通信事業者が提供する回線終端装置のインタフェースは、イーサネットになっていることが多い。
+                    それゆえ、各拠点のLANをシームレスに接続し、一つの巨大なLANを構築するイメージとなる。
+                    <p class="blog">
+                        <img src="" alt="広域イーサ網を用いたネットワーク構成の例">
+                        <br>
+                        <caption>図:広域イーサ網を用いたネットワーク構成の例</caption>
+                    </p>
+                </li>
+                <br>
+                <li>
+                    <h5>WANサービスのプラン</h5>
+                    &nbsp;
+                    IP-VPN網にせよ、広域イーサ網にせよ、通信事業者が閉域網のプランを提供するときは、次に示すようなメニューを提供する。
+                    <ul>
+                        <li>
+                            <h6>契約帯域</h6>
+                            1Mbps~10Gbpsの中から、契約する通信帯域を選択できる。
+                        </li>
+                        <li>
+                            <h6>品質</h6>
+                            <strong>ギャランティード</strong>
+                            (帯域保証)
+                            型、
+                            <strong>ベストエフォート</strong>
+                            型など、品質保証のプランを選択できる。
+                            <br>必要最小限の帯域
+                            (契約帯域よりも狭い帯域)
+                            を保証し、保証帯域から契約帯域までをベストエフォートとすることでコストを下げるプランなど、通信事業者によって市場のニーズを踏まえた様々なプランを提供している。
+                        </li>
+                        <li>
+                            <h6>信頼性</h6>
+                            アクセス回線の種類、及び、アクセス回線を二重化するか否かを選択できる。
+                            <br>閉域網のバッグボーンネットワークは、国内の主要な通信事業者であれば、高信頼性が確保されていると考えてよい。
+                            もちろん、必要であれば、閉域網を二重化してもよいだろう。
+                        </li>
+                        <li>
+                            <h6>サービス</h6>
+                            24時間体制で利用者からの電話相談を受け付けたり、故障を検知したら迅速に利用者に通知したり、トラフィックレポートを定期的に報告したりするなど、充実したサポートが提供されている。
+                            <br>国内の主要な通信業者は、
+                            <strong>SLA</strong>
+                            (Service Level Agreement)
+                            を提供している。
+                            具体的なサービス品質の指標として、パケット往復遅延時間
+                            (RTT:Round Trip Time)、
+                            故障通知時間、故障回復時間、パケット損失率などがある。
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、雪で鎌倉を作りました。
+            <br>思ったより積もりましたね
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250111.html">
+                        2025年1月11日(土) 【情報処理技術者試験】WANサービス_WAN_特定用途向けのネットワーク_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>57/694ページ 4ページ進捗 8%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.90kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
