@@ -16,13 +16,396 @@
             <h3>IP</h3>
             <h4>IPヘッダ</h4>
             &nbsp;
-            
+            IPパケットは、次のような構造のヘッダをもつ。
+            <table>
+                <tr>
+                    <th>0</th>
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>5</th>
+                    <th>6</th>
+                    <th>7</th>
+                    <th>8</th>
+                    <th>9</th>
+                    <th>10</th>
+                    <th>11</th>
+                    <th>12</th>
+                    <th>13</th>
+                    <th>14</th>
+                    <th>15</th>
+                    <th>16</th>
+                    <th>17</th>
+                    <th>18</th>
+                    <th>19</th>
+                    <th>20</th>
+                    <th>21</th>
+                    <th>22</th>
+                    <th>23</th>
+                    <th>24</th>
+                    <th>25</th>
+                    <th>26</th>
+                    <th>27</th>
+                    <th>28</th>
+                    <th>29</th>
+                    <th>30</th>
+                    <th>31</th>
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        Version(4)
+                        <br>バージョン
+                    </td>
+                    <td colspan="4">
+                        IHL(4)
+                        <br>ヘッダ長
+                    </td>
+                    <td colspan="8">
+                        Type of Service(8)
+                        <br>サービスタイプ
+                    </td>
+                    <td colspan="16">
+                        Total Length(16)
+                        <br>パケット長
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="16">
+                        Identification(16)
+                        <br>識別子
+                    </td>
+                    <td colspan="3">
+                        Flags(3)
+                        <br>フラグ
+                    </td>
+                    <td colspan="13">
+                        Fragment Offset(13)
+                        <br>フラグメントオフセット
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="8">
+                        Time To Live(8)
+                        <br>生存時間
+                    </td>
+                    <td colspan="8">
+                        Protocol(8)
+                        <br>プロトコル番号
+                    </td>
+                    <td colspan="16">
+                        Header Checksum(16)
+                        <br>ヘッダチェックサム
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="32">
+                        Source Address(32)
+                        <br>送信元IPアドレス
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="32">
+                        Destination Address(32)
+                        <br>宛先IPアドレス
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="28">
+                        Options
+                        <br>オプション
+                    </td>
+                    <td colspan="4">
+                        Padding
+                        <br>パディング
+                    </td>
+                </tr>
+                <caption>図:IPヘッダ</caption>
+            </table>
+            注:()内の数字はビット数
+            <br>&nbsp;
+            それぞれの領域
+            (フィールド)
+            の意味を次に示す。
+            重要な項目に★印を付与している。
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        バージョン
+                    </strong>
+                    <br>バージョン4を表す
+                    「0x04」
+                    が格納される。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        ヘッダ長
+                    </strong>
+                    <br>単位は4バイトである。
+                    オプションがない場合、IPヘッダは20バイトなので、
+                    「0x05」
+                    が格納される。
+                </li>
+                <li>
+                    <strong>
+                        ToS(Type of Service)
+                    </strong>
+                    <br>パケットの優先度を示す情報が格納されている。
+                    ルータは優先度の高いパケットを優先的に転送する。
+                    <br>当初、RFC791では、ToSフィールドの上位3ビットのIP Precedenseに8種類の優先度を格納するように定義されていた。
+                    RF2474で標準化された
+                    <hr>
+                    <p style="font-size: 12px;">
+                        RFC791(STD5)
+                    </p>
+                    <hr>
+                    <strong>DiffServe</strong>
+                    (Differenciated Services)
+                    では、上位6ビットのDSフィールドに64種類の優先度を格納するように再定義された。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        ToSについて。DiffServについて。
+                    </p>
+                    <hr>
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        識別子
+                    </strong>
+                    <br>送信側でIPパケットを送出するたびにID値を割り当てる。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        フラグ、フラグメントオフセット(★)
+                    </strong>
+                    <br>ルータは、IPデータグラムを転送する際、データグラムの長さがリンクの
+                    <strong>MTU</strong>
+                    (Max Transfer Unit, 最大転送単位)
+                    を超えていたら、MTUに収まるようにIPデータグラムを分割する。
+                    分割した各々のデータグラムにIPヘッダを付加し、複数個のIPパケットを生成する。
+                    これを
+                    <strong>フラグメンテーション</strong>
+                    という。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        フラグメンテーションについて。トンネリングに伴うヘッダ追加によりフラグメンテーションが発生することについて。フラグメンテーションに伴う負荷の増大について。
+                    </p>
+                    <hr>
+                    分割されたIPパケットは、宛先ホストで再構築される。
+                    このフラグメント処理を行うため、IPヘッダにフラグ
+                    (3ビット)
+                    とフラグメントオフセット
+                    (13ビット)
+                    が定義されている。
+                    フラグの種類には、フラグメント化禁止ビット、分割パケットの末尾であるか否かを表示するビットがある。
+                    送信ホストによって
+                    「分割禁止」
+                    がセットされていた場合、そのIPデータグラムの長さがMTUを超えたときはルータによって破棄される。
+                    その際、ルータは送信元ホストにICMPパケット
+                    (宛先到達不能)
+                    を送信する。
+                    <p class="blog">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/3.2.2_The_breakdown_of_a_3_bit_flag.png" alt="フラグ(3ビット)の内訳">
+                        <br>
+                        <caption>図:フラグ(3ビット)の内訳</caption>
+                    </p>
+                    <br>フラグメントオフセットには、分割されたデータグラムがオリジナルデータのどこに位置していたかを示すオフセット値
+                    (単位は8バイト)
+                    が入っている。
+                    分割されたパケットがすべて届いていれば、順番どおりではなくても、フラグメントオフセットを用いて元通りに復元することができる。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        生存時間(TTL:Time To Live)(★)
+                    </strong>
+                    <br>ルータを経由するごとに、この値が一つずつ減っていく。
+                    この値が「0」になるとパケットは破棄され、ルータからICMPパケット
+                    (時間超過)
+                    が送信元ホストへ送信される。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        プロトコル番号(★)
+                    </strong>
+                    <br>上位層のプロトコルを識別する番号で、ICANNによって管理されている。
+                    最新情報は以下のサイトから入手できる。
+                    <br>
+                    <a href="http://www.iana.org/assignments/protocol-numbers">
+                        http://www.iana.org/assignments/protocol-numbers
+                    </a>
+                    <br>主要なプロトコル番号を次に示す。
+                    <table>
+                        <caption>表:IPヘッダのプロトコル番号</caption>
+                        <tr>
+                            <th>プロトコル番号</th><th>プロトコル</th>
+                        </tr>
+                        <tr>
+                            <td>1</td><td>ICMP</td>
+                        </tr>
+                        <tr>
+                            <td>2</td><td>IGMP</td>
+                        </tr>
+                        <tr>
+                            <td>4</td><td>IP in IP(encapsulation)</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>TCP</td>
+                        </tr>
+                        <tr>
+                            <td>17</td>
+                            <td>UDP</td>
+                        </tr>
+                        <tr>
+                            <td>46</td>
+                            <td>RSVP</td>
+                        </tr>
+                        <tr>
+                            <td>50</td>
+                            <td>ESP</td>
+                        </tr>
+                        <tr>
+                            <td>51</td>
+                            <td>AH</td>
+                        </tr>
+                        <tr>
+                            <td>89</td>
+                            <td>OSPF(ICANNには「OSPFIGP」として登録)</td>
+                        </tr>
+                    </table>
+                    <hr>
+                    <p style="font-size: 12px;">
+                        <strong style="color: black;">
+                            IGMP
+                        </strong>
+                        <br>Internet Group Management Protocol。
+                        マルチキャストグループへの参加や離脱をホストが通知したり、マルチキャストグループに参加しているホストの有無をルータがチェックするときに使用するプロトコル。
+                    </p>
+                    <hr>
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        ヘッダチェックサム
+                    </strong>
+                    <br>IPヘッダのビットレベルの整合性チェックを行う。
+                    TTLがルータを経由するたびに一つ減算されるため、このヘッダチェックサムもその都度再計算される。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        IPアドレス(★)
+                    </strong>
+                    <br>通信を行う両端ホストのIPアドレスである。
+                </li>
+            </ul>
+            <br>&nbsp;
+            IPアドレスはICANNによって管理されており、用途に応じて、以下の範囲が予約されている。
+            <hr>
+            <p style="font-size: 12px;">
+                <strong style="color: black;">
+                    IANA
+                </strong>
+                <br>Internet Assigned Number Authority。
+                インターネット上で利用される資源(IPアドレス、ドメイン名、ポート番号など)を管理する組織だったが、1998年にICANNに移管された
+            </p>
+            <hr>
+            <hr>
+            <p style="font-size: 12px;">
+                <strong style="color: black;">
+                    ICANN
+                </strong>
+                <br>Internet Corporation for Assigned Names and Numbers。
+                インターネット上で利用されるアドレス資源
+                (IPアドレス、ドメイン名、ポート番号など)
+                を管理する組織で、1998年に設立された民間の非営利法人である。
+                IANAの後継に当たる
+            </p>
+            <hr>
+            <table>
+                <caption>表:予約されているIPアドレス</caption>
+                <tr>
+                    <th>IPアドレスの範囲</th>
+                    <th>用途</th>
+                </tr>
+                <tr>
+                    <td>
+                        127.0.0.0 ~ 127.255.255.255
+                    </td>
+                    <td>
+                        <strong>ループバックアドレス</strong>。
+                        通常は、127.0.0.1が使用されている。
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        169.254.0.0 ~ 169.254.255.255
+                    </td>
+                    <td>
+                        <strong>リンクローカルアドレス</strong>。
+                        自動プライベートIPアドレス指定
+                        (APIPA:Automatic Pribate IP Addressing)
+                        で使用される。
+                        APIPAとは、DHCPサーバがないとき、ホスト自身がこの範囲からIPアドレスをランダムに設定する機能である。
+                        なお、サブネットマスク長は16ビットである。
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        224.0.0.0 ~ 239.255.255.255
+                    </td>
+                    <td>
+                        <strong>マルチキャストアドレス</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        255.255.255.255 ~ 255.255.255.255
+                    </td>
+                    <td>
+                        <strong>
+                            制限ブロードキャストアドレス。
+                            限定的ブロードキャストアドレス
+                        </strong>
+                        ともいう。
+                        ネットワークアドレスを指定せずに、送信元ホストが所属するサブネットにブロードキャストを送出するときに使用する。
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        10.0.0.0 ~ 10.255.255.255
+                    </td>
+                    <td rowspan="3">
+                        <strong>プライベートアドレス</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        172.16.0.0 ~ 172.31.255.255
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        192.168.0.0 ~ 192.168.255.255
+                    </td>
+                </tr>
+            </table>
+            <hr>
+            <p style="font-size: 12px;">
+                ルータは、APIPAで割り当てられたIPアドレスをもつパケットをルーティングしてはいけないことになっている。
+                そのため、通信できる範囲は同一のブロードキャストドメイン内に限定される。
+                デフォルトゲートウェイは設定されない。
+            </p>
+            <hr>
+            <br>&nbsp;
+            最新情報は以下のサイトから入手できる。
+            <br>&nbsp;
+            <a href="https://www.iana.org/assignments/ipv4-address-space">
+                https://www.iana.org/assignments/ipv4-address-space
+            </a>
         </p>
         <p>
             <h1>今日の出来事</h1>
             今日は、出社。
-            <br>
-            <br>
+            <br>まだ、本調子ではないですね。。
         </p>
         <p>
             <h2>今日の進捗</h2>
