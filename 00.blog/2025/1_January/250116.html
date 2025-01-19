@@ -16,13 +16,77 @@
             <h3>DMA</h3>
             <h4>深堀り</h4>
             &nbsp;
-            
+            HAL_ADC_Start_DMAのコードを追っていきます。
+            ADCのプロジェクトのmain.cからHAL_ADC_Start_DMAを選択し、右クリックして、Declarations→Projectを選択します。
+            <p class="blog_m">
+                <caption>図:DMA Declaration → Project</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/12.5_DMA_Declarration_to_Project.png" alt="DMA Declaration → Project">
+            </p>
+            <br>&nbsp;
+            すると、Search WindowにHAL_ADC_Start_DMAを含むコードの一覧が表示されるので、stm32g4xx_hal_adc.cのHAL_ADC_Start_DMAをクリックします。
+            <p class="blog_m">
+                <caption>図:DMA Declaration → Project</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/12.6_DMA_Declarration_to_Project.png" alt="DMA Declaration → Project">
+            </p>
+            <br>&nbsp;
+            HAL_ADC_Start_DMAは次のような流れになっています。
+            <ul>
+                <li>ADCをON</li>
+                <li>HAL_DMA_Start_IT用のCallback関数を設定</li>
+                <li>HAL_DMA_Start_ITを呼び出し</li>
+                <li>ADCを開始</li>
+            </ul>
+            &nbsp;HAL_DMA_Start_ITも同様にコードを追っていきます。
+            こちらは、次のような流れになっています。
+            <ul>
+                <li>ソースアドレス、ディスティネーションアドレス、データレングスの設定</li>
+                <li>DMA割り込みの設定</li>
+                <li>DMA開始</li>
+            </ul>
+            &nbsp;DMAがTC割り込みを起こすと、HAL_DMA_IRQHandlerが呼び出されます。
+            その中でHAL_ADC_Start_DMAで設定されたADC_DMAConvCpltが呼び出されるので、その関数を追っています。
+            <ul>
+                <li>EOCフラグのクリア</li>
+                <li>HAL_ADC_ConvCpltCallbackの呼び出し</li>
+            </ul>
+            &nbsp;今回の例ではHAL_ADC_ConvCpltCallbackの設定をしていないので、空の関数が呼び出されます。
+            ここに実体の関数を用意すると、ADCからDMA転送されて、ADCValueがアップデートされるたびに、実体の関数が呼び出されます。
+            <br>
+            <br>
+            <hr>
+            <strong style="color: black;">__weak宣言子について</strong>
+            <br>&nbsp;
+            HALのコードを読んでいくと、stm32g4xx_hal_adc.cの中に、次のようなコードを見つけます。
+            <caption>リスト:__weak宣言子</caption>
+            <pre>
+                __weak void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
+                {
+                  /* Prevent unused argument(s) compilation warning */
+                  UNUSED(hadc);
+                
+                  /* NOTE : This function should not be modified. When the callback is needed,
+                            function HAL_ADC_ConvCpltCallback must be implemented in the user file.
+                   */
+                }                
+            </pre>
+            <br>&nbsp;
+            これは、gccなどで拡張された
+            「関数を仮に置く宣言子」
+            です。
+            外部に同じ名前の関数がある場合は、そちらを優先してリンクして、__weak宣言子のついた関数をリンクしません。
+            <br>&nbsp;
+            Lチカの例でみたように、HAL_GPIO_EXTI_Callbackをmain.cに入れて、リンクエラーも起きず、main.cの関数が呼び出されるのはこの機能のおかげです。
+            これはgccだけでなく、IARやKEILのコンパイラでもサポートされていますので、STM32を使う場合、問題なく使用できます。
+            <hr>
         </p>
         <p>
             <h1>今日の出来事</h1>
             今日は、在宅勤務。
-            <br>
-            <br>
+            <br>やっと体調がほぼ回復した気がします。
+            <br>年始やっと稼働できてきた感じがします。。
+            <br>一つ検討書を書けました。
         </p>
         <p>
             <h2>今日の進捗</h2>

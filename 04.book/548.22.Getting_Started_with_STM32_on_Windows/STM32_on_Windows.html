@@ -6,10 +6,85 @@
         <title>WindowsではじめるSTM32</title>
         <link rel="stylesheet" type="text/css" href="../../mystyle.css">
         <a href="../book.html">book</a>
+
+        <title>進捗グラフ</title>
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            // Google Chartsを読み込む
+            google.charts.load('current', { packages: ['corechart'] });
+            
+            // グラフを描画する関数をコールバックとして登録
+            google.charts.setOnLoadCallback(drawChart);
+            
+            function drawChart() {
+                // データを作成
+                const data = google.visualization.arrayToDataTable([
+                    ['日付', '実績'], // ヘッダー行
+                    [new Date(2024, 10, 8), 1], // 11月8日
+                    [new Date(2024, 10, 9), 3.3], // 11月9日
+                    [new Date(2024, 10, 12), 3.4], // 11月12日
+                    [new Date(2024, 10, 13), 3.6], // 11月13日
+                    [new Date(2024, 10, 14), 4.1], // 11月14日
+                    [new Date(2024, 10, 16), 5.1], // 11月16日
+                    [new Date(2024, 10, 17), 5.2], // 11月17日
+                    [new Date(2024, 10, 18), 5.3], // 11月18日
+                    [new Date(2024, 10, 21), 5.4], // 11月21日
+                    [new Date(2024, 10, 27), 5.6], // 11月27日
+                    [new Date(2024, 10, 28), 5.7], // 11月28日
+                    [new Date(2024, 10, 29), 5.8], // 11月29日
+                    [new Date(2024, 10, 30), 6.2], // 11月30日
+                    [new Date(2024, 11, 1), 6.3], // 12月1日
+                    [new Date(2024, 11, 2), 6.4], // 12月2日
+                    [new Date(2024, 11, 3), 6.7], // 12月3日
+                    [new Date(2024, 11, 4), 7.1], // 12月4日
+                    [new Date(2024, 11, 5), 7.2], // 12月5日
+                    [new Date(2024, 11, 6), 7.3], // 12月6日
+                    [new Date(2024, 11, 7), 7.5], // 12月7日
+                    [new Date(2024, 11, 10), 8.1], // 12月10日
+                    [new Date(2024, 11, 12), 8.3], // 12月12日
+                    [new Date(2024, 11, 13), 8.4], // 12月13日
+                    [new Date(2024, 11, 14), 9.2], // 12月14日
+                    [new Date(2024, 11, 16), 9.7], // 12月16日
+                    [new Date(2024, 11, 22), 10.2], // 12月22日
+                    [new Date(2024, 11, 23), 10.9], // 12月23日
+                    [new Date(2024, 11, 28), 11.3], // 12月28日
+                    [new Date(2025, 0, 13), 12.1], // 1月13日
+                    [new Date(2025, 0, 15), 12.2], // 1月15日
+                    [new Date(2025, 0, 17), 12.3], // 1月17日
+                    [new Date(2025, 0, 20), 12.4], // 1月20日
+                ]);
+
+            // オプションを設定
+            const options = {
+                title: '日別進捗状況',
+                hAxis: {
+                    title: '日付',
+                    format: 'yyyy/MM/dd', // 日付のフォーマット
+                    gridlines: { count: 6 },
+                },
+                vAxis: {
+                    title: 'ページ数',
+                    minValue: 0,
+                },
+                colors: ['#4285F4', '#FBBC05', '#34A853'], // 線の色（予定、計画、実績）
+                curveType: 'function', // 曲線
+                legend: { position: 'bottom' },
+            };
+            
+            // グラフを描画するDOM要素を指定
+            const chart = new google.visualization.LineChart(document.getElementById('curve_chart'));
+            // グラフを描画
+            chart.draw(data, options);
+        }
+        </script>
     </head>
     <body>
         <h1>Windows出始めるSTM32 | 2024/11/7~// day</h1>
         <p>
+            <h1>進捗チャート</h1>
+            <!-- グラフを表示する領域 -->
+            <div id="curve_chart" style="width: 900px; height: 500px;"></div>
+            
             <h1>はじめに</h1>
             <table>
                 <tr><th>節名</th><th>実施日</th><th>期間</th></tr>
@@ -617,6 +692,15 @@
                         </a>
                     </td>
                     <td>2025/1/17-2025/1/17</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2025/1_January/250116.html">
+                            12.4 深堀り
+                        </a>
+                    </td>
+                    <td>2025/1/20-2025/1/20</td>
                     <td>1day</td>
                 </tr>
             </table>
