@@ -1,0 +1,138 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年1月18日(土) 【情報処理技術者試験】TCP&frasl;UDPの特徴_TCP&frasl;UDP_TCP&frasl;IP_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250117.html">前のブログ</a> | <a href="./250119.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年1月18日(土) 【情報処理技術者試験】TCP&frasl;UDPの特徴_TCP&frasl;UDP_TCP&frasl;IP_ネットワークスペシャリスト</h1>
+            <h2>TCP&frasl;IP</h2>
+            <h3>TCP&frasl;UDP</h3>
+            &nbsp;
+            TCP&frasl;UDPについても、表面的な理解だけでなく、構成例の中でそれぞれの技術がどのように機能しているかというところまで理解を深めてほしい。
+            <h4>TCP&frasl;UDPの特徴</h4>
+            &nbsp;
+            <strong>TCP</strong>
+            (transmission Control Protocol)
+            と
+            <strong>UDP</strong>
+            (User Datagram Protocol)
+            は、TCP&frasl;IPのネットワーク階層モデルではトランスポート層に位置するプロトコルである。
+            いずれも通信する両端のアプリケーション間でパケットを送受信する機能を有するが、TCPは
+            <strong>コネクション型</strong>、
+            UDPは
+            <strong>コネクションレス型</strong>
+            である点が異なる。
+            IPヘッダ中のIPアドレスにより両端のホストが識別され、TCP又はUDPヘッダ中の
+            <strong>ポート番号</strong>
+            により両端のアプリケーションが識別される。
+            <br>&nbsp;
+            TCPはコネクションを確立した後、コネクション単位でパケットの
+            <strong>順序管理</strong>
+            を行う。
+            コネクションを確立する以上、通信形態は1対1
+            (ユニキャスト通信)
+            となる。
+            エラーを検知した際は、
+            <strong>再送</strong>
+            要求を行うことにより、信頼性の高い通信を実現している。
+            加えて
+            <strong>連続転送</strong>
+            や
+            <strong>フロー制御</strong>
+            など、様々な機能を実装している。
+            <hr>
+            <p style="font-size: 12px;">
+                <strong style="color: black;">
+                    コネクション
+                </strong>
+                <br>通信を行う両端のアプリケーション間に結ばれた仮想的な通信路
+            </p>
+            <hr>
+            UDPはコネクションを確立しないので、IPと同様、パケット単位の通信を行う。
+            そのため、アプリケーションデータ単位の通信では信頼性が保証されていない。
+            その代わり、確認応答処理や再送処理に伴う遅延が発生しない。
+            <br>&nbsp;
+            UDPは、DNSなど、概して要求&frasl;応答の1往復で事足りるプロトコルで、使用頻度が高い通信に用いられる。
+            また、音声通信など、多少のパケット廃棄は許容できるので再送処理は不要であるが、大幅な遅延が問題視される通信に用いられる。
+            <br>&nbsp;
+            UDPを使用する際、パケット廃棄の検知と再送の処理が必要であれば、アプリケーション層で行う。
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、長女ダンス、長男は近所の子と家でゲーム。
+            <br>長女と妻と次男はダンスの後に、亀北公園で遊んで、その後子供8人(小学生2人、5歳4人、3歳2人)だけで千代川駅まで電車に乗ってきた。
+            <br>私は妻にラインで呼び出されて急遽迎えへ。
+            <br>子供たち、かわいかった(*'ω'*)
+            <br>うさぎのしっぽ？というパンを買ってきてくれておいしかった。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250118.html">
+                        2025年1月18日(土) 【情報処理技術者試験】TCP&frasl;UDPの特徴_TCP&frasl;IP_TCP&frasl;IP_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>75/694ページ 1ページ進捗 10%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.5kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
