@@ -1,0 +1,170 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年1月17日(金) 【情報処理技術者試験】IPパケット_IP_TCP&frasl;IP_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250116.html">前のブログ</a> | <a href="./250118.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年1月17日(金) 【情報処理技術者試験】IPパケット_IP_TCP&frasl;IP_ネットワークスペシャリスト</h1>
+            <h2>TCP&frasl;IP</h2>
+            <h3>IP</h3>
+            <h4>IPパケット</h4>
+            &nbsp;
+            IPパケットは、その到達範囲により次の三つに分類できる。
+            <ul>
+                <li>
+                    <strong>ユニキャストパケット</strong>
+                    <br>宛先が1台のホストであるパケット。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        上位層がTCPであるとき、ユニキャストパケットしか使用できない。
+                        UDPであるとき、ユニキャスト&frasl;マルチキャスト&frasl;ブロードキャストパケットのいずれも使用できる。
+                    </p>
+                    <hr>
+                </li>
+                <li>
+                    <strong>マルチキャストパケット</strong>
+                    <br>宛先が特定の機能や役割をもつ複数のホストであるパケット
+                    (宛先は同一ネットワークに限定されてはいない)。
+                </li>
+                <li>
+                    <strong>ブロードキャストパケット</strong>
+                    <br>宛先が同一ネットワーク内のすべてのホストであるパケット
+                </li>
+            </ul>
+            <br>&nbsp;ブロードキャストパケットが到達する範囲を
+            <strong>ブロードキャストドメイン</strong>
+            という。
+            ブロードキャストパケットには、次に示す二つの種類がある。
+            <table>
+                <caption>表:ブロードキャストパケットの種類</caption>
+                <tr>
+                    <th>種類</th><ht>説明</ht>
+                </tr>
+                <tr>
+                    <td>
+                        ディレクテッドブロードキャスト
+                    </td>
+                    <td>
+                        指定されたサブネットの全ホストをあて先とするブロードキャスト。
+                        自分と異なるサブネットを指定することができる。
+                        宛先IPアドレスは、ネットワーク部に送信対象のネットワークアドレスが指定され、ホスト部はすべてのビットが「1」になる。
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        制限ブロードキャスト
+                        <br>(リミテッドブロードキャスト)
+                    </td>
+                    <td>
+                        宛先IPアドレスに255.255.255.255を使用し、自分と同じサブネットの全ホストをあて先とするブロードキャスト。
+                        <br>制限ブロードキャストパケットを使用しているプロトコルの例は、DHCPである。
+                        DHCPクライアントは、ホストを起動した直後にDHCP発見パケットを送信する。
+                        起動時にはIPアドレスやサブネットなどの情報がないので、宛先IPアドレスに制限ブロードキャストアドレスが用いられる。
+                    </td>
+                </tr>
+            </table>
+            <hr>
+            <p style="font-size: 12px;">
+                「BGPエニーキャスト通信」
+            </p>
+            <hr>
+            <hr>
+            <p style="font-size: 12px;">
+                IGMPとマルチキャストルーティングプロトコルを用いたネットワーク設計。
+                <br>マルチキャスト通信を用いたオーバレイネットワークの設計問題。
+                <br>マルチキャスト通信の仕組みについて。
+                <br>マルチキャストについて。
+                <br>マルチキャストへの参加と離脱をホストが通知したり、部ループに参加しているホストの有無をルータがチェックしたりする機能をもつIGMPについて。
+            </p>
+            <hr>
+            <br>&nbsp;
+            RFC1122「Requirements for Internet Hosts - Communication Layers」によると、ルータは制限ブロードキャストパケットをルーティングしない。
+            一方、他ネットワーク宛のディレクテッドブロードキャストにそのような規定はない。
+            <br>&nbsp;
+            しかし、ディレクテッドブロードキャストのルーティングを許してしまうと、指定されたサブネットワーク内の全ホストにDoS攻撃(smurf攻撃)が可能となる。
+            これを防ぐために、デフォルトで禁止しているFWやルータがある
+            (Cisco IOSなど)。
+            <hr>
+            <strong style="color: black;">
+                IPデータグラム
+            </strong>
+            <br>IPのデータ転送の単位であり、IPヘッダとIPデータからなる。
+            IPパケットと同義である。
+            <br>ただし、フラグメンテーションが発生したとき、一個のIPデータグラムは複数のIPパケットに分割されるので厳密には両者は異なる。
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>やっとしごとがはじまった、、という感じです(笑)
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250117.html">
+                        2025年1月17日(金) 【情報処理技術者試験】IPパケット_IP_TCP&frasl;IP_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>74/694ページ 1ページ進捗 10%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.9kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
