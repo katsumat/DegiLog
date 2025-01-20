@@ -327,26 +327,51 @@
                                 ECE(ECN-Echo)
                             </strong>
                             <br>
+                            これら三つのフラグは、IPネットワークで
                             <strong>明示的輻輳制御(ECN:</strong>
                             Explict Configestion Notification)
+                            を実現する目的で追加された。
+                            <br>
+                            RFC3186は、IPヘッダのTOSフィールドの一部をECNフィールドとして再定義し、TCPヘッダのコントロールフラグフィールドにECN用のフラグ
+                            (ECE、CWR)
+                            を追加した。
+                            これらは、輻輳の発生を通信相手に通知するために使用される。
+                            <hr>
+                            <p style="font-size:12px;>
+                                RFC3186が標準化した、IPネットワークにおいて明示的輻輳制御について
+                                「7.2.2」
+                            </p>
+                            <hr>
+                            <br>
+                            RFC3540は、コントロールフラグフィールドにECN用のフラグ
+                            (NS)
+                            を追加した。
+                            これは、明示的輻輳制御を保護するために使用される。
                         </li>
                         <li>
                             <strong style="color: black;">
                                 URG(Urgent)
                             </strong>
                             <br>
+                            このビットが立っている場合、緊急に処理すべきデータが含まれていることを示している。
+                            ホストが緊急データを受信すると、受信アプリケーションの割り込みが入るので、アプリケーションは緊急データを直ちに処理する。
                         </li>
                         <li>
                             <strong>
                                 ACK(Acknouwledgement)
                             </strong>
                             <br>
+                            このビットが立っている場合、確認応答番号のフィールドが有効である。
+                            コネクション確立フェーズで最初に送られるパケット以外は、このビットは必ず
+                            「1」
+                            になっている。
                         </li>
                         <li>
                             <strong style="color: black;">
                                 PSH(Push)
                             </strong>
                             <br>
+                            このビットが立っている場合、
                         </li>
                         <li>
                             <strong>
