@@ -1,0 +1,568 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年1月19日(日) 【情報処理技術者試験】TCPヘッダ_TCP&frasl;UDP_TCP&frasl;IP_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250118.html">前のブログ</a> | <a href="./250120.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年1月19日(日) 【情報処理技術者試験】TCPヘッダ_TCP&frasl;UDP_TCP&frasl;IP_ネットワークスペシャリスト</h1>
+            <h2>TCP&frasl;IP</h2>
+            <h3>TCPヘッダ</h3>
+            &nbsp;
+            TCPのヘッダフォーマットを次に示す。
+            <table>
+                <tr>
+                    <th>0</th>
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>5</th>
+                    <th>6</th>
+                    <th>7</th>
+                    <th>8</th>
+                    <th>9</th>
+                    <th>10</th>
+                    <th>11</th>
+                    <th>12</th>
+                    <th>13</th>
+                    <th>14</th>
+                    <th>15</th>
+                    <th>16</th>
+                    <th>17</th>
+                    <th>18</th>
+                    <th>19</th>
+                    <th>20</th>
+                    <th>21</th>
+                    <th>22</th>
+                    <th>23</th>
+                    <th>24</th>
+                    <th>25</th>
+                    <th>26</th>
+                    <th>27</th>
+                    <th>28</th>
+                    <th>29</th>
+                    <th>30</th>
+                    <th>31</th>
+                </tr>
+                <tr>
+                    <td colspan="16">
+                        Source Port(16)
+                        <br>送信元ポート番号
+                    </td>
+                    <td colspan="16">
+                        Destination Port(16)
+                        <br>宛先ポート番号
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="32">
+                        Sequence Number(32)
+                        <br>シーケンス番号
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="32">
+                        Acknowledgement Number(32)
+                        <br>確認応答番号
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        Data Offset(4)
+                    </td>
+                    <td colspan="3">
+                        Reserved(3)
+                        <br>予約
+                    </td>
+                    <td colspan="9">
+                        Control flag(9)
+                        <br>コントロールフラグ
+                    </td>
+                    <td colspan="16">
+                        Window(16)
+                        <br>ウィンドウサイズ
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="16">
+                        Checksum(16)
+                        <br>チェックサム
+                    </td>
+                    <td colspan="16">
+                        Urgent Pointer(16)
+                        <br>緊急ポインタ
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="28">
+                        Options
+                        <br>オプション
+                    </td>
+                    <td colspan="4">
+                        Padding
+                        <br>パディング
+                    </td>
+                </tr>
+                <caption>図:TCPヘッダ</caption>
+            </table>
+            注:()内の数字はビット数
+            <hr>
+            <p style="font-size: 12px;">
+                TCPはRFC793(STD7)。
+                ただし、一部はアップデートされ、別のRFCで標準化されているので注意
+            </p>
+            <hr>
+            <br>&nbsp;
+            それぞれの領域(フィールド)の意味を次に示す。
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        ポート番号(★)
+                    </strong>
+                    <br>通信を行うアプリケーション
+                    (アプリケーションプロトコル)
+                    を識別する番号である。
+                    パケットを受信したホストのOSは、宛先ポート番号に基づき、該当するアプリケーションにデータを受け渡す。
+                    HTTPなどのように広く使用されているアプリケーションプロトコルは、ポート番号が標準で定められている。
+                    これは
+                    <strong>ウェルノウンポート番号</strong>
+                    (Well-known Port Number)
+                    と呼ばれ、ポート番号の0~1023までの範囲がこれに該当する。
+                    (HTTPサーバなどの)
+                    サーバアプリケーションは、サーバホストのOSからポート番号が割り当てられた状態で起動しており、クライアントからのリクエストを処理できるよう待機している。
+                    通常、サーバアプリケーションのポート番号はウェルノウンポート番号
+                    (1023以下の値)
+                    を使用しているが、アプリケーションプロトコルによっては、別のポート番号を使用しているケースもある。
+                    例えば、パッシブモードのFTPサーバは、データチャネルのポート番号として1024以上のものを使用する
+                    (動的に決定される)。
+                    更に、ベンダ独自のプロトコルでは1024番以上のポート番号が使用されることが多い。
+                    例えば、RDBMS製品の一つであるOracleは、リスナーのポート番号として1521番を使用している。
+                    Webブラウザなどクライアントアプリケーションは、クライアントホストのOSが、起動時に動的にポート番号を割り当てる
+                    (通常は、1024番以上のポート番号の中から割り当てられる)。
+                    ポート番号はICANNが管理しており、最新情報は以下のサイトから入手できる。
+                    <br>
+                    <br>
+                    <a href="https://www.iana.org/assignments/protocol-numbers" target="_blank">
+                        https://www.iana.org/assignments/protocol-numbers
+                    </a>
+                    <br>
+                    <br>
+                    TCPとUDPにおける代表的なポート番号を次に示す。
+                    <br>
+                    <br>
+                    <table>
+                        <caption>表:代表的なウェルノウンポート番号(TCP)</caption>
+                        <tr>
+                            <th>ポート番号</th><th>プロトコル</th><th>説明</th>
+                        </tr>
+                        <tr>
+                            <td>20</td><td>ftp-data</td><td>File Transfer Protocol[Data]</td>
+                        </tr>
+                        <tr>
+                            <td>21</td><td>ftp-control</td><td>File Transfer Protocol[Control]</td>
+                        </tr>
+                        <tr>
+                            <td>22</td><td>ssh</td><td>Secure Shell Remote Login Protocol</td>
+                        </tr>
+                        <tr>
+                            <td>23</td><td>telnet</td><td>Telnet</td>
+                        </tr>
+                        <tr>
+                            <td>25</td><td>smtp</td><td>Simple Main Transfer Protocol</td>
+                        </tr>
+                        <tr>
+                            <td>43</td><td>nicname</td><td>Whois</td>
+                        </tr>
+                        <tr>
+                            <td>53</td><td>domain</td><td>Domain Name System</td>
+                        </tr>
+                        <tr>
+                            <td>80</td><td>http</td><td>Hyper Text Transfer Protocol</td>
+                        </tr>
+                        <tr>
+                            <td>110</td><td>pop3</td><td>Post Office Protocol version 3</td>
+                        </tr>
+                        <tr>
+                            <td>113</td><td>auth(ident)</td><td>Authentication Service</td>
+                        </tr>
+                        <tr>
+                            <td>137</td><td>netbios-ns</td><td>NETBIOS Name Service</td>
+                        </tr>
+                        <tr>
+                            <td>139</td><td>netbios-ssn</td><td>NETBIOS Session Service</td>
+                        </tr>
+                        <tr>
+                            <td>143</td><td>imap</td><td>Internet Message Access Protocol</td>
+                        </tr>
+                        <tr>
+                            <td>179</td><td>bgp</td><td>Border Gateway Protocol</td>
+                        </tr>
+                        <tr>
+                            <td>389</td><td>Idap</td><td>Lightweight Directory Access Protocol</td>
+                        </tr>
+                        <tr>
+                            <td>443</td><td>https</td><td>http protocol over TLS&frasl;SSL</td>
+                        </tr>
+                        <tr>
+                            <td>445</td><td>microsoft-ds</td><td>Direct Hosting SMB Service</td>
+                        </tr>
+                    </table>
+                    <hr>
+                    <p style="font-size: 12px;">
+                        TCPのポート番号について
+                    </p>
+                    <hr>
+                    <br>
+                    <table>
+                        <caption>表:代表的なウェルノウンポート番号(UDP)</caption>
+                        <tr>
+                            <th>ポート番号</th><th>プロトコル</th><th>説明</th>
+                        </tr>
+                        <tr>
+                            <td>53</td><td>domain</td><td>Domain Name System</td>
+                        </tr>
+                        <tr>
+                            <td>67</td><td>dhcps</td><td>Dynamic Host Configuration Protocol Server</td>
+                        </tr>
+                        <tr>
+                            <td>68</td><td>dhcpc</td><td>Dynamic Host Configuration Protocol Client</td>
+                        </tr>
+                        <tr>
+                            <td>69</td><td>tftp</td><td>Trivial File Transfer Protocol</td>
+                        </tr>
+                        <tr>
+                            <td>123</td><td>ntp</td><td>Network Time Protocol</td>
+                        </tr>
+                        <tr>
+                            <td>137</td><td>netbios-ns</td><td>NETBIOS Name Service</td>
+                        </tr>
+                        <tr>
+                            <td>138</td><td>netbios-dgm</td><td>NETBIOS Datagram Service</td>
+                        </tr>
+                        <tr>
+                            <td>161</td><td>snmp</td><td>Simple Network Management Protocol</td>
+                        </tr>
+                        <tr>
+                            <td>162</td><td>snmp-trap</td><td>Simple Network Management Protocol Trap</td>
+                        </tr>
+                        <tr>
+                            <td>520</td><td>rip</td><td>Routing Information Protocol</td>
+                        </tr>
+                    </table>
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        シーケンス番号(★)
+                    </strong>
+                    <br>
+                    データ通信フェーズの期間中、送信したデータの順番はシーケンス番号によって管理されている。
+                    コネクションが確立された後、両端はシーケンス番号、確認応答番号
+                    (相手のシーケンス番号)
+                    を保持している。
+                    パケットを送信するとき、自分が保持しているシーケンス番号、確認応答番号をヘッダに格納する。
+                    その後、送信側は自分が保持しているシーケンス番号にデータのバイト数を加算する。
+                    なお、コネクション確立フェーズのSYNフラグ、コネクション切断フェーズのFINフラグも、1バイト分のデータとみなしてシーケンス番号に加算される。
+                    シーケンス番号、確認応答番号のサイズは4バイトであり、32ビット値が巡回的に使用される
+                    (「0xFFFFFFFF」の次の値は「0x00000000」になる)。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        確認応答番号(★)
+                    </strong>
+                    <br>
+                    次に受信すべきシーケンス番号。
+                    送信側は、返された確認応答番号と次に送るシーケンス番号が同じであることを確認すれば、正常に通信が行われているか確認することができる。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        データオフセット
+                    </strong>
+                    <br>
+                    TCPセグメント内のデータ開始位置。
+                    事実上、ヘッダ長と同じ意味である。
+                    単位は4バイトである。
+                    オプションがない場合、TCPヘッダは20バイトなので、「0x05」が格納される。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        予約
+                    </strong>
+                    <br>将来のために予約されており、「0」が格納される。
+                </li>
+                <li>
+                    <strong>
+                        コントロールフラグ(★)
+                    </strong>
+                    <br><strong>コントロールビット</strong>
+                    とも呼ばれ、次の図に示す9ビットで構成されている。
+                    各ビットを「
+                    <strong>フラグ</strong>
+                    」という。
+                    <p class="blog_m">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/3.3.2_control_flag.png" alt="コントロールフラグ">
+                        <caption>図:コントロールフラグ</caption>
+                    </p>
+                    <br>&nbsp;
+                    それぞれのフラグの意味を次に示す。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                NS(Nonce Sum)
+                            </strong>
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                CWR(Congenstion Window Reduced)
+                            </strong>
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                ECE(ECN-Echo)
+                            </strong>
+                            <br>
+                            これら三つのフラグは、IPネットワークで
+                            <strong>明示的輻輳制御(ECN:</strong>
+                            Explict Configestion Notification)
+                            を実現する目的で追加された。
+                            <br>
+                            RFC3186は、IPヘッダのTOSフィールドの一部をECNフィールドとして再定義し、TCPヘッダのコントロールフラグフィールドにECN用のフラグ
+                            (ECE、CWR)
+                            を追加した。
+                            これらは、輻輳の発生を通信相手に通知するために使用される。
+                            <hr>
+                            <p style="font-size:12px;">
+                                RFC3186が標準化した、IPネットワークにおいて明示的輻輳制御について
+                                「7.2.2」
+                            </p>
+                            <hr>
+                            <br>
+                            RFC3540は、コントロールフラグフィールドにECN用のフラグ
+                            (NS)
+                            を追加した。
+                            これは、明示的輻輳制御を保護するために使用される。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                URG(Urgent)
+                            </strong>
+                            <br>
+                            このビットが立っている場合、緊急に処理すべきデータが含まれていることを示している。
+                            ホストが緊急データを受信すると、受信アプリケーションの割り込みが入るので、アプリケーションは緊急データを直ちに処理する。
+                        </li>
+                        <li>
+                            <strong>
+                                ACK(Acknouwledgement)
+                            </strong>
+                            <br>
+                            このビットが立っている場合、確認応答番号のフィールドが有効である。
+                            コネクション確立フェーズで最初に送られるパケット以外は、このビットは必ず
+                            「1」
+                            になっている。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                PSH(Push)
+                            </strong>
+                            <br>
+                            このビットが立っている場合、受信したデータはバッファリンクされずに、ただちに上位アプリケーションに渡される。
+                            例えば、HTTPではサーバへファイル取得を要求するが、サーバから返信されるTCPセグメントには、PSHがセットされている。
+                            よって、クライアントOSは、受信したOSをデータをブラウザに渡すことができる。
+                            (複数セグメントに分割された場合は、最後にセグメントにPSHがセットされている)。
+                        </li>
+                        <li>
+                            <strong>
+                                RST(Reset)
+                            </strong>
+                            <br>
+                            このビットが立っている場合、コネクションが強制的にリセットされる。
+                            <hr>
+                            <p style="font-size: 12px;">
+                                障害を検知して主計から待機系にフェールオーバする際、RSTフラグをオンにしたパケットを送信する。
+                                これにより、TCP再送タイムアルトを待つことなく、直ちにTCP通信を終了できることについて。
+                            </p>
+                            <hr>
+                        </li>
+                        <li>
+                            <strong>
+                                SYN(synchronize)
+                            </strong>
+                            <br>
+                            コネクション確立フェーズで使用される。
+                            このビットが立っている場合、コネクション確立要素を意味している。
+                        </li>
+                        <li>
+                            <strong>FIN(Fin)</strong>
+                            <br>
+                            コネクション切断フェーズで使用される。
+                            このビットが立っている場合、コネクション確立要求を意味している。
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        ウィンドウサイズ
+                    </strong>
+                    <br>
+                    とは、受信確認を待たずに送信できるデータサイズの最大値であり、簡単には、
+                    「受信バッファの空き容量」
+                    と言い換えることができる。
+                    <strong>ウィンドウサイズ</strong>
+                    <hr>
+                    <p style="font-size: 12px;">
+                        ウィンドウサイズは、ウィンドウスケーリング
+                        (RFC1323)
+                        が有効でない限り、最大値は64kバイトである
+                    </p>
+                    <hr>
+                    通常、ウィンドウサイズの初期値はTCPの
+                    <strong>MSS</strong>
+                    (Max Segment Size, 最大セグメント長)
+                    を整数倍した値が設定されるが、通信中の受信状態に応じて変動する。
+                    ホストは、送信時に現在の空き容量をウィンドウサイズに格納して相手に通知する。
+                    相手ホストは、通知されたウィンドウサイズに達するまで、確認応答を待たずにデータを連続転送することができる。
+                    確認応答パケットを受けると、次はそのパケットに格納されているウィンドウサイズまでデータを連続転送する。
+                    そのパケットに格納されている確認応答番号は、次に受信すべきシーケンス番号を示しているので、送信網から見た連続転送可能なデータ範囲は、確認応答番号を起算点とするウィンドウサイズ分となる。
+                    確認応答のたびに、連続転送可能な範囲がウィンドウで示され、これが次第に移動
+                    (スライド)
+                    していく。
+                    このような方式を
+                    <strong>スライディングウィンドウ方式</strong>
+                    と呼ぶ。
+                    この方式では確認応答を待つ時間を省くことによって単位時間あたりのデータ転送量が増すので、効率の高いデータ通信を実現することができる。
+                    <p class="blog">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/3.3.2_Sliding_Window_Method.png" alt="スライディングウィンドウ方式">
+                        <br>
+                        <caption>図:スライディングウィンドウ方式</caption>
+                    </p>
+                    <hr>
+                    <p style="font-size: 12px;">
+                        図「スライディングウィンドウ方式」は、送信側ホストが管理しているウィンドウの説明である。
+                        これを
+                        「送信ウィンドウ」
+                        と呼ぶ。
+                        ホストは、同時に自分の受信バッファもスライディングウィンドウ機構によって管理している。
+                        つまり、受信済みデータはどの範囲か、バッファに残っている受信データ
+                        (上位アプリケーションに渡していないデータ)
+                        はどの範囲か、受信可能なウィンドウサイズ(現在の空き容量)はどれほどかを管理している。
+                        これを「受信ウィンドウ」という
+                    </p>
+                    <hr>
+                    なお、受信側ホストのウィンドウサイズが「0」と通知されることがある。
+                    この場合、送信側ホストはこれ以上パケットを送信できない。
+                    この状態を「ゼロウィンドウ」という。
+                    受信側ホストは、ウィンドウサイズが0より大きくなったら送信側ホストに通知する。
+                    これを
+                    「ウィンドウ更新」
+                    といい、データを格納しない確認応答パケットが用いられ、ウィンドウ領域に更新された値がセットされている。
+                    この仕組みにより、送信を再開できる。
+                    しかし、ウィンドウ更新パケットが消失するリスクに備えて、送信側ホストは定期的に
+                    <strong>ウィンドウプローブ</strong>
+                    と呼ばれる、1バイト分のデータを格納したパケットを送信して、確認応答パケットの返信を促す。
+                    その確認応答パケットのウィンドウサイズが「0」より大きな値に更新されていれば送信を再開する。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                チェックサム
+                            </strong>
+                            <br>
+                            TCPセグメント
+                            (TCPヘッダとTCPデータ)
+                            のビットレベルの整合性チェックを行う。
+                            <hr>
+                            <p style="font-size: 12px;">
+                                <strong style="color: black;">TCPセグメント</strong>
+                                <br>TCPのデータ転送の単位であり、TCPヘッダとTCPデータから構成されるパケットの領域を指す。
+                                TCPパケットともいう
+                            </p>
+                            <hr>
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                緊急ポインタ
+                            </strong>
+                            <br>
+                            TCPセグメント内の緊急データの位置を示す。
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、保留地の換地処分が終わったので、司法書士さんと銀行担当さんがきて、土地の抵当権設定登記をしました。
+            <br>昼から天橋立に行き、またのぞきしたり、モーターボートに乗ったりしました。
+            <br>妻も子供たちもとても喜んでいて、私まで嬉しかったです。
+            <br>妻と長男のおもちゃについて喧嘩してしましました。
+                言い過ぎた。。反省。。。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250119.html">
+                        2025年1月19日(日) 【情報処理技術者試験】TCPヘッダ_TCP&frasl;IP_TCP&frasl;IP_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>81/694ページ 6ページ進捗 11%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.9kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
