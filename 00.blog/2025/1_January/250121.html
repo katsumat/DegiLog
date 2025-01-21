@@ -1,0 +1,235 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年1月21日(火) 【情報処理技術者試験】TCPコネクション_TCP&frasl;UDP_TCP&frasl;IP_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250120.html">前のブログ</a> | <a href="./250122.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年1月21日(火) 【情報処理技術者試験】TCPコネクション_TCP&frasl;UDP_TCP&frasl;IP_ネットワークスペシャリスト</h1>
+            <h2>TCP&frasl;IP</h2>
+            <h3>TCPコネクション</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        TCP通信の三つのフェーズ
+                    </strong>
+                    <br>&nbsp;
+                    TCP通信は、次の三つのフェーズからなる。
+                    <ol>
+                        <li>コネクション確立フェーズ</li>
+                        <li>通信フェーズ</li>
+                        <li>コネクション終了フェーズ</li>
+                    </ol>
+                    <br>&nbsp;
+                    以下、順に説明する。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        コネクション確立フェーズ
+                    </strong>
+                    <br>&nbsp;
+                    <strong>コネクション確立フェーズ</strong>
+                    <strong>スリーウェイハンドシェーク</strong>
+                    <hr>
+                    <p style="font-size: 12px;">
+                        スリーウェイハンドシェークについて。
+                        <br>コネクションについて。
+                    </p>
+                    <hr>
+                    <p class="blog">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/3.3.4_Connection_Establishment_Phase.png" alt="コネクション確立フェーズ">
+                        <br>
+                        <caption>図:コネクション確立フェーズ</caption>
+                    </p>
+                    <hr>
+                    <p style="font-size: 12px;">
+                        通常、TCPはデータパケットを受信したとき、すぐには確認応答パケットを返信しない。
+                        これを遅延ACKという。
+                        <br>遅延ACKの仕組みにより、そのACKと同じ方向にデータを送信する場合、そのデータパケットに便乗して確認応答を通知することができる。
+                        これをピギーバック
+                        (piggy-back, 便乗)
+                        という。
+                        <br>具体例として、図
+                        「通信フェーズ」
+                        で説明しよう。
+                        ホストBは、タイムアウト値以内に&#9314;を返信できれば、&#9313;の応答確認パケットの送信を省くことができる。
+                        なぜなら、&#9314;のデータパケットに格納されている格納応答番号
+                        (AN:11001)から、ホストAは、&#9312;が正常に受信できたことを確認できるからである。
+                        <br>この遅延ACKはタイムアウト値をもっており、多くの実装では200ミリ秒に設定されている。
+                        つまり、この時間以内にピギーバックできなければ、確認応答パケットを返信する。
+                        なお、Windows10では、TCP ACK Frequency
+                        (既定値:2)
+                        で指定された戸数のパケットを受信したら遅延ACKの時間が満了していなくても確認応答パケットを返信する
+                    </p>
+                    <hr>
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        通信フェーズ
+                    </strong>
+                    <br>&nbsp;
+                    <strong>シーケンス番号と確認応答番号</strong>
+                    <br>&nbsp;
+                    <br>&nbsp;
+                    <br>&nbsp;
+                    <br>&nbsp;
+                    <p class="blog">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/3.3.4_connection_phase.png" alt="通信フェーズ">
+                        <br>
+                        <caption>図:通信フェーズ</caption>
+                    </p>
+                    <hr>
+                    <p style="font-size: 12px;">
+                        FW等のセキュリティ機器がコネクションを強制的に切断したい場合、RSTパケットを送付する方法が、タイムアウトを待つよりも性能面で優れていることについて
+                        <br>TCPコネクションの保持時間の短縮のため、再送タイムアウト値を調整する。
+                        ただし、正常な通信に支障が出ない範囲とする。
+                        <br>FWがフェールオーバしてもアプリケーション通信に支障がない理由はTCPがフェールオーバ時にパケットの再送処理を行っているためである。
+                    </p>
+                    <hr>
+                    <br>&nbsp;
+                    <hr>
+                    <p style="font-size: 12px;">
+                        障害を検知して主計から待機系にフェールオーバする際、TCPリセットフラグを送信する。
+                        これにより、TCP再送タイムアウトを待つことなく、直ちにTCP通信を終了できることについて。
+                        <br>TCPコネクションの保持時間を短縮するため、再送タイムアウト値を調整することについて。
+                        <br>パケットが廃棄されると、再送処理による遅延、及び、ウィンドウサイズ縮小に起因する速度低下による遅延が発生することについて。
+                    </p>
+                    <hr>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                再送タイムアウト
+                            </strong>
+                            <br>
+                            <strong>RTO</strong>
+                            (Restransmission Time Out
+                            <strong>再送タイムアウト</strong>)
+                            <br>
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                高速再転送
+                            </strong>
+                            <br>
+                            <strong>高速再転送</strong>
+                            <br>
+                            <br>
+                            <p class="blog">
+                                <img src="../../../04.book/007.6079.NetworkSpecialist/3.3.4_Fast_Retransmit.png" alt="高速再転送">
+                                <br>
+                                <caption>図:高速再転送</caption>
+                            </p>
+                            <br>
+                            <p class="blog">
+                                <img src="../../../04.book/007.6079.NetworkSpecialist/3.3.4_Connection_Termination_Phase.png" alt="コネクション切断フェーズ">
+                                <br>
+                                <caption>図:コネクション切断フェーズ</caption>
+                            </p>
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                輻輳制御
+                            </strong>
+                            <br>&nbsp;
+                            <hr>
+                            <p style="font-size: 12px;">
+                                ここで解説している輻輳制御の方式は、Tahoe(1988年に提唱)とReno(1990年に提唱)である。
+                                現在では、これらに改良を加えた複雑なアルゴリズムが採用されている。
+                                その一つが、Googleが開発したBBR
+                                (Bottleneck Bandwidth and Round-trip propagation time)
+                                である。
+                                これは、ネットワークの帯域幅とラウンドトリップタイムの計算に基づいて送出量を制御する方式である。
+                            </p>
+                            <hr>
+                            <br>&nbsp;
+                            「
+                            <strong style="color: black;">
+                                輻輳ウィンドウ
+                            </strong>
+                            」
+                            <br>&nbsp;
+                            <strong>輻輳ウィンドウ</strong>
+                            <br>&nbsp;
+                            <strong>輻輳制御</strong>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250121.html">
+                        2025年1月21日(火) 【情報処理技術者試験】TCPコネクション_TCP&frasl;IP_TCP&frasl;IP_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>91/694ページ 9ページ進捗 13%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.2kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
