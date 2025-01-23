@@ -18,6 +18,10 @@
             <h3>ARPの仕組み</h3>
             &nbsp;
             <strong>ARP</strong>
+            (Address Resolution Protocol)
+            は、IPアドレスからMACアドレスを得るプロトコルである。
+            宛先IPアドレスしか分からない場合、ARPを用いることにより、宛先ホストが自らのMACアドレスを通知する仕組みとなっている。
+            宛先MACアドレスを取得した後、MACフレームを生成して宛先ホストにIPパケットを送信する。
             <hr>
             <p style="font-size: 12px;">
                 ARPについて。
@@ -25,16 +29,28 @@
             </p>
             <hr>
             <br>&nbsp;
+            ARP要求は、ヘッダにIPアドレスを格納し、ブロードキャストパケットを用いて全ホストに問い合わせる。
+            該当するIPアドレスをもつホストは、自分のMACアドレスをヘッダに格納し、ARP応答を返す。
+            ARP応答にはユニキャストパケットが用いられる。
             <hr>
             <p style="font-size: 12px;">
                 RFC826, 5227(STD37)
             </p>
             <hr>
             <br>&nbsp;
+            ARP要求を送信したホストは、ARP応答を返信したホストの
+            (アドレス解決対象の)
+            IPアドレスとMACアドレスを
             <strong>ARPテーブル</strong>
+            に一定期間キャッシュする。
+            これを
             <strong>ARPキャッシュ</strong>
+            という。
+            キャッシュされている間は、同じARP要求を出さなくてもMACフレームを送信することができる。
             <br>&nbsp;
+            同様にARP応答を返信したホストは、ARP要求を送信したホストのIPアドレスとMACアドレスをARPテーブルにキャッシュする。
             <br>&nbsp;
+            ARPのフレームフォーマットを次に示す。
             <p class="blog">
                 <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.1_framefotmat_of_ARP.png" alt="ARPのフレームフォーマット">
                 <br>
@@ -46,6 +62,7 @@
             </p>
             <hr>
             <br>&nbsp;
+            MACヘッダ及びARPヘッダの各フィールドには、次の表に示す値が格納される。
             <table>
                 <caption>表:ARPパケットの各フィールド</caption>
                 <tr>
@@ -90,17 +107,29 @@
                 </tr>
             </table>
             <br>&nbsp;
+            かいつまんで言うと、ARP要求&nbsp;応答のやり取りは次のように行われている。
             <ol>
-                <li></li>
-                <li></li>
+                <li>
+                    ARP要求送信端末は、アドレス解決対象のIPアドレスを
+                    「目標プロトコルアドレス」
+                    に格納したARP要求をブロードキャストする。
+                </li>
+                <li>
+                    ARP応答送信端末は、自IPアドレス、すなわち、アドレス解決対象のIPアドレスを
+                    「送信元プロトコルアドレス」
+                    に格納したARP応答を、ARP要求送信端末宛にユニキャストする。
+                </li>
             </ol>
             <br>&nbsp;
+            図は、PCからIPパケットを転送する際にARPがどのように用いられているかを示している。
+            まず、サーバAがPCと同じサブネット上にあり、直接ルーティングにより所用のパケットを送信する例を示す。
             <p class="blog">
                 <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.1_ARP_packet_transmission.png" alt="直接ルーティングにおけるARPフレーム及びIPパケットの送信">
                 <br>
                 <caption>図:直接ルーティングにおけるARPフレーム及びIPパケットの送信</caption>
             </p>
             <br>&nbsp;
+            受信したARPパケットを処理するフローを次の図に示す。
             <p class="blog">
                 <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.1_process_flow_of_ARP.png" alt="ARPの処理フロー">
                 <br>

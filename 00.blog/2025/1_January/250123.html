@@ -72,80 +72,147 @@
                             <td>ARP要求送信端末のIPアドレス</td>
                         </tr>
                     </table>
-                </li>
-                <br>
-                <li>
-                    <strong style="font-size: 12px;">
-                        重複IPアドレスの検知
-                    </strong>
-                    <br>&nbsp;
-                    <br>&nbsp;
-                    <hr>
-                    <p style="font-size: 12px;">
-                        重複IPアドレスの検知方法を標準化したRFC5227は、目標ハードウエアアドレスに無効値
-                        (00-00-00-00-00-00)
-                        を格納すべきであると述べている。
-                        しかし、ここにブロードキャストアドレスを格納している実装
-                        (Linux端末)
-                        がある。
-                        <br>同RFCは、重複IPアドレスの検知を目的とするGratuitous ARPでは、送信元プロトコルアドレスに
-                        「0.0.0.0」
-                        を格納するように規定している。
-                        その理由は、IPアドレスを格納しないことにより、ARPキャッシュが更新されないようにするためである。
+                    <ul>
+                        <li>
+                            <strong style="font-size: 12px;">
+                                重複IPアドレスの検知
+                            </strong>
+                            <br>&nbsp;
+                            <br>&nbsp;
+                            <hr>
+                            <p style="font-size: 12px;">
+                                重複IPアドレスの検知方法を標準化したRFC5227は、目標ハードウエアアドレスに無効値
+                                (00-00-00-00-00-00)
+                                を格納すべきであると述べている。
+                                しかし、ここにブロードキャストアドレスを格納している実装
+                                (Linux端末)
+                                がある。
+                                <br>同RFCは、重複IPアドレスの検知を目的とするGratuitous ARPでは、送信元プロトコルアドレスに
+                                「0.0.0.0」
+                                を格納するように規定している。
+                                その理由は、IPアドレスを格納しないことにより、ARPキャッシュが更新されないようにするためである。
+                                <br>
+                                しかし、フェールオーバ時のARPキャッシュ更新を目的とするGratuitous ARPでは、同RFCの規定とは異なり、自IPアドレスを格納している。
+                            </p>
+                            <hr>
+                        </li>
                         <br>
-                        しかし、フェールオーバ時のARPキャッシュ更新を目的とするGratuitous ARPでは、同RFCの規定とは異なり、自IPアドレスを格納している。
-                    </p>
-                    <hr>
+                        <li>
+                            <strong style="color: black;">
+                                フェールオーバ時のARPキャッシュ更新
+                            </strong>
+                            <br>&nbsp;
+                            <br>&nbsp;
+                            <p class="blog">
+                                <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.2_Gratuitous_ARP.png" alt="Gratuitous ARPを使用したフェールオーバの仕組み">
+                                <br>
+                                <caption>図:Gratuitous ARPを使用したフェールオーバの仕組み</caption>
+                            </p>
+                            <hr>
+                            <p style="font-size: 12px;">
+                                図「ARPの処理フロー」を見ると、既にARPキャッシュを保持しているノードは、受信したARPパケットのSPAがARPキャッシュのIPアドレスと一致していた時、ARPキャッシュを上書きすることがわかる。
+                                <br>Gratuitous ARPは、この仕様を利用して、同一ブロードキャストドメイン内のARPキャッシュを更新している。
+                            </p>
+                            <hr>
+                            <br>&nbsp;
+                            <br>&nbsp;
+                            <br>&nbsp;
+                            <br>&nbsp;
+                            <hr>
+                            <p style="font-size: 12px;">
+                                Gratuitous ARPでARPキャッシュを更新する必要はないが、Gratuitous ARPはブロードキャストパケットなので、これを使ってスイッチのMACアドレステーブルを更新することができる。
+                                実際、VRRPは、バックアップルータからマスタルータへの昇格時に、Gratuitous ARPを使ってこれを行っている。
+                            </p>
+                            <hr>
+                        </li>
+                    </ul>
                 </li>
                 <br>
                 <li>
                     <strong style="color: black;">
-                        フェールオーバ時のARPキャッシュ更新
+                        RARP
                     </strong>
                     <br>&nbsp;
                     <br>&nbsp;
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                従来のRARPの用途                        
+                            </strong>
+                            <br>&nbsp;
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                L2スイッチのMACアドレステーブル更新                        
+                            </strong>
+                            <br>&nbsp;
+                            <br>&nbsp;
+                            <br>&nbsp;
+                            <br>&nbsp;
+                            <br>&nbsp;
+
+                            <hr>
+                            <p style="font-size: 12px;">
+                                RARPフレームとは明記されていないが、主系サーバから待機系サーバに切り替わった時MACアドレステーブルを更新することについて
+                                <br>MACアドレステーブルの更新は、仮想魔スンのライブマイグレーションでも必要となる。
+                                仮想マシンが別の物理サーバに移動した結果、仮想マシンのMACアドレスとポート番号の対応付けが変化するスイッチが存在するからだ。
+                                <br>ライブマイグレーション時にMACアドレステーブルを更新するため、RARPフレームが使用されることについて。
+                            </p>
+                            <hr>
+                            <hr>
+                            <p style="font-size: 12px;">
+                                仮想マシンのフェールオーバ時、又は、ライブマイグレーション時に、MACアドレステーブル更新する必要がある。
+                                その際にRARP要求フレームを用いることについて。
+                            </p>
+                            <hr>
+                            <p class="blog">
+                                <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.2_Switching_from_the_primary_server_to_the_standby_server.png" alt="主系サーバから待機系サーバの切替え">
+                                <br>
+                                <caption>図:主系サーバから待機系サーバの切替え</caption>
+                            </p>
+                            <br>&nbsp;
+                            <br>&nbsp;
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        Proxy ARP
+                    </strong>
+                    <br>&nbsp;
+                    <strong>Proxy ARP</strong>
+                    <br>&nbsp;
                     <p class="blog">
-                        <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.2_Gratuitous_ARP.png" alt="Gratuitous ARPを使用したフェールオーバの仕組み">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.2_a_network_configuration_where_Proxy_ARP_is_used.png" alt="Proxy ARPが使用されるネットワークの構成例">
                         <br>
-                        <caption>図:Gratuitous ARPを使用したフェールオーバの仕組み</caption>
+                        <caption>図:Proxy ARPが使用されるネットワークの構成例</caption>
                     </p>
-                    <hr>
-                    <p style="font-size: 12px;">
-                        図「ARPの処理フロー」を見ると、既にARPキャッシュを保持しているノードは、受信したARPパケットのSPAがARPキャッシュのIPアドレスと一致していた時、ARPキャッシュを上書きすることがわかる。
-                        <br>Gratuitous ARPは、この仕様を利用して、同一ブロードキャストドメイン内のARPキャッシュを更新している。
+                    <br>&nbsp;
+                    <br>&nbsp;
+                    <p class="blog">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.2_MAC_frames_sent_to_the firewall.png" alt="ファイアウォールへ送信されるMACフレーム">
+                        <br>
+                        <caption>図:ファイアウォールへ送信されるMACフレーム</caption>
                     </p>
-                    <hr>
                     <br>&nbsp;
                     <br>&nbsp;
                     <br>&nbsp;
-                    <br>&nbsp;
-                    <hr>
-                    <p style="font-size: 12px;">
-                        Gratuitous ARPでARPキャッシュを更新する必要はないが、Gratuitous ARPはブロードキャストパケットなので、これを使ってスイッチのMACアドレステーブルを更新することができる。
-                        実際、VRRPは、バックアップルータからマスタルータへの昇格時に、Gratuitous ARPを使ってこれを行っている。
+                    <p class="blog">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.2_MAC_frames_sent_from_the firewall.png" alt="ファイアウォールから送信されるMACフレーム">
+                        <br>
+                        <caption>図:ファイアウォールから送信されるMACフレーム</caption>
                     </p>
-                    <hr>
+
                 </li>
             </ul>
-
-            
-            <p class="blog">
-                <img src="" alt="">
-                <br>
-                <caption>図:</caption>
-            </p>
-            
-            <p class="blog">
-                <img src="" alt="">
-                <br>
-                <caption>図:</caption>
-            </p>
-            
         </p>
         <p>
             <h1>今日の出来事</h1>
             今日は、在宅勤務。
-            <br>
+            <br>今日は午前は打ち合わせ、午後は集中してタスクをこなしました。
+            <br>夜は長女のダンスに妻がついていき、長男と次男と過ごしました。
+            <br>次男がよくしゃべるようになり、いっぱい話しかけてくれて、かわいかったです(*'ω'*)
         </p>
         <p>
             <h2>今日の進捗</h2>
