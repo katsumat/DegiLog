@@ -23,7 +23,12 @@
                         Gratuitous ARP
                     </strong>
                     <br>&nbsp;
+                    Gratuitous ARPは、
                     <strong>重複IPアドレス</strong>
+                    の検知、フェールオーバー時のARPキャッシュ更新などに利用されるARPである。
+                    <br>&nbsp;
+                    MACヘッダ及びARPヘッダの各フィールドには、次の表に示す値が格納される。
+                    通常のARP要求と異なるところを枠で囲ってある。
                     <hr>
                     <p style="font-size: 12px;">
                         <strong style="color: black;">関連RFC</strong>
@@ -78,7 +83,12 @@
                                 重複IPアドレスの検知
                             </strong>
                             <br>&nbsp;
+                            Gratuitous ARP要求に対してほかのホストからARP応答があれば、そのホストは自分と同じIPアドレスを持っている
+                            (つまり、IPアドレスが重複している)
+                            と判断している。
                             <br>&nbsp;
+                            クライアント端末は、このGratuitous ARPを用いて、電源投入後の重複IPアドレスのチェックを行っている。
+                            これは、誤った設定などによってIPアドレスか重複してしまう可能性があるためである。
                             <hr>
                             <p style="font-size: 12px;">
                                 重複IPアドレスの検知方法を標準化したRFC5227は、目標ハードウエアアドレスに無効値
@@ -102,6 +112,8 @@
                                 フェールオーバ時のARPキャッシュ更新
                             </strong>
                             <br>&nbsp;
+                            図のようにサーバが二重化されているシステムでもGratuitous ARPは活用されている。
+                            この構成では、主系サーバと待機系サーバは仮想IPアドレス共有しているが、MACアドレスは個別に保持しているものとする。
                             <br>&nbsp;
                             <p class="blog">
                                 <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.2_Gratuitous_ARP.png" alt="Gratuitous ARPを使用したフェールオーバの仕組み">
@@ -115,8 +127,12 @@
                             </p>
                             <hr>
                             <br>&nbsp;
+                            主系サーバーがダウンし、待機系サーバに切り替わるとき、仮想IPアドレスも待機系サーバに引き継がれる。
+                            このとき、待機系サーバは、仮想IPアドレスを送信元プロトコルアドレスに、自分のMACアドレスを送信元ハードウェアアドレスに格納したGratuitous ARPをブロードキャストで送信する。
                             <br>&nbsp;
+                            Gratuitous ARPを受信した全てのホストは、ARPキャッシュを更新する仕組みとなっている。
                             <br>&nbsp;
+                            これにより、
                             <br>&nbsp;
                             <hr>
                             <p style="font-size: 12px;">
