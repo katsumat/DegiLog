@@ -227,23 +227,34 @@
                     </strong>
                     <br>&nbsp;
                     <strong>Proxy ARP</strong>
-                    は、あらかじめ登録されたIPアドレスに対するARP要求を受けると、あたかも
+                    は、あらかじめ登録されたIPアドレスに対するARP要求を受けると、あたかも自ホストがそのIPアドレスを持っているかのように振る舞い、自ホストのMACアドレスを回答とするARP応答を返信する機能である。
+                    ルータやファイアウォールがこの機能を装備している。
                     <br>&nbsp;
+                    例えば、次の図のネットワークでは、非武装セグメント(DMZ)にサーバが収容されており、プライベートアドレス(IP-Ps)を割り当てているものとする。
+                    外部に公開するサーバのアドレスはグローバルアドレス(IP-Gs)であるため、ファイアウォールのProxy ARP機能を活用する。
                     <p class="blog">
                         <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.2_a_network_configuration_where_Proxy_ARP_is_used.png" alt="Proxy ARPが使用されるネットワークの構成例">
                         <br>
                         <caption>図:Proxy ARPが使用されるネットワークの構成例</caption>
                     </p>
                     <br>&nbsp;
+                    インターネットからサーバ(IP-Gs)にアクセスするパケットは、ルータを経由する。
+                    ルータは、IP-Gsを目標プロトコルアドレスとするARP要求を送信する。
+                    ファイアウォールは、Proxy ARP機能により外側セグメントのMACアドレスであるMAC-eをARP応答として返信する。
                     <br>&nbsp;
+                    この結果、ルータからファイアウォールに向けて、次の図のとおりMACフレームが送信される。
                     <p class="blog">
                         <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.2_MAC_frames_sent_to_the firewall.png" alt="ファイアウォールへ送信されるMACフレーム">
                         <br>
                         <caption>図:ファイアウォールへ送信されるMACフレーム</caption>
                     </p>
                     <br>&nbsp;
+                    ファイアウォールがこのMACフレームを受信すると、静的NATの定義に従い、宛先IPアドレスに格納されている公開アドレスIP-Gsを実アドレスIP-Psに変換する。
                     <br>&nbsp;
+                    その後、ファイアウォールは、DMZに向けて、IP-Psを目標プロトコルアドレスとするARP要求を送信する。
+                    サーバは、通常のARP機能によりMAC-sをARP応答として返信する。
                     <br>&nbsp;
+                    この結果、ファイアウォールからサーバに向けて、次の図のとおりMACフレームを送信する。
                     <p class="blog">
                         <img src="../../../04.book/007.6079.NetworkSpecialist/3.4.2_MAC_frames_sent_from_the firewall.png" alt="ファイアウォールから送信されるMACフレーム">
                         <br>
