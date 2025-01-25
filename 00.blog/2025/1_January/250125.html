@@ -1,0 +1,318 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年1月25日(土) 【情報処理技術者試験】DHCP_TCP&frasl;IP_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250124.html">前のブログ</a> | <a href="./250126.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年1月25日(土) 【情報処理技術者試験】DHCP_TCP&frasl;IP_ネットワークスペシャリスト</h1>
+            <h2>DHCP</h2>
+            &nbsp;
+            DHCPは単純なプロトコルだが、実施あの運用において注意しなければならないことも多く、運用上の出題が多い。
+            初期リースの取得、リースの更新と開放、リレーなどの動作の仕組みについて学習しておく必要がある。
+            
+            <h3 id="DHCP Function">DHCPの機能</h3>
+            &nbsp;
+            <strong>DHCP</strong>
+            (Dynamic Host Configuration Protocol)は、クライアントがネットワーク設定をサーバから自動的に読み込むためのプロトコルであるBOOTPを拡張し、アドレス情報などの設定情報の動的な割り当て機能を追加したプロトコルである。
+            <br>&nbsp;
+            DHCPを使用すると、クライアント端末の設定情報をDHCPサーバが自動的に割り当てるため、管理者の運用負担が軽減される。
+            主な設定情報として、クライアントのIPアドレスとサブネットマスク、デフォルトゲートウェイのIPアドレス、ローカルDNSサーバのIPアドレスなどがある。
+            なお、DHCPから割り当てられた設定情報には有効期限がある。
+            これを
+            <strong>リース期間</strong>
+            という。
+            <br>&nbsp;
+            同一サブネットに複数のDHCPサーバを設置する場合は、それぞれのサーバがプールしているIPアドレスの範囲が重複しないように設定しておく。
+
+            <h3 id="DHCP Procedure">DHCPによる設定情報の割り当て順序</h3>
+            &nbsp;
+            DHCPはUDPの上位アプリケーションプロトコルであり、DHCPサーバはポート番号67番を、DHCPクライアントはポート番号68番を使用する。
+            <br>&nbsp;
+            起動時、DHCPクライアントのIPアドレス、サブネットマスクは
+            「0.0.0.0」
+            が設定されている。
+            DHCPサーバとのやり取りでは、通常、
+            <strong>制限ブロードキャストアドレス</strong>
+            (255.255.255.255)が用いられる。
+            <br>&nbsp;
+            以下、設定情報の割り当て順序について解説する。
+            
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        初期リースの取得
+                    </strong>
+                    &nbsp;
+                    DHCP設定情報の割り当て順序を次に示す。
+                    なお、ここでは説明を簡単にするため、構成情報として
+                    「IPアドレス」
+                    についてのみ言及する。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        DHCPの機能を使った端末管理とDHCPスヌーピング機能について
+                    </p>
+                    <hr>
+                    <hr>
+                    <p style="font-size: 12px;">
+                        下記のメッセージは、通常、ブロードキャストされる。
+                        <br>&nbsp;DHCPDISCOVER
+                        <br>&nbsp;DHCPREQUEST
+                        <br>
+                        ただし、DHCPの標準を定めたRFC2131によれば、DHCPサーバのIPアドレスが分かっている場合はユニキャストで送信してもよいことになっている。
+                        <br>
+                        DHCPOFFER,DHCPACKは、ブロードキャスト又はユニキャストで送信される。
+                        どちらで送信するかは、DHCPDISCOVER,DHCPREQUESTパケットの中で指定する。
+                        <br>
+                        DHCPOFFER,DHCPACKのブロードキャスト送信が指定可能になっている理由は、クライアント端末の中には、IPアドレス等のネットワーク情報が設定されるまで、ユニキャストパケットを処理できないものがあるからである。
+                    </p>
+                    <hr>
+                    <p class="blog">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/3.6.2_The_order_of_IP_address_assignment_by_DHCP.png" alt="DHCPのIPアドレス割り当ての順序">
+                        <br>
+                        <caption>図:DHCPのIPアドレス割り当ての順序</caption>
+                    </p>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        リースの更新と解放
+                    </strong>
+                    <br>&nbsp;
+                    クライアントが起動されたとき、まだIPアドレスのリース期間内であれば、同じIPアドレスの取得を要求する。
+                    これを
+                    <strong>リースの更新</strong>
+                    という。
+                    リース機嫌の残り半分を過ぎていた場合は、自動的にリースの更新(延長)を要求する。
+                    <br>&nbsp;
+                    このとき、DHCPREQUESTパケットがDHCPクライアントから送信され、DHCPサーバからDHCPACKパケットが返信される。
+                    クライアントの実行中もリース更新は定期的に行われる。
+                    なお、サーバのIPアドレスを取得済みなので、クライアント実行中はユニキャストでやり取りする。
+                    <p class="blog">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/3.6.2_DHCP_Lease_Renewal.png" alt="DHCPのリースの更新">
+                        <br>
+                        <caption>図:DHCPのリースの更新</caption>
+                    </p>
+                    <br>&nbsp;
+                    クライアントがIPアドレスのリース期間前にIPアドレスの使用を終了するときは、サーバのDHCPRELEASEパケットをユニキャストで送信する。
+                    このパケットを受け取ったサーバはIPアドレスを解放してプールに戻す。
+                    なお、サーバ箱のパケットに対して、確認応答を返さない。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        IPアドレス重複の検出 
+                    </strong>
+                    <br>&nbsp;
+                    DHCPクライアントは、DHCPサーバから設定情報を受け取った後、Gratuitous ARPを送信し、IPアドレスの重複チェックを行う。
+                    これは、主導による設定などで、IPアドレスが同一サブネット内に重複してしまう可能性があるためである。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        DHCPリレーエージェント
+                    </strong>
+                    <br>&nbsp;
+                    DHCPクライアントがDHCPサーバからTCP&frasl;IP設定情報を取得するときには、ブロードキャストパケットを用いたやり取りが行われる。
+                    DHCPクライアントとDHCPサーバがルータを介して接続されている場合、両社は異なるブロードキャストドメインに収容されているため、ブロードキャストパケットが到達しない。
+                    そこで、ルータ上で
+                    <strong>DHCPリレーエージェント</strong>
+                    機能を動作させる必要がある。
+                    <br>&nbsp;
+                    DHCPリレーエージェントはDHCPクライアントが送信したブロードキャストパケットを受信すると、そこに格納されているDHCPメッセージを取り出し、ユニキャストパケットを用いてDHCPサーバに転送する。
+                    この転送先DHCPサーバに転送する。
+                    この転送先DHCPサーバのIPアドレスはあらかじめ登録しておく。
+                    <br>&nbsp;
+                    DHCPサーバはこのユニキャストパケットを受信すると、パケット内の情報から、クライアントからの要求がリレーエージェントを経由したものであることを識別する。
+                    そして、クライアントが所属するサブネットワークの中から適切なIPアドレスを提供するため、ユニキャストパケットを用いてDHCPリレーエージェントに応答する。
+                    <br>&nbsp;
+                    DHCPリレーエージェントはこれを受信すると、そこに格納されているDHCPメッセージを取り出し、ブロードキャストパケットを用いてDHCPクライアントに転送する。
+                    DHCPクライアントからは、あたかもDHCPサーバが同一ブロードキャストドメイン内に存在しているかのように見える。
+                    <br>&nbsp;
+                    このようにDHCPリレーエージェントを中継することにより、DHCPクライアントとDHCPサーバ間でやり取りを行うことができる。
+                    <br>&nbsp;
+                    リレーエージェントがRFC3046で規定されたDHCPリレー情報オプションをサポートしているとき、DHCPクライアントから受け取ったDHCPパケットにリレーエージェント固有の情報を付加して、DHCPサーバに転送することができる。
+                    その情報、
+                    <strong>リレーエージェント情報オプション</strong>
+                    (オプションコード:82)
+                    としてDHCPオプションの最後に追加される仕組みになっている。
+                    負荷される情報は二つあり、一つはリモートIDサブオプションと呼ばれ、リレーエージェント
+                    (L3SW)
+                    のMACアドレスが格納される。
+                    もう一つは回線IDサブオプションと呼ばれ、DHCPクライアントからのパケット受信したポート番号など
+                    (ほかにはVLAN番号なども付加可能)
+                    である。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        DHCPスヌーピング
+                    </strong>
+                    <br>&nbsp;
+                    DHCPスヌーピングとは、SWがもつ機能であり、正規のDHCPサーバからIPアドレスを割り当てられた端末だけ通信を許可する機能である。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        DHCPスヌーピングについて
+                    </p>
+                    <hr>
+                    <br>&nbsp;
+                    この機能をもつSWは、DHCPサーバと端末の間に設置される。
+                    そして、DHCPサーバを経由するフレームを監視
+                    (スヌーピング)
+                    し、SWを経由した通信を
+                    「正規の接続先」
+                    と
+                    「許可されたクライアント」
+                    にのみ許可する。
+                    なお、ここで言う
+                    「正規の接続先」
+                    と
+                    「許可されたクライアント」
+                    については、すぐ後で説明する
+                    (これらは、解説をわかりやすくするために、本書が独自に定義した用語である)。
+                    <br>&nbsp;
+                    DHCPスヌーピング機能を動作させると、SWのポートは、UnstrustedポートトTrustedポートの2種類となる。
+                    DHCPスヌーピング機能を有効にすると、すべてのポートはいったんUntrustedポートになる。
+                    <br>&nbsp;
+                    Untrustedポートとは、
+                    「許可されたクライアント」二のみ通信を許可するポートである。
+                    Trustedポートとは、無条件に通信を許可するポートである。
+                    「許可されたクライアント」
+                    の通信相手となるサーバやネットワーク機器をSWに接続したときは、接続したポートをTrustedポートに指定する必要がある。
+                    <br>&nbsp;
+                    UnstrustedポートとTrustedポートの定義が明らかになったところで、前述の
+                    「正規の接続先」
+                    と
+                    「許可されたクライアント」
+                    の用語について説明しよう。
+                    SWは、ポートに接続されたホストが、
+                    「正規の接続先」、「許可されたクライアント」
+                    又は
+                    「許可されていないクライアント」
+                    のどれであるかを識別している。
+                    <br>&nbsp;
+                    「正規の接続先」
+                    とは、Trustedポートに接続された機器のことである。
+                    Trustedポートに接続されたDHCPサーバだけが、
+                    「正規のDHCPサーバ」
+                    としてDHCPオプションの最後に追加される仕組みになっている。
+                    Untrustedポートに接続された機器は、
+                    「許可されたクライアント」
+                    又は
+                    「許可されていないクライアント」
+                    のいずれかになる。
+                    このうち、
+                    「許可されたクライアント」
+                    になるものは、
+                    「正規のDHCPサーバ」
+                    からIPアドレスの割り当てを受けたDHCPクライアントだけである。
+                    <br>&nbsp;
+                    「正規のDHCPサーバ」
+                    からクライアントがIPアドレスを割り当てられた後、SWは、当該クライアントのIPアドレス、MACアドレス、接続してるポートの番号などをバインディングデータベースに登録する。
+                    これ以降、SWは、当該クライアントを
+                    「許可されたクライアント」として識別し、バインディングデータベースに登録されたポートを経由した通信を許可する。
+                    Untrausteポートに接続されたクライアントは、
+                    「許可されたクライアント」
+                    であると識別されるまでは、
+                    「許可されていないクライアント」
+                    とみなされる。
+                    「許可されていないクライアント」
+                    は、
+                    「正規のDHCPサーバ」
+                    とのIPアドレス割当ての通信を除き、一切の通信が遮断される。
+                    <br>&nbsp;
+                    UntrustedポートにDHCPサーバが接続された場合、
+                    「許可されていないクライアント」
+                    とみなされるので、通信が遮断される。
+                    したがって、管理者の意図しないIPアドレスをPCに割り当てることはない。
+                    <br>&nbsp;
+                    DHCPスヌーピング機能を有効にしたSWを経由した通信を、次の図に示す。
+                    図中のDHCPサーバ1,Webサーバ、及び外部ネットワーク亜h、正規の接続先である。
+                    PC1は許可されたクライアントであり、PC2とDHCPサーバ2は許可されていないクライアントである。
+                    このとき、PC1とWebサーバ間の通信は許可されている。
+                    PC2の通信、及びDHCPサーバ2の通信は、それぞれ遮断されている。
+                    <p class="blog">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/3.6.2_DHCP_Snooping.png" alt="DHCPスヌーピング">
+                        <br>
+                        <caption>図:DHCPスヌーピング</caption>
+                    </p>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、長女のダンス。
+            <br>長女のダンスの間に妻を美容院に送りました。
+            <br>長女のダンスが終わった後、ダンスの友達と公園で遊んだり、次男と電車を見たり、ミスタードーナッツを食べたりしました。
+            <br>ほとんど次男の面倒を見ている感じでしたが、まあ、なかなか楽しかったです。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250125.html">
+                        2025年1月25日(土) 【情報処理技術者試験】DHCP_TCP&frasl;IP_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>113/694ページ 6ページ進捗 16%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.4kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
