@@ -1,0 +1,307 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年1月24日(金) 【情報処理技術者試験】ICMP_TCP&frasl;IP_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250123.html">前のブログ</a> | <a href="./250125.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年1月24日(金) 【情報処理技術者試験】ICMP_TCP&frasl;IP_ネットワークスペシャリスト</h1>
+            <h2>ICMP</h2>
+            &nbsp;
+            ICMPは、pingなどでなじみ深いプロトコルだが、ほかにも様々な機能や役割を担っている。
+            エコー要求&frasl;応答、宛先到達不能、リダイレクト、時間超過など、主要なICMPメッセージの仕組みについて学習しておく必要がある。
+
+            <h3>ICMPのパケットフォーマット</h3>
+            &nbsp;
+            <strong>ICMP</strong>
+            (Internet Control Message Protocol)
+            は、IPから見ると上位プロトコルとなるが、機能的にはOSI基本参照モデルの第3層
+            (ネットワーク層)
+            に類別される。
+            <br>&nbsp;
+            ICMPのパケットフォーマットを次に示す。
+            <p class="blog">
+                <img src="../../../04.book/007.6079.NetworkSpecialist/3.5.1_packet_format_of_ICMP.png" alt="ICMPのパケットフォーマット">
+                <br>
+                <caption>図:ICMPのパケットフォーマット</caption>
+            </p>
+            <br>&nbsp;
+            なお、ICMPデータのフォーマットは、次に説明するICMPメッセージごとに規定されている。
+
+            <h3>ICMPメッセージ</h3>
+            &nbsp;
+            ICMPは、IPパケットの転送でエラーが発生した場合、それを送信元に通知する機能や、接続性を確認するエコー要求&frasl;応答メッセージを転送する機能などをもつ。
+            代表的なICMPメッセージの種類を次に示す。
+            <p class="blog">
+                <img src="../../../04.book/007.6079.NetworkSpecialist/3.5.1_ICMP_message.png" alt="ICMPメッセージ">
+                <br>
+                <caption>図:ICMPメッセージ</caption>
+            </p>
+            <br>&nbsp;
+            ICMPメッセージは、照合メッセージとエラーメッセージの二つに分類できる。
+            ICMPエラーメッセージを格納したIPデータグラムの転送に失敗したとき、そのためのICMPエラーメッセージは例外的に通知されない。
+            よって、エラー通知の失敗が新たなエラー通知を誘発するという悪循環が避けられることになる。
+            <br>&nbsp;
+            以下、主要なICMPメッセージについて解説する。
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        エコー要求&frasl;応答
+                    </strong>
+                    <br>
+                    <strong>エコー要求&frasl;応答</strong>
+                    は最もよく使われるICMP機能であり、ネットワークのループバックテストに使用されている。
+                    エコー要求メッセージは、
+                    <strong>ping</strong>
+                    コマンドを実行することにより送信される。
+                    宛先IPアドレスはコマンドの引数で渡される。
+                    エコー要求を受け取ったホストは、その要求元にエコー応答メッセージを変死する。
+                </li>
+                <li>
+                    <strong style="color: black;"> 
+                        宛先到達不能                       
+                    </strong>
+                    <br>
+                    経路途中のルータで転送エラーが発生したときや、宛先ホストで受信エラーが発生したときは、エラーとなったIPパケットを破棄したうえで、その送信元ホストに向けて
+                    <strong>宛先到達不能メッセージ</strong>
+                    を送信する。
+                    宛先到達不能メッセージでは、ICMPヘッダのコード領域に値をセットする。
+                    全部で14種類あるメッセージのうち、代表的なものを次に示す。
+                    <table>
+                        <caption>表:主要な宛先到達不能メッセージ</caption>
+                        <tr>
+                            <th>コード(値)</th>
+                            <th>説明</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>ホスト到達不能</strong>
+                                (0x1)
+                            </td>
+                            <td>
+                                宛先へのルートがルーティングテーブル内に見つからない
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>プロトコル到達不能(0x2)</td>
+                            <td>
+                                プロトコル
+                                (IPヘッダのプロトコル番号領域で指定)
+                                が受信ホストで使用されていない
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>ポート到達不能</strong>
+                                (0x3)
+                            </td>
+                            <td>
+                                UDPヘッダ内の宛先ポートが受信ホスト泥漿されていない
+                                (なお、TCPヘッダ内の宛先ポートが見つからない場合は接続リセットを返信する)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                フラグメンテーションが必要だが、DFビットが設定されている(0x4)
+                            </td>
+                            <td>
+                                途中経路のルータがフラグメント化を試みたが、DFビットが設定されているために失敗した
+                                (データリンクのMTUの値が返答される)
+                            </td>
+                        </tr>
+                    </table>
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        リダイレクト                        
+                    </strong>
+                    <br>同一サブネットに2大以上のルータが存在しており、送信元ホストが最適ではないルータを経由してIPパケットを送信したとする。
+                    このとき、そのルータはパケットを適切なルータへ転送する。
+                    同時に、送信元ホストに
+                    <strong>リダイレクトメッセージ</strong>
+                    を送信し、同一サブネット上には自分より適切なルータが存在することを通知する。
+                    これを受け、送信元ホストはルーティングテーブルを変更する。
+                    それ以降は、最適なルータを経由してIPパケットを送信するようになる。
+                    なお、途中経路のルータが最適ではないルートを使ってIPパケットを転送しても、リダイレクトメッセージは発行されない。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        時間超過                     
+                    </strong>
+                    <br>ルータはIPパケットを転送する際、IPヘッダ内の
+                    <strong>TTL</strong>
+                    領域を読み取り、値を一つ減らして格納しなおす
+                    (このとき、ヘッダ内のチェックサム領域も更新される)。
+                    TTL領域の値が「0」になったとき、ルータはIPパケットを破棄して、送信元ホストに時間超過メッセージを送信する。
+                    TTL領域の値が「0」になる典型的なケースは、ルーティングループが発生してIPパケットが複数のルータを循環して転送されている状態である。
+                </li>
+            </ul>
+
+            <h3>ICMPの利用</h3>
+            &nbsp;
+            ICMPの利用例は次のとおりである。
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        pingコマンド                        
+                    </strong>
+                    <br>&nbsp;
+                    IPホストの接続性を検査する目的で使用される。
+                    利用者は、検査対象のホスト
+                    (以下、「目標ホスト」)
+                    を指定して
+                    <strong>pingコマンド</strong>
+                    を投入する。
+                    OSはエコー要求
+                    (タイプ:8)
+                    を送信し、目標ホストから規定時間内にエコー応答
+                    (タイプ:0)
+                    を受信できれば、接続性が確保できていると判断する。
+                    一方、IPホストや途中経路がダウンしているときはエコー応答が返信されないため、タイムオーバによって、障害を検知する。
+                    <br>&nbsp;
+                    なお、ダウンではなくエラーが発生した場合、宛先到達不能
+                    (タイプ:3)
+                    が返信されることがある。
+                    <br>&nbsp;
+                    pingコマンドは、応答時間も計測しており、合否判定結果と合わせて出力する。
+                    <hr>
+                    <p style="font-size:12px;">
+                        pingがICMPを使用していることについて。
+                        <br>事例のネットワーク構成におけるtracerouteコマンドの実行結果。
+                    </p>
+                    <hr>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">                        
+                        tracerouteコマンド
+                    </strong>
+                    <br>&nbsp;
+                    OSが提供するコマンドで、IPホストに到達する経路上のIPノードを調査する目的で使用される。
+                    これは、経路上のルータがIPパケットをルーティングする際、IPヘッダのTTL値が「0」になったら、送信元ホストに時間超過メッセージ
+                    (タイプ:11)
+                    を通知する仕組みを応用したものである。
+                    利用者は、検査対象のホスト
+                    (以下、目標ホストという)
+                    を指定して
+                    <strong>traceroute</strong>
+                    コマンド
+                    (Linux, MacOSの場合)、
+                    又はtracertコマンド
+                    (Windowsの場合)
+                    を投入する。
+                    ここでは、コマンド名の表記をtracerouteに統一する。
+                    <br>&nbsp;
+                    このコマンドは、目標ホストは宛先とするIPパケットを生成し、そのTTL値を増やしながら順次送信する。
+                    なお、送信するIPパケットの種類は、OSにより異なる。
+                    Linux、MacOSはUDPパケット
+                    (ポート番号:33434 ~ 33534のいずれか)
+                    であり、WindowsはICMP echo requestパケットである。
+                    Linux、MacOsはポート番号を指定することも、UDPからTCPに変更することも、さらにはICMP echo requestパケットに変更することも可能だ
+                    (いうまでもなく、ICMPの場合、ポート番号は指定不可となる)
+                    <br>&nbsp;
+                    さて、tracerouteコマンドは、最初に送信するパケットのTTL値を「1」にセットする。
+                    すると、最初のパケットは1個目のルータでTTL値が0となるので、利用者端末はルータからICMPの時間超過メッセージを受け取る。
+                    これにより、コマンドは、このルータのIPアドレスを取得することができる。
+                    <br>&nbsp;
+                    次のパケットのTTL値には「2」、その次は「3」という具合に、一つずつTTL値を増やしながら、目標ホストに向けてIPパカットを順次送信する。
+                    すると、次は2個目のルータから、その次は3個目のルータから、時間超過メッセージを順次受け取ることになる。
+                    <br>&nbsp;
+                    このように、1から順に一つずつTTL値を増やしながらパケットを送信することにより、目標ホストに至る経路上のルータのIPアドレスを、利用者端末から近い順に、次々に取得することができる。
+                    <br>&nbsp;
+                    十分な大きさのTTLまで増えると、最終的に目標ホストに到達する。
+                    目標ホストは利用者端末に応答パケットを返信する。
+                    ポート番号:33434 ~ 33534は通常使用されていないので、tracerouteコマンドが送信したIPパケットがUDPパケットである場合、ICMP port unreachableが返信される。
+                    TCPパケットである場合、RSTフラグをONにしたパケットが返信される。
+                    ICMP echo requestの場合、ICMP echo replyパケットが返信される。
+                    いずれにせよ、利用者端末が目標ホストから応答パケットを受け取った時点で、コマンドの実行が完遂される。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        経路MTU                        
+                    </strong>
+                    <br>&nbsp;
+                    <strong></strong>
+                    <br>&nbsp;
+                    <br>&nbsp;
+                    
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、。
+            <br>
+            <br>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250125.html">
+                        2025年1月25日(土) 【情報処理技術者試験】ICMP_TCP&frasl;IP_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>113/694ページ 6ページ進捗 16%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.4kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
