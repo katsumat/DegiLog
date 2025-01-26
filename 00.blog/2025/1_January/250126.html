@@ -7,116 +7,261 @@
         <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
-        <a href="./250124.html">前のブログ</a> | <a href="./250126.html">次のブログ</a>
+        <a href="./250125.html">前のブログ</a> | <a href="./250127.html">次のブログ</a>
     </head>
     <body>
         <p>
-            <h1>2025年1月24日(金) 【情報処理技術者試験】NAT_TCP&frasl;IP_ネットワークスペシャリスト</h1>
+            <h1>2025年1月26日(日) 【情報処理技術者試験】NAT_TCP&frasl;IP_ネットワークスペシャリスト</h1>
             <h2>NAT</h2>
             &nbsp;
-             NATは
+            NATは利用頻度が高いため、その使用について詳細に把握している学習者も多いだろう。
+            ここでは、基本的な項目について網羅的に解説するので、理解が不十分な部分がないかを確認してほしい。
             
             <h3>NAT&frasl;NAPT</h3>
             &nbsp;
-            今日では
+            今日ではNAPTが一般的に用いられていることから、広義のNATにNAPTを含めて説明している文献が増えつつある。
+            しかし、狭義のNATとNAPTは異なっている。
+            狭義の
             <strong>NAT</strong>
+            は、IPアドレスの変換だけを行い、
             <strong>NAPT</strong>
+            はIPアドレスとポート番号の変換を行う。
             <br>&nbsp;
+            なお、NAPTはRFC3022などで規定された正式名称であるが、一般には
             <strong>IPマスカレード</strong>
+            とも呼ばれている。
             <br>&nbsp;
-             NATと
+            NATとNAPTの違いを次に示す。
             <p class="blog">
-                <img src="../../../04.book/007.6079.NetworkSpecialist/3.7.1" alt="NATのアドレス変換の機能">
+                <img src="../../../04.book/007.6079.NetworkSpecialist/3.7.1_Function_NAT.png" alt="NATのアドレス変換の機能">
                 <br>
                 <caption>図:NATのアドレス変換の機能</caption>
             </p>
+            <hr>
+            <p style="font-size: 12px;">
+                NAT技術の応答問題としてNAT444(グローバルIPアドレス枯渇対策)
+                <br>NATトラバーサルについて。
+                <br>なお、IPsecのNATトラバーサルについて。
+            </p>
+            <hr>
             <p class="blog">
-                <img src="../../../04.book/007.6079.NetworkSpecialist/3.7.1" alt="NAPTのアドレス変換の機能">
+                <img src="../../../04.book/007.6079.NetworkSpecialist/3.7.1_Function_NAPT.png" alt="NAPTのアドレス変換の機能">
                 <br>
                 <caption>図:NAPTのアドレス変換の機能</caption>
             </p>
             
             <h3>NAT越え</h3>
             &nbsp;
-             NAPTは、
+            NAPTは、IPヘッダとTCP
+            (又はUDP)
+            ヘッダを書き換える。
+            個の動作は、次に示す二つのケースにおいて、通信に支障をもたらす。
             <ol>
-                <li>IPの</li>
-                <li>アプリケーション層に</li>
+                <li>IPの上位層がポート番号をもたないプロトコルである。</li>
+                <li>アプリケーション層に、送信元ホストのIPアドレスやポート番号の情報を格納してる。</li>
             </ol>
-            <br>
-            <br>
-            <p class="blog">
-                <img src="../../../04.book/007.6079.NetworkSpecialist/" alt=""">
-                <br>
-                <caption>図:</caption>
+            <br>&nbsp;
+            これら二つのケースについて、それぞれ、NATを越えるための対応が必要となる。
+            <hr>
+            <p style="font-size: 12px;">
+                ここに挙げたふたつのケース以外にも、プロトコルによっては通信に支障が出る場合がある。
+                例えば、IPsecプロトコルをAHにした場合、IPヘッダがメッセージ認証の対象となるため、NATでIPヘッダを書き換えると認証エラーになる。
             </p>
-            <br>&nbsp;
-            <br>&nbsp;
+            <hr>
+
             <ul>
                 <li>
                     <strong style="color: black;">
+                        IPの上位層がポート番号をもたないプロトコルである
                     </strong>
-                    <br>
-                    <strong></strong>
-                    <strong></strong>
+                    <br>&nbsp;NATの対象であるトランスポート層がTCP又はUDPでないならば、ポート番号に該当するフィールドを書き換えると、通信できなくなっていしまう。
+                    <br>&nbsp;
+                    これを解決するには、次のいずれかの方法を採る。
+                    <ol>
+                        <li>
+                            <strong style="color: black;">
+                                UDPヘッダの挿入
+                            </strong>
+                            <br>NATに対応できるように、IPの上位層の位置にUDPヘッダを挿入する。
+                            このUDPヘッダのポート番号をNAT装置に書き換えさせることで、通常の通信と同様にNATを通過できる。
+                            <br>ただし、この通信の送信元でUDPを付与し、宛先でUDPを除去する処理が必要となる。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                バススルー
+                            </strong>
+                            <br>IPヘッダのプロトコルフィールド
+                            (上位層のプロトコルを表すフィールド)
+                            を見て、上位層がポート番号をもたないことが分かったとき、IPヘッダの送信元IPアドレスだけを書き換え、ポート番号を書き換えずに転送する。
+                            <hr>
+                            <p style="font-size: 12px;">
+                                パススルーでは送信元IPアドレスのみ書き換わるので、2台以上の端末がパススルーを使用し辰心を同時に行うことができない。
+                            </p>
+                            <hr>
+                        </li>
+                    </ol>
+                    <br>&nbsp;
+                    このケースに該当するプロトコルとして、IPsecがある。
+                    <br>&nbsp;
+                    IPsecを使用したインターネットVPNを例に取り上げ、NATに起因する問題とその解決策を紹介する。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                            </strong>
+                            <br>送信側の拠点と受信側の拠点の間にインターネットが存在し、インターネットを経由した業務用通信を暗号化したい場合、インターネットを経由した業務用通信を暗号化したい場合、インターネットVPNで通信する。
+                            <br>このとき、送信側拠点と受信側拠点のそれぞれにVPN処理用のゲートウェイを設置し、両拠点間の通信はゲートウェイを必ず経由するようにする。
+                            <br>送信側のゲートウェイでは、送信元端末から業務用のIPパケットを受け取ると、これを暗号化してからVPN用のIPパケットにカプセル化する。
+                            これを、受信側のVPNゲートウェイに転送する。
+                            この仕組みにより、インターネット上では、このVPN用のIPパケットが転送されている。
+                            <br>受信側のVPNゲートウェイは、VPN用のIPパケットを受け取ると、カプセル化を解除し、業務用のIPパケットを取り出して複合する。
+                            そして、これを宛先端末に転送する。
+                            <br>この様子を次の図に示す。
+                            ここではLAN-A拠点とLAN-B拠点の間で、インターネットVPN通信を行っている。
+                            「オリジナルIPパケット」
+                            と書かれているが、業務用のIPパケットであり、
+                            「IPsecパケット」
+                            と書かれているのがVPN用のIPパケットである。
+                            「ESPヘッダ」
+                            と書かれているのが、IPsecのヘッダである。
+                            <p class="blog">
+                                <img src="../../../04.book/007.6079.NetworkSpecialist/3.7.2_Packet_Transfer_of_VPN_Communication.png" alt="インターネットVPN通信のパケット転送">
+                                <br>
+                                <caption>図:インターネットVPN通信のパケット転送</caption>
+                            </p>
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                NATに起因する問題 
+                            </strong>
+                            <br>
+                            IPsecパケット
+                            (VPN用のIPパケット)
+                            のESPヘッダはポート番号をもたない。
+                            <br>インターネットVPN通信のカプセル化処理を行うゲートウェイがプライベートIPアドレスをもち、VPN用のIPパケットがNAT装置を通過する構成になっていると、NATの書き換えにより通信が行えなくなる。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                解決策
+                            </strong>
+                            <br>
+                            インターネットVPNでは、前述したふたつの方法がいずれも使われている。
+                            <br>
+                            一つ目の方法は、
+                            <strong>NATトラバーサル</strong>
+                            と呼ばれている。
+                            <br>
+                            二つ目の方法は、
+                            <strong>VPNパススルー</strong>
+                            と呼ばれている。
+                            <hr>
+                            <p style="font-size: 12px;">
+                                一つ目の方法
+                                (NATトラバーサル)
+                                について。
+                                <br>
+                                二つ目の方法
+                                (VPNパススルー)
+                                について。
+                            </p>
+                            <hr>
+                        </li>
+                    </ul>
                 </li>
-                <li>
-                    <strong style="color: black;"> 
-                    </strong>
-                    <br>
-                    <strong></strong>
-                    <table>
-                        <caption>表:</caption>
-                        <tr>
-                            <th></th>
-                            <th></th>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong></strong>
-                            </td>
-                            <td>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td></td>
-                            <td>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong></strong>
-                            </td>
-                            <td>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                            </td>
-                            <td>
-                            </td>
-                        </tr>
-                    </table>
-                </li>
+                <br>
                 <li>
                     <strong style="color: black;">
+                        アプリケーション層に、送信元ホストのIPアドレスやポート番号の情報を格納している
                     </strong>
-                    <br>
-                    <strong></strong>
-                </li>
-                <li>
-                    <strong style="color: black;">
-                    </strong>
-                    <br>
-                    <strong></strong>
-                </li>
+                    <br>&nbsp;
+                    アプリケーションの中には、自ホストのIPアドレスやポート番号をアプリケーション層
+                    (ヘッダ又はペイロード)
+                    に格納し、互いに通信相手に通知しあう仕様になっているものがある。
+                    そして、何かしらの状態遷移により、通知しあったIPアドレスで新しい通信を開始することがある。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        アプリケーション層にIPアドレスやポート番号の情報を格納している通信で、NATやNAPTが介在するために不具合が生じることについて。
+                        <br>
+                        FTPのアクティブモードでは、インターネット上のサーバから、クライアントが指定したポートに対してTCPコネクションの確立を試みる。
+                        このポート番号がNATで変換されると不具合が生じる。
+                        <br>
+                        SIPでは、通信相手に対し、自分のIPアドレスを通知する。
+                        このIPアドレスがNATで変換されると不具合が生じる。
+                        <br>P2P通信でNAT越えを行うとき、STUNサーバをインターネット上に設置しておき、自端末とインターネットの間にNATが介在するか否かをSTUNサーバで事前に調べてからP2P通信を開始する方法が採られる。
+                        NATが介在する場合、送信元IPアドレスと送信元ポート番号がどのように変換されてインターネットに出てゆくかをSTUNサーバから通知してもらい、これを相手端末に伝えた後、P2P通信を実施する。
+                    </p>
+                    <hr>
+                    <br>&nbsp;
+                    例えば、ホストがプライベートIPアドレスを持っており、かつ、インターネット経由で通信するとしよう。
+                    このとき、アプリケーション層で自IPアドレス
+                    (プライベートIPアドレス)
+                    を相手に通知するならば、状態遷移後の新しい通人に失敗してしまう。
+                    プライベートIPアドレスはインターネットを経由できないからだ。
+                    <br>&nbsp;
+                    これを解決する方法は、NATの対象外であるアプリケーション層を解析し、ここに格納されたプライベートIPアドレスを適切なグローバルIPアドレスに置換することである。
+                    <br>&nbsp;
+                    このケースに該当するプロトコルの例として、SIPがある。
+                    <br>VoIPを例に取り上げ、NATに起因する問題とその解決策を紹介する。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                VoIPの仕組み
+                            </strong>
+                            <br>
+                            VoIPは、二つのフェーズから成る。
+                            一つ目は、SIPを用いたセッション生成である。
+                            二つ目はRTPによる通話セッションである。
+                            <br>
+                            セッションを生成する際、端末同士は直接やり取りせず、プロキシ機能をもつSIPサーバを経由することができる。
+                            SIPサーバを経由する場合、TCPコネクションは、SIPサーバで終端する。
+                            <p class="blog">
+                                <img src="../../../04.book/007.6079.NetworkSpecialist/3.7.2_Communication_of_session_and_calls.png" alt="セッション生成時と通話時の通信">
+                                <br>
+                                <caption>図:セッション生成時と通信時の通信</caption>
+                            </p>
+                            <br>
+                            この状況を端末から見ると、セッション生成時にIPパケットをやり取りするのはSIPサーバであり、通話セッション時にIPパケットをやり取りするのは相手単安津となる。
+                            言い換えると、セッション生成時に発信元から受信したIPパケットの送信元IPアドレスは、通信の相手ではない。
+                            <br>
+                            このようなSIPサーバを経由した通信形態に対応するため、セッション生成時にやり取りするSIPメッセージの中で、端末が自分のIPアドレスを通信相手に通知する仕様になっている。
+                            通話セッションは、この時通知しあったIPアドレスで通信する。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                NATに起因する問題
+                            </strong>
+                            <br>
+                            端末がプライベートIPアドレスを持っており、かつ、インターネット経由で通信するとき、セッション生成時の通信がNAT装置を経由するなら、通話セッションが行えなくなる。
+                            <br>SIPメッセージで通知された相手端末のIPアドレスなので、通話セッションがインターネットを経由できないからである。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                解決策
+                            </strong>
+                            <br>通話セッションを中継する機能をもつVoIPゲートウェイを用意し、これにグローバルIPアドレスをもたせる。
+                            <br>そして、セッション生成時に通知し合うIPアドレスを、VoIPゲートウェイのグローバルIPアドレスに変換する。
+                            <br>NATに起因するSIPの問題とその解決策について、詳しくは付録PDF
+                            「2.3 ユニファイドコミュニケーション」
+                            の
+                            「2.3.2 VoIPネットワーク」
+                            の
+                            「●NATに起因する問題」
+                            「●NATトラバーサル」
+                            を参照していただきたい。
+                        </li>
+                    </ul>
+                </li>        
             </ul>
         </p>
         <p>
             <h1>今日の出来事</h1>
-            今日は、。
+            今日は、明日の妻の誕生日で大江戸温泉物語箕面に行きました。
+            <br>朝は長男のロボット教室。
+            <br>なかなか難しい内容そうでしたが、上手に組み立てていました。
             <br>
-            <br>
+            <br>温泉は楽しかったです。
+            お昼を食べて、温泉入って、縁日やマンガを見たりして過ごしました。
+            子供たちはジェットバスに入りたかったよう、、今度は嵐山の温泉か、しあわせの村の温泉に行こうと思います。
+            <br>夜はピザを頼んで食べました。
         </p>
         <p>
             <h2>今日の進捗</h2>
@@ -124,7 +269,7 @@
             <ul>
                 <li>
                     <a href="./250126.html">
-                        2025年1月26日(土) 【情報処理技術者試験】_TCP&frasl;IP_ネットワークスペシャリスト
+                        2025年1月26日(日) 【情報処理技術者試験】NAT_TCP&frasl;IP_ネットワークスペシャリスト
                     </a>
                     <br>->新規作成
                 </li>
@@ -155,7 +300,7 @@
                     <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
                         ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
                     </a>
-                    <br>113/694ページ 6ページ進捗 16%
+                    <br>120/694ページ 7ページ進捗 17%
                 </li>
                 <li>
                     <a href="../../04.book/007.61.Git/Git.html" target="_blank">
@@ -170,7 +315,7 @@
         </p>
         <p>
             <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
-            -&gt;83.4kg 目標:75kg
+            -&gt;84.8kg 目標:75kg
         </p>
         <p>
             <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
