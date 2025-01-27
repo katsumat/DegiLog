@@ -1,0 +1,170 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年1月29日(水) 【情報処理技術者試験】OSPF_ルーティング_TCP&frasl;IP_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250128.html">前のブログ</a> | <a href="./250130.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年1月29日(水) 【情報処理技術者試験】OSPF_ルーティング_TCP&frasl;IP_ネットワークスペシャリスト</h1>
+            <h2>ルーティング</h2>
+
+            <h3>OSPF</h3>
+            &nbsp;
+            <strong>リンクステート方式</strong>
+            <table>
+                <tr>
+                    <th>EGP&frasl;IGPの種別</th>
+                    <td>IGP</td>
+                </tr>
+                <tr>
+                    <th>経路制御の方式</th>
+                    <td>リンクステート方式</td>
+                </tr>
+                <tr>
+                    <th>下位プロトコル</th>
+                    <td>IP</td>
+                </tr>
+                <tr>
+                    <th rowspan="2">通信形態</th>
+                    <td>
+                        マルチキャスト
+                        <br>224.0.0.5:全OSPFルータをあて先とするやり取り
+                        (Hello, リンクステート情報の更新,等)
+                        <br>224.0.0.6:代表ルータ,バックアップ代表ルータをあて先とするやり取り
+                        (リンクステート情報の同期)
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        ユニキャスト
+                        <br>相手のルータ:一部のやり取り(詳細は割愛)
+                    </td>
+                </tr>
+            </table>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        経路制御の特徴と仕組み
+                    </strong>
+                    <br>&nbsp;
+                    <ol>
+                        <li>
+                            <strong>コスト</strong>
+                        </li> 
+                        <li>
+                            <strong>エリア</strong>
+                        </li>
+                        <li>
+                            <strong>LSA</strong>
+                            (Link State Advertisement)
+                        </li>
+                        <li>
+                            <strong>Hello</strong>
+                        </li>
+                        <li></li>
+                    </ol>
+                    <br>&nbsp;
+                    <br>&nbsp;
+                    <br>&nbsp;
+                    <br>&nbsp;
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        経路選択
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                ダイクストラアルゴリズムによる最小経路選択
+                            </strong>
+                            <br>&nbsp;
+                            <br>&nbsp;
+                            <hr>
+                            <p style="font-size: 12px;">
+                                ダイクストラの最短経路アルゴリズムが使用されていることについて。
+                                <br>リンクステート情報からLSDBというデータベースを作成し、それを基に最短経路ツリーを作成してルーティングテーブルに経路情報を登録することについて。
+                            </p>
+                            <hr>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>
+            <br>
+            <br>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250128.html">
+                        2025年1月28日(火) 【情報処理技術者試験】ルーティング_TCP&frasl;IP_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>131/694ページ 4ページ進捗 19%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.8kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
