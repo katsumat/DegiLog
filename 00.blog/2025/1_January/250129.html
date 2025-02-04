@@ -57,24 +57,32 @@
                     </strong>
                     <br>&nbsp;
                     OSPFは、比較的大規模なAS内で使用されている。
+                    その主な特徴と仕組みは、次のとおりである。
                     <ol>
                         <li>
+                            最小の
                             <strong>コスト</strong>
+                            で到達できる経路を選択する。
                         </li> 
                         <li>
                             <strong>エリア</strong>
+                            を単位とする経路制御を行う。
                         </li>
                         <li>
+                            ルータが広告するのは
                             <strong>LSA</strong>
                             (Link State Advertisement)
+                            と呼ばれるリンクステートの情報である。
+                            各ルータのルーティングテーブルは、LSAに基づいて構成される。
                         </li>
                         <li>
                             <strong>Hello</strong>
+                            パケットを交換して死活管理を行う。
                         </li>
                         <li>可変長サブネットマスクに対応している</li>
                     </ol>
                     <br>&nbsp;
-                    それでは、OSPFを特徴付ける経路選択、エリア、
+                    それでは、OSPFを特徴付ける経路選択、エリア、LSA、死活監視について、以下に解説しよう。
                     <br>&nbsp;
                     なお、
                     <br>&nbsp;
