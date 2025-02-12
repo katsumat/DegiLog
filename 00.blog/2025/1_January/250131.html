@@ -1,0 +1,267 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年1月30日(木) 【情報処理技術者試験】ドメイン_DNS_アプリケーション_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250130.html">前のブログ</a> | <a href=".2_February/250201.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年1月31日(金) 【情報処理技術者試験】ドメイン_DNS_アプリケーション_ネットワークスペシャリスト</h1>
+            <h2>4.2 DNS</h2>
+            &nbsp;
+            ここではDNSの概念と仕組みについて解説する。
+            この程度は既に把握している読者も少なくないと思うが、項目確認の意味でも再度学習してほしい。
+            特にリソースレコードは重要項目なので、応用的な構築事例と絡めて理解するようにしてほしい。
+
+            <h3>4.2.1 ドメイン</h3>
+            &nbsp;
+            DNSを把握する上で、ドメインの理解は不可欠となる。
+            DNSそのものの解説に入る前に、ここではドメイン空間やドメイン名について解説する。
+            <hr>
+            <p style="font-size: 12px;">
+                ドメインツリーの階層構造について、平成21年午前&#8545;問9で出題された。
+                DNSキャッシュ汚染について、平成26年午前&#8544;問13
+                (平成21年午前&#8545;問19と類似の問題)で出題された。
+            </p>
+            <hr>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        ドメイン空間
+                    </strong>
+                    <br>&nbsp;
+                    <strong>DNS</strong>
+                    (Domain Name System)
+                    サーバは、ホスト名とIPアドレスの対応付けを管理し、相互の名前解決を行う。
+                    問い合わせを受けたホスト名のIPアドレス情報をもっている場合はそれを返答し、もっていない場合はほかのDNSサーバに問い合わせを行う。
+                    このように、DNSは正解中のDNSサーバが相互に連携して運用される
+                    <strong>分散協調型データベース</strong>
+                    という特徴をもつ。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        ルートDNSサーバは、IP Anycast技術を用いて冗長化されている。
+                        つまり、同一のIPアドレスが複数のホストに割り当てられているが、クライアントがやり取りする相手は1台のホストだけである。
+                        <br>
+                        あるIPアドレスのDNSサーバを宛先とする問い合わせパケットをクライアントが送信したとする。
+                        そのとき、インターネット上のぢなみっくルーティングプロトコル(BGP)の仕組みにより、そのクライアントから見てネットワーク的に最も近い1台のホストにだけパケットが到達する。
+                        その結果、そのホストだけが回答パケットをクライアントに返信する。
+                    </p>
+                    <hr>
+                    <p class="blog">
+                        <img src="../../../04.book/007.6079.NetworkSpecialist/4.2.1_Domain_space.png" alt="ドメイン空間">
+                        <br>
+                        <caption>図：ドメイン空間</caption>
+                    </p>
+                    <br>&nbsp;
+                    ドメインは階層構造になっており、
+                    <strong>ドメインツリー</strong>
+                    と呼ばれている。
+                    個々のホストは、このツリーにおけるリーフ(葉)に当たる。
+                    基本的にドメインごとにDNSサーバが決められており、ドメインのホスト名とIPアドレスの対応付けは、そのDNSサーバが管理する。
+                    しかし、サブドメインをもつ場合、サブドメインの情報に関する管理権限をほかのDNSサーバに委譲することができる。
+                    この委譲された領域、すなわち個々のDNSサーバが権限を持って情報を管理する範囲
+                    (ただし、ほかのDNSサーバに委譲した領域を除く)を
+                    <strong>ゾーン</strong>
+                    と呼ぶ。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        かつては、「.com」は企業、「.net」はネットワークプロバイダ、「.org」は非営利組織という登録組織の属性が規定されていたが、現在はそのような制限は撤廃されている。
+                    </p>
+                    <hr>
+                    <br>&nbsp;
+                    前ページの図のルートドメインのDNSサーバは、jpドメインの管理を委譲している。
+                    さらにjpドメインはco.jpドメインに、co.jpドメインはshoeisha.co.jpドメインにそれぞれ委譲している。
+                    よって、shoeisha.co.jpドメインのDNSサーバが管理しているゾーンは、shoeisha.co.jpドメインと一致する。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        ドメイン名の書式
+                    </strong>
+                    <br>&nbsp;
+                    ドメイン名は、ドメインツリーのルートからリーフに至るまでのパスを、ピリオドで区切りながら右から左に向かって順番に記述する。
+                    先の図に登場したホスト「www」のドメイン名は、www.shoeisha.co.jp. と表記される。
+                    <p>
+                        &nbsp;
+                        ホスト名. ホストが設置されているサイトのドメイン名 .SLD.TLD.
+                    </p>
+                    <br>&nbsp;
+                    最右端にあるピリオドはルートを示しているが、DNSサーバの設定以外では省略するのが一般的である。
+                    ドメイン名の右から1番目のドメインを
+                    <strong>TLD</strong>
+                    (Top Level Domain:トップレベルドメイン)
+                    という。
+                    このTLDには、大きく分けて2種類ある。
+                    一つはgTLD(generic TLD)と呼ばれる汎用に利用できるドメインで、com, org, net, gov, eduなどが定義されている。
+                    もう一つがccTLD(country code TLD)と呼ばれる。
+                    国ごとに定められたドメインである(日本はjp)。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        <strong style="color: black;">
+                            新gTLD
+                        </strong>
+                        <br>
+                        ICANNが2000年に導入を決定した新しいgTLD。
+                        企業専用の「.biz」、汎用の「.info」、個人専用の「.name」など7種類あり、2001年から登録運用が開始されている。
+                        2004年にはさらにgTLDが募集され、10団体から9種類のドメインが申請されている
+                    </p>
+                    <hr>
+                    &nbsp;
+                    ドメイン名の右から2番目をSLD(Second Level Domain:セカンドレベルドメイン)という。
+                    日本では、SLDにco, or, ne, go, acなどが汎用目的で定義されている。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        <strong style="color: black;">
+                            sTLD
+                        </strong>
+                        <br>sponsored TLD。
+                        特定業界向けとして導入されたドメイン。
+                        航空業界向けの「.aero」、博物館向けの「.museum」,人材管理関係の「.jobs」,旅行業界関係の「.travel」などがある。
+                    </p>
+                    <hr>
+                    &nbsp;
+                    例えば、www.shoeisha.co.jpの場合、TLDは「jp」、SLDは「co」、ホストが設置されているサイトのドメイン名は「shoeisha」,ホスト名は「www」である。
+                    <br>&nbsp;
+                    なお、ホストのドメインツリーを完全に記述したドメイン名を
+                    <strong>FQDN</strong>
+                    (Fully Qualified Domain Name, 完全修飾ドメイン名)
+                    と呼ぶ。
+                    例えば、www.shoeisha.co.jpはFQDNである。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        <strong style="color: black;">
+                            プライベートDNS名前空間
+                        </strong>
+                        <br>
+                        組織内でのみ使用できるTLDであり、RFC6762で標準化された。
+                        「.intranet」,「.internal」,「.private」,「.corp」,「.home」,「.lan」の6個が規定されている。
+                        <br>
+                        令和6年午後&#8545;問2,令和5年午後6#8545;問2に「.jan」の使用例がみられる。
+                    </p>
+                    <hr>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        レジストラ
+                    </strong>
+                    <br>&nbsp;
+                    TLDは、国際的な非営利法人団体であるICANN
+                    (Internet Corporation for Assigned Names and Numbers)
+                    によって、ドメイン名、IPアドレス&frasl;ポート番号などが管理されている。
+                    <br>&nbsp;
+                    一方、ccTLDは各コクのネットワーク管理組織が管理しており、日本ではJPNIC(日本ネットワークインフォメーションセンター)が担当している。
+                    <br>&nbsp;
+                    ただし、全てのドメイン登録やDNSサーバ設定をICANNやJPNICが行っているわけではなく、ICANNなどのドメイン管理機関が認定した、
+                    <strong>レジストラ</strong>
+                    と呼ばれるドメイン登録業者が代行している(現在登録されているレジストラはhttps://www.icann.org/registrars/accredited-list.htmlに記載)。
+                    2002年春から、JPドメイン名登録管理業務はJPNICからJPRS(株式会社日本レジストリサービス)に移管されている。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        <strong style="color: black;">
+                            汎用JPドメイン
+                        </strong>
+                        <br>
+                        「.jp」の前の文字列を自由に決められるドメイン。
+                        2001年に登録開始。
+                        属性型&frasl;地域型JPドメインとは異なり、組織種別や件数の制限がない。
+                        日本語ドメインの登録も可能。
+                    </p>
+                    <hr>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        国際化ドメイン名
+                    </strong>
+                    <br>&nbsp;
+                    2000年11月より
+                    <strong>国際化ドメイン名</strong>
+                    (IDN:Internationalized Domain Name)
+                    の登録受付が開始されている。
+                    当初はひらがな、カタカナ、ハングル、漢字に対応していただけだったが、現在ではラテン系言語やアラビア語など、世界350種類以上の文字がcom,net,orgなどのドメイン登録に使用できるようになっている。
+                    また、JPドメインのレジストラであるJPRSも、2001年2月に「汎用JPドメイン名」の一部として日本語ドメインの登録受付を開始している。
+                    <hr>
+                    <p style="font-size:12px;">
+                        国際化ドメイン名について、平成26年午前&#8545;問15で出題された。
+                    </p>
+                    <hr>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>健康相談室の人と面談しました。
+            <br>改善することを目的にするとしんどくなる可能性があるため、現状維持するように頑張った方がよいとのこと、
+            <br>とりあえずコンディショニングシートで赤にならないように負荷を減らしておこうと思います。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250131.html">
+                        2025年1月31日(金) 【情報処理技術者試験】ドメイン_DNS_アプリケーション_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>187/694ページ 7ページ進捗 26%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;81.8kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
