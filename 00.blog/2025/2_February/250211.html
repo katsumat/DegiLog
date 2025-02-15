@@ -1,0 +1,207 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年2月11日(火) 【情報処理技術者試験】仮想化機構の構成_仮想化設計_設計_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250210.html">前のブログ</a> | <a href="./250212.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年2月11日(火) 【情報処理技術者試験】仮想化機構の構成_仮想化設計_設計_ネットワークスペシャリスト</h1>
+            <h2>5.2 仮想化設計</h2>
+
+            <h3>5.2.1 仮想化機構の構成</h3>
+            &nbsp;
+            <strong>仮想化</strong>
+            とは、コンピュータの上に仮想的な実行環境を構築し、CPU、メモリ、NICなどの物理的な構成や容量を抽象化する技術である。
+            <br>&nbsp;
+            仮想化を行う仕組み
+             (<strong>仮想化機構</strong>)
+            を動作させるコンピュータを物理サーバなどと呼ぶ。
+            一方、物理サーバ上で動作するOS実行環境を仮想マシンなどと呼ぶ。
+            仮想マシンの構成情報は、物理的には単なるファイルである。
+            <br>&nbsp;
+            仮想化機構の構成は、
+            <strong>ホストOS型</strong>
+            と
+            <strong>ハイパーバイザ型</strong>
+            の二つに大別される。
+            <br>&nbsp;
+            ホストOS型は、物理サーバのハードウエアの上層でOSが動作し、その上層に仮想化レイヤが存在する方式である。
+            物理サーバのOSをホストOSと呼び、仮想マシンのOSをゲストOSと呼ぶ。
+            ホストOS型の仮想化レイヤには仮想化機構を実現するソフトウエアが動作している。
+            これは、ホストOSから見ると単なるアプリケーションに過ぎない。
+            仮想マシンがハードウエアにアクセスするには、仮想化レイヤとホストOSを経由する必要がある。
+            <br>&nbsp;
+            一方、ハイパーバイザ型は、ハードウエアの情をウに仮想化レイヤが存在する方式である。
+            ハイパーバイザ型の仮想化レイヤには、仮想化機構の実現に特化したカーネルが動作している。
+            これは通常のOSよりもコンパクトに作られているため、仮想マシンがハードウエアにアクセスする際のオーバヘッドがホストOS型より小さい。
+            <br>&nbsp;
+            近年では、ネットワーク機器の機能をソフトウエアで提供する技術が注目を集めている。
+            <hr>
+            <p style="font-size: 12px;">
+                処理内容にもよるが、仮想化を行わないときの性能と比較してCPU演算処理が数パーセントしか低下しないと言われている
+            </p>
+            <hr>
+            <p class="blog">
+                <img src="" alt="仮想化機構の構成">
+                <br>
+                <caption>図:仮想化機構の構成</caption>
+            </p>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        コンテナ仮想化技術
+                    </strong>
+                    <br>&nbsp;
+                    サーバ仮想化技術では、従来のハイパーバイザー型仮想化技術だけでなく、近年では
+                    <strong>コンテナ仮想化</strong>
+                    技術が普及し始めている。
+                    <br>&nbsp;
+                    コンテナ仮想化技術が注目される背景には、アプリケーションをクラウド環境等で提供する際、
+                    「アプリケーションの実行環境を、迅速に、確実に構築したい」
+                    というニーズがある。
+                    バグ修正や機能拡張に伴い、本番環境のテストを行ったり、機能拡張後のサービスを正式に提供したりするため、アプリケーションはクラウド環境に何度もデプロイされる。
+                    すでにサービスが提供されている状況下では、こうしたデプロイに伴うサービス中断時間をできるだけ短くして再開し、かつ、それ以降も安定したサービスを提供し続けることが求められる。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                コンテナ仮想化技術の仕組み
+                            </strong>
+                            <br>&nbsp;
+                            以下の説明では、コンテナ仮想化技術の製品でデファクトスタンダードになっている、Dockerを念頭に置いて説明する。
+                            <br>&nbsp;
+                            コンテナ仮想化技術は、独立した環境である「コンテナ」を構築するため、Linuxのコンテナ技術(LXC:Linux Container)を利用している。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                コンテナ仮想化技術のイメージファイルのレイヤ構成
+                            </strong>
+                            <br>&nbsp;
+                            コンテナ仮想化技術の軽量性は、コンテナのイメージファイルの構造にも大きく依存している。
+                            <br>&nbsp;
+                            イメージファイルは複数のレイヤで構成され、上位例や破壊レイヤの差分を格納する。
+                            少々わかりづらいので、具体例を使って解説しよう。
+                            次の図は、Dockerのイメージファイルの例である。
+                            <p class="blog">
+                                <img src="../../../04.book/007.6079.NetworkSpecialist/5.2.1_Layer_structure_of_image_files_in_container_virtualization_technology.png" alt="コンテナ仮想化技術のイメージファイルのレイヤ構成">
+                                <br>
+                                <caption>図:コンテナ仮想化技術のイメージファイルのレイヤ構成</caption>
+                            </p>
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                コンテナとイメージの関係
+                            </strong>
+                            <br>&nbsp;
+                            コンテナは、イメージから生成されるものであり、実際にOS上で稼働しているものを指す。
+                            一方、イメージは、コンテナ生成のテンプレートとなるファイルである。
+                            Dockerでは、イメージを自動生成する方法を定義したファイル(Dockerfile)を作成できる。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                外部ネットワークとの通信
+                            </strong>
+                            <br>&nbsp;
+                            コンテナ起動する際、コンテナが外部と通信するためのIPアドレスとポート番号を設定することができる。
+                            <br>&nbsp;
+                            ホストマシンは、
+                            <strong>ポートフォワーディング機能</strong>
+                            を用いて、外部からコンテナ宛ての通信を転送する。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                コンテナ仮想化技術
+                            </strong>
+                            <br>&nbsp;
+                            コンテナの一般的な使い方は、一つのアプリケーションを実行することである。
+                            コンテナは互いに独立した実行環境を提供することができ、しかも軽量なので、アプリケーションごとにコンテナをどんどん構築してもよいわけだ。
+                            <br>&nbsp;
+                            コンテナをアプリケーションごとに構築することは、昨今普及している
+                            <strong>マイクロサービスアーキテクチャ</strong>
+                            と呼ばれるシステム形態と親和性がある。
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、祝日。
+            <br>今日は長女がバレンタインのチョコを作るための道具を買うとのことで桂川イオンへ。
+            <br>長男と次男とゲームセンターで遊んでました。
+            <br>
+            <br>体調不良でお休みしていて、後日、2/16(日)に書いています。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250211.html">
+                        2025年2月11日(火) 【情報処理技術者試験】仮想化機構の構成_仮想化設計_設計_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>251/694ページ 30ページ進捗 38%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.2kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
