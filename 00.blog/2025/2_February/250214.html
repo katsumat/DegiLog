@@ -1,0 +1,151 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年2月14日(木) 【情報処理技術者試験】リンクの冗長化_冗長化構成_信頼性_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250213.html">前のブログ</a> | <a href="./250215.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年2月14日(金) 【情報処理技術者試験】リンクの冗長化_冗長化構成_信頼性_ネットワークスペシャリスト</h1>
+            <h2>6.2 冗長化構成</h2>
+            &nbsp;
+            高信頼性が求めらるネットワークでは、冗長化構成が不可欠となる。
+            対象となるネットワークにおいて、どの部分の冗長化を図るかについては十分な検討が必要となる。
+            ここでは、リンク、ルータ、サーバ、NIC、インターネット接続回線、線路について、それぞれ冗長化を行うための要素技術やポイントなどを解説する。
+
+            <h3>6.2.1 リンクの冗長化</h3>
+            &nbsp;
+            ここでは、リンクとスイッチを冗長化する技術である。
+            リンクアグリゲーションとスパニングツリーについて解説する。
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        リンクアグリゲーション
+                    </strong>
+                    <br>&nbsp;
+                    スイッチ間のリンクを複数本集約して、論理的な1本のリンクを構成し、冗長化とトラフィック分散を実現する仕組みを
+                    <strong>リンクアグリゲーション</strong>
+                    (Link Aggregation)
+                    という。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                物理リンクへのフレームの振分け
+                            </strong>
+                            <br>&nbsp;
+                            フレームは、宛先MACアドレス、送信元MACアドレス、宛先IPアドレス、送信元IPアドレスといったアドレス情報に基づいて、複数の物理リンクに振り分けられて転送される。
+                            これらの振り分け方式は転送方向ごとに選択することができる。
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        スタック接続
+                    </strong>
+                    <br>&nbsp;
+                    リンクアグリゲーション機能は、同一のスイッチ内、同一のNICチーム内でのみ使用できる。
+                    ただし、
+                    <strong>スタック接続</strong>
+                    されたL2スイッチ、L3スイッチは論理的に1台のスイッチとして動作するため、リンクアグリゲーション機能を使用することができる。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        STP
+                    </strong>
+                    <br>&nbsp;
+                    <strong>STP</strong>
+                    (Snapping Tree Protocol)
+                    は、スイッチ間の経路を冗長化するために用いられる。
+                    <br>&nbsp;
+                    ブロードキャストドメインがループ状のネットワークで構成されていると、ブロードキャストフレームがループ内を巡回し続け、
+                    <strong>ブロードキャストストーム</strong>
+                    と呼ばれる輻輳状態を起こしてしまう。
+                    <br>&nbsp;
+                    STPは、特定のスイッチの特定のポートを論理的にブロックし、あるスイッチから別のスイッチに至る経路が一通りしか存在しないようにする機能をもつ。
+                    ひとたび、障害が発生すると、障害発生個所を迂回するようにブロックが解除され、別の経路が使用されるようになる。
+                    <br>&nbsp;
+                    この機能を実現するため、スイッチ間で定期的に情報を交換し、ループ発生の検出や障害発生時の経路の切り替えを行っている。
+                    このプロトコルがSTPであり、やり取りされるフレームを
+                    <strong>BPDU</strong>
+                    という。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、久々の出社。
+            <br>
+            <br>
+            <br>体調不良でお休みしていて、後日、2/19(火)に書いています。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250214.html">
+                        2025年2月14日(金) 【情報処理技術者試験】リンクの冗長化_冗長化構成_信頼性_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>269/694ページ 10ページ進捗 40%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.0kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
