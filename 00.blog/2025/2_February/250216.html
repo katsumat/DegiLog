@@ -1,0 +1,254 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年2月16日(日) 【情報処理技術者試験】サーバの冗長化_冗長化構成_信頼性_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250215.html">前のブログ</a> | <a href="./250217.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年2月16日(日) 【情報処理技術者試験】サーバの冗長化_冗長化構成_信頼性_ネットワークスペシャリスト</h1>
+            <h2>6.2 冗長化構成</h2>
+
+            <h3>6.2.3 サーバの冗長化</h3>
+            &nbsp;
+            ここでは、サーバを冗長化する技術である。
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        負荷分散装置
+                    </strong>
+                    <br>&nbsp;
+                    <strong>負荷分散装置</strong>
+                    (Load Balancer)
+                    とは、振り分けアルゴリズムに基づいて、トラフィックを配下のサーバに分散する装置のことである。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                ヘルスチェック
+                            </strong>
+                            <br>&nbsp;
+                            負荷分散装置は配下のサーバの
+                            <strong>ヘルスチェック</strong>
+                            (死活監視)
+                            を定期的に実施する。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                振分け方式(負荷分散アルゴリズム)
+                            </strong>
+                            <br>&nbsp;
+                            <table>
+                                <tr>
+                                    <th>
+                                        振り分け方式
+                                    </th>
+                                    <th>
+                                        内容
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            ラウンドロビン
+                                        </strong>
+                                    </td>
+                                    <td>
+                                        サーバへ均等に振り分ける。
+                                        全てのサーバが同数のコネクションを処理する。
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            最短レスポンス時間
+                                        </strong>
+                                    </td>
+                                    <td>
+                                        最もレスポンスが速いサーバへ振り分ける。
+                                        サーバ間の負荷を均等化できる。
+                                        ただし、レスポンス時間を定期的に計測している場合は、計測時は負荷が小さくても、その後もそうであるとは限らないので、完全に均等化できるわけではない。
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            最小コネクション数
+                                        </strong>
+                                    </td>
+                                    <td>
+                                        最もコネクション数の少ないサーバへ振り分ける。
+                                        おおむね、サーバの負荷を均等化することができる。
+                                        ただし、コネクション当たりのデータ転送量の偏りが大きい場合、均等化できない。
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        ルール
+                                    </td>
+                                    <td>
+                                        一定のルールに基づいて、特定のサーバに振り分ける。
+                                        例えば、Cookieに格納されたセッションIDに基づいて負荷分散を行う。
+                                        他の例として、同時セッション数がしきい値を超えた場合、
+                                        <strong>Sorryサーバ</strong>
+                                        に振り分け、ユーザには「ただいま混雑しています」という趣旨の案内を記したページを表示する。
+                                    </td>
+                                </tr>
+                            </table>
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                DSR(Direct Server Return)
+                            </strong>
+                            <br>&nbsp;
+                            LBを経由せずに、応答パケットをクライアント端末に直接返信する方法がある。
+                            これを、
+                            <strong>DSR</strong>
+                            (Direct Server Return)
+                            という。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                セッション維持
+                            </strong>
+                            <br>&nbsp;
+                            近年では、
+                            <strong>Cookie</strong>
+                            を用いた
+                            <strong>ステートフル</strong>
+                            な通信が広く行われている。
+                            ステートフルな通信の場合、一つのセッションが継続している会いあ、クライアントは同じ
+                            <strong>アプリケーションサーバ</strong>
+                            にアクセスしなければならない。
+                            そこで、負荷分散装置もこれに対応し、前述した振り分け方式と連動して、セッションを維持する機能を装備している。
+                            これを
+                            <strong>セッション維持機能</strong>
+                            という。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                負荷分散装置を用いないセッション維持
+                            </strong>
+                            <br>&nbsp;
+                            負荷分散装置の配下にあるサーバ側で
+                            <strong>セッションクラスタリング(セッション共有</strong>
+                            ともいう)を実施している場合は、前述したセッションの維持管理を負荷分散装置側で実施する必要がない。
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        クラスタシステム
+                    </strong>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                クラスタシステムの構成
+                            </strong>
+                            <br>&nbsp;
+                            2台のサーバは
+                            <strong>ハートビートパケット</strong>
+                            でお互いの生存を確認する。
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        フェールオーバ時の振る舞い
+                    </strong>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        スプリットブレインシンドローム
+                    </strong>
+                    <br>&nbsp;
+                    誤って2台のサーバでアプリケーションがアクティブになった状態を、
+                    <strong>スプリットブレインシンドローム</strong>
+                    (split-brain syndrome)
+                    という。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、妻は仕事。
+            <br>長男のロボット教室の時間をまちがい、次男と電車に行くのもできなくなってしまいました。
+            <br>ちょっと、ミスが続いてしまっていますね。。
+            <br>
+            <br>体調不良でお休みしていて、後日、2/19(火)に書いています。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250216.html">
+                        2025年2月16日(日) 【情報処理技術者試験】サーバの冗長化_冗長化構成_信頼性_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>276/694ページ 7ページ進捗 42%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.7kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
