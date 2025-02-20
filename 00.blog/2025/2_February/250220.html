@@ -1,0 +1,191 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年2月20日(木) 【情報処理技術者試験】QoS制御の技術_QoS制御_性能_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250219.html">前のブログ</a> | <a href="./250221.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年2月20日(木) 【情報処理技術者試験】QoS制御の技術_QoS制御_性能_ネットワークスペシャリスト</h1>
+            <h2>7.1 QoS制御</h2>
+            <br>&nbsp;
+            高性能が求められるネットワークでは、QoS制御が不可欠となる。
+            対象となるネットワークにおいて、どのようなQoSを制御するかについては十分な検討が必要となる。
+            ここでは、QoS制御に関連する項目として、QoS制御関連の技術、IPネットワークとイーサネットのQoS制御、CDNについて解説する。
+
+            <h3>7.2.1 QoS制御の技術</h3>
+            &nbsp;
+            ネットワーク経由で音声や動画などを配信する際、同一回線上で他の通信が同時に行われていたりすると、
+            <strong>パケットロス、遅延、ジッタ</strong>
+            などが原因で映像が途切れるなどの不具合が発生し、サービス品質が低下してしまう。
+            <br>&nbsp;
+            こうした品質劣化に対し、ネットワーク技術を用いて解決する方法として、パケットを優先的に転送する
+            <strong>優先制御</strong>
+            、通信の帯域を確保したり上限を設けたりする
+            <strong>帯域制御</strong>
+            が考えられる。
+            <hr>
+            <p style="font-size: 12px;">
+                <strong style="color: black;">
+                    パケットロス
+                </strong>
+                <br>&nbsp;
+                パケットが廃棄されること。
+                「ロス」の他に、「損失」、「ドロップ」ともいう。
+            </p>
+            <hr>
+            <hr>
+            <p style="font-size: 12px;">
+                <strong style="color: black;">
+                    ジッタ
+                </strong>
+                <br>
+                ジッタとは、個々のパケットの遅延時間が変動することにより、ストリーム内のパケット間隔が不均一になることである。
+                「ゆらぎ」、「遅延ゆらぎ」ともいう。
+                <br>
+                ジッタを解消するために、ストリームのパケットをバッファ
+                (ジッタ吸収バッファ)
+                に一旦蓄積し、パケット間隔を均一にしたストリームに成型する方法がよく用いられる。
+                この場合、バッファの蓄積時間が、ストリームの遅延時間として加算されることになる。
+                また、この蓄積時間より大きなジッタをもったパケットは、新たに整形されるストリームに乗り遅れてしまうので、バッファ内で破棄されてしまう。
+            </p>
+            <hr>
+            <hr>
+            <p style="font-size: 12px;">
+                ジッタ吸収バッファのバッファを大きくすると遅延が大きくなることについて、令和3年午後&#8544;問3で出題された。
+            </p>
+            <hr>
+
+            &nbsp;
+            こうした品質劣化に対し、ネットワーク技術を用いて解決する方法として、パケットを優先的に転送する
+            <strong>優先制御</strong>
+            、通信の帯域を確保したり上限を設けたりする
+            <strong>帯域制御</strong>
+            が考えられる。
+            <br>&nbsp;
+            このように、品質を確保したい通信に対して、優先制御や帯域制御を用いてサービス品質を保つことを
+            <strong>QoS</strong>
+            (Quality of Service)
+            という。
+            <br>&nbsp;
+            QoS制御を行っていない通信は、
+            <strong>ベストエフォート</strong>
+            で行われる。
+            つまり、同一回線上に別の通信が流れていなければその回線の帯域を占有できるが、別の通信が流れているならば、その影響をもろに受けてしまう。
+            それゆえ、QoS制御を行っている通信に比べると、遅延やジッタが発生しやすくなる。
+
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        優先制御
+                    </strong>
+                    <br>&nbsp;
+                    優先制御は、パケットの到着した順番に転送するのではなく、優先順位に従って転送する方式である。
+                    <br>&nbsp;
+                    優先制御を行う機器
+                    (ルータやスイッチングハブ)
+                    は、複数の出力キューを有している。
+                    パケットを転送する際、次に示す情報に基づいてパケットを分類し、しかるべき出力キューを送る。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                フローを識別する情報
+                            </strong>
+                            <br>
+                            IPパケットの場合、IPヘッダの送信元&frasl;宛先IPアドレス、トランスポート層のプロトコル番号、TCP&frasl;UDPヘッダの送信元&frasl;宛先ポート番号である。
+                            <br>
+                            イーサネットフレームの場合、MACヘッダの送信元&frasl;宛先MACアドレス、タイプである。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                個々のパケットの優先度を示す情報
+                            </strong>
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                    </strong>
+                    <br>&nbsp;
+                    <strong></strong>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>
+            <br>
+            <br>体調不良でお休みしていて、後日、2/21(金)に書いています。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250220.html">
+                        2025年2月20日(木) 【情報処理技術者試験】QoS制御の技術_QoS制御_性能_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>313/694ページ 18ページ進捗 47%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.00kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
