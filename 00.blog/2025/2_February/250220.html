@@ -1,0 +1,420 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年2月20日(木) 【情報処理技術者試験】QoS制御の技術_QoS制御_性能_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250219.html">前のブログ</a> | <a href="./250221.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年2月20日(木) 【情報処理技術者試験】QoS制御の技術_QoS制御_性能_ネットワークスペシャリスト</h1>
+            <h2>7.1 QoS制御</h2>
+            <br>&nbsp;
+            高性能が求められるネットワークでは、QoS制御が不可欠となる。
+            対象となるネットワークにおいて、どのようなQoSを制御するかについては十分な検討が必要となる。
+            ここでは、QoS制御に関連する項目として、QoS制御関連の技術、IPネットワークとイーサネットのQoS制御、CDNについて解説する。
+
+            <h3>7.2.1 QoS制御の技術</h3>
+            &nbsp;
+            ネットワーク経由で音声や動画などを配信する際、同一回線上で他の通信が同時に行われていたりすると、
+            <strong>パケットロス、遅延、ジッタ</strong>
+            などが原因で映像が途切れるなどの不具合が発生し、サービス品質が低下してしまう。
+            <br>&nbsp;
+            こうした品質劣化に対し、ネットワーク技術を用いて解決する方法として、パケットを優先的に転送する
+            <strong>優先制御</strong>
+            、通信の帯域を確保したり上限を設けたりする
+            <strong>帯域制御</strong>
+            が考えられる。
+            <hr>
+            <p style="font-size: 12px;">
+                <strong style="color: black;">
+                    パケットロス
+                </strong>
+                <br>&nbsp;
+                パケットが廃棄されること。
+                「ロス」の他に、「損失」、「ドロップ」ともいう。
+            </p>
+            <hr>
+            <hr>
+            <p style="font-size: 12px;">
+                <strong style="color: black;">
+                    ジッタ
+                </strong>
+                <br>
+                ジッタとは、個々のパケットの遅延時間が変動することにより、ストリーム内のパケット間隔が不均一になることである。
+                「ゆらぎ」、「遅延ゆらぎ」ともいう。
+                <br>
+                ジッタを解消するために、ストリームのパケットをバッファ
+                (ジッタ吸収バッファ)
+                に一旦蓄積し、パケット間隔を均一にしたストリームに成型する方法がよく用いられる。
+                この場合、バッファの蓄積時間が、ストリームの遅延時間として加算されることになる。
+                また、この蓄積時間より大きなジッタをもったパケットは、新たに整形されるストリームに乗り遅れてしまうので、バッファ内で破棄されてしまう。
+            </p>
+            <hr>
+            <hr>
+            <p style="font-size: 12px;">
+                ジッタ吸収バッファのバッファを大きくすると遅延が大きくなることについて、令和3年午後&#8544;問3で出題された。
+            </p>
+            <hr>
+
+            &nbsp;
+            こうした品質劣化に対し、ネットワーク技術を用いて解決する方法として、パケットを優先的に転送する
+            <strong>優先制御</strong>
+            、通信の帯域を確保したり上限を設けたりする
+            <strong>帯域制御</strong>
+            が考えられる。
+            <br>&nbsp;
+            このように、品質を確保したい通信に対して、優先制御や帯域制御を用いてサービス品質を保つことを
+            <strong>QoS</strong>
+            (Quality of Service)
+            という。
+            <br>&nbsp;
+            QoS制御を行っていない通信は、
+            <strong>ベストエフォート</strong>
+            で行われる。
+            つまり、同一回線上に別の通信が流れていなければその回線の帯域を占有できるが、別の通信が流れているならば、その影響をもろに受けてしまう。
+            それゆえ、QoS制御を行っている通信に比べると、遅延やジッタが発生しやすくなる。
+
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        優先制御
+                    </strong>
+                    <br>&nbsp;
+                    優先制御は、パケットの到着した順番に転送するのではなく、優先順位に従って転送する方式である。
+                    <br>&nbsp;
+                    優先制御を行う機器
+                    (ルータやスイッチングハブ)
+                    は、複数の出力キューを有している。
+                    パケットを転送する際、次に示す情報に基づいてパケットを分類し、しかるべき出力キューを送る。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        優先制御と帯域制御を実現する技術にはさまざまなものがある。
+                        なお、文献により、あるいはベンダにより、技術の故障や意味合いは若干異なっている。
+                        本書は、午前試験と午後試験の出題例を参考にしつつ、主要なベンダが採用している主だった技術を解説する。
+                    </p>
+                    <hr>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                フローを識別する情報
+                            </strong>
+                            <br>
+                            IPパケットの場合、IPヘッダの送信元&frasl;宛先IPアドレス、トランスポート層のプロトコル番号、TCP&frasl;UDPヘッダの送信元&frasl;宛先ポート番号である。
+                            <br>
+                            イーサネットフレームの場合、MACヘッダの送信元&frasl;宛先MACアドレス、タイプである。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                個々のパケットの優先度を示す情報
+                            </strong>
+                            <br>
+                            IPパケットの場合、IPヘッダの
+                            <strong>ToS</strong>
+                            フィールドに設定された
+                            <strong>優先度</strong>
+                            (プレ敷デンス)
+                            の値、又は、
+                            <strong>DS</strong>
+                            フィールドの値である。
+                            <br>
+                            イーサネットフレームの場合、VLANタグ中の
+                            <strong>優先度</strong>
+                            フィールドに設定された
+                            <strong>CoS</strong>
+                            (Class of Service)
+                            の値である。
+                        </li>
+                    </ul>
+
+                    <br>&nbsp;
+                    優先制御を行う機器は、出力キューに設定された優先度に基づき、出力キューからパケットを取り出して転送する。
+                    これを
+                    <strong>スケジューリング</strong>
+                    といい、様々な方式がある。
+                    <hr>
+                    <p style="font-size: 12px;">
+                        令和3年午前&#8545;問6, 平成30年午前&#8545;問3, 平成28年午前&#8545;問5, 平成23年午前&#8545;問6, 平成21年午前&#8545;問5
+                        (いずれも同じ問題)
+                        で、QoS技術について出題された。
+                        アドミッション制御の説明を正当とする問題であるが、誤答の選択肢にはシェーピング、ポリシング、優先制御が登場しており、QoS技術の知識を問うものとなっている。
+                    </p>
+                    <hr>
+                    <hr>
+                    <p style="font-size: 12px;">
+                        IPパケットの優先度について、詳しくは「7.2.2 IPネットワークのQoS制御」を参照していただきたい。
+                        イーサネットフレームの優先度について、詳しくは「7.2.3 イーサネットのQoS制御」を参照していただきたい。
+                    </p>
+                    <hr>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        Priority Queuing
+                    </strong>
+                    <br>&nbsp;
+                    <strong>Priority Queuing</strong>
+                    は、出力キューの優先度に従って、パケットを取り出す方式である。
+                    <br>&nbsp;
+                    上位の優先度をもつキューからすべてのパケットを取り出した後、下位の優先度をもつキューからパケットを取り出す。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        WRR(Weighted Round Robin)
+                    </strong>
+                    <br>&nbsp;
+                    <strong>WRR</strong>
+                    は、ラウンドロビンという名の通り、複数の出力キューからパケットを順番に取り出す方式である。
+                    <br>&nbsp;
+                    出力キューごとに、1回に取り出すパケット数の比率(重み付け)を設定し、その比率に応じて各キューからパケットを取り出す。
+                    その結果、より大きな重みづけを設定された出力キューからは、より多くパケットが取り出されるので、より優先されていることになる。
+                    <br>&nbsp;
+                    Priority QueuingとWRRを組み合わせることも可能である。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                例1)
+                            </strong>
+                            <br>
+                            WRR用に2個の出力キュー「キュー1」、「キュー2」を設け、キュー1の比率を75%、キュー2の比率を25%に設定する。
+                            このとき、キュー1、キュー2から取り出されるパケット数の割合は3対1になる。
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                例2)
+                            </strong>
+                            <br>
+                            Priority Queuing用の出力キュー「キュー1」を設け、最上位の優先度を設定する。
+                            WRR用に2個の出力キュー「キュー2」、「キュー3」を設け、キュー2の比率を75%、キュー3の比率を25%に設定する。
+                            このとき、まずキュー1から全てのパケットを取り出す。
+                            その後、キュー2とキュー3から、WRRの重みづけに従って3対1の割合でパケットを取り出す。
+                        </li>
+                    </ul>
+                    <hr>
+                    <p style="font-size: 12px;">
+                        令和3年午後&#8544;問3では、三つのキューを設け、キュー1にPriority Queuingを、キュー2とキュー3にWRRをそれぞれ設定した優先制御について出題された。
+                        <br>
+                        平成22年午後&#8544;問2では、二つのキューにPriorty Queuingを設定した優先制御について出題された。
+                    </p>
+                    <hr>
+                    <hr>
+                    <p style="font-size: 12px;">
+                        平成30年午前&#8545;問3,平成28年午前&#8545;問5,平成23年午前&#8545;問6,平成21年午前&#8545;問5
+                        (いずれも同じ問題)
+                        で、QoS技術について出題された。
+                        アドミッション制御の説明を正当とする問題であるが、誤答の選択肢にはシェーピング、ポリシング、優先制御が登場しており、QoS技術の知識を問うものとなっている。
+                    </p>
+                    <hr>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        帯域制御
+                    </strong>
+                    <br>&nbsp;
+                    帯域制御は、特定のフローに対して、帯域を確保したり、通信速度や転送量の上限を設けたりする方式である。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                帯域を確保する方法
+                            </strong>
+                            <br>&nbsp;
+                            通信事業者の閉域網であれば、ギャランティード型回線のサービスを利用することで帯域を保証することができる。
+                            <ul>
+                                <li>
+                                    <strong style="color: black;">
+                                        ギャランティード型回線サービス
+                                    </strong>
+                                    <br>&nbsp;
+                                    このような回線サービスを
+                                    <strong>ギャランティード</strong>
+                                    型と呼ぶ。
+                                    これに対し、帯域保証を行わない回線サービスを
+                                    <strong>ベストエフォート</strong>
+                                    型と呼ぶ。
+                                </li>
+                                <li>
+                                    <strong style="color: black;">
+                                        IntServ(Integrated Service)
+                                    </strong>
+                                    <br>&nbsp;
+                                    IntServは、RFC1633等で規格化された、IPネットワークにおいて、通信を開始する前にフローごとに帯域を予約する仕組みである。
+                                </li>
+                            </ul>
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                通信速度や転送量の上限を設ける方法
+                            </strong>
+                            <br>&nbsp;
+                            主な方法として、シェーピングとポリシングがある。
+                            <hr>
+                            <p style="font-size: 12px;">
+                                <strong style="color: black;">
+                                    帯域制御装置
+                                </strong>
+                                <br>
+                                ここに解説した帯域制御
+                                (シェーピングやポリシングなどの帯域制限)
+                                、さらには優先制御の技術を組み合わせ、一定のルールに従って特定のフローに対してQoS制御を行う装置を
+                                <strong>帯域制御装置</strong>
+                                という。
+                            </p>
+                            <hr>
+                            <ul>
+                                <li>
+                                    <strong style="color: black;">
+                                        シェーピング
+                                    </strong>
+                                    <br>
+                                    出力キューに到着したパケットをバッファに一旦蓄積して、送出レートを一定値以下に保って転送する。
+                                    最大速度を超過したパケットをバッファにいったん蓄えられ、後から送信される。
+                                </li>
+                                <li>
+                                    <strong style="color: black;">
+                                        ポリシング
+                                    </strong>
+                                    <br>
+                                    流入してくるトラフィックの流量を監視し、あらかじめ設定されたトラフィック量を超過した分を廃棄する。
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        QoS技術の適用例
+                    </strong>
+                    <br>&nbsp;
+                    通信の種類や、求められている品質の要件に応じ、QoSの技術をどのように適用するかが異なってくる。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                音声や動画などの通信
+                            </strong>
+                            <br>&nbsp;
+                            音声や動画などの通信には、通常、高品質が求められる。
+                            <ul>
+                                <li>
+                                    <strong style="color: black;">
+                                        双方向通信
+                                    </strong>
+                                    <br>
+                                    双方向通信は、リアルタイムに通話を成立される必要があるので、パケット損失
+                                    (パケットロス)、
+                                    遅延時間の品質要件は高い水準が求められている。
+                                </li>
+                                <li>
+                                    <strong style="color: black;">
+                                        片方向通信
+                                    </strong>
+                                    <br>
+                                    <strong>ストリーミング</strong>
+                                    は、端末がパケットを受信すると直ちに再生する方式である。
+                                    <br>
+                                    主なものとして、
+                                    <strong>RTP</strong>
+                                    (Real-time Transport Protocol),
+                                    <strong>RTSP</strong>
+                                    (Real Time Streaming Protocol)
+                                    があり、端末側で再生するには専用のソフトウエア
+                                    (ブラウザ上で再生するには専用のプラグイン)
+                                    が必要となる。
+                                    <br>
+                                    <strong>プログレッシブダウンロード</strong>
+                                    (疑似ストリーミング)
+                                    は、ダウンロードという名の通り、配信サーバ上に用意された動画ファイルを端末がダウンロードして再生する方式である。
+                                </li>
+                            </ul>
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                業務用通信
+                            </strong>
+                            <br>&nbsp;
+                            業務で使用する通信は、アプリケーション層のデータ損失は許容されないが、遅延やジッタを許容できる場合がある。
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務に変更。
+            <br>久々にちょっと進みました。
+            <br>
+            <br>体調不良でお休みしていて、後日、2/22(土)に書いています。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250220.html">
+                        2025年2月20日(木) 【情報処理技術者試験】QoS制御の技術_QoS制御_性能_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>313/694ページ 18ページ進捗 47%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.00kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
