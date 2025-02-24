@@ -1,0 +1,354 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年2月23日(日) 【情報処理技術者試験】暗号化&frasl;認証_セキュリティ_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250222.html">前のブログ</a> | <a href="./250224.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年2月23日(日) 【情報処理技術者試験】暗号化&frasl;認証_セキュリティ_ネットワークスペシャリスト</h1>
+            <h2>8.2 暗号化&frasl;認証</h2>
+            &nbsp;
+            通信における盗聴、改ざん、なりすましなどの対策となるのが、暗号化技術と認証技術である。
+            両者とも様々な方式があるが、それぞれの仕組みや特徴をよく把握しておく必要がある。
+            特に、認証については、暗号化技術がどのように使われているかを把握しておく。
+
+            <h3 id="Encryption method">8.2.1 暗号化方式</h3>
+            &nbsp;
+            暗号化方式には、共通鍵方式、公開鍵方式、そして両者の長所を取り入れたハイブリッド方式がある。
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        共通鍵方式
+                    </strong>
+                    <br>&nbsp;
+                    暗号カギと復号鍵が同じであり、通信する者同士でそのカギを共有する暗号化方式を
+                    <strong>共通鍵方式</strong>
+                    と呼ぶ。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        ストリーム暗号方式とブロック番号方式
+                    </strong>
+                    <br>&nbsp;
+                    共通鍵暗号方式は、ブロック暗号方式とストリーム暗号方式に大別される。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                ストリーム暗号方式
+                            </strong>
+                            <br>&nbsp;
+                            <strong>ストリーム暗号方式</strong>
+                            は、平文をブロックに分割せずに、ビット単位やバイト単位で暗号化する方式である。
+                            <br>&nbsp;
+                            このアルゴリズムは、
+                            <strong>シード</strong>
+                            と呼ばれる初期値を入力すると、シード毎に異なる疑似乱数列を出力する。
+                            これを
+                            <strong>キーストリーム</strong>
+                            という。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                ブロック暗号方式
+                            </strong>
+                            <br>&nbsp;
+                            <strong>ブロック暗号方式</strong>
+                            とは、平文を128ビットなどの固定長のブロックに分割し、ブロックと同じサイズの鍵を用いて暗号化する方式である。
+                            <br>&nbsp;
+                            ブロック暗号方式では、任意の長さの平文を暗号化するため、ブロック暗号化を繰り返し実施する必要がある。
+                            その実施方法のことを
+                            <strong>暗号利用モード</strong>
+                            という。
+                            <br>&nbsp;
+                            AESの暗号利用モードに、
+                            <strong>CBC</strong>
+                            モード、
+                            <strong>CTR</strong>
+                            もーどなどがある。
+                            <ul>
+                                <li>
+                                    <strong style="color: black;">
+                                        CBC(Clipher Block Chaining, 暗号ブロック連鎖)
+                                    </strong>
+                                    <br>
+                                    CBCモードは、ひとつ前の暗号ブロックと平文ブロックをXOR演算したものを暗号ブロックとする。
+                                    最初の平文ブロックを暗号化するときは、ひとつ前の暗号ブロックが存在しないため、代わりに
+                                    <strong>初期化ベクトル</strong>
+                                    (IV:Initialization Vector)
+                                    を用いる。
+                                </li>
+                                <br>
+                                <li>
+                                    <strong style="color: black;">
+                                        CTR(Counter, カウンタ)
+                                    </strong>
+                                    <br>CTRモードは、平文ブロックを1個暗号化するたびに1ずつ増加する値を用いる。
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        認証付き暗号
+                    </strong>
+                    <br>&nbsp;
+                    近年では、暗号化とメッセージ認証の二つの処理を同時に行う
+                    <strong>AEAD</strong>
+                    (Authenticated Encryption with Associated Data)
+                    暗号利用モードが普及しはじめている。
+                    TLS1.3ではAEAD暗号利用モードの利用が必須になっており、ChaCha20-Poly1305やAES-
+                    <strong>GCM</strong>
+                    (Galois&frasl;Conter Mode)
+                    がよく用いられている。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        公開鍵方式
+                    </strong>
+                    <br>&nbsp;
+                    二つのカギを作成し、一方の鍵(秘密鍵)は本人が秘密に保持し、他方の鍵(公開鍵)は通信相手に公開する暗号化方式を
+                    <strong>公開鍵方式</strong>
+                    と呼ぶ。
+                    秘密情報と公開情報を組み合わせて、メッセージ暗号化、デジタル署名、鍵交換などを実現する技術全般のことを
+                    <strong>PKC</strong>
+                    (Public Key Cryptography)
+                    という。
+                    <br>&nbsp;
+                    公開鍵暗号方式は、計算量的安全性(多項式時間内に解く方法が見つかっていないこと)を安全性の根拠としている。
+                    その代表的な技術として、
+                    <strong>RSA暗号、楕円曲線暗号(ECC:Elliptic Curve Cryptography)</strong>
+                    がある。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                メッセージの暗号化
+                            </strong>
+                            <br>&nbsp;
+                            公開鍵暗号方式をメッセージの暗号化の用途で使用する際、RSA暗号がよく用いられている。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                鍵交換とデジタル署名
+                            </strong>
+                            <br>&nbsp;
+                            公開鍵暗号方式に基づく鍵交換について、詳しくは
+                            「<strong>●</strong>鍵交換」
+                            で解説する。
+                            デジタル認証について、詳しくは
+                            「8.2.2 認証方式」
+                            の
+                            「<strong>●</strong>デジタル署名」
+                            で解説する。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                共通鍵方式と公開鍵方式の比較
+                            </strong>
+                            <br>&nbsp;
+                            両者の特徴を次に示す。
+                            <table>
+                                <caption>表:共通鍵方式と公開鍵方式の比較</caption>
+                                <tr>
+                                    <th></th><th>共通鍵方式</th><th>公開鍵方式</th>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        鍵の仕組み
+                                    </td>
+                                    <td>
+                                        秘密鍵を通信する者同士で共有する。
+                                        秘密鍵は、暗号鍵、復号鍵の役割をもつ。
+                                    </td>
+                                    <td>
+                                        秘密鍵は本人が占有し、公開鍵は通信相手が共有する。
+                                        用途に応じて、一方が暗号鍵となり、他方が復号鍵となる。
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>鍵の種類の数</td>
+                                    <td>
+                                        N名の場合、N(N-1)&frasl;2個(ペアの数であるN(N-1)&frasl;2個だけ必要)
+                                    </td>
+                                    <td>
+                                        N名の場合、2N個(各人の秘密鍵、公開鍵が必要)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>鍵の安全な配送</td>
+                                    <td>必要(鍵を共有する必要があるため)</td>
+                                    <td>公開鍵は不要(すでに公開済であるため)</td>
+                                </tr>
+                                <tr>
+                                    <td>鍵の安全な管理</td>
+                                    <td>必要</td>
+                                    <td>秘密鍵は必要</td>
+                                </tr>
+                                <tr>
+                                    <td>管理する秘密鍵の数</td>
+                                    <td>通信相手の数</td>
+                                    <td>1個(自分の秘密鍵だけ)</td>
+                                </tr>
+                                <tr>
+                                    <td>処理速度</td>
+                                    <td colspan="2">共通鍵方式は公開鍵方式に比べて、処理速度が速い</td>
+                                </tr>
+                                <tr>
+                                    <td>代表例</td>
+                                    <td>AES(128, 192, 256ビット)</td>
+                                    <td>
+                                        RSA
+                                        <br>ECDHE(鍵交換)
+                                        <br>ECDSA(デジタル署名)
+                                    </td>
+                                </tr>
+                            </table>
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        鍵交換
+                    </strong>
+                    <br>&nbsp;
+                    「<strong>●</strong>共通鍵方式」で解説した通り、TLSやIPsecをはじめ今日用いられているVPN通信では、鍵交換の仕組みを用いて送受信間で共通鍵を共有した後、メッセージの暗号化通信を行っている。
+                    <br>&nbsp;
+                    その共通鍵が使用されるのは、セッションごと、すなわち、ある一続きのアプリケーション通信の開始から終了までである。
+                    言い換えると、セッションごとに使い捨てられているわけだ。
+                    このような共通鍵を
+                    <strong>セッション鍵</strong>
+                    と呼ぶ。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                サーバ証明書を用いる方式
+                            </strong>
+                            <br>&nbsp;
+                            予め断っておくが、この方式はTLS1.2では用いられていたが、
+                            <strong>前方秘匿性</strong>
+                            がないため、TLS1.3では廃止されている
+                            (詳しくは、
+                            「8.4.6 SSL, TLS」
+                            の
+                            「<strong>●</strong>TLS1.3のシーケンス」
+                            を参照していただきたい)。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                Diffie-Hellman鍵交換方式
+                            </strong>
+                            <br>&nbsp;
+                            <strong>Diffie-Hellman鍵交換</strong>
+                            方式は、送受信間で乱数を安全に交換し合って、その乱数から共通鍵を生成し共有するものである。
+                            <br>&nbsp;
+                            Diffie-Hellman鍵交換方式は、サーバ証明書を用いる方式と異なり、通信相手の主体認証を行う方法をもたない。
+                            したがって、いずれかの方法で相手を認証しておかないと。
+                            <strong>中間者攻撃</strong>
+                            をうけやすいという欠点がある。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                Diffie-Hellman鍵交換の手順
+                            </strong>
+                            <br>&nbsp;
+                            Diffie-Hellman鍵交換方式の概要を理解できたので、やや専門的であるが、鍵交換の手順をもう少し具体的に解説しよう。
+                            <br>&nbsp;
+                            なお、ここで説明したのは、セッションが変わるたびに使い捨てられる鍵を交換する方法であり、
+                            <strong>DHE</strong>
+                            (ephemeral Diffie-Hellman)
+                            と呼ばれている。
+                            <br>&nbsp;
+                            楕円曲線離散対数問題を利用した鍵交換にもEphemeralなものがあり、
+                            <strong>ECDHE</strong>
+                            (ephemeral Elliptic Curve Diffie-Hellman)
+                            と呼ばれている。
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、長男のロボット教室と私の誕生日パーティー。
+            <br>さがの温泉 天山の湯、焼肉特急に行きました。
+            <br>久々にお酒を飲んで、気分が良いです(*'ω'*)
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250223.html">
+                        2025年2月23日(日) 【情報処理技術者試験】暗号化方式_暗号化&frasl;認証_セキュリティ_性能_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>347/694ページ  22ページ進捗 51%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.30kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
