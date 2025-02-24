@@ -1,0 +1,249 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年2月24日(月) 【情報処理技術者試験】認証方式_セキュリティ_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250223.html">前のブログ</a> | <a href="./250225.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年2月24日(月) 【情報処理技術者試験】認証方式_セキュリティ_ネットワークスペシャリスト</h1>
+            <h2>8.2 暗号化&frasl;認証</h2>
+
+            <h3>8.2.2 認証方式</h3>
+            &nbsp;
+            認証方式は、認証する対象により次のように分類できる。
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        主体認証(エンティティ認証)
+                    </strong>
+                    <br>&nbsp;
+                    アクセスする相手、メッセージの送りてや受け手といった実態を認証
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        メッセージ認証
+                    </strong>
+                    <br>&nbsp;
+                    送信メッセージが改ざんされていないことを認証。
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        第三者認証
+                    </strong>
+                    <br>&nbsp;
+                    第三者(自分と相手以外)により認証されていることを指すが、その対象となるのは、例えば「公開鍵」である。
+                </li>
+            </ul>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        主体認証
+                    </strong>
+                    <br>&nbsp;
+                    <strong>主体認証(エンティティ認証)</strong>
+                    は、主体(自分又は相手)の真正性を認証することである。
+                    <br>&nbsp;
+                    次に示す3種類の代表的な認証方式のうち二つを組み合わせて用いることで、ユーザ認証を強化することができる。
+                    これを
+                    <strong>二要素認証</strong>
+                    という。
+                    <table>
+                        <caption>表:ユーザ認証の実現方法</caption>
+                        <tr>
+                            <th>方法</th><th>説明</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>ワンタイムパスワード認証</strong>
+                            </td>
+                            <td>
+                                <ol>
+                                    <li>
+                                        <strong>チャレンジ&frasl;レスポンス方式</strong>
+                                        <br>
+                                        認証サーバから「
+                                        <strong>チャレンジ</strong>
+                                        」と呼ばれる乱数文字列が送信される。
+                                        クライアントは、「
+                                        <strong>レスポンス</strong>
+                                        」と呼ばれる、利用者のパスワードとチャレンジを組み合わせた文字列をハッシュ処理した結果を、利用者のユーザIDとともに認証サーバに返信する。
+                                    </li>
+                                    <br>
+                                    <li>
+                                        <strong>時刻同期方式</strong>
+                                        <br>
+                                        利用者は「
+                                        <strong>トークン</strong>
+                                        」と呼ばれるパスワード生成器を携帯し、一定時間(60秒など)毎に変化するトークンコードを生成する。
+                                    </li>
+                                </ol>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>デジタル署名</strong>
+                            </td>
+                            <td>
+                                送信者の否認防止とメッセージ認証の二つを同時に行う。
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>バイオメトリクス認証</strong>
+                            </td>
+                            <td>
+                                網膜、顔、声、指紋など、バイオメトリクス
+                                (生物個体が持つ身体的特性)
+                                で認証する方法である
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>ICカード認証</strong>
+                            </td>
+                            <td>
+                                ICカードを携帯し、入退室などの際にICカードを使って認証を行う方法である。
+                            </td>
+                        </tr>
+                    </table>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        メッセージ認証
+                    </strong>
+                    <br>&nbsp;
+                    <strong>メッセージ認証</strong>
+                    は、
+                    <strong>メッセージダイジェスト</strong>
+                    を用いて、メッセージが改ざんされていないことを認証することである。
+                    <br>&nbsp;
+                    通常、メッセージはメッセージダイジェストよりもサイズが大きいため、異なるメッセージからたまたま同じメッセージダイジェストが得られることがある。
+                    これを
+                    <strong>衝突</strong>
+                    という。
+                    <br>
+                    <br>&nbsp;
+                    メッセージダイジェストの生成には、
+                    <strong>ハッシュアルゴリズム</strong>
+                    やブロック暗号アルゴリズムが用いられる。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                ハッシュアルゴリズム
+                            </strong>
+                            <br>&nbsp;
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                ブロック暗号アルゴリズム
+                            </strong>
+                            <br>&nbsp;
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        デジタル署名
+                    </strong>
+                    <br>&nbsp;
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                送信者の否認防止(送信者認証)
+                            </strong>
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                メッセージ認証
+                            </strong>
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        第三者認証と電子証明書
+                    </strong>
+                    <br>&nbsp;
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、長女と妻は長女の友達と桂川イオンへ。
+            <br>長男と、次男と私は電車を見に天王寺駅へ。
+            <br>
+            <br>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250224.html">
+                        2025年2月24日(月) 【情報処理技術者試験】認証方式_暗号化&frasl;認証_セキュリティ_性能_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>357/694ページ  10ページ進捗 53%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.50kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
