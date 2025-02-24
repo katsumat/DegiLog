@@ -139,12 +139,37 @@
                                 ハッシュアルゴリズム
                             </strong>
                             <br>&nbsp;
+                            メッセージにパスワードを付加した上で、ハッシュ値を得ると、メッセージの改ざん検知だけでなく、パスワードの正しさも検証できる。
+                            これに基づいて考案されたのが、
+                            <strong>鍵付きハッシュ</strong>
+                            である。
+                            もう一つは、従来どおりメッセージ認証の対象となるメッセージである。
+                            もう一つは上述のパスワードに相当するデータであり、
+                            <strong>認証鍵</strong>
+                            などと呼ばれる。
+                            <br>&nbsp;
+                            代表的な鍵付きハッシュアルゴリズムには、
+                            <strong>HMAC</strong>
+                            (Hash-based Message Authentication Code)
+                            がある。
                         </li>
                         <li>
                             <strong style="color: black;">
                                 ブロック暗号アルゴリズム
                             </strong>
                             <br>&nbsp;
+                            代表的なブロック暗号アルゴリズムには、
+                            <strong>CBC-MAC, XCBC-MAC</strong>
+                            などがある。
+                            <br>&nbsp;
+                            近年では、暗号化とメッセージ認証の二つの処理を同時に行う
+                            <strong>AEAD</strong>
+                            (Authenticated Encryption with Associated Date)
+                            暗号利用モードが普及し始めている。
+                            TLS1.3ではAEAD暗号利用モードの利用が必須になっており、ChaCha20-Poly1305やAES-
+                            <strong>GCM</strong>
+                            (Galois&frasl;Counter Mode)
+                            がよく用いられている。
                         </li>
                     </ul>
                 </li>
@@ -154,6 +179,10 @@
                         デジタル署名
                     </strong>
                     <br>&nbsp;
+                    <strong>デジタル署名</strong>
+                    は、公開鍵暗号を利用して、送信者の否認防止
+                    (送信者認証)
+                    とメッセージ認証の二つを同時に実現する技術である。
                     <ul>
                         <li>
                             <strong style="color: black;">
@@ -173,6 +202,13 @@
                         第三者認証と電子証明書
                     </strong>
                     <br>&nbsp;
+                    「この公開鍵は、この人物が所有している」
+                    ということを保証するために用意されたのが、
+                    <strong>電子証明書</strong>
+                    である。
+                    <br>&nbsp;
+                    この機関を
+                    <strong>CA</strong>
                 </li>
             </ul>
         </p>
