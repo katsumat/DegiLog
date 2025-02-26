@@ -1,0 +1,244 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年2月26日(水) 【情報処理技術者試験】アクセス制御&frasl;不正アタック対策_セキュリティ_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250225.html">前のブログ</a> | <a href="./250227.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年2月26日(水) 【情報処理技術者試験】アクセス制御&frasl;不正アタック対策_セキュリティ_ネットワークスペシャリスト</h1>
+            <h2>8.3 アクセス制御&frasl;不正アタック対策</h2>
+
+            <h3 id="proxy">8.3.2 プロキシ</h3>
+            プロキシ(代理)サーバは、クライアントに代わって、インターネット上の目的のコンテンツ(Webページなど)を取得する役割を担うサーバである。
+            <br>&nbsp;
+            こうした基本的な機能に加え、キャッシュ機能、認証機能などの付加的な機能をもつ場合がある。
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        プロキシサーバの基本的な機能
+                    </strong>
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        プロキシサーバを経由したHTTP通信
+                    </strong>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        プロキシサーバの付加的な機能
+                    </strong>
+                    <br>&nbsp;
+                    プロキシサーバには、代理で通信する機能に加えて、様々な付加的な機能をもつものがある。
+                    代表的なものをいくつか紹介する。
+                    <ol>
+                        <li>
+                            <strong style="color: black;">
+                                キャッシュ機能
+                            </strong>
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                認証機能
+                            </strong>
+                        </li>
+                    </ol>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        リバースプロキシ&frasl;ポートフォワーディング
+                    </strong>
+                    ルータの内側にある社内サーバを公開し、社外クライアントからの買うセスを受け付ける場合、主に次の三つの実現方法がある。
+                    <ol>
+                        <li>
+                            <strong style="color: black;">
+                                静的NAT
+                            </strong>
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                リバーズプロキシ
+                            </strong>
+                        </li>
+                        <li>
+                            <strong style="color: black;">
+                                ポートフォワーディング
+                            </strong>
+                        </li>
+                    </ol>
+                    <br>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                リバーズプロキシ
+                            </strong>
+                            <br>&nbsp;
+                            <strong>リバースプロキシ</strong>は、サーバ側のサイトに設置されたプロキシサーバである。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                ポートフォワーディング
+                            </strong>
+                            <br>&nbsp;
+                            <strong>ポートフォワーディング</strong>
+                            は、特定の宛先ポート番号のパケットを受け取ると、宛先IPアドレスを変換して社内の公開サーバへパケットを転送する機能である。
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        TLS通信のトンネル処理
+                    </strong>
+                    <br>&nbsp;
+                    プロキシサーバを経由して、PCとWebサーバ間でTLS通信を行うとき、PCのブラウザは、プロキシサーバにCONNECTメソッドを発行する。
+                    メソッドの中に、TLS通信の接続先となるWebサーバが指定されている。
+                </li>
+            </ul>
+
+            <h3 id="system">8.3.3 侵入検知システム、侵入防御システム</h3>
+            <ul>
+                <li>
+                    <strong style="color:black;">
+                        侵入検知システム
+                    </strong>
+                    <br>&nbsp;
+                    <strong>侵入検知システム(IDS</strong>
+                    :Intrusion Detection System)
+                    は、不正アタックを検知して管理者に通知するネットワーク機器である。
+                    <br>&nbsp;
+                    監視対象によってネットワーク型とホスト型に分類できる。
+                    <br>&nbsp;
+                    ここでは、
+                    <strong>ネットワーク型IDS</strong>
+                    を例に説明する。
+                    セグメントを流れるパケットを分析し、不正アタックを検出したら、管理者に通知する。
+                    攻撃を検出する方法には、シグネチャ型とアノマリ型の2種類がある。
+                    <br>&nbsp;
+                    次にIDSセンサとIDSコンソールが別々になっている装置を説明する。
+                    <br>&nbsp;
+                    IDSセンサは、パケットを収集するポート(センサポート)と、アラートをIDSコンソールを通知するポート(コンソールポート)を装備している。
+                    自分以外のものを宛先とするパケットも収集できるようにするため、センサポートは
+                    <strong>プロミスキャスモード</strong>
+                    に設定する。
+                    <hr>
+                    <p style="font-size:12px;">
+                        通常のNICは、自分を宛先としないユニキャストフレームを破棄する仕組みとなっている。
+                        しかし、ミラーポートから出力されたフレームを取り込む場合、自分を宛先としないユニキャストフレームを含め、
+                        全てのフレームを受信するように動作させる必要がある。
+                        このようなNICの動作を、プロミスキャスモードという。
+                    </p>
+                    <hr>
+                    外部からの攻撃を避けるため、センサポートにはIPアドレスを付与しない。
+                    これを
+                    <strong>ステルス化</strong>
+                    という。
+                    IDSを収容するスイッチングハブのポートは
+                    <strong>ミラーポート</strong>
+                    に設定し、セグメントを流れる全てのパケットがIDSセンサに取り込まれるようにする。
+                </li>
+                <br>
+                <li>
+                    <strong style="color:black;">
+                        侵入防御システム
+                    </strong>
+                    <br>&nbsp;
+                    <strong>侵入防御システム(IPS</strong>
+                    :Instruction Prevention System)は、通信の経路上(
+                    <strong>インライン</strong>
+                    )に設置することで、不正アタックを検知するだけでなく、検知した際にこれを遮断する機能を持つネットワーク機器である。
+                    <br>&nbsp;
+                    IPSは、通信を遮断する点でIDSよりもセキュリティが強化されているが、注意すべき点がある。
+                    それは、正常な通信を誤って不正なものとして検知してしまうと、その通信を遮断してしまうことである。
+                    これを
+                    <strong>フォールスポジティブ</strong>
+                    という。
+                    とはいえ、フォールスポジティブを懸念するあまり、防御するルールを緩めてしまうなら、不正な通信を見逃してしまいかねない。
+                    これを
+                    <strong>フォールスネガティブ</strong>
+                    という。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>私の誕生日、
+            <br>PAT案で手順が抜けていて届け出が出てきておらず特許事務所が着手できてなかったり、
+            <br>帰りの電車が止まって帰れなくなりそうになり、一人で京都のラーメン食べたり、
+            <br>思ったより早く電車が復旧して家に20:30頃にはつき、鰻とケーキを用意してくれて食べたり
+            <br>色々ありましたが最後はうれしい一日でした。
+            <br>39歳頑張ります！
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250226.html">
+                        2025年2月26日(火) 【情報処理技術者試験】アクセス制御&frasl;不正アタック対策_セキュリティ_性能_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>372/694ページ  10ページ進捗 55%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.10kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
