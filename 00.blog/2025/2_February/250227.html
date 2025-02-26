@@ -1,0 +1,365 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年2月27日(木) 【情報処理技術者試験】アクセス制御&frasl;不正アタック対策_セキュリティ_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250226.html">前のブログ</a> | <a href="./250228.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年2月26日(水) 【情報処理技術者試験】アクセス制御&frasl;不正アタック対策_セキュリティ_ネットワークスペシャリスト</h1>
+            <h2>8.3 アクセス制御&frasl;不正アタック対策</h2>
+
+            <h3 id="virus">8.3.4 ウイルス</h3>
+            <br>&nbsp;
+            ウイルス対策は、入口対策と出口対策に大別できる。
+            <br>&nbsp;
+            <strong>入口対策</strong>
+            とは、ウイルスの侵入を負是ぐことである。
+            例えば、次に示すものがある。
+            <ul>
+                <li>
+                    クライアントで実施するウイルスキャン
+                </li>
+                <li>
+                    メールのスキャン(メールサーバで実施)
+                </li>
+                <li>
+                    Webトラフィックのスキャン(プロキシサーバで実施)
+                </li>
+            </ul>
+            <br>&nbsp;
+            <strong>出口対策</strong>
+            とは、ウイルスの活動を抑えたり、ウイルスの活動を発見したりすることである。
+            ウイルスの中には、感染した後に、ウイルスを送り込んだ攻撃者のために
+            <strong>バックドア</strong>
+            を開設するもの、システム内部への侵入を試みるものなどがある。
+            <ul>
+                <li>
+                    ファイアウォールで、内部から外部への通信も最小限なものに限定する
+                </li>
+                <li>
+                    外部に出ていくHTTP,HTTPS通信はプロキシサーバを経由するようにし、かつプロキシサーバで利用者認証を行わせる。
+                    ウイルスは認証に失敗するため外部とのバックドア通信を阻止でき、かつ、失敗の記録がログに残るのでバックドア通信の発見につながる。
+                </li>
+                <li>
+                    HTTPSを使って外部と通信する場合があるので、SSL可視化装置を設置し、通信内容を検査する。
+                </li>
+            </ul>
+            
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        メールのスキャン
+                    </strong>
+                </li>
+                <li>
+                    <strong style="color: black;">
+                        Webトラフィックのスキャン
+                        <br>(コンテンツフィルタリング)
+                    </strong>
+                </li>
+            </ul>
+
+            <h3 id="Anti-spam measures">8.3.5 迷惑メール対策</h3>
+            &nbsp;
+            迷惑メールは、UCE(Unsoliciated Commercial Email),UBE(Unsolicited Bulk Email), SPAMメールなどとも呼ばれている。
+
+            <ul>
+                <li>
+                    <strong style="color:black;">
+                        送信ドメインのなりすまし防止
+                    </strong>
+                </li>
+                <br>
+                <li>
+                    <strong style="color:black;">
+                        SPF
+                    </strong>
+                    <br>&nbsp;
+                    <strong>SPF</strong>
+                    による送信ドメイン認証は、およそ次に示す動作シーケンスに従って実行される。
+                    <br>
+                    <ol>
+                        <li>
+                            <strong style="color: black;">
+                                メールを送信
+                            </strong>
+                            <br>
+                            送信者MUAが、送信側メールサーバ
+                            (送信者MUAに登録されたメールサーバ)
+                            にメールを送信する。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                メールを送信
+                            </strong>
+                            <br>
+                            SMTPの仕様上、送信側サイトのメールサーバは、受信側サイトのメールサーバに向けて、SMTPコマンドのMAILFROMコマンドを使って
+                            <strong>エンベロープFrom</strong>
+                            (送信元メールアドレス)
+                            を通知する仕組みになっている。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                送信ドメインを取得
+                            </strong>
+                            <br>
+                            受信側サイトのメールサーバは、エンベロープFromから発信ドメイン名を取得する。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                送信ドメイン認証用のリソースレコードを取得
+                            </strong>
+                            <br>
+                            SPF方式の場合、このリソースレコードは
+                            <strong>SPFレコード</strong>
+                            と呼ばれている。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                送信ドメインの真正性を確認
+                            </strong>
+                        </li>
+                    </ol>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        DKIM
+                    </strong>
+                    <br>&nbsp;
+                    <strong>DKIM</strong>
+                    による送信ドメイン認証は、およそ次に示す動作シーケンスに従って実行される。
+                    <br>
+                    <ol>
+                        <li>
+                            <strong style="color: black;">
+                                メールを送信
+                            </strong>
+                            <br>
+                            送信者MUAが、送信側メールサーバ(送信者MUAに登録されたメールサーバ)にメールを送信する。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                メールを送信
+                            </strong>
+                            <br>
+                            DKIM方式の場合、送信に先立ち、送信側サイトのメールサーバは、DKIM方式専用のメッセージヘッダーフィールドである
+                            <strong>DKIM-Signatureフィールド</strong>
+                            を付加する。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                送信ドメインを取得
+                            </strong>  
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                送信ドメイン認証用のリソースレコードを取得
+                            </strong>
+                            <br>
+                            DKIM方式の場合、このリソースレコードは
+                            <strong>DKIMレコード</strong>
+                            と呼ばれている。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                送信ドメインの真正性を確認
+                            </strong>
+                        </li>
+                    </ol>
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                DMARC
+                            </strong>
+                            <br>&nbsp;
+                            <strong>DMARC</strong>
+                            は、SPF,DKIMと連携して動作する方式である。
+                            <ul>
+                                <li>
+                                    <strong style="color: black;">
+                                        メッセージヘッダーのFromフィールドの確認
+                                    </strong>
+                                </li>
+                                <br>
+                                <li>
+                                    <strong style="color: black;">
+                                        認証失敗時の処理方法をドメイン所有者が定義
+                                    </strong>
+                                </li>
+                                <li>
+                                    <strong style="color: black;">
+                                        認証結果のレポートをドメイン所有者に通知
+                                    </strong>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        第三者中継の厳密な設定
+                    </strong>
+                    <br>&nbsp;
+                    <strong>第三者中継</strong>
+                    とは、自サイトの外部から受け取ったメールを、自サイトの外部へ送ることである。
+                    これを阻止することにより、自サイトのメールサーバが、スパマー
+                    (SPAMメールの送信者)
+                    の
+                    <strong>踏み台</strong>
+                    として不正に利用され、迷惑メールを中継することがないようにする。
+                    <br>&nbsp;
+                    送信者認証(
+                        <strong>SMTP-AUTH</strong>
+                        又は
+                        <strong>POP before SMTP</strong>
+                    )を実施し、認証に成功した送信者については、第三者中継を許可する
+                    (つまり、前述のチェックを実施しない。)
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        25番ポートブロック(OP25B)
+                    </strong>
+                    <br>&nbsp;
+                    迷惑メール送信を防止するため、ISPは、
+                    「自ISPから他ISPに転送されるメールは、自ISPが指定したメールサーバを経由する」
+                    という規制を設けている。
+                    これを
+                    <strong>OP25B</strong>
+                    (Outbound Port25 Blocking)
+                    という。
+                    <ul>
+                        <li>
+                            <strong style="color: black;">
+                                OP25Bの仕組み
+                            </strong>
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                サブミッションポート
+                            </strong>
+                            <br>&nbsp;
+                            OP25Bを採用しているISPは、TCPの587番ポート(
+                                <strong>サブミッションポート</strong>
+                            )を用いたメール送信を、OP25Bの規制から外している。
+                            <br>&nbsp;
+                            一般的には、個のユーザ認証の方式として
+                            <strong>SMTP-AUTH</strong>
+                            が採用されている。
+                        </li>
+                        <br>
+                        <li>
+                            <strong style="color: black;">
+                                サブミッションポートで送信したときのOP25Bの仕組み
+                            </strong>
+                        </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        迷惑メールの受信の低減
+                    </strong>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        送信者のなりすまし防止と改ざん検知
+                    </strong>
+                    <br>&nbsp;
+                    メールにデジタル署名を付与する仕組みとして標準化された技術が、
+                    <strong>S&frasl;MIME</strong>
+                    (Secure&frasl;MIME)
+                    である。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>長女が発熱しました。
+            <br>インフルエンザの検査は発症から時間がたたないと正確な結果が出にくいとのことで、今日は様子を見ることにしました。
+            <br>
+            <br>検査機確認ツールを進めていきました。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250227.html">
+                        2025年2月27日(木) 【情報処理技術者試験】アクセス制御&frasl;不正アタック対策_セキュリティ_性能_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>390/694ページ  18ページ進捗 58%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.70kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
