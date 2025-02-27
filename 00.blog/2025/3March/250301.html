@@ -1,0 +1,217 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年2月28日(金) 【情報処理技術者試験】アクセス制御&frasl;不正アタック対策_セキュリティ_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250227.html">前のブログ</a> | <a href="../3_March/250301.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年2月28日(金) 【情報処理技術者試験】アクセス制御&frasl;不正アタック対策_セキュリティ_ネットワークスペシャリスト</h1>
+            <h2>8.3 アクセス制御&frasl;不正アタック対策</h2>
+
+            <h3 id="Cyber Attack">8.3.6 ネットワーク経由のサイバー攻撃</h3>
+            <br>&nbsp;
+            様々なサイバー攻撃のうち、ネットワークスペシャリスト試験で出題されるのは、ネットワーク経由のサイバー攻撃が中心である。
+            <br>&nbsp;
+            その代表的なものとして、DoS攻撃、公開サーバの脆弱性を狙った攻撃を開設する。
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        DoS攻撃
+                    </strong>
+                    <br>&nbsp;
+                    <strong>DoS</strong>
+                    (Denial of Service)
+                    攻撃とは、標的サーバの通信量を増大させ、ネットワークやサーバのリソースを無駄に消費させて正常なサービスを妨害するものである。
+                    <br>&nbsp;
+                    例えば、TCPのコネクション確立要求パケットを大量に送信し、応答待ちにして新たな接続を妨害する
+                    <strong>SYNフラッド攻撃</strong>、
+                    コネクションレス型のUDPパケットを使った
+                    <strong>UDPフラッド攻撃</strong>,
+                    ICMPパケットを使った
+                    <strong>ICMPフラッド攻撃</strong>
+                    などがある。
+                    <br>&nbsp;
+                    多数のコンピュータが表劇サーバを集中的に攻撃する
+                    <strong>分散型DoS</strong>
+                    (Distributed DoS)
+                    攻撃は、送信元ホストの特定が難しく、被害が拡大しやすい。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        SYNフラッド攻撃
+                    </strong>
+                    <br>&nbsp;
+                    3番目のパケットを待っている状態を、
+                    <strong>ハーフオープン</strong>
+                    と呼ぶ。
+                    <br>&nbsp;
+                    <strong>SYNフラッド攻撃</strong>
+                    は、SYNパケット受信時のホストのふるまいを悪用した、DoS攻撃である。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        UDPフラッド攻撃
+                    </strong>
+                    <br>
+                    <br>
+                    <strong style="color: black;">
+                        [基本フロー]
+                    </strong>
+                    <br>
+                    <ol>
+                        <li>
+                            OSは、宛先ポート番号に対応するアプリケージョンが自ホストで動いているかを調べる。
+                        </li>
+                        <li>
+                            アプリケーションが動いている場合、OSはUDPパケットのペイロード部分を取り出し、これをアプリケーションに渡す。
+                        </li>
+                        <li>
+                            アプリケーションは、ペイロードの内容を処理する。
+                        </li>
+                    </ol>
+                    <br>
+                    <strong style="color: black;">
+                        [代替フロー:アプリケーションが動いていない場合]
+                    </strong>
+                    <ol>
+                        <li>
+                            OSは、宛先ポート番号に対応する青売りケーションが自ホストで動いているかを調べる。
+                        </li>
+                        <li>
+                            アプリケーションが動いていない場合、OSは、ICMPのDestination Unreachableメッセージ
+                            (Port Unreachableコード)
+                            を送信元ホストに返信する。
+                        </li>
+                    </ol>
+                    <br>
+                    <strong>UDPフラッド攻撃</strong>
+                    は、この代替フローのふるまいを悪用した、DoS攻撃である。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        公開サーバの脆弱性を狙った攻撃
+                    </strong>
+                    <br>&nbsp;
+                    DNSサーバは、コネクションレス型のUDPを用いて問い合わせを行うため、送信元を詐称した攻撃を受けることがある。
+                    例えば、
+                    <strong>DNSリフレクタ攻撃、DNSキャッシュ汚染</strong>
+                    などが代表的である。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        送信元の詐称が容易であるというコネクションレス型通信の脆弱性
+                    </strong>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        DNSリフレクタ攻撃
+                    </strong>
+                    <br>&nbsp;
+                    <strong>DNSリフレクタ攻撃</strong>
+                    は、送信元の詐称が容易であるというコネクションレス型通信の脆弱性を悪用している。
+                    <br>&nbsp;
+                    攻撃者は、DNSの問い合わせパケットの送信元IPアドレスとして、標的となるサーバのIPアドレスを格納する。
+                    そして、この問い合わせを、
+                    <strong>オープンリゾルバ</strong>
+                    と呼ばれるDNSサーバに送信する。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        サイバー攻撃への対策
+                    </strong>
+                    <br>&nbsp;
+                    DDoS攻撃への対策として、
+                    <strong>BGP Flowspec</strong>
+                    方式と呼ばれる、BGPを利用して攻撃トラフィックを遮断する方法がある。
+                    <br>&nbsp;
+                    さらに、セキュリティ対策の状況を評価するため、疑似的に攻撃を仕掛ける
+                    <strong>ペネトレーションテスト</strong>
+                    を実施し、脆弱性の有無を確かめることをも効果的である。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>長女の熱は引き学校へ。
+            <br>友達(男の子)と遊ぶ約束をしているらしく、意地で直した感じでしたが、、（笑）
+            <br>
+            <br>
+            <br>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250228.html">
+                        2025年2月28日(金) 【情報処理技術者試験】アクセス制御&frasl;不正アタック対策_セキュリティ_性能_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>396/694ページ  6ページ進捗 58%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.70kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
