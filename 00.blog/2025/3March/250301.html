@@ -1,0 +1,203 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年3月1日(土) 【情報処理技術者試験】セキュリティプロトコル_セキュリティ_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="../2February/250228.html">前のブログ</a> | <a href="./250302.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年3月1日(土) 【情報処理技術者試験】セキュリティプロトコル_セキュリティ_ネットワークスペシャリスト</h1>
+            <h2>8.4 セキュリティプロトコル</h2>
+            &nbsp;
+            ここではセキュリティプロトコルを開設する。
+            近年の出題頻度を考慮するなら、IEEE802.1X, IPsec, TLS, 無線LANで使用されるIEEE802.11iを重点的に学習しておくとよい。
+
+            <h3 id="Authentication protocol">8.4.1 認証プロトコル</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        CHAP
+                    </strong>
+                    <br>&nbsp;
+                    <strong>CHAP</strong>
+                    (Challenge Handshaek Authentication Protocol)
+                    は、ワンタイムパスワード認証方式のプロトコルで、PPPなどにおけるユーザ認証方式として用いられている。
+                    <br>&nbsp;
+                    CHAPでは、PPPのリンク確立後に、一定の周期でチャレンジメッセージを送り、それに対して相手がハッシュ関数による計算で得た値を返信する。
+                    このようなユーザ認証方式を
+                    <strong>チャレンジ&frasl;レスポンス方式</strong>
+                    と呼ぶ。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        EAP
+                    </strong>
+                    <br>&nbsp;
+                    <strong>EAP</strong>
+                    (Extensible Authentication Protocol)
+                    は、様々な認証方式をカプセル化する仕組みをもち、PPP, IEEE802.1X
+                    (EAP over LAN)
+                    など、サンざまなプロトコルで使用することができる。
+                    <br>&nbsp;
+                    サポートされている認証方式には、
+                    <strong>TLS</strong>
+                    (Transport Layer Security),
+                    <strong>PEAP</strong>
+                    などがある。
+                </li>
+            </ul>
+
+            <h3 id="RADIUS">RADIUS</h3>
+            &nbsp;
+            <strong>RADIUS</strong>
+            (Remote Access Dial In User Service)
+            は、認証
+            (Authentication),
+            認可
+            (Authorization),
+            アカウンティング
+            (Accouting)
+            の三つの機能を提供するプロトコルである。
+
+            <h3 id="IEEE802.1X">8.4.3 IEEE802.1X</h3>
+            &nbsp;
+            <strong>IEEE802.1X</strong>
+            は、認証に成功した端末だけが特定のVLANに接続できるようにする技術である。
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        認証と接続の手順
+                    </strong>
+                    <ol>
+                        <li>
+                            端末が認証スイッチのポートに接続されると、認証サーバは端末を認証する。
+                            同時に、端末も認証サーバを認証する
+                            (つまり、お互いに認証し合っている)。
+                            端末収容ポートが所属するVLANは、この時点では認証用VLANである。
+                        </li>
+                        <li>
+                            認証に成功すると、認証サーバが、接続許可VLANのVLAN IDを認証スイッチに送信する。
+                        </li>
+                        <li>
+                            認証スイッチは、端末収容ポートが所属するVLANを、接続許可VLANに動的に切り替える。
+                        </li>
+                    </ol>
+                    <br>&nbsp;
+                    IEEE802.1Xの用語では、認証スイッチのことを
+                    <strong>オーセンティケータ</strong>
+                    といい、認証対象の端末
+                    (又は、端末にインストールされた認証用ソフトウエア)
+                    のことを
+                    <strong>サプリカント</strong>
+                    という。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                    </strong>
+                    <br>&nbsp;
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                    </strong>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                    </strong>
+                    <br>&nbsp;
+                    <strong></strong>
+                    <br>&nbsp;
+                    <strong></strong>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                    </strong>
+                    <br>&nbsp;
+                    <strong></strong>
+                    <br>&nbsp;
+                    <strong></strong>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>長女の熱は引き学校へ。
+            <br>友達(男の子)と遊ぶ約束をしているらしく、意地で直した感じでしたが、、（笑）
+            <br>
+            <br>
+            <br>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250228.html">
+                        2025年2月28日(金) 【情報処理技術者試験】アクセス制御&frasl;不正アタック対策_セキュリティ_性能_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>396/694ページ  6ページ進捗 58%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;82.70kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
