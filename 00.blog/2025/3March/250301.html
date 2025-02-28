@@ -3,142 +3,128 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device=width,initial=scale=1">
-        <title>2025年2月28日(金) 【情報処理技術者試験】アクセス制御&frasl;不正アタック対策_セキュリティ_ネットワークスペシャリスト</title>
+        <title>2025年3月1日(土) 【情報処理技術者試験】セキュリティプロトコル_セキュリティ_ネットワークスペシャリスト</title>
         <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
-        <a href="./250227.html">前のブログ</a> | <a href="../3_March/250301.html">次のブログ</a>
+        <a href="../2February/250228.html">前のブログ</a> | <a href="./250302.html">次のブログ</a>
     </head>
     <body>
         <p>
-            <h1>2025年2月28日(金) 【情報処理技術者試験】アクセス制御&frasl;不正アタック対策_セキュリティ_ネットワークスペシャリスト</h1>
-            <h2>8.3 アクセス制御&frasl;不正アタック対策</h2>
+            <h1>2025年3月1日(土) 【情報処理技術者試験】セキュリティプロトコル_セキュリティ_ネットワークスペシャリスト</h1>
+            <h2>8.4 セキュリティプロトコル</h2>
+            &nbsp;
+            ここではセキュリティプロトコルを開設する。
+            近年の出題頻度を考慮するなら、IEEE802.1X, IPsec, TLS, 無線LANで使用されるIEEE802.11iを重点的に学習しておくとよい。
 
-            <h3 id="Cyber Attack">8.3.6 ネットワーク経由のサイバー攻撃</h3>
-            <br>&nbsp;
-            様々なサイバー攻撃のうち、ネットワークスペシャリスト試験で出題されるのは、ネットワーク経由のサイバー攻撃が中心である。
-            <br>&nbsp;
-            その代表的なものとして、DoS攻撃、公開サーバの脆弱性を狙った攻撃を開設する。
+            <h3 id="Authentication protocol">8.4.1 認証プロトコル</h3>
             <ul>
                 <li>
                     <strong style="color: black;">
-                        DoS攻撃
+                        CHAP
                     </strong>
                     <br>&nbsp;
-                    <strong>DoS</strong>
-                    (Denial of Service)
-                    攻撃とは、標的サーバの通信量を増大させ、ネットワークやサーバのリソースを無駄に消費させて正常なサービスを妨害するものである。
+                    <strong>CHAP</strong>
+                    (Challenge Handshaek Authentication Protocol)
+                    は、ワンタイムパスワード認証方式のプロトコルで、PPPなどにおけるユーザ認証方式として用いられている。
                     <br>&nbsp;
-                    例えば、TCPのコネクション確立要求パケットを大量に送信し、応答待ちにして新たな接続を妨害する
-                    <strong>SYNフラッド攻撃</strong>、
-                    コネクションレス型のUDPパケットを使った
-                    <strong>UDPフラッド攻撃</strong>,
-                    ICMPパケットを使った
-                    <strong>ICMPフラッド攻撃</strong>
-                    などがある。
-                    <br>&nbsp;
-                    多数のコンピュータが表劇サーバを集中的に攻撃する
-                    <strong>分散型DoS</strong>
-                    (Distributed DoS)
-                    攻撃は、送信元ホストの特定が難しく、被害が拡大しやすい。
-                </li>
-                <br>
-                <li>
-                    <strong style="color: black;">
-                        SYNフラッド攻撃
-                    </strong>
-                    <br>&nbsp;
-                    3番目のパケットを待っている状態を、
-                    <strong>ハーフオープン</strong>
+                    CHAPでは、PPPのリンク確立後に、一定の周期でチャレンジメッセージを送り、それに対して相手がハッシュ関数による計算で得た値を返信する。
+                    このようなユーザ認証方式を
+                    <strong>チャレンジ&frasl;レスポンス方式</strong>
                     と呼ぶ。
-                    <br>&nbsp;
-                    <strong>SYNフラッド攻撃</strong>
-                    は、SYNパケット受信時のホストのふるまいを悪用した、DoS攻撃である。
                 </li>
                 <br>
                 <li>
                     <strong style="color: black;">
-                        UDPフラッド攻撃
+                        EAP
                     </strong>
-                    <br>
-                    <br>
+                    <br>&nbsp;
+                    <strong>EAP</strong>
+                    (Extensible Authentication Protocol)
+                    は、様々な認証方式をカプセル化する仕組みをもち、PPP, IEEE802.1X
+                    (EAP over LAN)
+                    など、サンざまなプロトコルで使用することができる。
+                    <br>&nbsp;
+                    サポートされている認証方式には、
+                    <strong>TLS</strong>
+                    (Transport Layer Security),
+                    <strong>PEAP</strong>
+                    などがある。
+                </li>
+            </ul>
+
+            <h3 id="RADIUS">RADIUS</h3>
+            &nbsp;
+            <strong>RADIUS</strong>
+            (Remote Access Dial In User Service)
+            は、認証
+            (Authentication),
+            認可
+            (Authorization),
+            アカウンティング
+            (Accouting)
+            の三つの機能を提供するプロトコルである。
+
+            <h3 id="IEEE802.1X">8.4.3 IEEE802.1X</h3>
+            &nbsp;
+            <strong>IEEE802.1X</strong>
+            は、認証に成功した端末だけが特定のVLANに接続できるようにする技術である。
+            <ul>
+                <li>
                     <strong style="color: black;">
-                        [基本フロー]
+                        認証と接続の手順
                     </strong>
-                    <br>
                     <ol>
                         <li>
-                            OSは、宛先ポート番号に対応するアプリケージョンが自ホストで動いているかを調べる。
+                            端末が認証スイッチのポートに接続されると、認証サーバは端末を認証する。
+                            同時に、端末も認証サーバを認証する
+                            (つまり、お互いに認証し合っている)。
+                            端末収容ポートが所属するVLANは、この時点では認証用VLANである。
                         </li>
                         <li>
-                            アプリケーションが動いている場合、OSはUDPパケットのペイロード部分を取り出し、これをアプリケーションに渡す。
+                            認証に成功すると、認証サーバが、接続許可VLANのVLAN IDを認証スイッチに送信する。
                         </li>
                         <li>
-                            アプリケーションは、ペイロードの内容を処理する。
+                            認証スイッチは、端末収容ポートが所属するVLANを、接続許可VLANに動的に切り替える。
                         </li>
                     </ol>
-                    <br>
-                    <strong style="color: black;">
-                        [代替フロー:アプリケーションが動いていない場合]
-                    </strong>
-                    <ol>
-                        <li>
-                            OSは、宛先ポート番号に対応する青売りケーションが自ホストで動いているかを調べる。
-                        </li>
-                        <li>
-                            アプリケーションが動いていない場合、OSは、ICMPのDestination Unreachableメッセージ
-                            (Port Unreachableコード)
-                            を送信元ホストに返信する。
-                        </li>
-                    </ol>
-                    <br>
-                    <strong>UDPフラッド攻撃</strong>
-                    は、この代替フローのふるまいを悪用した、DoS攻撃である。
+                    <br>&nbsp;
+                    IEEE802.1Xの用語では、認証スイッチのことを
+                    <strong>オーセンティケータ</strong>
+                    といい、認証対象の端末
+                    (又は、端末にインストールされた認証用ソフトウエア)
+                    のことを
+                    <strong>サプリカント</strong>
+                    という。
                 </li>
                 <br>
                 <li>
                     <strong style="color: black;">
-                        公開サーバの脆弱性を狙った攻撃
                     </strong>
                     <br>&nbsp;
-                    DNSサーバは、コネクションレス型のUDPを用いて問い合わせを行うため、送信元を詐称した攻撃を受けることがある。
-                    例えば、
-                    <strong>DNSリフレクタ攻撃、DNSキャッシュ汚染</strong>
-                    などが代表的である。
                 </li>
                 <br>
                 <li>
                     <strong style="color: black;">
-                        送信元の詐称が容易であるというコネクションレス型通信の脆弱性
                     </strong>
                 </li>
                 <br>
                 <li>
                     <strong style="color: black;">
-                        DNSリフレクタ攻撃
                     </strong>
                     <br>&nbsp;
-                    <strong>DNSリフレクタ攻撃</strong>
-                    は、送信元の詐称が容易であるというコネクションレス型通信の脆弱性を悪用している。
+                    <strong></strong>
                     <br>&nbsp;
-                    攻撃者は、DNSの問い合わせパケットの送信元IPアドレスとして、標的となるサーバのIPアドレスを格納する。
-                    そして、この問い合わせを、
-                    <strong>オープンリゾルバ</strong>
-                    と呼ばれるDNSサーバに送信する。
+                    <strong></strong>
                 </li>
                 <br>
                 <li>
                     <strong style="color: black;">
-                        サイバー攻撃への対策
                     </strong>
                     <br>&nbsp;
-                    DDoS攻撃への対策として、
-                    <strong>BGP Flowspec</strong>
-                    方式と呼ばれる、BGPを利用して攻撃トラフィックを遮断する方法がある。
+                    <strong></strong>
                     <br>&nbsp;
-                    さらに、セキュリティ対策の状況を評価するため、疑似的に攻撃を仕掛ける
-                    <strong>ペネトレーションテスト</strong>
-                    を実施し、脆弱性の有無を確かめることをも効果的である。
+                    <strong></strong>
                 </li>
             </ul>
         </p>
