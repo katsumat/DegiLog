@@ -848,6 +848,109 @@
                     の一般的なネットワーク構成を次の図に示す。
                 </li>
             </ul>
+            
+            <h3 id="無線LAN">8.4.7 無線LAN</h3>
+            &nbsp;
+            無線LAN機器ベンダの業界団体
+            <strong>WiFi Alliance</strong>
+            が、
+            <strong>WPA</strong>
+            (Wireless Protected Access)
+            を発表した。
+            <br>&nbsp;
+            Wi-Fi Allianceはその後、WPAを改良した
+            <strong>WPA2</strong>
+            を発表した。
+            <br>&nbsp;
+            実は、こうした業界団体の動きと並行して、IEEEは、強固な無線LANのセキュリティ規格である
+            <strong>IEEE802.11i</strong>
+            の標準化作業を着々と進めていた。
+            <br>&nbsp;
+            IEEE802.11iの策定後、Wi-Fi Allianceは、WPA2を改良した
+            <strong>WPA3</strong>
+            を発表した。
+            <ul>
+                <li>
+                    <strong style="color:black;>
+                        利用者認証方式
+                    </strong>
+                    <ul>
+                    <li>
+                    <strong style="color:black;">
+                    エンタープライズモード
+                    </strong>
+                    <br>&nbsp;
+                    <strong>エンタープライズモード</strong>
+                    は、
+                    <strong>IEEE802.1X</strong>
+                    を使用して利用者認証を行う方式である。
+                    <br>&nbsp;
+                    認証方式として様々なものが規定されており、
+                    <strong>EAP</strong>
+                    を利用して認証方式が指定される。
+                    <br>&nbsp;
+                    具体例を挙げると、例えば、サーバー認証に電子証明書を用い利用者認証にパスワードを用いる
+                    <strong>EAP-PERP</strong>
+                    認証、サーバ認証と利用者認証の両方に電子証明書を用いる
+                    <strong>EAP-TLS</strong>
+                    認証、等がある。
+                    <br>&nbsp;
+                    利用者認証に成功した後、認証サーバと無線LAN端末は、256ビットの
+                    <strong>PMK</strong>
+                    (Pairwise Master Key)
+                    を動的に生成する。
+                    </li>
+                    <br>
+                    <li>
+                        <strong style="color:black;">
+                            パーソナルモード
+                        </strong>
+                        <br>&nbsp;
+                        <strong>パーソナルモード</strong>
+                        は、APと無線LAN端末が同じ
+                        <strong>事前共有鍵(PSK</strong>
+                        :Pre-Shared Key)
+                        を設定しているときに限り、認証に成功する。
+                        <br>&nbsp;
+                        WPA3ではこの点が改良され、PSKからPMKを動的に生成しPSKの推測を困難にする技術が導入された。
+                        それが
+                        <strong>SAE</strong>
+                        (Simulataneous Authentication of Equals)
+                        と呼ばれる鍵交換プロトコルである。
+                    </li>
+                    </ul>
+                </li>
+                <br>
+                <li>
+                    <strong style="color:black;">
+                        暗号化方式とメッセージ認証方式
+                    </strong>
+                    <br>&nbsp;
+                    WPA2は、暗号化プロトコルとして、
+                    <strong>CCMP</strong>
+                    (Counter-mode with CBC-MAC Protocol)
+                    を規定している。
+                    <br>&nbsp;
+                    正規の無線LAN端末は、APとの間で同一のPMKを共有している。
+                    この状態から、
+                    <strong>4ウェイハンドシェーク</strong>
+                    が開始される。
+                    <br>&nbsp;
+                    CCMPは、フレームの暗号化に
+                    <strong>CTR</strong>
+                    (カウンタ)
+                    モードを採用している。
+                    <br>&nbsp;
+                    CCMPは、フレームのメッセージ認証に
+                    <strong>CBC</strong>
+                    モードを採用している。
+                    平文ブロックを先頭から順に暗号化していき、最後の暗号ブロックをメッセージダイジェストに用いる。
+                    これを
+                    <strong>MAC</strong>
+                    (Message Authentication Code, メッセージ認証コード)
+                    という。
+                </li>
+            </ul>
         </p>
         <p>
             <h1>今日の出来事</h1>
@@ -897,7 +1000,7 @@
                     <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
                         ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
                     </a>
-                    <br>396 468/694ページ  72ページ進捗 68%
+                    <br>468/694ページ  72ページ進捗 68%
                 </li>
                 <li>
                     <a href="../../04.book/007.61.Git/Git.html" target="_blank">
