@@ -1,0 +1,230 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年3月3日(月) 【情報処理技術者試験】サービスの設計_運用設計_移行・運用_ネットワークスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="../250302.html">前のブログ</a> | <a href="./250304.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年3月3日(月) 【情報処理技術者試験】サービスの設計_運用設計_移行・運用_ネットワークスペシャリスト</h1>
+            <h2>9.2 運用設計</h2>
+
+            <h3 id="Design of Service">9.2.2 サービスの設計</h3>
+            <ul>
+                <li>
+                    <strong style="color: black;">
+                        稼働監視
+                    </strong>
+                    <br>&nbsp;
+                    稼働監視では、
+                    <strong>複数のネットワーク階層</strong>
+                    を対象にすると良い。
+                    監視対象サーバに対して定期的に
+                    <strong>ping</strong>
+                    コマンドを投入することは、ネットワーク層レベルの死活監視を行なってることになる。
+                    <br>&nbsp;
+                    稼働監視の結果、異常が検知されたならば、ネットワーク管理者に通知する必要がある。
+                    業務用ネットワークがダウンするなどして監視サーバからの通知が届かなくなってしまうことがないよう、稼働監視では、業務用ネットワークと監視ネットワークを別々に設けることなども行われている。
+                    こうすることにより、
+                    <strong>業務用ネットワークの影響を受けない</strong>
+                    ようになる。
+                    <br>&nbsp;
+                    市販の監視ツールには、
+                    <strong>アラートを集約</strong>
+                    する機能を装備したものがある。
+                    <br>
+                    <strong style="color: black;">
+                        例1) 経路途中の障害経路
+                    </strong>
+                    <br>
+                    <strong style="color: black;">
+                        例2) 復旧期間中の非通知
+                    </strong>
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        性能監視
+                    </strong>
+                    <br>&nbsp;
+                    性能劣化は、突然起こることは少なく、システムの稼働後に徐々に発生していく。
+                    したがって、一定期間にわたって監視し、蓄積したデータを分析して、
+                    <strong>性能劣化の兆候</strong>
+                    を探る必要がある。
+                    <br>&nbsp;
+                    ネットワーク機器の性能監視では、監視対象のネットワーク機器に定期的に
+                    <strong>ポーリング</strong>
+                    し、
+                    <strong>MIB</strong>
+                    情報を取得することがよく行われている。
+                </li>
+                <br>
+                <li>
+                    <strong style="color:black;">
+                        ログ監視
+                    </strong>
+                    <br>&nbsp;
+                    大量のイベントログがあると重要な情報を発見しづらくなるため、特定のメッセージだけを
+                    <strong>フィルタリング</strong>
+                    するなど、目的に応じてイベントログを記録しておく必要がある。
+                    <br>&nbsp;
+                    不正アクセスなどの検知するため、認証に失敗したログなどを取得することがある。
+                    不正アクセスの早期発見に努めるため、そのようなログは短い間隔で
+                    <strong>検査</strong>
+                    しなければならない。
+                </li>
+                <br>
+                <li>
+                <strong style="color:black;">
+                    バックアップ
+                </strong>
+                    <ul>
+                        <li>対象システムのデータファイル</li>
+                        <li>バックアップの種類とスケジュール</li>
+                        <li>バックアップ方法(実行するコマンドなど)</li>
+                        <li>保存するバックアップの世代数</li>
+                        <li>メディアのローテーション方法</li>
+                        <li>メディアのラベル記載事項</li>
+                        <li>メディアの保管場所</li>
+                    </ul>
+                    <br>&nbsp;
+                    バックアップの種類には次のようなものがある。
+                    <br>
+                    <ul>
+                        <li>フルバックアップ</li>
+                        <li>増分バックアップ</li>
+                        <li>差分バックアップ</li>
+                    </ul>
+                    <br>&nbsp;
+                    <strong>フルバックアップ</strong>
+                    は、バックアップ時間がかかり所用容量もかさむが、データ復旧時間を短くすることができる。
+                    バックアップを計画するときは、
+                    <strong>データ復旧の目標時間</strong>
+                    を念頭において、フルバックアップと増分&frasl;差分バックアップを適切に組み合わせる必要がある。
+                    <br>&nbsp;
+                    バックアップに関連した業務のうち、運用管理者が日々行うべきもの
+                    (自動化できないもの)
+                    がいくつかある。
+                    <br>&nbsp;
+                    一つ目は、バックアップジョブが正常に実行されることの買う人である。
+                    <br>&nbsp;
+                    二つ目は、バックアップメディアの管理である。
+                    <br>&nbsp;
+                    三つ目は、バックアップデータからリストアする
+                    <strong>訓練</strong>
+                    である。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        時刻同期
+                    </strong>
+                    <br>&nbsp;
+                    サーバの時刻を成果ウニ維持するために通常採用されている方法は、正確な時刻情報を保持しているタイムサーバから時刻情報を受給する、というものである。
+                    この時利用するプロトコルが
+                    <strong>NTP</strong>
+                    (Network Time Protocol)
+                    である。
+                    インターネット上には
+                    <strong>タイムサーバ</strong>
+                    (以下、公開タイムサーバという)
+                    が数多く設置されており、無償で利用可能である。
+                </li>
+                <br>
+                <li>
+                    <strong style="color: black;">
+                        パッチの更新
+                    </strong>
+                    <br>&nbsp;
+                    インストールされたソフトウエアの欠陥
+                    (セキュリティホールなど)
+                    の脆弱性を防ぐため、ソフトウエアのベンダから提供されるパッチを
+                    <strong>迅速に適用</strong>
+                    することが求められる。
+                    <br>&nbsp;
+                    稀にではあるが、パッチを適用することで、他のソフトウエアに悪影響を及ぼす可能性がある。
+                    ベンダから提供されるパッチ自体に欠陥があるかもしれない、
+                    そこで、ソフトウエアごとにパッチの
+                    <strong>適用方針</strong>
+                    (自動更新の可否、等)
+                    を定めておく。
+                    自動更新しない場合は、本番環境とは別に用意した
+                    <strong>検証環境</strong>
+                    で、パッチ適用による悪影響がないことを事前に確認することになる。
+                </li>
+            </ul>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>検査機確認が一通り終わり、修正内容を洗い出せたのでひと段落な気持ちになりました。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../blog.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250303.html">
+                        2025年3月3日(月) 【情報処理技術者試験】サービスの設計_運用設計_運用_ネットワークスペシャリスト
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
+                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
+                    </a>
+                    <br>488/694ページ  4ページ進捗 71%
+                </li>
+                <li>
+                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
+                        Git ポケットリファレンス
+                    </a>
+                    <br>-&gt;なし。
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.6kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
