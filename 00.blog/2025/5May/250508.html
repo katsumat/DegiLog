@@ -43,13 +43,57 @@
                 <p class="blog_m">
                     <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/17.2_set_tim3_parameter.png" alt="TIM3パラメータの設定">
                     <br>
-                    <caption>図17.3 TIM3パラメータの設定</caption>
+                    <caption>図17.4 TIM3パラメータの設定</caption>
                 </p>
                 
             <br>&nbsp;
-            <p class="blog_m">
-                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows" alt=""></a>
-            </p>
+                Pin assignment のPA0 を ADC1_IN0に設定する。
+                <p class="blog_m">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows" alt=""></a>
+                    <br>
+                    <caption>図17.5:ADC1のピンアサイン</caption>
+                </p>
+            
+            <br>&nbsp;
+                Pin assignment の PA2 を USART2_TX、 PA3 を USART2_RX にする。
+                <p class="blog_m">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows" alt=""></a>
+                    <br>
+                    <caption>図17.6:UART2のピンアサイン</caption>
+                </p>
+            
+            <br>&nbsp;
+                Connectivity の USART2 を選んで、Mode を Asynchronous にする。
+                <p class="blog_m">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows" alt=""></a>
+                    <br>
+                    <caption>図17.7:UART2選択</caption>
+                </p>
+                
+                <p class="blog_m">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows" alt=""></a>
+                    <br>
+                    <caption>図17.8:UART2のモード</caption>
+                </p>
+            
+            <br>&nbsp;
+                割り込みのプライオリティの設定を行う。
+                Systemcore の NVIC を選んで、TIM3 を preemption の 1、ADC1 を preemption 
+                <p class="blog_m">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows" alt=""></a>
+                    <br>
+                    <caption>図17.9: Systemcore の NVIC</caption>
+                </p> 
+                <p class="blog_m">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows" alt=""></a>
+                    <br>
+                    <caption>図17.9:各種NVIC設定</caption>
+                </p>
+            
+            <br>&nbsp;
+                クロック設定をLチカと同じように、HCLK を 84MHz にする。
+                これでGUIの設定は終了。
+                メニューの Project → Generate Code から、コードの生成をする。
         </p>
         <p>
             <h1>今日の出来事</h1>
