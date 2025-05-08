@@ -17,43 +17,89 @@
             &nbsp;
             STM32CubeIDE を起動し、workspaceを設定する。
             最初は
-            <a href="">
-                第五章　ゆっくり光るLチカ(TIM PWM)
+            <a href="../../2024/241117.html">
+                第五章 ゆっくり光るLチカ(TIM PWM)
             </a>
             の章を参照してほしい。
             <br>&nbsp;
-                Project name を　baremetalにしてFinishを押す。
+                Project name を baremetalにしてFinishを押す。
             <br>&nbsp;
                 TimerからTIM3を選択し、Clock SourceをInternal Clockにする。
                 
                 <p class="blog_m">
-                    <img src="" alt="TIM3選択">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/17.2_select_tim3.png" alt="TIM3選択">
                     <br>
                     <caption>図17.2 TIM3選択</caption>
                 </p>
                 
                 <p class="blog_m">
-                    <img src="" alt="TIM3内部クロック">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/17.2_set_internal_clock_tim3.png" alt="TIM3内部クロック">
                     <br>
                     <caption>図17.3 TIM3内部クロック</caption>
                 </p>
                 
             <br>&nbsp;
-                Prescaler を　41999、Period を 1999、auro-reload preload を Enableにする。
+                Prescaler を 41999、Period を 1999、auto-reload preload を Enableにする。
                 <p class="blog_m">
-                    <img src="" alt="TIM3パラメータの設定">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/17.2_set_tim3_parameter.png" alt="TIM3パラメータの設定">
                     <br>
-                    <caption>図17.3 TIM3パラメータの設定</caption>
+                    <caption>図17.4 TIM3パラメータの設定</caption>
                 </p>
                 
             <br>&nbsp;
-            <p class="blog_m">
-                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows" alt=""></a>
-            </p>
+                Pin assignment のPA0 を ADC1_IN0に設定する。
+                <p class="blog_m">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/17.5_pin_assignment_ADC1.png" alt="ADC1のピンアサイン"></a>
+                    <br>
+                    <caption>図17.5:ADC1のピンアサイン</caption>
+                </p>
+            
+            <br>&nbsp;
+                Pin assignment の PA2 を USART2_TX、 PA3 を USART2_RX にする。
+                <p class="blog_m">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/17.6_pin_assignment_of_UART2.png" alt="UART2のピンアサイン"></a>
+                    <br>
+                    <caption>図17.6:UART2のピンアサイン</caption>
+                </p>
+            
+            <br>&nbsp;
+                Connectivity の USART2 を選んで、Mode を Asynchronous にする。
+                <p class="blog_m">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/17.6_Mode_of_UART2.png" alt="UART2選択"></a>
+                    <br>
+                    <caption>図17.7:UART2選択</caption>
+                </p>
+                
+                <p class="blog_m">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/17.8_Mode_of_UART2.png" alt="USART2のモード"></a>
+                    <br>
+                    <caption>図17.8:UART2のモード</caption>
+                </p>
+            
+            <br>&nbsp;
+                割り込みのプライオリティの設定を行う。
+                Systemcore の NVIC を選んで、TIM3 を preemption の 1、ADC1 を preemption 
+                <p class="blog_m">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/17.9_NVIC_of_Systemcore.png" alt="SystemcoreのNVIC"></a>
+                    <br>
+                    <caption>図17.9: Systemcore の NVIC</caption>
+                </p> 
+                <p class="blog_m">
+                    <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/17.10_NVIC_Setting.png" alt="各種NVIC設定"></a>
+                    <br>
+                    <caption>図17.10:各種NVIC設定</caption>
+                </p>
+            
+            <br>&nbsp;
+                クロック設定をLチカと同じように、HCLK を 84MHz にする。
+                これでGUIの設定は終了。
+                メニューの Project → Generate Code から、コードの生成をする。
         </p>
         <p>
             <h1>今日の出来事</h1>
-
+            &nbsp;
+            新しい体制となり、私のテーマが色々試行をすることになり、沢山の検討事項が次から次へと生まれる日々です。
+            設計を腰据えてやる時間が欲しいと思う今日この頃です。
             <br>
         </p>
         <p>
@@ -109,7 +155,7 @@
         </p>
         <p>
             <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
-            -&gt;.kg 目標:75kg
+            -&gt;83.8kg 目標:75kg
         </p>
         <p>
             <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
