@@ -14,14 +14,63 @@
             <h1>2025年5月15日(木) 【MCU】FreeRTOS_WindowsではじめるSTM32</h1>
             <h2 id="FreeRTOS">17 FreeRTOS</h2>
             <h3 id="17.6">17.6 STM32CubeIDEでRTOSプログラムのテンプレート作成</h3>
-            
+            &nbsp;
+            ベアメタルで作成したコードと同じ内容のコードをRTOSで作成。
+            STM32CubeIDEを起動し、workspaceを設定。
+            Target selector まではベアメタルプログラムと同じ。
+            <br>&nbsp;
+            Project name を RTOS にして、 Finishを押す。
+            <br>&nbsp;
+            TIM3, ADC1, USART2の設定はベアメタルと同じです。
+            Middleware の FreeRTOS を CMSIS_V1 にする。
+            <br>
+            <br>&nbsp;
+            System Core の Timebase source を TIM1 にする。
+            <br>
+            <hr>
+            <h4>Timebase の変更について</h4>
+            &nbsp;
+            FreeRTOSは、OSで使用するタイマ割込みに Systick を使用する。
+            また、そのときの割り込みレベルは最下位プライオリティに設定する必要がある。
+            しかし、HALではHALで使用するタイマ割り込みは、最上位プライオリティの必要がある。
+            OS と HAL の両方が Systick を使用すると両立しないので、HAL で使用するタイマ割り込みを TIM10 に割り当て直す。
+            <hr>
+            <br>&nbsp;
+            割り込みをEnableにする。
+            Systemcore の NVIC を選んで、TIM3, ADC1, USART2 を Enable にする。
+            プライオリティ は TIM3 が 5、 ADC1 が 6、 USART2 が 7。
+            ワーニングが出るが気にしない。
+            <br>
+            <hr>
+            <h4>FreeRTOS の割り込みレベルについて</h4>
+            &nbsp;
+            割り込み内でシステムコール (シグナルやセマフォなどのFreeRTOSの関数)を使うためには、プライオリティを configMAX_SYSCALL_INTERRUPT_PRIORITY に設定されている値以上にする必要がある。
+            STM32CubeIDE では 5 に設定される。
+            <br>&nbsp;
+            システムコールを使わない割込みの場合は1-4のプライオリティも使用可能(0はHALが予約)。
+            モーター制御などの、スピード重視で RTOS を絡めたくない場合は、1-4のプライオリティを使う。
+            <hr>
+            <br>&nbsp;
+            もう一度、Middleware の FreeRTOS の設定に戻る。
+            タスクを追加。
+            TIM は defaultTask をそのまま使用して、ADC のタスクと UART のタスクを追加。
+            Tasks and Queues から Add で追加。
+            ADC のタスクは Task Name → ADCTask、 Priority → osPriorityNormal、 Entry Function → StartADCTask。
+            UART のタスクは Task Name → UARTTask、 Priority → osPriorityNormal、Entry Function → StartUARTTask。
+            <br>
+            <br>&nbsp;
+            FreeRTOSで設定しているヒープサイズに、プロジェクトのヒープサイズを合わせる。
+            Project Manager の Project から Linker settings で Minimum heap size と Minimum stack size を 0x3c00 にする。
+            <br>
+            <br>&nbsp;
+            クロック設定をLチカと同じように、HCLKを84MHzにする。
+            これでGUIでの設定は終了。
+            メニューのProject → Generate Codeから、コードの生成をする。
         </p>
         <p>
             <h1>今日の出来事</h1>
             今日は出社。
-            <br>
-            <br>
-            <br>
+            <br>今日はタスク数としてはたくさん進みました。
         </p>
         <p>
             <h2>今日の進捗</h2>
