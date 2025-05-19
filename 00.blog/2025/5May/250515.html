@@ -44,7 +44,9 @@
             <hr>
             <h4>FreeRTOS の割り込みレベルについて</h4>
             &nbsp;
-            割り込み内でシステムコール (シグナルやセマフォなどのFreeRTOSの関数)を使うためには、プライオリティを configMAX_SYSCALL_INTERRUPT_PRIORITY に設定されている値以上にする必要がある。
+            割り込み内でシステムコール (シグナルやセマフォなどのFreeRTOSの関数)を使うためには、プライオリティを configMAX_SYSCALL_INTERRUPT_PRIORITY に設定されている値以上にする必要
+            <sup id="1"><a href="./250521.html#note_1">1</a></sup>
+            がある。
             STM32CubeIDE では 5 に設定される。
             <br>&nbsp;
             システムコールを使わない割込みの場合は1-4のプライオリティも使用可能(0はHALが予約)。
