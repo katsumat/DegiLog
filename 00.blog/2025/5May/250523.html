@@ -1,0 +1,124 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年5月23日(金) 【MCU】RTC を使った低消費電力からの復帰</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250522.html">前のブログ</a> | <a href="./250524.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年5月23日(金) 【MCU】RTCを使った低消費電力からの復帰</h1>
+            <h2 id="FreeRTOS">13 RTC を使った低消費電力からの復帰</h2>
+            &nbsp;
+            STM32G491には、低消費電力モードがある。
+            ホビーユースで使うことはまずないと思うが、プロユースではおなじみのモード。
+            <h3 id="13.1">13.1 低消費電力モード</h3>
+            &nbsp;
+            次の低消費電力モードをサポートしている。
+            <ul>
+                <li> sleep モード CPU コアが停止して、ペリフェラルはそのまま動作</li>
+                <li> stop モード 全てのクロックが停止</li>
+                <li> standby モード GPIO ピンの設定を保ったまま、パワーオフする</li>
+            </ul>
+            <br>&nbsp;
+            sleep と sop では、復帰後、次のインストラクションから CPU が開始する。
+            ペリフェラルもレジスタの内容は保存されて、 CPU とペリフェラルのレジスタはすべて初期化される。
+            standby モードから復帰するには、リセットと同じパスを通る必要がある。
+            <br>&nbsp;
+            standby モードは使い勝手が悪いから必要ないのでは？ という疑問があると思う。
+            しかし、standby モードは消費電力が非常に低い。
+            <br>&nbsp;
+            sleep モードの場合は、ペリフェラルは普通に動作しているので、mA オーダーの消費電力がかかる。
+            stop モードの場合は、数十 μA、 standby モードの場合はもう一桁下の数 μAである。
+            <br>&nbsp;
+            standby モードのもう一つの利点としては、GPIO の状態をキープするというのがある。
+            例えば、周りの回路の伝記を入れたまま、STM32 の Vddをオフする。
+            その場合、Vdd がオフなのに、IO ピンに伝月がかかっている状態が発生してしまい、最悪ラッチアップが発生し、デバイスが壊れてしまう。
+            standby モードを使えば、Vdd オフに近い状態で IO ピンに電圧をかけることができ、ラッチアップを発生しない。
+            <br>&nbsp;
+            復帰するための要因も、各モードによって異なっている。
+            <br>
+            <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/DOC/DS13122.pdf">
+                3.11.4 Low-power modes
+            </a>
+            <br>
+            <table>
+                <caption>表13.1: 各モードからの復帰要因</caption>
+                <tr>
+                    <th>モード</th><th>復帰要因</th>
+                </tr>
+                <tr>
+                    <td>sleep</td><td>全ての割り込み</td>
+                </tr>
+                <tr>
+                    <td>stop</td><td>EXTI割り込み</td>
+                </tr>
+                <tr>
+                    <td>standby</td><td>RTC割り込み、リセット、IWDGリセット</td>
+                </tr>
+            </table>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は。
+            <br>
+            <br>
+            <br>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../2025.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250522.html">
+                        2025年5月22日(木) 【MCU】FreeRTOS_WindowsではじめるSTM32
+                        <br>17.12 タスク分割
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>13/23.18章 56%
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;.kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

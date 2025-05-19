@@ -1,0 +1,103 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年5月22日(木) 【MCU】FreeRTOS_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250521.html">前のブログ</a> | <a href="./250523.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年5月22日(木) 【MCU】FreeRTOS_WindowsではじめるSTM32</h1>
+            <h2 id="FreeRTOS">17 FreeRTOS</h2>
+            <h3 id="17.12">17.12 タスク分割</h3>
+            &nbsp;
+            どのようにしてプログラムをタスク分割するかは、なかなか難問である。
+            今回はペリフェラル単位に分割したが、多数のペリフェラルを使用すると、タスクが増えすぎてしまう。
+            <br>&nbsp;
+            私がよく行うのは、ハードウェアブロック図をベースにタスク分割する方法である。
+            実際にデジタルテレビのソフトウェアを設計したときに、ブロック図からタスク分割した。
+            Sequencer と名前を付けたタスクが、各タスクを中央集権的に制御する。
+            <br>&nbsp;
+            Input タスクで IR (リモコン)と KEY、 Tuner タスクで Tuner と Demodulator、 GUI タスクで Graphics を処理する。
+            これは商品化された。
+            <p class="blog_m">
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/17.22_Block_diagram_of_a_digital_television.png" alt="デジタルテレビのブロック図">
+                <br>
+                <caption>図17.22: デジタルテレビのブロック図</caption>
+            </p>
+            <p class="blog_m">
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/17.23_task_diagram_of_a_digital_television.png" alt="デジタルテレビのタスク図">
+                <br>
+                <caption>図17.23: デジタルテレビのタスク図</caption>
+            </p>
+            <br>
+            <br>&nbsp;
+            大きなタスクをさらにサブタスクに分割するのもいい方法である。
+            その場合、他のタスクからの入力が分散しないように設計するのが、シンプルになる。
+            <br>&nbsp;
+            タスク分割にはこれといった決まりもないので、色々試してみてほしい。
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は。
+            <br>
+            <br>
+            <br>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../2025.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250522.html">
+                        2025年5月22日(木) 【MCU】FreeRTOS_WindowsではじめるSTM32
+                        <br>17.12 タスク分割
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>13/23.18章 56%
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;.kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年5月21日(水) 【MCU】FreeRTOS_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250520.html">前のブログ</a> | <a href="./250522.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年5月21日(水) 【MCU】FreeRTOS_WindowsではじめるSTM32</h1>
+            <h2 id="FreeRTOS">17 FreeRTOS</h2>
+            <h3 id="17.11">17.11 マルチタスクOSとリアルタイムOS(RTOS)の違い</h3>
+            &nbsp;
+            Linux や Windows のようなマルチタスク OS と、 STM32 のようなマイコンで動作するリアルタイム OS とはどう違うのか。
+            <br>&nbsp;
+            ひとつはマルチタスク OS では、 CPU がハードウェアで搭載している MMU (メモリマネージメントユニット) の機能で、仮想メモリを使ってメモリ空間を完全に異なる空間に配置できるプロセスを作ることができる。
+            <br>&nbsp;
+            STM32 にはハードウェアで MMU がない<sup id="2"><a href="#note_2">2</a></sup>
+            ので仮想メモリが使用できないので、メモリ空間を共有するスレッドしか使うことができない。
+            このスレッドのことをタスクと呼ぶ。
+            <br>&nbsp;
+            もうひとつは時分割実行である。
+            マルチタスク OS では、各プロセスを時間で分割して少しずつ実行する機能が OS に備わっていて、アプリケーションを作成するプログラマーが時分割実行を意識する必要がない。
+            リアルタイム OS にはその機能がない
+            <sup id="3"><a href="#note_3">3</a></sup>
+            ので、各タスクがシグナルやセマフォでウエイトするようにプログラマーが意識して、他のタスクに順番が回るようにする必要がある。
+            <br>&nbsp;
+            <hr>
+            <ol class="note">
+                <li id="note_1">
+                    <a href="#1">^</a>
+                    <a href="https://www.freertos.org/RTOS-Cortex-M3-M4.html">
+                        https://www.freertos.org/RTOS-Cortex-M3-M4.html
+                    </a>
+                </li>
+                <li id="note_2">
+                    <a href="#2">^</a>
+                    STM32MP1 という Cortex-A のデバイスには MMU が付いていて Linux が動作する
+                </li>
+                <li id="note_3">
+                    <a href="#3">^</a>
+                    FreeRTOS にはその機能がある
+                </li>
+            </ol>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は。
+            <br>
+            <br>
+            <br>
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../2025.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250521.html">
+                        2025年5月21日(水) 【MCU】FreeRTOS_WindowsではじめるSTM32
+                        <br>17.11 マルチタスクOSとリアルタイムOS
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>12/23章 52%
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;.kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
