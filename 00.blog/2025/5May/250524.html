@@ -15,6 +15,44 @@
             <h2 id="FreeRTOS">13 RTC を使った低消費電力からの復帰</h2>
             <h3 id="13.2">13.2 STM32CubeIDEでテンプレート作成</h3>
             &nbsp;
+            STM32CubeIDEを起動し、workspaceを設定する。
+            最初は
+            <a href="../../2024/241117.html">
+                第五章 ゆっくり光るLチカ(TIM PWM)
+            </a>
+            の章を参照。
+            <br>&nbsp;
+            Project name を Lowpower にして Finish を押す。
+            <br>&nbsp;
+            Timers から RTC を選ぶ。
+            Active clock source をチェックして、 Wakeup を internal wakeup にする。
+            <p class="blog_m">
+                <caption>図13.4: RTCを選択, RTCをイネーブル</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/13.4_select_of_RTC.png" alt="RTCを選択">
+            </p>
+            <br>&nbsp;
+            RCC から LSE を Crystal/Ceramic にする。
+            Nucleo-G491RE には LSE が載っているので、この設定を使う。
+            <p class="blog_m">
+                <caption>図13.6: LSE を設定</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/13.6_Set_LSE.png" alt="LSEを設定">
+            </p>
+            <br>&nbsp;
+            クロック設定をLチカと同じように HCLK を 84MHz にする。
+            また、 RTC に LSE を入力するように設定する。
+            <p class="blog_m">
+                <caption>図13.7:RTCクロックをLSEに設定</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/13.7_Set_LSE_of_RTC_clock.png" alt="RTCクロックをLSEに設定">
+            </p>
+            <br>&nbsp;
+            NVIC も RTC の割り込みを ON にする。
+            <br>&nbsp;
+            ついでに PA5 を GPIO_Output にしておく。
+            <br>&nbsp;
+            これでGUIでの設定は終了。メニューの Project → Generate Code から、コードの生成をする。
         </p>
         <p>
             <h1>今日の出来事</h1>
