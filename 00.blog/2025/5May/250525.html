@@ -22,23 +22,31 @@
             <br>&nbsp;
             RTCのブロック図を見てみる。
             <p class="blog">
-                <img src="" alt="RTC ブロック図">
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/13.9_RTC_block_diagram.png">
                 <br>
-                <caption>図13.9 RTC ブロック図</caption>
+                <caption>図13.9 RTCブロック図</caption>
             </p>
+            <br>
+            <caption>リスト13.2:begin 4 コード</caption>
+            <pre>
+/* USER CODE BEGIN 4 */
+void HAL_RTCEx_WakeUpTimerEventCallback(RTC_HandleTypeDef *hrtc)
+{
+	HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+}
+/* USER CODE END 4 */
+            </pre>
             <br>&nbsp;
-            <br>&nbsp;
-            <br>&nbsp;
-            <br>&nbsp;
-            <br>&nbsp;
+            これをそのままビルドすると、特にエラーはありません。
         </p>
         <p>
             <h1>今日の出来事</h1>
-            今日は、。
-            <br>
-            <br>
-            <br>
-            <br>
+            今日は、妻が仕事で、長男のロボット教室。
+            <br>長女と次男と幼児の遊ぶところ？に行き、それなりに楽しんだ後、セブンティーンアイスを食べ、
+            <br>ネコのしっぽを買い、
+            <br>午後から勉強してました。
+            <br>明日は、昨日の授業参観で子供が代休なので、ここしかないと思い万博を予約しています。
+            <br>たのしみ( ;∀;)
         </p>
         <p>
             <h2>今日の進捗</h2>
@@ -81,7 +89,7 @@
         </p>
         <p>
             <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
-            -&gt;.kg 目標:75kg
+            -&gt;83.00kg 目標:75kg
         </p>
         <p>
             <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
