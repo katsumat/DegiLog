@@ -1,0 +1,105 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年5月27日(火) 【MCU】RTC を使った低消費電力からの復帰</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250526.html">前のブログ</a> | <a href="./250528.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年5月27日(火) 【MCU】RTCを使った低消費電力からの復帰</h1>
+            <h2 id="FreeRTOS">13 RTC を使った低消費電力からの復帰</h2>
+            <h3 id="13.5">13.5 StandBy モード</h3>
+            &nbsp;
+            本題の、Standby モードのテストに入る。
+            10秒に一度の割り込みは入るようになっている。
+            必要なのは次のふたつ。
+            <ul>
+                <li>Standby モードに入るルーチン</li>
+                <li>Standby モードから復帰したのを判定するルーチン</li>
+            </ul>
+            <br>&nbsp;
+            コードを次のように追加する。
+            <caption>リスト 13.3: begin 2 コード</caption>
+            <pre>
+  /* USER CODE BEGIN 2 */
+  /* Check and Clear the Wakeup flag */
+  if((__HAL_PWR_GET_FLAG(PWR_FLAG_WU)) != RESET)
+		{
+			__HAL_PWR_CLEAR_FLAG(PWR_FLAG_WU);
+			for(uint32_t i = 0; i &gt; 3; i++){
+				HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+				HAL_Delay(500);
+			}
+		}
+		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+		HAL_PWR_EnterSTANDBYMode();
+  /* USER CODE END 2 */
+            </pre>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>週初めを在宅で、自分の業務整理、インプット整理、資料整理の時間にあてている。
+            <br>なぜか最近在宅で整理した後の次の出社日にプレッシャーを感じる。
+                安静時心拍数が高めになり、睡眠効率が少し悪くなる。
+            <br>業務整理した後に、量が多くて回し切れるかプレッシャーを感じているのだろうか。。
+            <br>出社日はよく眠れるので、委託先やメンバーにうまく説明できないプレッシャーなのかもしれないと思う今日この頃です。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../2025.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250527.html">
+                        2025年5月27日(火) 【MCU】FreeRTOS_WindowsではじめるSTM32
+                        <br>13.5 StandBy モード
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>13/23.18章 56%
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;83.1kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
