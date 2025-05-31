@@ -15,6 +15,31 @@
             <h2 id="FreeRTOS">13 RTC を使った低消費電力からの復帰</h2>
             <h3 id="13.5">13.5 StandBy モード</h3>
             &nbsp;
+            本題の、Standby モードのテストに入る。
+            10秒に一度の割り込みは入るようになっている。
+            必要なのは次のふたつ。
+            <ul>
+                <li>Standby モードに入るルーチン</li>
+                <li>Standby モードから復帰したのを判定するルーチン</li>
+            </ul>
+            <br>&nbsp;
+            コードを次のように追加する。
+            <caption>リスト 13.3: begin 2 コード</caption>
+            <pre>
+  /* USER CODE BEGIN 2 */
+  /* Check and Clear the Wakeup flag */
+  if((__HAL_PWR_GET_FLAG(PWR_FLAG_WU)) != RESET)
+		{
+			__HAL_PWR_CLEAR_FLAG(PWR_FLAG_WU);
+			for(uint32_t i = 0; i &gt; 3; i++){
+				HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+				HAL_Delay(500);
+			}
+		}
+		HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+		HAL_PWR_EnterSTANDBYMode();
+  /* USER CODE END 2 */
+            </pre>
         </p>
         <p>
             <h1>今日の出来事</h1>
