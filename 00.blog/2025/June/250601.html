@@ -3,37 +3,43 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device=width,initial=scale=1">
-        <title>2025年5月6日(火) 【MCU】FreeRTOS_WindowsではじめるSTM32</title>
+        <title>2025年6月1日(日) 【MCU】HALの勉強方法(実践編)</title>
         <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
-        <a href="../3March/250308.html">前のブログ</a> | <a href="./250507.html">次のブログ</a>
+        <a href="../May/250531.html">前のブログ</a> | <a href="./250602.html">次のブログ</a>
     </head>
     <body>
         <p>
-            <h1>2025年5月6日(火)【MCU】FreeRTOS_WindowsではじめるSTM32</h1>
-            <h2 id="FreeRTOS">17 FreeRTOS</h2>
+            <h1>2025年6月1日(日) 第14章【MCU】HALの勉強方法(実践編)</h1>
+            <h2 id="14">14 HALの勉強方法(実践編)</h2>
+            <h3 id="14.4">14.4 まとめ</h3>
             &nbsp;
-            RTOS(RealTime OS)は、WindowsやLinuxと違い、組込みシステムで使用されるシンプルなOSである。
-            STM32CubeIDEではFreeRTOSというRTOSが同梱されているので、そちらを使用する。
-            ベアメタルのプログラムと、RTOSを使ったプログラムの両方を作成して比較する。
+            実際のプログラムは、このようにサンプルコードを確認しながら作成すると、簡単である。
+            問題はサンプルコードがない、ペリフェラルやHAL関数である。
+            この場合、ソースコードとリファレンスマニュアルを突き合せて自分で考えるか、githubなどで検索すると、先人の知恵が結構見つかる。
         </p>
         <p>
             <h1>今日の出来事</h1>
-            体調が戻ってきたので少しずつブログも再開しようと思います。
-
-            今日はGW最終日。
-            午前は家の片づけ、昼からイオンのUFOキャッチャーをやりに行きました。
-            長女と長男と私で一人500円で遊びました。
-            長女はぬいぐるみ、長男はお菓子を5個ぐらい、私は、、10円お菓子1個の成果でした。。            
+            今日も、お休み。回復しました。
+            <br>朝8:30ごろに走ろうかと外に出たら雨が降っていて断念( ;∀;)
+            <br>10:00頃、長男の友達の家に妻と長男と次男が出かけて、長男は8/6~8/9までキャンプに行くことになりました。
+            途中でホームシックになって帰ってきませんように( ;∀;)
+            <br>妻は11:30の電車で隣の駅の美容院へ。
+            <br>お昼ご飯にチャーハンを食べて、長女と次男と私は妻を迎えに車に乗る。
+            次男は朝遊んでいた友達と午後はうちで遊ぶとのこと。
+            <br>妻が結婚してから13年で初めて黒髪にしました。いつもより短い髪型にしてよく似合っていました(*'ω'*)
+            <br>そのままコストコへ。
+            <br>夜はマグロぷっこぎを舌鼓。おいしかったです(^^)/
         </p>
         <p>
             <h2>今日の進捗</h2>
             <a href="../../2025.html"><h3>ブログ</h3></a>
             <ul>
                 <li>
-                    <a href="./250506.html">
-                        2025年5月6日(火) 【MCU】FreeRTOS_WindowsではじめるSTM32
+                    <a href="./250601.html">
+                        2025年6月1日(日) 【MCU】HALの勉強方法
+                        <br>14.4 まとめ
                     </a>
                     <br>->新規作成
                 </li>
@@ -58,19 +64,7 @@
                     <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
                         WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
                     </a>
-                    <br>12/23章 52%
-                </li>
-                <li>
-                    <a href="../../../04.book/007.6079.NetworkSpecialist/network.html">
-                        ネットワークスペシャリスト : 対応試験NW. 2025年版(情報処理教科書)
-                    </a>
-                    <br>500/694ページ 3ページ進捗 73%
-                </li>
-                <li>
-                    <a href="../../04.book/007.61.Git/Git.html" target="_blank">
-                        Git ポケットリファレンス
-                    </a>
-                    <br>-&gt;なし。
+                    <br>14/23.18章 60%
                 </li>
                 <li>
                     -&gt;他更新なし
@@ -79,7 +73,7 @@
         </p>
         <p>
             <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
-            -&gt;--.-kg 目標:75kg
+            -&gt;82.6kg 目標:75kg
         </p>
         <p>
             <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
