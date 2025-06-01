@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device=width,initial=scale=1">
-        <title>2025年5月29日(木) 【MCU】RTC を使った低消費電力からの復帰</title>
+        <title>2025年5月29日(木) 【MCU】HALの勉強方法(実践編)</title>
         <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
@@ -12,16 +12,64 @@
     <body>
         <p>
             <h1>2025年5月29日(木) 第14章【MCU】HALの勉強方法(実践編)</h1>
+            <h2 id="14">14 HALの勉強方法(実践編)</h2>
+            &nbsp;
+            実際に、低消費電力モードのサンプルコードを作った時の手順を記述する。
+
             <h3 id="14.1">14.1 サンプルコードチェック</h3>
             &nbsp;
+            今回作ろうとしていたのは、「standby モードから RTC の割り込みで復帰するソフトウエア」である。
+            なので、
+            <a href="C:\Users\user\STM32Cube\Repository\STM32Cube_FW_G4_V1.6.1\Projects\STM32CubeProjectsList.html">
+                CubeG4
+            </a> 
+            のサンプルの中から探す。
+            <p class="blog">
+                <caption>図14.1: PWR_STANDBY</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/14.1_PWR_STANDBY.png" alt="PWR_STANDBY">
+            </p>
+            <br>
+            <p class="blog">
+                <caption>図14.2: RTC_Alarm</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/14.2_RTC_Alarm.png" alt="RTC_Alarm">
+            </p>
+            
+            &nbsp;
+            Example_HAL の
+            <a href="C:\Users\user\STM32Cube\Repository\STM32Cube_FW_G4_V1.6.1\Projects\NUCLEO-G491RE\Examples\PWR\PWR_STANDBY_RTC">
+                 PWR に PWR_STANDBY_RTC
+            </a>
+            が見つかる。
+            <br>&nbsp;
+            ソースコードを見てみる。
+            PWR_STANDBY_RTC のこのあたりが参考になりそうです。
+            <caption>リスト:14.1 PWR_STANDBY_RTC</caption>
+            <pre>
+int main(void)
+{
+    ...
+  
+  /* Enter the Standby mode */
+  HAL_PWR_EnterSTANDBYMode();
+  
+            </pre>
+            <pre>
+/* USER CODE BEGIN Private defines */
+#define RTC_ASYNCH_PREDIV    0x7F
+#define RTC_SYNCH_PREDIV     0x00F9  /* 32 kHz RC/128 - 1 */
+            </pre>
+
+            <br>&nbsp;
+            RTC_ASYNCH_PREDIV の 0x7F と、 RTC_ASYNCH_PREDIV は 0x00F9、 LSE に 32 kHz をつなげた場合、
+            32000 / (0x7f+1) / (0xf9 + 1) = 1で、ちょうど 1Hz になるので、この値で正しそう。
         </p>
         <p>
             <h1>今日の出来事</h1>
             今日は、出社。
             <br>やはり、今日はよく眠れた。
                 整理した内容を相手にきちんと伝えられるか、納得してもらえるか、無理強いになってないか、相手の意見を聞けているか、が気になっているのだろう
-            <br>
-            <br>
         </p>
         <p>
             <h2>今日の進捗</h2>
