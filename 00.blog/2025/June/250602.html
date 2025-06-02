@@ -14,11 +14,40 @@
             <h1>2025年6月2日(月) 第15章【MCU】電力計算ツール</h1>
             <h2 id="15">15 電力計算ツール</h2>
             &nbsp;
+            ハードウエア設計をする場合、
+            「結局3.3Vで何Aあればいいの？」
+            と思いますよね。
+            STM32CubeIDEは概算ができるツールが搭載されています。
+            <br>&nbsp;
+            なんでもいいからprojectを開いて、 MX perspective にします。
+            Tools タブを選択します。
+            <p class="blog">
+                <caption>図15.1: スタート画面</caption>
+                <br>
+                <img src="" alt="スタート画面">
+            </p>
+            左側のペインをスクロールして、 Sequence Generator を閉じます。
+            <p class="blog_m">
+                <caption>図15.2: Sequence Generator を閉じる</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/15.2_close_sequence_generator.png" alt="Sequence Generator を閉じる">
+            </p>
+            右側のペインの New step のボタンをクリックします。
+            <p class="blog_m">
+                <caption>図15.4: 値入力と結果</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/15.4_input_value.png" alt="値入力と結果">
+            </p>
+            <br>&nbsp;
+            CPUモードなどや使用するペリフェラルを入れると、左下にtypical値の電力の値が表示されます。
+            この例では1.5mAです。
+            <hr>
+            注意:あくまでもtyp.値です。Maxが知りたい場合は、データシートから計算する必要があります。
         </p>
         <p>
             <h1>今日の出来事</h1>
-            今日も、在宅勤務。
-            <br>
+            今日は、在宅勤務。
+            <br>金曜の午後休んだので少し忙しかったです。
         </p>
         <p>
             <h2>今日の進捗</h2>
