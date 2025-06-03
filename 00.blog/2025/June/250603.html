@@ -16,19 +16,34 @@
             &nbsp;
             USB は、当初はインテルやマイクロソフトなどのコンピュータメーカー中心に、キーボードやマウスなどのコネクタおよびRS232Cやパラレルポートを統一する目的で作成されました。
             その後、CD-ROM接続やHDD接続など、繋がるものが増えるにつれて速度もアップしています。
-            現在は　USB-IF が規格を策定して、ライセンスの管理なども行っています。
-            規格書はここ<sup id="1"><a href="#note_1">1</a></sup>
+            現在は USB-IF が規格を策定して、ライセンスの管理なども行っています。
+            規格書はここ<sup id="1"><a href="#note_1">1</a></sup>にあります。
+            <br>&nbsp;
+            STM32G491では、USB2.0のUSB-FS(フルスピード:12Mbpsまで)のOTG(ホストとデバイス)をサポートしています。
+            <br>&nbsp;
+            一般的に、PC側のようなリッチなCPUが搭載されている方がホスト、周辺機器などマイコンなどのそれほどパワーのないCPUが搭載されている方がデバイスになります。
+            これは、USB規格でホスト側の処理が重くなるように決められているからです。
+            ホスト→デバイスの通信をOUT.
+            デバイス→ホストの通信をINと呼びます。
+            <br>この章では STM32G491 の USB 機能を使って、ワンボタンキーボードを作成します。
             <hr>
                 <h4>脚注</h4>
-                <a href="https://www.usb.org/documents">
-                    https://www.usb.org/documents
-                </a>
+                <ol class="note">
+                    <li id="note_1">
+                        <a href="#1"></a>
+                        <a href="https://www.usb.org/documents">
+                            https://www.usb.org/documents
+                        </a>
+                    </li>
+                </ol>
             <hr>
         </p>
         <p>
             <h1>今日の出来事</h1>
             今日は、出社。
-            <br>
+            <br>工程へのサンプルソフトのリリース時期を6/20との要望が入りました。
+            <br>大事なマイルストーンなので、きちんと計画立っていてほしいのですが、、思い付きで言ってきている気もします。。
+            プレッシャーで眠れなくなりそう。。
         </p>
         <p>
             <h2>今日の進捗</h2>
@@ -36,8 +51,8 @@
             <ul>
                 <li>
                     <a href="./250603.html">
-                        2025年6月3日(火) 【MCU】電力計算ツール
-                        <br>15 電力計算ツール
+                        2025年6月3日(火) 【MCU】USB_WindowsではじめるSTM32
+                        <br>16 USBを使ったワンボタンキーボード
                     </a>
                     <br>->新規作成
                 </li>
@@ -62,7 +77,7 @@
                     <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
                         WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
                     </a>
-                    <br>15/23.18章 64%
+                    <br>16/23.18章 69%
                 </li>
                 <li>
                     -&gt;他更新なし
@@ -71,7 +86,7 @@
         </p>
         <p>
             <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
-            -&gt;.kg 目標:75kg
+            -&gt;81.85kg 目標:75kg
         </p>
         <p>
             <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
