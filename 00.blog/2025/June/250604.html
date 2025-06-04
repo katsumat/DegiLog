@@ -3,56 +3,59 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device=width,initial=scale=1">
-        <title>2025年6月3日(火) 【MCU】USB_WindowsではじめるSTM32</title>
+        <title>2025年6月4日(水) 【MCU】USB_WindowsではじめるSTM32</title>
         <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
-        <a href="./250602.html">前のブログ</a> | <a href="./250604.html">次のブログ</a>
+        <a href="./250603.html">前のブログ</a> | <a href="./250605.html">次のブログ</a>
     </head>
     <body>
         <p>
-            <h1>2025年6月3日(火) 第15章【MCU】USB_WindowsではじめるSTM32</h1>
+            <h1>2025年6月4日(水) 第16章【MCU】USB_WindowsではじめるSTM32</h1>
             <h2 id="16">16 USBを使ったワンボタンキーボード</h2>
+            <h3 id="16.1">16.1 信号線</h3>
             &nbsp;
-            USB は、当初はインテルやマイクロソフトなどのコンピュータメーカー中心に、キーボードやマウスなどのコネクタおよびRS232Cやパラレルポートを統一する目的で作成されました。
-            その後、CD-ROM接続やHDD接続など、繋がるものが増えるにつれて速度もアップしています。
-            現在は USB-IF が規格を策定して、ライセンスの管理なども行っています。
-            規格書はここ<sup id="1"><a href="#note_1">1</a></sup>にあります。
+            ここではUSB2.0 について説明します。表のような信号線を使います。
+            <table>
+                <caption>表16.1: USBの信号線</caption>
+                <tr>
+                    <th>信号線名</th><th>役割</th><th>詳細</th>
+                </tr>
+                <tr>
+                    <td>VBUS</td><td>5V電源</td>
+                    <td>ホストからデバイスに対して電源を供給します</td>
+                </tr>
+                <tr>
+                    <td>D+</td><td>データ送受信</td>
+                    <td>差動信号線のプラス側です</td>
+                </tr>
+                <tr>
+                    <td>D-</td><td>データ送受信</td>
+                    <td>作動信号線のマイナス側です</td>
+                </tr>
+                <tr>
+                    <td>GND</td><td>GND</td>
+                    <td>GNDです</td>
+                </tr>
+            </table>
             <br>&nbsp;
-            STM32G491では、USB2.0のUSB-FS(フルスピード:12Mbpsまで)のOTG(ホストとデバイス)をサポートしています。
-            <br>&nbsp;
-            一般的に、PC側のようなリッチなCPUが搭載されている方がホスト、周辺機器などマイコンなどのそれほどパワーのないCPUが搭載されている方がデバイスになります。
-            これは、USB規格でホスト側の処理が重くなるように決められているからです。
-            ホスト→デバイスの通信をOUT.
-            デバイス→ホストの通信をINと呼びます。
-            <br>この章では STM32G491 の USB 機能を使って、ワンボタンキーボードを作成します。
-            <hr>
-                <h4>脚注</h4>
-                <ol class="note">
-                    <li id="note_1">
-                        <a href="#1"></a>
-                        <a href="https://www.usb.org/documents">
-                            https://www.usb.org/documents
-                        </a>
-                    </li>
-                </ol>
-            <hr>
+            ホストとデバイスの1:n接続です。
+            バス構造なのですが、ハブなどを介しているので、一見するとそう見えません。
         </p>
         <p>
             <h1>今日の出来事</h1>
             今日は、出社。
-            <br>工程へのサンプルソフトのリリース時期を6/20との要望が入りました。
-            <br>大事なマイルストーンなので、きちんと計画立っていてほしいのですが、、思い付きで言ってきている気もします。。
-            プレッシャーで眠れなくなりそう。。
+            <br>定時退社残ゼロ日とのことで、2つくらい急遽MTが入り、あまりタスクが進みませんでした('Д')
+            <br>残業ゼロで仕事をするのが継続の秘訣だとは思うのですが、理想は遠いです。。
         </p>
         <p>
             <h2>今日の進捗</h2>
             <a href="../../2025.html"><h3>ブログ</h3></a>
             <ul>
                 <li>
-                    <a href="./250603.html">
-                        2025年6月3日(火) 【MCU】USB_WindowsではじめるSTM32
-                        <br>16 USBを使ったワンボタンキーボード
+                    <a href="./250604.html">
+                        2025年6月4日(水) 【MCU】USB_WindowsではじめるSTM32
+                        <br>16.1 信号線
                     </a>
                     <br>->新規作成
                 </li>
@@ -86,7 +89,7 @@
         </p>
         <p>
             <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
-            -&gt;81.85kg 目標:75kg
+            -&gt;82.00kg 目標:75kg
         </p>
         <p>
             <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
