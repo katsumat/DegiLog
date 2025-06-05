@@ -15,24 +15,45 @@
             <h2 id="16">16 USBを使ったワンボタンキーボード</h2>
             <h3 id="16.3">16.3 STM32CubeIDE でテンプレート作成</h3>
             &nbsp;
-            <p class="blog_m">
-                <caption>図16.2: </caption>
-                <img src="" alt="">
+            それでは、Nucleo-G491を使って、ワンボタンキーボードを作っていきましょう。
+            <br>&nbsp;
+            最初はTIM PWMの章を参照してください。
+            Project name を USB にして Finish を押します。
+            <br>&nbsp;
+            Connectivity から USB を選びます。
+
+            <p class="blog_s">
+                <caption>図16.2: USB を選択</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.2_select_USB.png" alt="USB を選択">
             </p>
 
-            <p class="blog_m">
-                <caption>図16.3: </caption>
-                <img src="" alt="">
-            </p>
+            <br>&nbsp;
+            Mode から Device(FS) を選びます。
 
             <p class="blog_m">
-                <caption>図16.4: </caption>
-                <img src="" alt="">
+                <caption>図16.3: Device(FS) を選択</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.3_select_Device_FS.png" alt="Device(FS) を選択">
             </p>
 
+            <br>&nbsp;
+            今回は通信に割り込みを使うので、USB の割り込みを enable にします。
+
             <p class="blog_m">
-                <caption>図16.5: </caption>
-                <img src="" alt="">
+                <caption>図16.4: 割り込みを有効</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.4_enable_interrupt.png" alt="割り込みを有効">
+            </p>
+
+            <br>
+            割り込みのプライオリティ設定を行います。
+            Systemcore の NVIC を選んで、 USB を preemption の 1 にします。
+
+            <p class="blog_m">
+                <caption>図16.5: USB の NVIC 設定</caption>
+                <br>
+                <img src="" alt="USB の NVIC 設定">
             </p>
 
             <p class="blog_m">
