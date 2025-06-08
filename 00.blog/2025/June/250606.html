@@ -53,7 +53,7 @@
             <p class="blog_m">
                 <caption>図16.5: USB の NVIC 設定</caption>
                 <br>
-                <img src="" alt="USB の NVIC 設定">
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.5_NVIC_setting_of_USB.png" alt="USB の NVIC 設定">
             </p>
             
             <br>&nbsp;
@@ -62,38 +62,75 @@
             
             <p class="blog_m">
                 <caption>図16.6: Middleware の USB_DEVICE</caption>
-                <img src="" alt="">
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.6_USB_DEVICE_of_Middleware.png" alt="Middleware の USB_DEVICE">
             </p>
 
             <p class="blog_m">
-                <caption>図16.7: </caption>
-                <img src="" alt="">
-            </p>
-            <p class="blog_m">
-                <caption>図16.8: </caption>
-                <img src="" alt="">
-            </p>
-            <p class="blog_m">
-                <caption>図16.9: </caption>
-                <img src="" alt="">
-            </p>
-            <p class="blog_m">
-                <caption>図16.10: </caption>
-                <img src="" alt="">
-            </p>
-            <p class="blog_m">
-                <caption>図16.11: </caption>
-                <img src="" alt="">
-            </p>
-            <p class="blog_m">
-                <caption>図16.12: </caption>
-                <img src="" alt="">
-            </p>
-            <p class="blog_m">
-                <caption>図16.13: </caption>
-                <img src="" alt="">
+                <caption>図16.7: HID を選択</caption>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.6_USB_DEVICE_of_Middleware.png" alt="HID を選択">
             </p>
 
+            <br>&nbsp;
+            USB接続するには、外部の水上振動子が必要です。
+            これは、USB 規格でのクロックの精度が 2500ppm に対して、 STM32G491 の内臓クロックの精度が 5% ぐらいだからです。
+            Nucleo のボードは、 STLINK/V2-1 部分に接続されている 8MHz のクロックを Bypass 入力することが可能です。
+            外部の水上振動子入力を設定します。
+            Systemcore の RCC を選んで、HSE を Bypass にします。
+
+            <p class="blog_m">
+                <caption>図16.8: Systemcore の RCC</caption>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.8_RCC_of_Systemcore.png" alt="Systemcore の RCC">
+            </p>
+
+            <p class="blog_m">
+                <caption>図16.9: HSE を設定</caption>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.9_select_of_HSE.png" alt="HSE を設定">
+            </p>
+
+            <hr>
+            <h4>MCO出力について</h4>
+            &nbsp;
+            STM32シリーズには、MCOというPLLや、HSEなどのクロックを外に出力できるピンがあります。
+            しかし、このピンにはDutyの規定がありません。
+            いっぽう、ほとんどの矩形波はクロック入力にするデバイスにはDutyの規定があります。
+            このピンは、単純に発信しているかどうかを確認す津ラメのピンで、外部に撮りまわして他のデバイスにつなぐというものには適していません。
+            この章では、STM32G491 の MCO 出力を STM32G491 のクロック入力にしていますが、あくまでもサンプル例で、実際に基板を起こす場合は、このやり方はお勧めしません。
+            <hr>
+
+            <br>&nbsp;
+            設定が終わると、ピン配置も後述のようになっています。
+            <p class="blog_m">
+                <caption>図16.10: ピン配置その1</caption>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.10_pin_assignment1.png" alt="ピン配置その1">
+            </p>
+
+            <p class="blog_m">
+                <caption>図16.11: ピン配置その2</caption>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.11_pin_assignment2.png" alt="ピン配置その2">
+            </p>
+
+            <br>&nbsp;
+            クロック設定は以下のように行います。
+            まず、HSEの外側にある Input clock を8MHz にします。
+            次に、 HCKL に 84MHz にします。
+            最後に、 Resolve clock issue というボタンをクリックします。
+            最終的に次のような、クロックツリーになります。
+
+            <p class="blog_m">
+                <caption>図16.12: クロックツリー</caption>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.12_clocktree.png" alt="クロックツリー">
+            </p>
+
+            <br>&nbsp;
+            Middleware の USB_DEVICE から、 Configuration の Device Descriptor を選んで、 PID を 22352 (0x5750) にします。
+            <p class="blog_m">
+                <caption>図16.13: USB PID の変更</caption>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.13_change_of_USB_PID.png" alt="USB PID の変更">
+            </p>
+
+            <br>&nbsp;
+            GUI での設定を一度終了します。
+            メニューの Project → Generate Code から、コードの生成をします。
 
         </p>
         <p>
