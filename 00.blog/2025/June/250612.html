@@ -1,0 +1,10 @@
+STM32のUSB IP coreは、かなり複雑な構成になっていて、かつシリーズによって、構成が異なります。
+デバイスドライバはstm32f4xx_hal_pcd.cになっており、その上にMiddlewareが載っていて、なんとか扱える作りになっています。
+ラフに説明すると、次のようになっています。
+・デバイスドライバ内のHAL_PCD_IRQHandlerが処理のコア
+・stm32f4xx_hal_pcd.cはstm32f4xx_ll_usb.cのレジスタアクセスのラッパーを呼び出す
+・Middlewareのusbd_core.cがhal_pcdおよびll_usbのラッパー
+・Middlewareのusbd_hid.cがusbd_coreのラッパー
+・初期化系、Callback系はusbd_conf.cにまとめてあります。
+今回のmain.cでは、usbd_hid.c層の関数を呼んでいます。
+自分でプログラムする場合は、この層を使うのがオススメです。
