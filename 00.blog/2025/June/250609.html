@@ -33,10 +33,10 @@
             <br>&nbsp;
             SystemCore の NVICから、EXTI lin[15:10]を選び、割り込みを Enable にし、 Preemption Priority を2にします。
             
-            <p class="blog_m">
-                <caption>図16.17: NVIC の　EXTI13 の設定</caption>
+            <p class="blog">
+                <caption>図16.17: NVIC の EXTI13 の設定</caption>
                 <br>
-                <img src="" alt="NVIC のEXTI13 の設定">
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.17_settings_of_EXTI13_NVIC.png" alt="NVIC のEXTI13 の設定">
             </p>
             
             <br>&nbsp;
@@ -45,7 +45,320 @@
             USB の仕様書には、キーボードのレポートディスクリプタが記載されています。
             これをコピーします。
             <br>&nbsp;
+            ここにある usbd_hid.c ファイルを修正します。
+            オープンしてください。
+
+            <p class="blog_s">
+                <caption>図16.18: usbd_hid.c の位置</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.18_position_of_usbd_hid.png" alt="usbd_hid.c の位置">
+            </p>
             
+            HID_MOUSE_RepotrDesc の中身を差し替えます。
+
+            <caption>リスト16.1: HID_MOUSE_RepotrDesc</caption>
+            <pre>
+__ALIGN_BEGIN static uint8_t HID_MOUSE_ReportDesc[HID_MOUSE_REPORT_DESC_SIZE] __ALIGN_END =
+{
+  0x05,   0x01,
+  0x09,   0x02,
+  0xA1,   0x01,
+  0x09,   0x01,
+
+  0xA1,   0x00,
+  0x05,   0x09,
+  0x19,   0x01,
+  0x29,   0x03,
+
+  0x15,   0x00,
+  0x25,   0x01,
+  0x95,   0x03,
+  0x75,   0x01,
+
+  0x81,   0x02,
+  0x95,   0x01,
+  0x75,   0x05,
+  0x81,   0x01,
+
+  0x05,   0x01,
+  0x09,   0x30,
+  0x09,   0x31,
+  0x09,   0x38,
+
+  0x15,   0x81,
+  0x25,   0x7F,
+  0x75,   0x08,
+  0x95,   0x03,
+
+  0x81,   0x06,
+  0xC0,   0x09,
+  0x3c,   0x05,
+  0xff,   0x09,
+
+  0x01,   0x15,
+  0x00,   0x25,
+  0x01,   0x75,
+  0x01,   0x95,
+
+  0x02,   0xb1,
+  0x22,   0x75,
+  0x06,   0x95,
+  0x01,   0xb1,
+
+  0x01,   0xc0
+};
+            </pre>
+
+            <br>&nbsp;
+            HID_MOUSE_ReportDesc の配列サイズ「HID_MOUSE_REPORT_DESC_SIZE」で右クリックして、 Declarations の Project を選択すると、HID_MOUSE_REPORT_DESC_SIZE のファイル位置が、、見つかりませんでした。。
+
+            <p class="blog">
+                <caption>図16.19: HID_MOUSE_REPORT_DESC_SIZE のファイル位置検索</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.19_serch_the_file_position_of_HID_MOUSE_REPORT_DESC_SIZE.png" alt="HID_MOUSE_REPORT_DESC_SIZE のファイル位置検索">
+            </p>
+
+            serch text の Project で出てきました。
+            <p class="blog_m">
+                <caption>図16.20: HID_MOUSE_REPORT_DESC_SIZE のファイル位置</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/16.20_The_file_position_of_HID_MOUSE_REPORT_DESC_SIZE.png" alt="HID_MOUSE_REPORT_DESC_SIZE のファイル位置">
+            </p>
+
+            検索出てきませんでしたので、usbd_hid.h の以下箇所に値を 63 で書き込みます。
+
+            <caption>リスト16.2: HID_MOUSE_REPORT_DESC_SIZE</caption>
+            <pre>
+#define HID_MOUSE_REPORT_DESC_SIZE                 63U
+            </pre>
+
+            <hr>
+            <h4>BEGIN/ENDで囲まれていないところの修正</h4>
+            &nbsp;
+            今回の修正点は、BEGIN と END のコメントに囲まれていません。
+            なので、 MX Perspective でコードを再生成すると初期化されます。
+            ここはユーザーが変更するので、BIGIN と END のコメントに対応してほしいところです。
+            <hr>
+
+            <br>&nbsp;
+            キーボードの場合、デバイスからホストに返すINパケットは8バイトです。
+            ホストからデバイスに飛んでくるOUTパケットは1バイトです。
+            後述のように配置されます。
+
+            <table>
+                <caption>図16.21: USB キーボードの IN パケット</caption>
+                <tr>
+                    <th></th>
+                    <th>b7</th>
+                    <th>b6</th>
+                    <th>b5</th>
+                    <th>b4</th>
+                    <th>b3</th>
+                    <th>b2</th>
+                    <th>b1</th>
+                    <th>b0</th>
+                </tr>
+                <tr>
+                    <td>Byte0</td>
+                    <td>
+                        Right
+                        <br>GUI
+                    </td>
+                    <td>
+                        Right
+                        <br>Alt
+                    </td>
+                    <td>
+                        Right
+                        <br>Shift
+                    </td>
+                    <td>
+                        Right
+                        <br>Ctrl
+                    </td>
+                    <td>
+                        Left
+                        <br>GUI
+                    </td>
+                    <td>
+                        Left
+                        <br>Alt
+                    </td>
+                    <td>
+                        Left
+                        <br>Shift
+                    </td>
+                    <td>
+                        Left
+                        <br>Ctrl
+                    </td>
+                </tr>
+                <tr>
+                    <td>Byte1</td>
+                    <td colspan="8">0</td>
+                </tr>
+                <tr>
+                    <td>Byte2</td>
+                    <td colspan="8">Key1</td>
+                </tr>
+                <tr>
+                    <td>Byte3</td>
+                    <td colspan="8">Key2</td>
+                </tr>
+                <tr>
+                    <td>Byte4</td>
+                    <td colspan="8">Key3</td>
+                </tr>
+                <tr>
+                    <td>Byte5</td>
+                    <td colspan="8">Key4</td>
+                </tr>
+                <tr>
+                    <td>Byte6</td>
+                    <td colspan="8">Key5</td>
+                </tr>
+                <tr>
+                    <td>Byte7</td>
+                    <td colspan="8">Key6</td>
+                </tr>
+            </table>
+
+            <table>
+                <caption>図16.22: USB キーボードの OUT パケット</caption>
+                <tr>
+                    <th></th>
+                    <th>b7</th>
+                    <th>b6</th>
+                    <th>b5</th>
+                    <th>b4</th>
+                    <th>b3</th>
+                    <th>b2</th>
+                    <th>b1</th>
+                    <th>b0</th>
+                </tr>
+                <tr>
+                    <td>Byte0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>Kana</td>
+                    <td>Compose</td>
+                    <td>
+                        Scroll
+                        <br>Lock
+                    </td>
+                    <td>
+                        Caps
+                        <br>Lock
+                    </td>
+                    <td>
+                        Num
+                        <br>Lock
+                    </td>
+                </tr>
+            </table>
+
+            <br>&nbsp;
+            この OUT パケットは、キーボード上の LED を ON/OFF するためのデータです。
+            私の PC では CAPSLOCK ぐらいしか使いませんでした。
+            <br>&nbsp;
+            さらに、 main.c のコードを修正していきます。
+
+            <caption>リスト16.3: BEGIN PV コード</caption>
+            <pre>
+/* USER CODE BEGIN PV */
+extern USBD_HandleTypeDef hUsbDeviceFS;
+__IO uint8_t Pushed = 0;
+/* USER CODE END PV */
+            </pre>
+
+            <caption>リスト16.4: BEGIN PFP コード</caption>
+            <pre>
+/* USER CODE BEGIN PFP */
+uint8_t USBD_HID_SendReport (USBD_HandleTypeDef *pdev, uint8_t *report, uint16_t len);
+/* USER CODE END PFP */
+            </pre>
+
+            <caption>リスト16.5: BEGIN 1 コード</caption>
+            <pre>
+  /* USER CODE BEGIN 1 */
+	uint8_t buf[0];
+  /* USER CODE END 1 */
+            </pre>
+
+            <caption>リスト16.6: BEGIN 3 コード</caption>
+            <pre>
+    /* USER CODE BEGIN 3 */
+	memset(buf, 0, 8);
+	if (Pushed == 1){
+		// Push button
+		buf[0] = 5; // Left Ctrl + Alt
+		buf[2] = 0x4c; // Delete
+		buf[3] = 0xe0; // Left Ctrl
+		buf[4] = 0xe2; // Left Alt
+		USBD_HID_SendReport(&hUsbDeviceFS, buf, 8);
+		Pushed = 0;
+
+		HAL_Delay(100); //Release button
+
+		buf[0] = 0;
+		buf[2] = 0;
+		buf[3] = 0;
+		buf[4] = 0;
+		USBD_HID_SendReport(&hUsbDeviceFs, buf, 8);
+	}
+  }
+  /* USER CODE END 3 */
+            </pre>
+
+            <caption>リスト 16.7: BEGIN 4 コード</caption>
+            <pre>
+/* USER CODE BEGIN 4 */
+void HAL_GPIO_EXTI_Callback (uint16_t GPIO_Pin)
+{
+	if(GPIO_Pin == GPIO_PIN_13){
+		Pushed = 1;
+	}
+}
+/* USER CODE END 4 */
+            </pre>
+
+            <br>&nbsp;
+            usbd.hid.c の中の USBD_HID_CfgFSDesc の配列の後述の箇所をマウスからキーボードに変更します。
+
+            <caption>リスト 16.8: マウスからキーボードに変更</caption>
+            <pre>
+/* USB HID device FS Configuration Descriptor */
+__ALIGN_BEGIN static uint8_t USBD_HID_CfgFSDesc[USB_HID_CONFIG_DESC_SIZ] __ALIGN_END =
+{
+  0x09,                                               /* bLength: Configuration Descriptor size */
+  USB_DESC_TYPE_CONFIGURATION,                        /* bDescriptorType: Configuration */
+  USB_HID_CONFIG_DESC_SIZ,                            /* wTotalLength: Bytes returned */
+  0x00,
+  0x01,                                               /* bNumInterfaces: 1 interface */
+  0x01,                                               /* bConfigurationValue: Configuration value */
+  0x00,                                               /* iConfiguration: Index of string descriptor describing the configuration */
+#if (USBD_SELF_POWERED == 1U)
+  0xE0,                                               /* bmAttributes: Bus Powered according to user configuration */
+#else
+  0xA0,                                               /* bmAttributes: Bus Powered according to user configuration */
+#endif
+  USBD_MAX_POWER,                                     /* MaxPower 100 mA: this current is used for detecting Vbus */
+
+  /************** Descriptor of Joystick Mouse interface ****************/
+  /* 09 */
+  0x09,                                               /* bLength: Interface Descriptor size */
+  USB_DESC_TYPE_INTERFACE,                            /* bDescriptorType: Interface descriptor type */
+  0x00,                                               /* bInterfaceNumber: Number of Interface */
+  0x00,                                               /* bAlternateSetting: Alternate setting */
+  0x01,                                               /* bNumEndpoints */
+  0x03,                                               /* bInterfaceClass: HID */
+  0x01,                                               /* bInterfaceSubClass : 1=BOOT, 0=no boot */
+  0x01,                                               /* nInterfaceProtocol : 0=none, 1=keyboard, 2=mouse */
+            </pre>
+
+            <br>&nbsp;
+            これをそのままビルドすると、特にエラーはありません。
         </p>
         <p>
             <h1>今日の出来事</h1>
