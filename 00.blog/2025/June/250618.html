@@ -14,20 +14,67 @@
             <h1>2025年6月18日(水) 第16章【MCU】リンカファイル_WindowsではじめるSTM32</h1>
             <h2 id="18">18 リンカファイル</h2>
             <h3 id="18.4">18.5 SECTION</h3>
-            ここからが、C コンパイラで作成された　section を配置する箇所です。
-            <caption>リスト18.5: SECTION</caption>
+            ここからが、C コンパイラで作成された section を配置する箇所です。
+            STM32 の gcc では、次のような SECTION わけをします。
+            重要なものをリストアップします。
+
+            <table>
+                <caption>表18.1: C 言語での section</caption>
+                <tr>
+                    <td>section 名</td>
+                    <td>配置されるもの</td>
+                </tr>
+                <tr>
+                    <td>text</td>
+                    <td>プログラムコード本体</td>
+                </tr>
+                <tr>
+                    <td>data</td>
+                    <td>初期値のある性的変数</td>
+                </tr>
+                <tr>
+                    <td>bss</td>
+                    <td>初期値のない静的変数</td>
+                </tr>
+                <tr>
+                    <td>rodata</td>
+                    <td>読み出し専用のデータ( printf の "hello world" など )</td>
+                </tr>
+            </table>
+
+            <br>&nbsp;
+            .bss は、 C のスタートアップコードで 0 に初期化されるのが保証されます。
+
+            <caption>リスト18.5: .data <section></section></caption>
             <pre>
+ /* Initialized data sections into "RAM" Ram type memory */
+  .data :
+  {
+    . = ALIGN(4);
+    _sdata = .;        /* create a global symbol at data start */
+    *(.data)           /* .data sections */
+    *(.data*)          /* .data* sections */
+    *(.RamFunc)        /* .RamFunc sections */
+    *(.RamFunc*)       /* .RamFunc* sections */
+
+    . = ALIGN(4);
+    _edata = .;        /* define a global symbol at data end */
+
+  } >RAM AT> FLASH
             </pre>
             
             <br>&nbsp;
+            .data section で重要なのは 「 &gt;RAM AT &gt; FLASH」の行で、.data そのものは書き換えのできる変数なので、 RAM に配置されますが、初期値は FLASH に配置されます。
+            C のスタートアップコードで、FLASH から RAM にコピーされるのが保証されます。
             
         </p>
         <p>
             <h1>今日の出来事</h1>
             今日は、出社。
+            <br>少し進みだした感があります。
             <br>
-            <br>
-            <br>
+            <br>にゃんこ大戦争の話を長男とできました!
+            <br>とりあえず、宝を集める必要があるようです。
         </p>
         <p>
             <h2>今日の進捗</h2>
