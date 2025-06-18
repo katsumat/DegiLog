@@ -16,11 +16,17 @@
             <h3 id="18.4">18.4 メモリ定義</h3>
             <caption>リスト18.4: メモリ定義</caption>
             <pre>
+/* Memories definition */
+MEMORY
+{
+  RAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 112K
+  FLASH    (rx)    : ORIGIN = 0x8000000,   LENGTH = 512K
+}
             </pre>
             
             <br>&nbsp;
-            RAM と　FLASH (ROM) の固定アドレスサイズを指定しています。
-            STM32 の場合、　RAM も　FLASH も　ORIGIN は固定です。
+            RAM と FLASH (ROM) の固定アドレスサイズを指定しています。
+            STM32 の場合、 RAM も FLASH も　ORIGIN は固定です。
             LENGTH がデバイスによって異なります。
             また、メモリの属性　(read,　write, 実行可能) もここで定義します。
         </p>
