@@ -44,7 +44,7 @@ MEMORY
   	. = ALIGN(4);
   	KEEP (*(.version*))
   	. = ALIGN(4);
-  } >FASHVER
+  } >FLASHVER
   
   /* Used by the startup to initialize data */
   _sidata = LOADADDR(.data);
@@ -56,7 +56,7 @@ MEMORY
             <caption>リスト 18.9: version 変数</caption>
             <pre>
 /* USER CODE BEGIN PV */
-__attribute__((section(".version"))) const uint32_t version = 1;
+__attribute__((section(".version"))) const uint32_t version = 1234;
 /* USER CODE END PV */
             </pre>
 
