@@ -15,6 +15,69 @@
             <h2 id="18">18 リンカファイル</h2>
             <h3 id="18.8">18.8 SECTION を追加(FLASH の特定位置に置きたい場合)</h3>
             &nbsp;
+            たとえば、プログラムのバージョン番号などを、FLASH アドレスの最後の位置において、バイナリで見てもすぐにわかるようにしたい、ということがあるとします。
+            <br>&nbsp;
+            まず、適当なプロジェクトを作成します。
+            GitHub に挙げてあります。
+            Versionという名前です。
+            <br>&nbsp;
+            そしてメモリ定義を書き換えます。
+
+            <caption>リスト 18.7: FLASHVER 定義</caption>
+            <pre>
+/* Memories definition */
+MEMORY
+{
+  RAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 112K
+  FLASH    (rx)    : ORIGIN = 0x8000000,   LENGTH = 512K
+  FLASHVER (r)    : ORIGIN = 0x8000000+512k - 4, LENGTH = 4
+}
+            </pre>
+
+            <br>&nbsp;
+            つぎに、_sidata 前に、バージョン用の SECTION を定義します。
+
+            <caption>リスト 18.8: .version SECTION</caption>
+            <pre>
+  .version :
+  {
+  	. = ALIGN(4);
+  	KEEP (*(.version*))
+  	. = ALIGN(4);
+  } >FLASHVER
+  
+  /* Used by the startup to initialize data */
+  _sidata = LOADADDR(.data);
+            </pre>
+
+            <br>&nbsp;
+            最後に、サンプルコードを作成して、main.c にバージョン用の変数を定義します。
+
+            <caption>リスト 18.9: version 変数</caption>
+            <pre>
+/* USER CODE BEGIN PV */
+__attribute__((section(".version"))) const uint32_t version = 1234;
+/* USER CODE END PV */
+            </pre>
+
+            <br>&nbsp;
+            ビルドしてバイナリを確認すると、最後の4バイトに1が格納されています。
+            (STM32はリトルエンディアンなので、 01 00 00 00 )。
+
+            <hr>
+.version        0x00000000        0x4
+                0x00000000                        . = ALIGN (0x4)
+ *(.version*)
+ .version       0x00000000        0x4 ./Core/Src/main.o
+                0x00000000                version
+                0x00000004                        . = ALIGN (0x4)
+                0x08001238                        _sidata = LOADADDR (.data)
+            <hr>
+
+            <p class="blog_s">
+                <caption>図18.1: Version.bin</caption>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/18.1 Version.bin.png" alt="Version.bin">
+            </p>
         </p>
         <p>
             <h1>今日の出来事</h1>
