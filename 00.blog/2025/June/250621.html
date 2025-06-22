@@ -65,13 +65,10 @@ __attribute__((section(".version"))) const uint32_t version = 1234;
             (STM32はリトルエンディアンなので、 01 00 00 00 )。
 
             <hr>
-.version        0x00000000        0x4
-                0x00000000                        . = ALIGN (0x4)
  *(.version*)
- .version       0x00000000        0x4 ./Core/Src/main.o
-                0x00000000                version
-                0x00000004                        . = ALIGN (0x4)
-                0x08001238                        _sidata = LOADADDR (.data)
+ .version       0x0807fffc        0x4 ./Core/Src/main.o
+                0x0807fffc                version
+                0x08080000                        . = ALIGN (0x4)
             <hr>
 
             <p class="blog">
