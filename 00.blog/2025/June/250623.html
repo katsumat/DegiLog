@@ -1,0 +1,138 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年6月23日(月) 【MCU】ブートローダー_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250622.html">前のブログ</a> | <a href="./250624.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年6月23日(月) 第19章【MCU】ブートローダー_WindowsではじめるSTM32</h1>
+            <h2 id="19">19 ブートローダー</h2>
+            &nbsp;
+            STM32 には通常の FLASH とは別に、 BOOT0 ピンで特別に起動できるブートローダーが内蔵されています。
+            これを使うと、 UART、 USB、 SPI、 I2C など経由でFLASH への書き込みが STLINK なしでできます。
+            プロユースでは、工場での量産の時に、量産用 FLASH 書き込み機無しで、 FLASH に書き込みできるので便利です。
+            <br>&nbsp;
+            詳細は ST のサイトのある AN2606 に記載されています。
+            
+            <p class="blog">
+                <caption>図19.1: STM32G491xx</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/19.1_STM32G491xE.bmp" alt="STM32G491xx">
+            </p>
+
+            <br>&nbsp;
+            G491xxのブートパターンは「Pattern 15」と書かれているので、それらも見てみます。
+
+            <p class="blog">
+                <caption>図19.2: パターン15</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/19.2_pattern15.png" alt="パターン15">
+            </p>
+
+            <br>&nbsp;
+            BOOT0=1、BOOT1=0 に設定すると、ブートローダに切り替わります。
+            Table.110 に細かい説明があります。
+            簡単にまとめると、USART1/2/3、I2C2/3、SPI1/2、DFUの入力があります。
+
+            <br>&nbsp;
+            ここでのポイントその1は、「使用するポート以外の入力ピンは、STM32起動時にHまたはLに固定する必要がある」です。
+            たとえば、UART1をブートローダー用にしている場合、その他のポートの入力ピン
+            (UART2のRX、I2CのSCL、SPIのCLK、DFU)
+            はすべてHまたはLに固定します。
+            Figure.68に入力ピンをセンスするフローチャートがあります。
+            これを見ると、目的のピンに入力信号が入る前に、他のピンに入力が入ると、それらのポートのブートローダーに切り替わってしまい、目的のブートローダーが動かなくなります。
+            よくある例は、SPIポートをI2Sモードのスレーブで使用していて、起動時に外部のDACなどからSCLKが入力されてしまい、ブートローダーがそれらに切り替わって、目的のブートローダーが動かないということです。
+            <br>&nbsp;
+            ポイントその2は、USBを使用するときにHSEをつなぐのですが、8MHz以下を使用してください。
+            AN2606には、以下のようにしれっと書いてあります。
+
+            <p class="blog">
+                <caption>図19.3: HSEについて</caption>
+                <br>
+                <img src="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/19.3_HSE.png" alt="HSEについて">
+            </p>
+
+            <br>&nbsp;
+            納得いかないのは、
+            「For example, it is better to use 8MHz instead of 25MHz.」
+            とあるのに
+            「the user must use low frequency rather than high frequency HSE crystal values」
+            と書いてあるところです。
+            「mustなのかbetterなのか、はっきりしろ」
+            といいたいです。
+            個人的経験からは、8MHz以下が必須です。
+
+            <br>&nbsp;
+            ポイントその3は、ブートローダーを使用するときにはSTM32CubeProgrammerというのを使うと便利なのですが、これのライセンスに
+            「このソフトウェアをして被ったいかなる損害もSTマイクロエレクトロニクスは保証しません」
+            と書かれています。
+            これはフリーソフトで、よくある文面なので仕方ないです。
+            プロユースでも同じです。
+            STM32CubeProgrammerを使う場合は、このあたりを覚悟して使いましょう。
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>いろいろ新たな要求が出てきています。。
+            <br>
+            <br>夜はいつもどおり、長男とにゃんこ大戦争( ;∀;)
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../2025.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250623.html">
+                        2025年6月23日(月) 【MCU】リンカファイル_WindowsではじめるSTM32
+                        <br>19 ブートローダー
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>18/23.18章 77%
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;81.1kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
