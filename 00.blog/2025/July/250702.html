@@ -20,32 +20,30 @@
             <h3 id="21.1">21.1 arm_math.h や CMSIS DSP をコピーしない</h3>
             &nbsp;
             手動でコピーする必要があります。
-        
-
-            <ul>
-                <li>筐体内のUSBコネクタに、サービスマンが筐体を開けて、USBメモリ内に特定のファイル名があったときに、アップデート</li>
-                <li>SoC に GPIO と UART をつないでおいて、 SoC から GPIO を L にして、 UART から ymodem でアップデート</li>
-            </ul>
-
-            <br>&nbsp;
-            他にもいろいろ使用例は考えられます。
-            内臓のブートローダープログラムで対応できないようないろいろなパターンに対応可能です。
+            そのときに、-D、-l、-L を、適切に設定する必要があります。
+            
+            <h3 id="21.2">21.2 FreeRTOS のタスク内で　printf の "%f" を使うとハングアップ</h3>
+            &nbsp;
+            通常の printf での　%f の場合、 newlib-nano をリンクすると使えます。
+            ところが、FreeRTOS の　Task 内では動作しません。
+            色々調べました。
+            結論から言うと、誰も解決していないようです。
         </p>
         <p>
             <h1>今日の出来事</h1>
-            今日は、在宅勤務。
-            <br>月曜休んだこともあり、1日忙しかったです。
+            今日は、出社。
             <br>
-            <br>夜は在宅勤務だったので、家族が起きている時間にご飯を食べれてよかったです。
+            <br>
+            <br>
         </p>
         <p>
             <h2>今日の進捗</h2>
             <a href="../../2025.html"><h3>ブログ</h3></a>
             <ul>
                 <li>
-                    <a href="./250701.html">
-                        2025年7月1日(火) 【MCU】IAP_WindowsではじめるSTM32
-                        <br>20.7 実際の使用例
+                    <a href="./250702.html">
+                        2025年7月2日(水) 【MCU】IAP_WindowsではじめるSTM32
+                        <br>21 バグ
                     </a>
                     <br>->新規作成
                 </li>
@@ -70,7 +68,7 @@
                     <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
                         WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
                     </a>
-                    <br>19/23.18章 81%
+                    <br>20/23.18章 86%
                 </li>
                 <li>
                     -&gt;他更新なし
@@ -79,7 +77,7 @@
         </p>
         <p>
             <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
-            -&gt;82.15kg 目標:75kg
+            -&gt;81.5kg 目標:75kg
         </p>
         <p>
             <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
