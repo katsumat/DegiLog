@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device=width,initial=scale=1">
-        <title>2025年7月1日(火) 【MCU】IAP_WindowsではじめるSTM32</title>
+        <title>2025年7月2日(水) 【MCU】バグ_WindowsではじめるSTM32</title>
         <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
@@ -11,12 +11,16 @@
     </head>
     <body>
         <p>
-            <h1>2025年7月1日(火) 第20章【MCU】IAP_WindowsではじめるSTM32</h1>
-            <h2 id="20">20 IAP(In Application Program)によるデュアルプレート</h2>
-            <h3 id="20.7">20.7 実際の使用例</h3>
+            <h1>2025年7月2日(水) 第21章【MCU】バグ_WindowsではじめるSTM32</h1>
+            <h2 id="21">21 バグ</h2>
+            <br>&nbsp;
+            STM32CubeIDE は、　v1.7.0 になって、だいぶバグが減りました。
+            まだ気が付いたところを列挙します。
+            
+            <h3 id="21.1">21.1 arm_math.h や CMSIS DSP をコピーしない</h3>
             &nbsp;
-            市場に流れた後、STM32のファームウェア書き込みが必要な時に使います。
-            こんな例がありました。
+            手動でコピーする必要があります。
+        
 
             <ul>
                 <li>筐体内のUSBコネクタに、サービスマンが筐体を開けて、USBメモリ内に特定のファイル名があったときに、アップデート</li>
