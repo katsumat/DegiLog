@@ -4,15 +4,61 @@
         <meta charset="UTF-8">
         <title>我が家の身長</title>
         <link rel="stylesheet" type="text/css" href="../mystyle.css">
+
+                <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            // Google Chartsを読み込む
+            google.charts.load('current', { packages: ['corechart'] });
+            
+            // グラフを描画する関数をコールバックとして登録
+            google.charts.setOnLoadCallback(drawChart);
+            
+            function drawChart() {
+                // データを作成
+                const data = google.visualization.arrayToDataTable([
+                    ['日付', '体温', '安静心拍数', '体重'], // ヘッダー行
+                    [new Date(2025, 5, 10), 37, 50, 82.2],
+                    [new Date(2025, 6, 31), 36.7, 47, 84.7], // 7月31日
+                    [new Date(2025, 7, 1), 36.7, 47, 83.9], // 8月1日
+                    [new Date(2025, 7, 2), ,, 83.4], // 8月2日
+                ]);
+
+            // オプションを設定
+            const options = {
+                title: '日別進捗状況',
+                hAxis: {
+                    title: '日付',
+                    format: 'yyyy/MM/dd', // 日付のフォーマット
+                    gridlines: { count: 6 },
+                },
+                vAxis: {
+                    title: 'ページ数',
+                    minValue: 0,
+                },
+                colors: ['#4285F4', '#FBBC05', '#34A853'], // 線の色（予定、計画、実績）
+                curveType: 'function', // 曲線
+                legend: { position: 'bottom' },
+            };
+            
+            // グラフを描画するDOM要素を指定
+            const chart = new google.visualization.LineChart(document.getElementById('curve_chart'));
+            // グラフを描画
+            chart.draw(data, options);
+        }
+        </script>
     </head>
     <body>
         <h1>我が家の身長</h1>
         <p class="height">
             <img src="height.jpg" alt="我が家の身長">
         </p>
-        <h1>私の体重</h1>
+        <h1>コンディション</h1>
         <p class="height">
             <img src="weight.jpg" alt="私の体重"
         </p>
+
+        <h1>進捗チャート</h1>
+            <!-- グラフを表示する領域 -->
+            <div id="curve_chart" style="width: 900px; height: 500px;"></div>
     </body>
 </html>
