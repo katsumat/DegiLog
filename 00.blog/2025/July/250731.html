@@ -1,0 +1,110 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年7月31日(木) 【MCU】Tips_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250730.html">前のブログ</a> | <a href="../August/250801.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年7月31日(木) 第23章 Tips_【MCU】WindowsではじめるSTM32</h1>
+            <h2 id="23.11">23.11 SDIO</h2>
+            &nbsp;
+            STM32G491の大きなペリフェラルで、この本で触れていないのはSDIOだけとなります。
+            ただ、SDIOに触れるのは、法的に難しい問題があります。
+
+            <h3 id="23.11.1">23.11.1 SDアソシエーション</h3>
+            &nbsp;
+            SD規格の管理及びライセンスのとりまとめは、SDアソシエーションが行っています。
+            正式な技術資料を入手するにはSDアソシエーションに入会する必要があり(初期費用 $2500)、ライセンス料はSD-3C、LLC、SDAの3カ所に払う必要があります。
+            たとえ同人ハードといえども、SDカード対応を謳う場合は逃れられません。
+
+            <h3 id="23.11.2">23.11.2 裏技チックなもの</h3>
+            &nbsp;
+            都市伝説で「MMCモードでSPI接続すると、ライセンス料を払わなくていい」というものがあります。
+            ただ、公式が認めているわけではなく、二次創作同人誌のような黙秘状態です。
+            藪蛇になる可能性があるので、この本を読んでいる方は、くれぐれも電凸などしないようにしましょう。
+            また、使えるSDカードが2Gまでという制限もつきます。
+
+            <h3 id="23.11.3">23.11.3 中華的な対策</h3>
+            &nbsp;
+            Aliexpress などで売っているハードには、TF カード対応と書かれてるものがあります。
+            これは、
+            「うちがサポートしてるのはTFカード! SDカードじゃないもん!」
+            という強引な論法です。
+            中国内ならともかく、日本でこれをやると100%捕まると思いますので、やめましょう。
+
+            <h3 id="23.11.4">23.11.4 STはどうしてる？</h3>
+            &nbsp;
+            STは大きい会社なので、SDアソシエーションに入会しています。
+            「STが入会してるなら、俺たちはライセンス料を払わなくてもいいんじゃね?」
+            と考えるかと思いますが、それは間違いです。
+            この世界、エンドのメーカーがライセンス料を支払うことになっています。
+            STのような半導体メーカー、組込みソフトハウスのようなソフトウェアメーカーは、必要に応じてSDアソシエーションに入会しなければなりませんが、ライセンス料払いません。
+            また、SDカードを使ったデジカメを例にすると、キャノンやニコンのようなエンドメーカーはSDアソシエーションに入会して、かつライセンス料を払う必要があります。
+            同人ハードもエンドメーカーであればSDアソシエーションに入会して、ライセンス料を払う必要があります。
+            法人ハードなら、なおさらです。
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、お休み。
+            <br>妻は仕事、長女は学童、長男と次男と丹波自然公園のプールへ。
+            <br>亀岡のプールより小さかったですが、3人で350円とコスパは最強でした。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../2025.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250731.html">
+                        2025年7月31日(木) 【MCU】Tips_WindowsではじめるSTM32
+                        <br>23.11 SDIO
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>22/23.18章 94%
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt;--.--kg 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
