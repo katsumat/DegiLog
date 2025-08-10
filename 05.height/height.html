@@ -1,64 +1,162 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>我が家の身長</title>
-        <link rel="stylesheet" type="text/css" href="../mystyle.css">
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <title>我が家の身長と私のコンディション（笑）</title>
+    <link rel="stylesheet" type="text/css" href="../mystyle.css" />
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    
+    <!-- 生成されたJSファイルを読み込み -->
+    <script src="conditioningsheet.js"></script>
 
-                <script src="https://www.gstatic.com/charts/loader.js"></script>
-        <script>
-            // Google Chartsを読み込む
-            google.charts.load('current', { packages: ['corechart'] });
-            
-            // グラフを描画する関数をコールバックとして登録
-            google.charts.setOnLoadCallback(drawChart);
-            
-            function drawChart() {
-                // データを作成
-                const data = google.visualization.arrayToDataTable([
-                    ['日付', '体温', '安静心拍数', '体重'], // ヘッダー行
-                    [new Date(2025, 5, 10), 37, 50, 82.2],
-                    [new Date(2025, 6, 31), 36.7, 47, 84.7], // 7月31日
-                    [new Date(2025, 7, 1), 36.7, 47, 83.9], // 8月1日
-                    [new Date(2025, 7, 2), ,, 83.4], // 8月2日
-                ]);
+    <script>
+        google.charts.load('current', { packages: ['corechart'] });
+        google.charts.setOnLoadCallback(drawAllCharts);
 
-            // オプションを設定
+        function drawAllCharts() {
+            const rawData = conditioningData;
+
+            // 詳細日別グラフ
+            drawChart('chart_div_detail', rawData, '体温・心拍数・体重の日別推移');
+
+            // 月平均グラフ
+            const monthAvgData = aggregateData(rawData, 'month');
+            drawChart('chart_div_month', monthAvgData, '体温・心拍数・体重の月平均');
+
+            // 年平均グラフ
+            const yearAvgData = aggregateData(rawData, 'year');
+            drawChart('chart_div_year', yearAvgData, '体温・心拍数・体重の年平均');
+        }
+
+        // グラフ描画共通関数
+        function drawChart(containerId, dataArray, title) {
+            const data = google.visualization.arrayToDataTable(dataArray);
+
             const options = {
-                title: '日別進捗状況',
-                hAxis: {
-                    title: '日付',
-                    format: 'yyyy/MM/dd', // 日付のフォーマット
-                    gridlines: { count: 6 },
-                },
-                vAxis: {
-                    title: 'ページ数',
-                    minValue: 0,
-                },
-                colors: ['#4285F4', '#FBBC05', '#34A853'], // 線の色（予定、計画、実績）
-                curveType: 'function', // 曲線
+                title: title,
+                curveType: 'function',
                 legend: { position: 'bottom' },
+                pointSize: 5,
+                vAxes: {
+                    0: { title: '体温 / 安静心拍数' },
+                    1: { title: '体重' }
+                },
+                series: {
+                    0: { targetAxisIndex: 0 },
+                    1: { targetAxisIndex: 0 },
+                    2: { targetAxisIndex: 1 }
+                }
             };
-            
-            // グラフを描画するDOM要素を指定
-            const chart = new google.visualization.LineChart(document.getElementById('curve_chart'));
-            // グラフを描画
+
+            const chart = new google.visualization.LineChart(document.getElementById(containerId));
             chart.draw(data, options);
         }
-        </script>
-    </head>
-    <body>
-        <h1>我が家の身長</h1>
-        <p class="height">
-            <img src="height.jpg" alt="我が家の身長">
-        </p>
-        <h1>コンディション</h1>
-        <p class="height">
-            <img src="weight.jpg" alt="私の体重"
-        </p>
 
-        <h1>進捗チャート</h1>
-            <!-- グラフを表示する領域 -->
-            <div id="curve_chart" style="width: 900px; height: 500px;"></div>
-    </body>
+        // 集計関数：nullを平均計算の母数から除外
+        function aggregateData(rawData, type) {
+            const header = rawData[0];
+            const agg = {};
+
+            for (let i = 1; i < rawData.length; i++) {
+                const row = rawData[i];
+                const date = row[0];
+                if (!(date instanceof Date)) continue;
+
+                let key;
+                if (type === 'month') {
+                    key = `${date.getFullYear()}-${('0' + (date.getMonth() + 1)).slice(-2)}`;
+                } else if (type === 'year') {
+                    key = `${date.getFullYear()}`;
+                } else {
+                    throw new Error('集計タイプは month または year で指定してください');
+                }
+
+                if (!agg[key]) {
+                    agg[key] = { sum: [0,0,0], count: [0,0,0] };
+                }
+
+                for (let col = 1; col <= 3; col++) {
+                    const val = row[col];
+                    if (val === null || val === '' || isNaN(val)) continue;
+                    agg[key].sum[col-1] += Number(val);
+                    agg[key].count[col-1] += 1;
+                }
+            }
+
+            const result = [];
+            result.push(header);
+
+            for (const k of Object.keys(agg).sort()) {
+                const sums = agg[k].sum;
+                const counts = agg[k].count;
+                const avg = sums.map((s, idx) => (counts[idx] > 0 ? s / counts[idx] : null));
+
+                let d;
+                if (type === 'month') {
+                    const [y, m] = k.split('-').map(Number);
+                    d = new Date(y, m - 1, 1);
+                } else {
+                    const y = Number(k);
+                    d = new Date(y, 0, 1);
+                }
+
+                result.push([d, ...avg]);
+            }
+            return result;
+        }
+
+        // リサイズ時にグラフ再描画（レスポンシブ対応）
+        window.addEventListener('resize', () => {
+            google.charts.setOnLoadCallback(drawAllCharts);
+        });
+    </script>
+
+    <style>
+        /* 画像とグラフを中央寄せ */
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        /* 画像を適度に大きく、かつレスポンシブに */
+        .height img {
+            max-width: 600px;
+            width: 90%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+        }
+
+        /* グラフ領域の中央寄せ＆最大幅設定 */
+        #chart_div_detail,
+        #chart_div_month,
+        #chart_div_year {
+            margin: 0 auto 60px auto;
+            max-width: 1000px;
+            height: 500px;
+        }
+
+        h1 {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>我が家の身長</h1>
+    <p class="height">
+        <img src="height.jpg" alt="我が家の身長" />
+    </p>
+
+    <h1>コンディション（日別）</h1>
+    <div id="chart_div_detail"></div>
+
+    <h1>コンディション（月平均）</h1>
+    <div id="chart_div_month"></div>
+
+    <h1>コンディション（年平均）</h1>
+    <div id="chart_div_year"></div>
+</body>
 </html>
