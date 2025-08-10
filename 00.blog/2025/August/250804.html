@@ -1,0 +1,129 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年8月4日(月) 【Python】コンディションデータの整形1</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250803.html">前のブログ</a> | <a href="./250805.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年8月4日(月) コンディションデータの整形1</h1>
+            <caption>calc_conditioningsheet.py</caption>
+            <pre>
+import openpyxl
+from datetime import datetime, timedelta
+from openpyxl.utils.datetime import from_excel
+
+def main():
+    input_file = "./" + input("ファイル名:") + ".xlsx"
+    wb = openpyxl.load_workbook(input_file, data_only=True)
+    
+    ws_conditioning = wb['安静時心拍数']    # 転記先シート
+    ws_weekday = wb['曜日ごとに整理']       # 転記元シート
+    
+    # 日付 → 体重 の辞書作成（曜日ごとに整理）
+    date_to_weight = {}
+    for row in ws_weekday.iter_rows(min_row=9):  # 8行目までがヘッダー
+        base_date_cell = row[1].value  # B列（日付）
+        
+        if isinstance(base_date_cell, datetime):
+            base_date = base_date_cell
+        elif isinstance(base_date_cell, (int, float)):
+            base_date = from_excel(base_date_cell, wb.epoch)
+        else:
+            continue
+
+        # C〜I列（3〜9列目）を順番に確認
+        for offset, col_idx in enumerate(range(2, 9)):  # 0始まりなのでC列は2、I列は8
+            weight_cell = row[col_idx].value
+            current_date = base_date.date() + timedelta(days=offset);
+            if weight_cell is not None and weight_cell != '':
+                date_to_weight[current_date] = weight_cell
+    
+    # 転記処理（安静時心拍数）
+    # C列が日付、M列が体重（0始まりで C=2, M=12）
+    for row in ws_conditioning.iter_rows(min_row=2):
+        date_cell = row[2].value
+        
+        if isinstance(date_cell, datetime):
+            key_date = date_cell.date()
+        elif isinstance(date_cell, (int, float)):
+            key_date = from_excel(date_cell, wb.epoch).date()
+        else:
+            continue
+        
+        weight_cell = row[12].value
+        if weight_cell is None or weight_cell == '':
+            if key_date in date_to_weight:
+                row[12].value = date_to_weight[key_date]
+    
+    wb.save("./output.xlsx")
+    print("output.xlsx に保存しました。")
+
+if __name__ == "__main__":
+    main()
+
+            </pre>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、在宅勤務。
+            <br>1週間休み明けで覚悟していましたが、思ったよりは止まっている仕事は少なくてほっとしました。
+            <br>
+            <br>明日からいそがしいぞ～・・
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../2025.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250804.html">
+                        2025年8月4日(月) 【Python】コンディションデータの整形1
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;Pythonに本ブログを追加
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>22/23.18章 94%
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt; 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
