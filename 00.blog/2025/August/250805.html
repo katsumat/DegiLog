@@ -1,0 +1,118 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年8月5日(火) 【Python】コンディションデータの整形2</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250804.html">前のブログ</a> | <a href="./250806.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年8月5日(火) コンディションデータの整形2</h1>
+            <caption>writeHTML_coditioningsheet.py</caption>
+
+            <pre>
+import pandas as pd
+
+file_path = r"C:\Users\user\OneDrive\conditioningsheet\conditioningsheet.xlsx"
+
+df = pd.read_excel(file_path, sheet_name="安静時心拍数", header=None, skiprows=2)
+
+# 必要な列を抽出
+df = df.iloc[:, [2, 5, 6, 12]]
+df.columns = ['日付', '体温', '安静心拍数', '体重']
+
+# 日付列を数値だけにして、Excelシリアルから日付に変換
+df = df[pd.to_numeric(df['日付'], errors='coerce').notna()]
+df['日付'] = pd.to_numeric(df['日付'])
+df['日付'] = pd.to_timedelta(df['日付'], unit='D') + pd.Timestamp('1899-12-30')
+
+result = []
+result.append("['日付', '体温', '安静心拍数', '体重']")
+
+for _, row in df.iterrows():
+    d = row['日付']
+    js_date = f"new Date({d.year}, {d.month-1}, {d.day})"
+
+    # 欠損値は null に変換
+    def val(x):
+        return "null" if pd.isna(x) else str(x)
+
+    values = [val(row['体温']), val(row['安静心拍数']), val(row['体重'])]
+
+    line = f"[{js_date}, {','.join(values)}]"
+    result.append(line)
+
+# JavaScriptコードとして書き出し
+js_output = "const conditioningData = [\n" + ",\n".join(result) + "\n];"
+
+# 出力先（.jsファイル）
+output_path = r"C:\Users\user\OneDrive\ドキュメント\KatsuMAT\DegiLog\05.height\conditioningsheet.js"
+with open(output_path, "w", encoding="utf-8") as f:
+    f.write(js_output)
+
+print(f"JavaScriptファイルとして出力しました → {output_path}")
+
+            </pre>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、出社。
+            <br>明日は合同デバグ。たくさん不具合が出ますように。。
+            <br>
+            <br>明日からもいそがしいぞ～・・
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../2025.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250805.html">
+                        2025年8月5日(火) 【Python】コンディションデータの整形2
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;Pythonに本ブログを追加
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>22/23.18章 94%
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt; 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
