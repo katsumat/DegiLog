@@ -1,0 +1,121 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2025年8月10日(日) 【MCU】Tips_WindowsではじめるSTM32</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./250809.html">前のブログ</a> | <a href="./250811.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2025年8月10日(日) 第23章 Tips_【MCU】WindowsではじめるSTM32</h1>
+            <h2 id="23.16">23.16 ブロッキング関数とノンブロッキング関数の違い</h2>
+            &nbsp;
+            HALには、実行が終了するまではその関数から抜けてこないブロッキング関数と、実行はハードウェアに任せて、設定だけ言ってすぐに戻ってくるノンブロッキング関数があります。
+            HAL_UART_Transmit はブロッキング関数で、HAL_UART_Transmit_IT と HAL_UART_Transmit_DMA ノンブロッキング関数です。
+            基本的に、_IT か _DMA が付いている関数がノンブロッキング関数です。
+            <br>&nbsp;
+            ノンブロッキング関数の場合、実際の通信は後から行われるので、注意が必要です。
+            <br>&nbsp;
+            ここで、過去にあったバグを紹介します。
+            <br>
+            <caption>リスト23.8: バグ付きノンブロッキング関数</caption>
+            <pre>
+int32_t SendChar(uint8_t ch)
+{
+    if (HAL_UART_Transmit_DMA(&huart1, &ch, 1) == HAL_OK) {
+        return 1;
+    }
+    return 0;
+}
+            </pre>
+
+            <br>&nbsp;
+            これは、どこがバグなのか説明しますと、引数の ch はスタックポインタ上に置かれます。
+            HAL_UART_Transmit_DMA にスタックポインタ上のアドレスを渡します。
+            そして、そのままこの関数
+            (SendChar)
+            は return 1; のラインを通って終了します。
+            STM32 の DMA は、スタックポインタのアドレスから、データを転送します。
+            しかし、 SendChar は終了しているので、そのアドレスは既に解放されています。
+            このケースの場合、普段はスタックポインタに積まれた ch の値が書き換えられていなかったので、正常なデータを送信していたのですが、まれに割込みなどでスタックポインタの内容が書き換わると、予想していないデータを送信します。
+            <br>&nbsp;
+            バグフィックス版がこちらです。
+
+            <br>
+            <caption>リスト23.9: バグ修正版ノンブロッキング関数</caption>
+            <pre>
+int32_t SendChar(uint8_t ch)
+{
+    static uint8_t _ch = 0;
+_ch = ch;
+    if (HAL_UART_Transmit_DMA(&huart1, &_ch, 1) == HAL_OK) {
+        return 1;
+    }
+    return 0;
+}
+            </pre>
+
+            <br>&nbsp;
+            static で宣言されたローカル変数は固定のアドレスに置かれるので、SendChar を抜けても書き換えられることなく、正しいデータを送信します。
+        <p>
+            <h1>今日の出来事</h1>
+            今日は、長男のロボット教室、長女のダンス練習でした。
+            <br>長男はキャンプに行った友達と午後はずっと家でゲームしてました。明日は夏休みの宿題しようね。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../2025.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./250810.html">
+                        2025年8月10日(日) 【MCU】Tips_WindowsではじめるSTM32
+                        <br>23.16 ブロッキング関数とノンブロッキング関数の違い
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/548.22.Getting_Started_with_STM32_on_Windows/STM32_on_Windows.html" target="_blank">
+                        WindowsではじめるSTM32 : WindowsでSTM32を使う!楽しむ!
+                    </a>
+                    <br>22/23.18章 94%
+                </li>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+            -&gt; 目標:75kg
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
