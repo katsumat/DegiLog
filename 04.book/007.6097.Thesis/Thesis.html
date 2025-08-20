@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>合格論文の書き方・事例集エンベデッドシステムスペシャリスト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <a href="../book.html">book</a>
+
+        <title>進捗グラフ</title>
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            // Google Chartsを読み込む
+            google.charts.load('current', { packages: ['corechart'] });
+            
+            // グラフを描画する関数をコールバックとして登録
+            google.charts.setOnLoadCallback(drawChart);
+            
+            function drawChart() {
+                // データを作成
+                const data = google.visualization.arrayToDataTable([
+                    ['日付', '実績'], // ヘッダー行
+                    [new Date(2025, 7, 14), 1.1], // 8月14日
+                    [new Date(2025, 7, 23), 1.2], // 8月23日
+                ]);
+
+            // オプションを設定
+            const options = {
+                title: '日別進捗状況',
+                hAxis: {
+                    title: '日付',
+                    format: 'yyyy/MM/dd', // 日付のフォーマット
+                    gridlines: { count: 6 },
+                },
+                vAxis: {
+                    title: 'ページ数',
+                    minValue: 0,
+                },
+                colors: ['#4285F4', '#FBBC05', '#34A853'], // 線の色（予定、計画、実績）
+                curveType: 'function', // 曲線
+                legend: { position: 'bottom' },
+            };
+            
+            // グラフを描画するDOM要素を指定
+            const chart = new google.visualization.LineChart(document.getElementById('curve_chart'));
+            // グラフを描画
+            chart.draw(data, options);
+        }
+        </script>
+    </head>
+    <body>
+        <h1>
+            合格論文の書き方・事例集エンベデッドシステムスペシャリスト
+            | 2025/8/14 ~ // day
+        </h1>
+        <p>
+            <h2>進捗チャート</h2>
+            <!-- グラフを表示する領域 -->
+            <div id="curve_chart" style="width: 900px; height: 500px;"></div>
+            
+            <h2>第1部 合格論文の書き方</h2>
+            <h3>第1章 本書を手にしたら読んでみる</h3>
+            <table>
+                <tr><th>節名</th><th>実施日</th><th>期間</th></tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2025/August/250813.html">
+                            1.1 効果を出すことにせいている方は読んでみる
+                        </a>
+                    </td>
+                    <td>2025/8/14~2025/8/14</td>
+                    <td>1day</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2025/August/250814.html">
+                            1.2 大人の学習を後押しする理由を確認してみる
+                        </a>
+                    </td>
+                    <td>2025/8/15~2025/8/23</td>
+                    <td>9day</td>
+                </tr>
+            </table>
+        </p>
+    </body>
+</html>
