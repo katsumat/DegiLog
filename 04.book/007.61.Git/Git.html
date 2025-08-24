@@ -361,14 +361,30 @@
                         </td>
                     </tr>
                     <tr>
-                        <td>コミットや作業ツリーとの差分を表示する</td>
-                        <td>diff</td><td>2024/3/12</td>
+                        <td rowspan="4">コミットや作業ツリーとの差分を表示する</td>
+                        <td rowspan="4">diff</td>
+                        <td>2024/3/12</td>
                         <td><code>git diff [コミットID-1] [コミットID-2] --name-only</code></td>
                         <td>
                             <a href="../../00.blog/2024/240422.html">
                                 コミットしたファイル一覧表示
                             </a>
                         </td>
+                    </tr>
+                    <tr>
+                        <td>2025/8/24</td>
+                        <td><code>git diff --cached</code></td>
+                        <td>インデックスとHEADの差分</td>
+                    </tr>
+                    <tr>
+                        <td>2025/8/24</td>
+                        <td><code>git diff</code></td>
+                        <td>インデックスと作業ツリーの差分</td>
+                    </tr>
+                    <tr>
+                        <td>2025/8/24</td>
+                        <td><code>git diff HEAD</code></td>
+                        <td>HEADとインデックスリスト含めた作業ツリーとの差分</td>
                     </tr>
                     <tr>
                         <td>コミットの差分・ファイルの内容を表示する</td>
