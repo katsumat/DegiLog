@@ -26,6 +26,10 @@
             // 年平均グラフ
             const yearAvgData = aggregateData(rawData, 'year');
             drawChart('chart_div_year', yearAvgData, '体温・心拍数・体重の年平均');
+
+            // 累積平均グラフ（★追加）
+            const cumulativeAvgData = cumulativeAverage(rawData);
+            drawChart('chart_div_cumulative', cumulativeAvgData, '体温・心拍数・体重の累積平均');
         }
 
         // グラフ描画共通関数
@@ -105,6 +109,32 @@
             return result;
         }
 
+        // 累積平均計算関数（★追加）
+        function cumulativeAverage(rawData) {
+            const header = rawData[0];
+            const result = [header];
+
+            let sums = [0, 0, 0];
+            let counts = [0, 0, 0];
+
+            for (let i = 1; i < rawData.length; i++) {
+                const row = rawData[i];
+                const date = row[0];
+                if (!(date instanceof Date)) continue;
+
+                for (let col = 1; col <= 3; col++) {
+                    const val = row[col];
+                    if (val === null || val === '' || isNaN(val)) continue;
+                    sums[col-1] += Number(val);
+                    counts[col-1] += 1;
+                }
+
+                const avg = sums.map((s, idx) => (counts[idx] > 0 ? s / counts[idx] : null));
+                result.push([date, ...avg]);
+            }
+            return result;
+        }
+
         // リサイズ時にグラフ再描画（レスポンシブ対応）
         window.addEventListener('resize', () => {
             google.charts.setOnLoadCallback(drawAllCharts);
@@ -131,7 +161,8 @@
         /* グラフ領域の中央寄せ＆最大幅設定 */
         #chart_div_detail,
         #chart_div_month,
-        #chart_div_year {
+        #chart_div_year,
+        #chart_div_cumulative {
             margin: 0 auto 60px auto;
             max-width: 1000px;
             height: 500px;
@@ -158,5 +189,9 @@
 
     <h1>コンディション（年平均）</h1>
     <div id="chart_div_year"></div>
+
+    <!-- ★追加：累積平均グラフ -->
+    <h1>コンディション（累積平均）</h1>
+    <div id="chart_div_cumulative"></div>
 </body>
 </html>
