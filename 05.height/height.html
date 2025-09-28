@@ -19,6 +19,10 @@
             // 詳細日別グラフ
             drawChart('chart_div_detail', rawData, '体温・心拍数・体重の日別推移');
 
+            // 週平均グラフ
+            const weekAvgData = aggregateData(rawData, 'week');
+            drawChart('chart_div_week', weekAvgData, '体温・心拍数・体重の週平均');
+
             // 月平均グラフ
             const monthAvgData = aggregateData(rawData, 'month');
             drawChart('chart_div_month', monthAvgData, '体温・心拍数・体重の月平均');
@@ -67,12 +71,17 @@
                 if (!(date instanceof Date)) continue;
 
                 let key;
-                if (type === 'month') {
+                if (type === 'week') {
+                    // 年と週番号をキーにする
+                    const year = date.getFullYear();
+                    const week = getWeekNumber(date);  // ISO週番号
+                    key = `${year}-W${('0' + week).slice(-2)}`;
+                } else if (type === 'month') {
                     key = `${date.getFullYear()}-${('0' + (date.getMonth() + 1)).slice(-2)}`;
                 } else if (type === 'year') {
                     key = `${date.getFullYear()}`;
                 } else {
-                    throw new Error('集計タイプは month または year で指定してください');
+                    throw new Error('集計タイプは week、month または year で指定してください');
                 }
 
                 if (!agg[key]) {
@@ -96,7 +105,11 @@
                 const avg = sums.map((s, idx) => (counts[idx] > 0 ? s / counts[idx] : null));
 
                 let d;
-                if (type === 'month') {
+                if (type === 'week') {
+                    // 週の代表日として月曜日の日付を取得
+                    const [y, w] = k.split('-W').map(Number);
+                    d = getDateOfISOWeek(w, y);
+                } else if (type === 'month') {
                     const [y, m] = k.split('-').map(Number);
                     d = new Date(y, m - 1, 1);
                 } else {
@@ -109,6 +122,28 @@
             return result;
         }
 
+        // ISO週番号を計算する関数
+        function getWeekNumber(d) {
+            const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            const dayNum = date.getUTCDay() || 7;
+            date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+            const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+            return Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+        }
+
+        // ISO週番号からその週の月曜日の日付を取得
+        function getDateOfISOWeek(week, year) {
+            const simple = new Date(year, 0, 1 + (week - 1) * 7);
+            const dayOfWeek = simple.getDay();
+            const isoWeekStart = simple;
+            if (dayOfWeek <= 4) {
+                isoWeekStart.setDate(simple.getDate() - simple.getDay() + 1);
+            } else {
+                isoWeekStart.setDate(simple.getDate() + 8 - simple.getDay());
+            }
+            return isoWeekStart;
+        }
+        
         // 累積平均計算関数（★追加）
         function cumulativeAverage(rawData) {
             const header = rawData[0];
@@ -160,6 +195,7 @@
 
         /* グラフ領域の中央寄せ＆最大幅設定 */
         #chart_div_detail,
+        #chart_div_week,
         #chart_div_month,
         #chart_div_year,
         #chart_div_cumulative {
@@ -183,6 +219,9 @@
 
     <h1>コンディション（日別）</h1>
     <div id="chart_div_detail"></div>
+
+    <h1>コンディション（週平均）</h1>
+    <div id="chart_div_week"></div>
 
     <h1>コンディション（月平均）</h1>
     <div id="chart_div_month"></div>
