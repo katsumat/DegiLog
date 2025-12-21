@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>情報処理教科書システムアーキテクト</title>
+        <link rel="stylesheet" type="text/css" href="../../mystyle.css">
+        <a href="../book.html">書籍</a>
+
+        <title>進捗グラフ</title>
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            // Google Chartsを読み込む
+            google.charts.load('current', { packages: ['corechart'] });
+            
+            // グラフを描画する関数をコールバックとして登録
+            google.charts.setOnLoadCallback(drawChart);
+            
+            function drawChart() {
+                // データを作成
+                const data = google.visualization.arrayToDataTable([
+                    ['日付', '予定', '計画', '実績'], // ヘッダー行
+                    [new Date(2025, 11, 14), 0, 0, 1.111 ], // 12月14日
+                ]);
+
+            // オプションを設定
+            const options = {
+                title: '日別進捗状況',
+                hAxis: {
+                    title: '日付',
+                    format: 'yyyy/MM/dd', // 日付のフォーマット
+                    gridlines: { count: 6 },
+                },
+                vAxis: {
+                    title: 'ページ数',
+                    minValue: 0,
+                },
+                colors: ['#4285F4', '#FBBC05', '#34A853'], // 線の色（予定、計画、実績）
+                curveType: 'function', // 曲線
+                legend: { position: 'bottom' },
+            };
+            
+            // グラフを描画するDOM要素を指定
+            const chart = new google.visualization.LineChart(document.getElementById('curve_chart'));
+            // グラフを描画
+            chart.draw(data, options);
+        }
+        </script>
+    </head>
+    <body>
+        <h1>午前&#8544;_&#8545;</h1>
+        <a href="https://docs.google.com/spreadsheets/d/1dtUc8Ir8KHoHvA2I9GizU0y-lVMzFJsB?rtpof=true&usp=drive_fs">
+            午前&#8544;_&#8545;試験
+        </a>
+        <br>
+        <a href="https://www.shoeisha.co.jp/book/exam/9784798182940/list">
+            情報処理教科書 高度試験午前Ⅰ・Ⅱ 2024年版筆記試験
+        </a>
+        <br>21433 gmail 
+
+        <h1>情報処理教科書ネットワークスペシャリスト | 全694ページ</h1>
+
+        <h3>進捗グラフ</h3>
+        <!-- グラフを表示する領域 -->
+        <div id="curve_chart" style="width: 900px; height: 500px;"></div>
+
+        <p>
+            <h2>読者特典データのご案内 </h2>
+            <a href="" target="_blank">
+            </a>
+            <br>
+            <br>
+            <a href="" target="_blank">
+            </a>
+
+            <h1>第1章 午前Ⅱ演習 | 2025/12/14-2025// | day | 2ページ</h2>
+            <h2>1.1 コンピュータ構成要素 | 2025/12/14-2025/12/ | day | ページ</h2>
+            <table>
+                <tr><th>項</th><th>日付</th><th>期間</th><th>ページ</th></tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2025/December/251214.html">
+                            問1 命令の格納順序
+                        </a>
+                    </td>
+                    <td>2025/12/14-2025/12/14</td><td>1day</td><td>2</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2025">
+                        </a>
+                    </td>
+                    <td>2025/12/-2025/12/</td><td>day</td><td></td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="">
+                        </a>
+                    </td>
+                    <td>2025/12/-2025/12/</td><td>day</td><td></td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2025">
+                            
+                        </a>
+                    </td>
+                    <td>2025/12/-2025/12/</td><td>day</td><td></td>
+                </tr>
+            </table>
+
+            <h1>第2章  | 202// -202// | day | ページ</h1>
+            <h2>2.1 午後試験対策のアドバイス | 202// - 202// | day | ページ</h2>
+            <h2>2.2  | 202// - 202// | day | ページ</h2>
+            <table>
+                <tr><th>項</th><th>日付</th><th>期間</th><th>ページ</th></tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog">
+                        </a>
+                    </td>
+                    <td>202//-202//</td><td>day</td><td></td>
+                </tr>
+            </table>
+
+            <h1>第3章 TCP&frasl;IP |予:2025/1/21 2025/1/18 -2025/1/ | day | 63ページ</h1>
+            <h2>3.1 午後試験対策のアドバイス | 予:2025/1/21 2025/1/18 - 2025/1/18 | 1day | 64ページ</h2>
+            <h2>3.2 IP | 予:2025/1/21 2025/1/18 - 2025/1/23 | 5day | 69ページ</h2>
+            <table>
+                <tr><th>項</th><th>日付</th><th>期間</th><th>ページ</th></tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2025/January/250114.html">
+                            3.2.1 IPの特徴
+                        </a>
+                    </td>
+                    <td>2025/1/18-2025/1/18</td><td>1day</td><td>69</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2025/January/250115.html">
+                            3.2.2 IPヘッダ
+                        </a>
+                    </td>
+                    <td>2025/1/18-2025/1/19</td><td>1day</td><td>70</td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="../../00.blog/2025/January/250117.html">
+                            3.2.3 IPパケット
+                        </a>
+                    </td>
+                    <td>2025/1/19 - 2025/1/20</td><td>1day</td><td>73</td>
+                </tr>
+            </table>
+        </p>
+    </body>
+</html>
