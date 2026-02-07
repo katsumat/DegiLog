@@ -1219,6 +1219,7 @@ const conditioningData = [
 [new Date(2026, 0, 28), 36.5,46,85.4],
 [new Date(2026, 0, 29), 36.6,47,85],
 [new Date(2026, 0, 30), 36.1,49,84.9],
+<<<<<<< HEAD
 [new Date(2026, 0, 31), 36.8,52,null],
 [new Date(2026, 1, 1), 37,48,null],
 [new Date(2026, 1, 2), 37.1,46,null],
@@ -1228,6 +1229,17 @@ const conditioningData = [
 [new Date(2026, 1, 6), null,null,null],
 [new Date(2026, 1, 7), null,null,null],
 [new Date(2026, 1, 8), null,null,null],
+=======
+[new Date(2026, 0, 31), 36.8,52,84.6],
+[new Date(2026, 1, 1), 37,48,84.8],
+[new Date(2026, 1, 2), 37.1,46,84.2],
+[new Date(2026, 1, 3), 36.6,47,84],
+[new Date(2026, 1, 4), 36.7,48,83.9],
+[new Date(2026, 1, 5), 36.4,46,84],
+[new Date(2026, 1, 6), 36.5,47,83.9],
+[new Date(2026, 1, 7), 36.9,56,85.1],
+[new Date(2026, 1, 8), 36.5,46,85.4],
+>>>>>>> devel
 [new Date(2026, 1, 9), null,null,null],
 [new Date(2026, 1, 10), null,null,null],
 [new Date(2026, 1, 11), null,null,null],
