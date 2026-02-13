@@ -1233,7 +1233,7 @@ const conditioningData = [
 [new Date(2026, 1, 11), 36.5,47,84.4],
 [new Date(2026, 1, 12), 36.1,47,84.5],
 [new Date(2026, 1, 13), 36.4,48,84.7],
-[new Date(2026, 1, 14), null,null,null],
+[new Date(2026, 1, 14), 36.4,46,84],
 [new Date(2026, 1, 15), null,null,null],
 [new Date(2026, 1, 16), null,null,null],
 [new Date(2026, 1, 17), null,null,null],
