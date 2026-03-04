@@ -1,0 +1,158 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <title>2026年3月2日(月) Conditioningsheet</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
+        <a href="./260301.html">前のブログ</a> | <a href="./260303.html">次のブログ</a>
+    </head>
+    <body>
+        <p>
+            <h1>2026年3月2日(月) Conditionninngsheet</h1>
+            <h3>■exe化（Pythonスクリプトを実行ファイルにする方法）</h3>
+            <p>
+                Pythonスクリプトを配布用の実行ファイル（.exe）にするには、
+                PyInstallerを使用します。
+            </p>
+
+            <h4>① PyInstallerのインストール</h4>
+            <pre>
+                pip install pyinstaller
+            </pre>
+            <p>
+                インストール確認：
+            </p>
+
+            <pre>
+                pyinstaller --version
+            </pre>
+
+            <h4>② exeファイルの作成</h4>
+            <p>
+                スクリプトがあるフォルダへ移動します。
+            </p>
+            <pre>
+                cd C:\conditiongsheetexe
+            </pre>
+            <p>
+                次のコマンドを実行します。
+            </p>
+            <pre>
+                pyinstaller --onefile writeHTML_coditioningsheet.py
+            </pre>
+
+            <h4>③ 出力先</h4>
+            <p>
+                正常に完了すると、以下のフォルダにexeファイルが作成されます。
+            </p>
+            <pre>
+                C:\conditiongsheetexe\dist\writeHTML_coditioningsheet.exe
+            </pre>
+
+            <h4>■ フォルダ構成</h4>
+            <pre>
+                conditiongsheetexe
+                │
+                ├─ build
+                ├─ dist
+                │   └─ writeHTML_coditioningsheet.exe
+                ├─ writeHTML_coditioningsheet.spec
+                └─ writeHTML_coditioningsheet.py
+            </pre>
+
+            <h4>■ よく使うオプション</h4>
+            <p><strong>コンソール画面を表示しない場合：</strong></p>
+            <pre>
+                pyinstaller --onefile --noconsole writeHTML_coditioningsheet.py
+            </pre>
+            <p><strong>アイコンを設定する場合：</strong></p>
+            <pre>
+                pyinstaller --onefile --icon=icon.ico writeHTML_coditioningsheet.py
+            </pre>
+
+            <h4>■ 注意点</h4>
+            <ul>
+                <li>pandasを使用している場合、exeサイズは大きくなります（100MB前後）</li>
+                <li>初回起動はやや時間がかかることがあります</li>
+                <li>buildフォルダは削除しても問題ありません</li>
+            </ul>
+
+            <p>
+                以上でPythonスクリプトのexe化は完了です。
+            </p>
+        </p>
+        <p>
+            <h1>今日の出来事</h1>
+            今日は出社しました。
+        </p>
+        <p>
+            <h2>今日の進捗</h2>
+            <a href="../../2026.html"><h3>ブログ</h3></a>
+            <ul>
+                <li>
+                    <a href="./260302.html">
+                        2026年3月2日(月) Conditioningsheet
+                        <br>■exe化（Pythonスクリプトを実行ファイルにする方法）
+                    </a>
+                    <br>->新規作成
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../01.language/language.html"><h3>言語体系</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../../02.weapon/weapon.html"><h3>武器</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href=".././../../03.tool/tool.html"><h3>tool</h3></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;-&gt;なし
+        </p>
+        <p>
+            <a href="../../../04.book/book.html"><h3>書籍</h3></a>
+            <ul>
+                <li>
+                    <a href="../../../04.book/007.6097.Thesis/Thesis_systemarchitect.html" target="_blank">
+                        合格論文の書き方・事例集_システムアーキテクチャ
+                    </a>
+                    <br>3.3章 (3)/6.7章 49.7%
+                </li>
+                <br>
+                <li>
+                    <a href="../../../04.book/007.6079.SystemAtchitect/systemarchitect.html" target="_blank">
+                        【情報処理教科書】システムアーキテクト 2025年~2026年
+                    </a>
+                    <br>第1部 午前Ⅱ対策_第1章 午前Ⅱ演習_1.4 ネットワーク
+                    <br>1.1.6_問78/2.11 55.3%
+                </li>
+                <br>
+                <li>
+                    <a href="../../../04.book/007.6097.Thesis/Thesis.html" target="_blank">
+                        合格論文の書き方・事例集
+                    </a>
+                    <br>7/10.3章 67%
+                </li>
+                <br>
+                <li>
+                    -&gt;他更新なし
+                </li>
+            </ul>
+        </p>
+        <p>
+            <a href="../../../05.height/height.html"><h3>我が家の身長と私の体重</h3></a>
+        </p>
+        <p>
+            <a href="../../06.minigame/minigame.html"><h3>ミニゲーム</h3></a>
+            -&gt;なし
+        </p>
+        <p>
+            <a href="../../07.link/link.html"><h3>リンク集</h3></a>
+            -&gt;なし
+        </p>
+    </body>
+</html>
