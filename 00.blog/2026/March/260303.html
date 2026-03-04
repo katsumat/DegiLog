@@ -1,0 +1,184 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>2026年3月3日(火) Conditioningsheet改修ログ②</title>
+        <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+        <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js"></script>
+
+        <a href="./260302.html">前のブログ</a> | <a href="./260304.html">次のブログ</a>
+    </head>
+
+    <body>
+
+        <h1>2026年3月3日(火) Conditioningsheet改修ログ②</h1>
+        <h3>■ Google Chartsで週平均・月平均・年平均・累積平均を実装</h3>
+
+        <p>
+            Conditioningsheetを改修しました。<br>
+            今回は単なる表示ではなく、「集計」まで実装しました。
+            電車の中でスマホで実装中なので、htmlがどうなってるかまでは確認できず。
+        </p>
+
+        <hr>
+
+        <h2>■ やりたかったこと</h2>
+        <ul>
+            <li>体温</li>
+            <li>安静心拍数</li>
+            <li>体重</li>
+        </ul>
+
+        <p>
+            これらを
+        </p>
+        <ul>
+            <li>日別</li>
+            <li>週平均</li>
+            <li>月平均</li>
+            <li>年平均</li>
+            <li>累積平均</li>
+        </ul>
+        <p>
+            で表示すること。
+        </p>
+
+        <hr>
+
+        <h2>■ 発生した問題①：なぜか身長まで表示される</h2>
+
+        <p>
+            rawDataをそのままグラフに渡していたため、<br>
+            不要な列（身長など）まで描画されていた。
+        </p>
+
+<pre><code class="language-javascript">
+drawChart('chart_div_detail', rawData, ...)
+</code></pre>
+
+        <p>
+            → 必要な4列だけ抽出するよう修正。
+        </p>
+
+<pre><code class="language-javascript">
+const chartData = rawData.map((row, i) => {
+    if (i === 0) {
+        return ['日付', '体温', '安静心拍数', '体重'];
+    }
+
+    return [
+        new Date(row[0]),  // ここ重要
+        row[1],
+        row[2],
+        row[3]
+    ];
+});
+</code></pre>
+
+        <hr>
+
+        <h2>■ 発生した問題②：週平均が表示されない</h2>
+
+        <p>
+            原因は日付が「文字列」だったこと。
+        </p>
+
+<pre><code class="language-javascript">
+if (!(date instanceof Date)) continue;
+</code></pre>
+
+        <p>
+            すべてスキップされていた。<br>
+            Date型に変換することで解決。
+        </p>
+
+        <hr>
+
+        <h2>■ 第2軸の実装（体重用）</h2>
+
+        <p>
+            体温・心拍数と体重はスケールが違うため、<br>
+            第2軸を設定。
+        </p>
+
+<pre><code class="language-javascript">
+const options = {
+    vAxes: {
+        0: { title: '体温 / 安静心拍数' },
+        1: { title: '体重' }
+    },
+    series: {
+        0: { targetAxisIndex: 0 },
+        1: { targetAxisIndex: 0 },
+        2: { targetAxisIndex: 1 }
+    }
+};
+</code></pre>
+
+        <hr>
+
+        <h2>■ 累積平均の実装</h2>
+
+<pre><code class="language-javascript">
+sums[col-1] += Number(val);
+counts[col-1] += 1;
+
+const avg = sums.map((s, idx) =>
+    counts[idx] > 0 ? s / counts[idx] : null
+);
+</code></pre>
+
+        <p>
+            nullを母数に含めないことが重要。
+        </p>
+
+        <hr>
+
+        <h2>■ 今日の気づき</h2>
+
+        <ul>
+            <li>「データ型」は本当に重要</li>
+            <li>グラフが出ない原因はロジックより型であることが多い</li>
+            <li>Google Chartsは渡す列で全て決まる</li>
+            <li>平均計算ではnull除外が必須</li>
+        </ul>
+
+        <p>
+            正直、かなりハマった。<br>
+            しかし今回でデータ加工 → 集計 → 描画まで一通り理解できた。
+        </p>
+
+        <p>
+            Conditioningsheetが単なる記録表から、<br>
+            「分析ツール」に進化した。
+        </p>
+
+        <hr>
+
+        <h2>■ 今日の出来事</h2>
+        今日は在宅勤務。<br>
+        夜にグラフと格闘。
+
+        <hr>
+
+        <h2>■ 今日の進捗</h2>
+
+        <a href="./260303.html"><h3>ブログ</h3></a>
+        <ul>
+            <li>
+                2026年3月3日(火) Conditioningsheet改修ログ②<br>
+                → 週平均・月平均・年平均・累積平均を実装
+            </li>
+        </ul>
+
+        <hr>
+
+        <p>
+            <a href="../../../05.height/height.html">
+                <h3>我が家の身長と私の体重</h3>
+            </a>
+        </p>
+
+    </body>
+</html>
