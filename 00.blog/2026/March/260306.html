@@ -1,0 +1,78 @@
+<!DOCTYPE html> 
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年3月6日(金) Conditioningsheet改修ログ⑤</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<script src="https://youonly.net/wp-content/plugins/highlighting-code-block/assets/js/prism.js"></script>
+</head>
+
+<body>
+
+<a href="./260305.html">前のブログ</a> | <a href="./260307.html">次のブログ</a>
+
+<h1>2026年3月6日(金) Conditioningsheet改修ログ④</h1>
+<h2>発熱状況の自動判定</h2>
+
+<p>
+  平熱継続日数が0の行を発熱として判定し、Google Chartsで背景色として表示しています。
+</p>
+
+<pre>
+function isFeverRow(row){
+  for(let i=4;i<=8;i++){
+    if(row[i] === 0){
+      return 50; // 背景用
+    }
+  }
+  return null;
+}
+
+const feverData = chartData.map((row,i)=>{
+  if(i===0) return ['日付','体温','発熱背景','私','奥さん','長女','長男','次男'];
+  return [
+    row[0],
+    row[1],
+    isFeverRow(row), // 自動判定
+    row[4],
+    row[5],
+    row[6],
+    row[7],
+    row[8]
+  ];
+});
+</pre>
+
+<p>
+  この方法により、Excelの平熱継続日数列を更新するだけで、発熱状況が自動的にグラフ化されます。
+</p>
+
+<h2>■ 今日の出来事</h2>
+
+今日は出社しました。<br>
+<br>
+
+<hr>
+
+<h2>■ 今日の進捗</h2>
+
+<h3><a href="./260306.html">ブログ</a></h3>
+
+<ul>
+<li>
+2026年3月6日(金) Conditioningsheet改修ログ⑤<br>
+→ Google Chartsで平熱継続日数0を発熱として表示する
+</li>
+</ul>
+
+<hr>
+
+<h3>
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+</h3>
+
+</body>
+</html>
