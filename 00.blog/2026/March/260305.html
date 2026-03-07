@@ -1,0 +1,242 @@
+<!DOCTYPE html> 
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年3月5日(木) Conditioningsheet改修ログ④</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<script src="https://youonly.net/wp-content/plugins/highlighting-code-block/assets/js/prism.js"></script>
+</head>
+
+<body>
+
+<a href="./260304.html">前のブログ</a> | <a href="./260306.html">次のブログ</a>
+
+<h1>2026年3月5日(木) Conditioningsheet改修ログ④</h1>
+<h2>■ Google Charts 発熱状況グラフの改修</h2>
+
+体調管理のために作成している  
+<strong>Conditioningsheet（Google Charts）</strong>を改修しました。  
+
+今回の改修では、発熱状況グラフに  
+
+<strong>「平熱継続日数」</strong>
+
+を追加しました。
+
+<hr>
+
+<h3>■ 改修前のグラフ</h3>
+
+改修前は次のような構成でした。
+
+<pre>
+体温
+│
+│      ●
+│   ●
+│ ●
+│
+└──────────────
+        日付
+</pre>
+
+表示していたデータ
+
+<ul>
+<li>体温</li>
+<li>私の発熱</li>
+<li>奥さんの発熱</li>
+<li>長女の発熱</li>
+<li>長男の発熱</li>
+<li>次男の発熱</li>
+</ul>
+
+つまり
+
+<ul>
+<li>体温の推移</li>
+<li>発熱期間</li>
+</ul>
+
+を確認するグラフでした。
+
+<hr>
+
+<h3>■ 今回やりたかったこと</h3>
+
+次の情報も見たいと思いました。
+
+<ul>
+<li>平熱が何日続いているか</li>
+<li>家族の健康状態</li>
+</ul>
+
+例えば
+
+<pre>
+1日目 → 1
+2日目 → 2
+3日目 → 3
+発熱 → 0
+</pre>
+
+この
+
+<strong>平熱継続日数</strong>
+
+をグラフに表示します。
+
+<hr>
+
+<h3>■ 改修後のグラフ</h3>
+
+改修後は次のようなグラフになります。
+
+<pre>
+体温（左軸）
+│
+│      ●
+│   ●
+│ ●
+│
+└──────────────
+        日付
+
+           平熱継続日数（右軸）
+</pre>
+
+つまり
+
+<ul>
+<li>体温（左軸）</li>
+<li>平熱継続日数（右軸）</li>
+</ul>
+
+の<strong>二軸グラフ</strong>になりました。
+
+<hr>
+
+<h3>■ Google Chartsの第二軸</h3>
+
+Google Chartsでは
+
+<ul>
+<li>vAxes</li>
+<li>series</li>
+</ul>
+
+を使うことで
+
+<strong>複数軸グラフ</strong>
+
+を作ることができます。
+
+<hr>
+
+<h3>■ 第二軸の追加</h3>
+
+<pre><code class="language-javascript">
+vAxes: {
+  0: { 
+    title: '体温', 
+    viewWindow: { min: 35, max: 50 } 
+  },
+  1: {
+    title: '平熱継続日数',
+    viewWindow: { min: -300, max: 500 } 
+  }
+}
+</code></pre>
+
+<hr>
+
+<h3>■ 系列の軸割り当て</h3>
+
+<pre><code class="language-javascript">
+series: {
+  0: { targetAxisIndex: 0 }, 
+  1: { targetAxisIndex: 1 }, 
+  2: { targetAxisIndex: 1 }, 
+  3: { targetAxisIndex: 1 }, 
+  4: { targetAxisIndex: 1 },
+  5: { targetAxisIndex: 1 }
+}
+</code></pre>
+
+系列の意味
+
+<ul>
+<li>0 → 体温（左軸）</li>
+<li>1 → 私</li>
+<li>2 → 奥さん</li>
+<li>3 → 長女</li>
+<li>4 → 長男</li>
+<li>5 → 次男</li>
+</ul>
+
+<hr>
+
+<h3>■ 改修のメリット</h3>
+
+今回の改修により
+
+<ul>
+<li>体温</li>
+<li>家族の健康状態</li>
+</ul>
+
+を<strong>同時に確認</strong>できるようになりました。
+
+つまり
+
+<ul>
+<li>誰が発熱したか</li>
+<li>誰が健康を維持しているか</li>
+</ul>
+
+を一目で確認できます。
+
+<hr>
+
+<h3>■ 今後の改修予定</h3>
+
+今後は次のような改修も考えています。
+
+<ul>
+<li>発熱期間の背景表示</li>
+<li>感染伝播の可視化</li>
+<li>健康スコアの算出</li>
+</ul>
+
+<hr>
+
+<h2>■ 今日の出来事</h2>
+
+今日は出社しました。<br>
+業務終了後、同僚のK君の送別会でした。群馬県太田市のS社に行くとのことで、実家の近くでした。<br>
+<br>
+
+<hr>
+
+<h2>■ 今日の進捗</h2>
+
+<h3><a href="./260304.html">ブログ</a></h3>
+
+<ul>
+<li>
+2026年3月5日(木) Conditioningsheet改修ログ④<br>
+→ 発熱時期グラフの追加
+</li>
+</ul>
+
+<hr>
+
+<h3>
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+</h3>
+
+</body>
+</html>
