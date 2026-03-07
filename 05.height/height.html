@@ -102,39 +102,16 @@
 
         const date = new Date(row[0]);
 
-        let feverMe = null;
-        let feverWife = null;
-        let feverDaughter = null;
-        let feverSon1 = null;
-        let feverSon2 = null;
-
-        for (const f of feverPeriods) {
-
-          const start = new Date(f.start);
-          const end = new Date(f.end);
-
-          if (date >= start && date <= end) {
-
-            if (f.person === '私') feverMe = 40;
-            if (f.person === '奥さん') feverWife = 40;
-            if (f.person === '長女') feverDaughter = 40;
-            if (f.person === '長男') feverSon1 = 40;
-            if (f.person === '次男') feverSon2 = 40;
-
-          }
-
-        }
-
         return [
           date,
           row[1],
           row[2],
           row[3],
-          feverMe,
-          feverWife,
-          feverDaughter,
-          feverSon1,
-          feverSon2
+          row[4],
+          row[5],
+          row[6],
+          row[7],
+          row[8]
         ];
 
       });
@@ -193,13 +170,13 @@
         }
 
         return [
-          row[0],
-          row[1],
-          row[4],
-          row[5],
-          row[6],
-          row[7],
-          row[8]
+          row[0], //日付
+          row[1], //体温
+          row[4], //私発熱
+          row[5], //奥さん発熱
+          row[6], //長女発熱
+          row[7], //長男発熱
+          row[8]  //次男発熱
         ];
 
       });
@@ -207,7 +184,28 @@
       drawChart(
         'chart_div_fever',
         feverData,
-        '発熱状況'
+        '発熱状況',
+        {
+          vAxes: {
+            0: { 
+              title: '体温', 
+              viewWindow: { min: 35, max: 50 } 
+            },
+            1: {
+              title: '平熱継続日数',
+              viewWindow: { min: -300, max: 500 } 
+            }
+          },
+
+          series: {
+            0: { targetAxisIndex: 0 }, 
+            1: { targetAxisIndex: 1 }, 
+            2: { targetAxisIndex: 1 }, 
+            3: { targetAxisIndex: 1 }, 
+            4: { targetAxisIndex: 1 },
+            5: { targetAxisIndex: 1 }
+          }
+        }
       );
 
     }
@@ -480,6 +478,8 @@
     <br>■ Google Chartsで週平均・月平均・年平均・累積平均を実装
   </a>
 
+  <br><br>
+  
   <a href="../00.blog/2026/March/260304.html">
     2026年3月4日(水)
     <br>Google Chartsの累積平均グラフのY軸調整
