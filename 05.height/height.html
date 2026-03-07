@@ -14,51 +14,65 @@
         google.charts.setOnLoadCallback(drawAllCharts);
 
         function drawAllCharts() {
-            const rawData = conditioningData;
 
-            // 詳細日別グラフ
-            drawChart('chart_div_detail', rawData, '体温・心拍数・体重の日別推移');
+    const rawData = conditioningData;
 
-            // 週平均グラフ
-            const weekAvgData = aggregateData(rawData, 'week');
-            drawChart('chart_div_week', weekAvgData, '体温・心拍数・体重の週平均');
+    const chartData = rawData.map((row, i) => {
+    if (i === 0) {
+        return ['日付', '体温', '安静心拍数', '体重'];
+    }
 
-            // 月平均グラフ
-            const monthAvgData = aggregateData(rawData, 'month');
-            drawChart('chart_div_month', monthAvgData, '体温・心拍数・体重の月平均');
+    return [
+        new Date(row[0]),   // ★ ここが超重要
+        row[1],
+        row[2],
+        row[3]
+    ];
+});
 
-            // 年平均グラフ
-            const yearAvgData = aggregateData(rawData, 'year');
-            drawChart('chart_div_year', yearAvgData, '体温・心拍数・体重の年平均');
+    drawChart('chart_div_detail', chartData, '体温・心拍数・体重の日別推移');
 
-            // 累積平均グラフ（★追加）
-            const cumulativeAvgData = cumulativeAverage(rawData);
-            drawChart('chart_div_cumulative', cumulativeAvgData, '体温・心拍数・体重の累積平均');
-        }
+    const weekAvgData = aggregateData(chartData, 'week');
+    drawChart('chart_div_week', weekAvgData, '体温・心拍数・体重の週平均');
+
+    const monthAvgData = aggregateData(chartData, 'month');
+    drawChart('chart_div_month', monthAvgData, '体温・心拍数・体重の月平均');
+
+    const yearAvgData = aggregateData(chartData, 'year');
+    drawChart('chart_div_year', yearAvgData, '体温・心拍数・体重の年平均');
+
+    const cumulativeAvgData = cumulativeAverage(chartData);
+    drawChart('chart_div_cumulative', cumulativeAvgData, '体温・心拍数・体重の累積平均');
+}
 
         // グラフ描画共通関数
         function drawChart(containerId, dataArray, title) {
-            const data = google.visualization.arrayToDataTable(dataArray);
 
-            const options = {
-                title: title,
-                curveType: 'function',
-                legend: { position: 'bottom' },
-                pointSize: 5,
-                vAxes: {
-                    0: { title: '体温 / 安静心拍数' },
-                    1: { title: '体重' }
-                },
-                series: {
-                    0: { targetAxisIndex: 0 },
-                    1: { targetAxisIndex: 0 },
-                    2: { targetAxisIndex: 1 }
-                }
-            };
+    const data = google.visualization.arrayToDataTable(dataArray);
 
-            const chart = new google.visualization.LineChart(document.getElementById(containerId));
-            chart.draw(data, options);
+    const options = {
+        title: title,
+        curveType: 'function',
+        legend: { position: 'bottom' },
+        pointSize: 4,
+        interpolateNulls: true,
+        vAxes: {
+            0: { title: '体温 / 安静心拍数' },
+            1: { title: '体重' }
+        },
+        series: {
+            0: { targetAxisIndex: 0 },
+            1: { targetAxisIndex: 0 },
+            2: { targetAxisIndex: 1 }
         }
+    };
+
+    const chart = new google.visualization.LineChart(
+        document.getElementById(containerId)
+    );
+
+    chart.draw(data, options);
+}
 
         // 集計関数：nullを平均計算の母数から除外
         function aggregateData(rawData, type) {
@@ -257,6 +271,11 @@
     <a href="../00.blog/2026/March/260302.html">
         2026年3月2日(月)
         <br>■exe化（Pythonスクリプトを実行ファイルにする方法）
+    </a>
+    <br><br>
+    <a href="../00.blog/2026/March/260303.html">
+        2026年3月3日(火)<br>
+        ■ Google Chartsで週平均・月平均・年平均・累積平均を実装
     </a>
 </body>
 </html>
