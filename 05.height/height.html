@@ -1,281 +1,488 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8" />
-    <title>我が家の身長と私のコンディション</title>
-    <link rel="stylesheet" type="text/css" href="../mystyle.css" />
-    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-    
-    <!-- 生成されたJSファイルを読み込み -->
-    <script src="conditioningsheet.js"></script>
+  <meta charset="UTF-8" />
+  <title>我が家の身長と私のコンディション</title>
 
-    <script>
-        google.charts.load('current', { packages: ['corechart'] });
-        google.charts.setOnLoadCallback(drawAllCharts);
+  <link rel="stylesheet" type="text/css" href="../mystyle.css" />
 
-        function drawAllCharts() {
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
 
-    const rawData = conditioningData;
+  <!-- 生成されたJSファイル -->
+  <script src="conditioningsheet.js"></script>
 
-    const chartData = rawData.map((row, i) => {
-    if (i === 0) {
-        return ['日付', '体温', '安静心拍数', '体重'];
-    }
+  <script>
 
-    return [
-        new Date(row[0]),   // ★ ここが超重要
-        row[1],
-        row[2],
-        row[3]
+    google.charts.load('current', { packages: ['corechart'] });
+    google.charts.setOnLoadCallback(drawAllCharts);
+
+    /* 発熱期間データ */
+
+    const feverPeriods = [
+      { person: '私', start: '2026-01-05', end: '2026-01-10' },
+      { person: '奥さん', start: '2026-02-02', end: '2026-02-06' },
+      { person: '長女', start: '2026-02-10', end: '2026-02-12' },
+      { person: '長男', start: '2026-03-01', end: '2026-03-03' },
+      { person: '次男', start: '2026-03-04', end: '2026-03-06' }
     ];
-});
 
-    drawChart('chart_div_detail', chartData, '体温・心拍数・体重の日別推移');
+    /* グラフ共通設定 */
 
-    const weekAvgData = aggregateData(chartData, 'week');
-    drawChart('chart_div_week', weekAvgData, '体温・心拍数・体重の週平均');
+    const BASE_OPTIONS = {
 
-    const monthAvgData = aggregateData(chartData, 'month');
-    drawChart('chart_div_month', monthAvgData, '体温・心拍数・体重の月平均');
+      curveType: 'function',
+      legend: { position: 'bottom' },
 
-    const yearAvgData = aggregateData(chartData, 'year');
-    drawChart('chart_div_year', yearAvgData, '体温・心拍数・体重の年平均');
+      pointSize: 4,
+      lineWidth: 3,
+      interpolateNulls: true,
 
-    const cumulativeAvgData = cumulativeAverage(chartData);
-    drawChart('chart_div_cumulative', cumulativeAvgData, '体温・心拍数・体重の累積平均');
-}
-
-        // グラフ描画共通関数
-        function drawChart(containerId, dataArray, title) {
-
-    const data = google.visualization.arrayToDataTable(dataArray);
-
-    const options = {
-        title: title,
-        curveType: 'function',
-        legend: { position: 'bottom' },
-        pointSize: 4,
-        interpolateNulls: true,
-        vAxes: {
-            0: { title: '体温 / 安静心拍数' },
-            1: { title: '体重' }
+      vAxes: {
+        0: {
+          title: '安静心拍数',
+          viewWindow: { min: 40, max: 70 }
         },
-        series: {
-            0: { targetAxisIndex: 0 },
-            1: { targetAxisIndex: 0 },
-            2: { targetAxisIndex: 1 }
+        1: {
+          title: '体重',
+          viewWindow: { min: 70, max: 90 }
         }
+      },
+
+      hAxis: {
+        title: '日付'
+      },
+
+      series: {
+        0: { targetAxisIndex: 0 },
+        1: { targetAxisIndex: 1 }
+      }
+
     };
 
-    const chart = new google.visualization.LineChart(
+    /* グラフ描画共通関数 */
+
+    function drawChart(containerId, dataArray, title, extraOptions = {}) {
+
+      const data = google.visualization.arrayToDataTable(dataArray);
+
+      const options = {
+        ...BASE_OPTIONS,
+        ...extraOptions,
+        title: title
+      };
+
+      const chart = new google.visualization.LineChart(
         document.getElementById(containerId)
-    );
+      );
 
-    chart.draw(data, options);
-}
+      chart.draw(data, options);
+    }
 
-        // 集計関数：nullを平均計算の母数から除外
-        function aggregateData(rawData, type) {
-            const header = rawData[0];
-            const agg = {};
+    /* 全グラフ描画 */
 
-            for (let i = 1; i < rawData.length; i++) {
-                const row = rawData[i];
-                const date = row[0];
-                if (!(date instanceof Date)) continue;
+    function drawAllCharts() {
 
-                let key;
-                if (type === 'week') {
-                    // 年と週番号をキーにする
-                    const year = date.getFullYear();
-                    const week = getWeekNumber(date);  // ISO週番号
-                    key = `${year}-W${('0' + week).slice(-2)}`;
-                } else if (type === 'month') {
-                    key = `${date.getFullYear()}-${('0' + (date.getMonth() + 1)).slice(-2)}`;
-                } else if (type === 'year') {
-                    key = `${date.getFullYear()}`;
-                } else {
-                    throw new Error('集計タイプは week、month または year で指定してください');
-                }
+      const rawData = conditioningData;
 
-                if (!agg[key]) {
-                    agg[key] = { sum: [0,0,0], count: [0,0,0] };
-                }
+      const chartData = rawData.map((row, i) => {
 
-                for (let col = 1; col <= 3; col++) {
-                    const val = row[col];
-                    if (val === null || val === '' || isNaN(val)) continue;
-                    agg[key].sum[col-1] += Number(val);
-                    agg[key].count[col-1] += 1;
-                }
+        if (i === 0) {
+          return [
+            '日付',
+            '体温',
+            '安静心拍数',
+            '体重',
+            '私発熱',
+            '奥さん発熱',
+            '長女発熱',
+            '長男発熱',
+            '次男発熱'
+          ];
+        }
+
+        const date = new Date(row[0]);
+
+        let feverMe = null;
+        let feverWife = null;
+        let feverDaughter = null;
+        let feverSon1 = null;
+        let feverSon2 = null;
+
+        for (const f of feverPeriods) {
+
+          const start = new Date(f.start);
+          const end = new Date(f.end);
+
+          if (date >= start && date <= end) {
+
+            if (f.person === '私') feverMe = 40;
+            if (f.person === '奥さん') feverWife = 40;
+            if (f.person === '長女') feverDaughter = 40;
+            if (f.person === '長男') feverSon1 = 40;
+            if (f.person === '次男') feverSon2 = 40;
+
+          }
+
+        }
+
+        return [
+          date,
+          row[1],
+          row[2],
+          row[3],
+          feverMe,
+          feverWife,
+          feverDaughter,
+          feverSon1,
+          feverSon2
+        ];
+
+      });
+
+      const detailData = chartData.map((row, i) => {
+        if (i === 0) return ['日付', '安静心拍数', '体重'];
+        return [row[0], row[2], row[3]];
+      });
+
+      drawChart(
+        'chart_div_detail',
+        detailData,
+        '心拍数・体重（日別）'
+      );
+
+      drawChart(
+        'chart_div_week',
+        aggregateData(detailData, 'week'),
+        '心拍数・体重（週平均）'
+      );
+
+      drawChart(
+        'chart_div_month',
+        aggregateData(detailData, 'month'),
+        '心拍数・体重（月平均）'
+      );
+
+      drawChart(
+        'chart_div_year',
+        aggregateData(detailData, 'year'),
+        '心拍数・体重（年平均）'
+      );
+
+      drawChart(
+        'chart_div_cumulative',
+        cumulativeAverage(detailData),
+        '心拍数・体重（累積平均）',
+        {
+          vAxes: {
+            0: {
+              title: '安静心拍数',
+              viewWindow: { min: 45, max: 50 }
+            },
+            1: {
+              title: '体重',
+              viewWindow: { min: 81, max: 84 }
             }
+          }
+        }
+      );
 
-            const result = [];
-            result.push(header);
+      const feverData = chartData.map((row, i) => {
 
-            for (const k of Object.keys(agg).sort()) {
-                const sums = agg[k].sum;
-                const counts = agg[k].count;
-                const avg = sums.map((s, idx) => (counts[idx] > 0 ? s / counts[idx] : null));
-
-                let d;
-                if (type === 'week') {
-                    // 週の代表日として月曜日の日付を取得
-                    const [y, w] = k.split('-W').map(Number);
-                    d = getDateOfISOWeek(w, y);
-                } else if (type === 'month') {
-                    const [y, m] = k.split('-').map(Number);
-                    d = new Date(y, m - 1, 1);
-                } else {
-                    const y = Number(k);
-                    d = new Date(y, 0, 1);
-                }
-
-                result.push([d, ...avg]);
-            }
-            return result;
+        if (i === 0) {
+          return ['日付', '体温', '私', '奥さん', '長女', '長男', '次男'];
         }
 
-        // ISO週番号を計算する関数
-        function getWeekNumber(d) {
-            const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-            const dayNum = date.getUTCDay() || 7;
-            date.setUTCDate(date.getUTCDate() + 4 - dayNum);
-            const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
-            return Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+        return [
+          row[0],
+          row[1],
+          row[4],
+          row[5],
+          row[6],
+          row[7],
+          row[8]
+        ];
+
+      });
+
+      drawChart(
+        'chart_div_fever',
+        feverData,
+        '発熱状況'
+      );
+
+    }
+
+    /* 集計関数 */
+
+    function aggregateData(rawData, type) {
+
+      const header = rawData[0];
+      const agg = {};
+
+      for (let i = 1; i < rawData.length; i++) {
+
+        const row = rawData[i];
+        const date = row[0];
+
+        if (!(date instanceof Date)) continue;
+
+        let key;
+
+        if (type === 'week') {
+
+          const year = date.getFullYear();
+          const week = getWeekNumber(date);
+
+          key = `${year}-W${('0' + week).slice(-2)}`;
+
+        } else if (type === 'month') {
+
+          key = `${date.getFullYear()}-${('0' + (date.getMonth() + 1)).slice(-2)}`;
+
+        } else if (type === 'year') {
+
+          key = `${date.getFullYear()}`;
+
         }
 
-        // ISO週番号からその週の月曜日の日付を取得
-        function getDateOfISOWeek(week, year) {
-            const simple = new Date(year, 0, 1 + (week - 1) * 7);
-            const dayOfWeek = simple.getDay();
-            const isoWeekStart = simple;
-            if (dayOfWeek <= 4) {
-                isoWeekStart.setDate(simple.getDate() - simple.getDay() + 1);
-            } else {
-                isoWeekStart.setDate(simple.getDate() + 8 - simple.getDay());
-            }
-            return isoWeekStart;
-        }
-        
-        // 累積平均計算関数（★追加）
-        function cumulativeAverage(rawData) {
-            const header = rawData[0];
-            const result = [header];
-
-            let sums = [0, 0, 0];
-            let counts = [0, 0, 0];
-
-            for (let i = 1; i < rawData.length; i++) {
-                const row = rawData[i];
-                const date = row[0];
-                if (!(date instanceof Date)) continue;
-
-                for (let col = 1; col <= 3; col++) {
-                    const val = row[col];
-                    if (val === null || val === '' || isNaN(val)) continue;
-                    sums[col-1] += Number(val);
-                    counts[col-1] += 1;
-                }
-
-                const avg = sums.map((s, idx) => (counts[idx] > 0 ? s / counts[idx] : null));
-                result.push([date, ...avg]);
-            }
-            return result;
+        if (!agg[key]) {
+          agg[key] = { sum: [0, 0], count: [0, 0] };
         }
 
-        // リサイズ時にグラフ再描画（レスポンシブ対応）
-        window.addEventListener('resize', () => {
-            google.charts.setOnLoadCallback(drawAllCharts);
-        });
-    </script>
+        for (let col = 1; col <= 2; col++) {
 
-    <style>
-        /* 画像とグラフを中央寄せ */
-        body {
-            text-align: center;
-            font-family: Arial, sans-serif;
+          const val = row[col];
+
+          if (val === null || val === '' || isNaN(val)) continue;
+
+          agg[key].sum[col - 1] += Number(val);
+          agg[key].count[col - 1] += 1;
+
         }
 
-        /* 画像を適度に大きく、かつレスポンシブに */
-        .height img {
-            max-width: 600px;
-            width: 90%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 0 8px rgba(0,0,0,0.15);
-            margin-bottom: 30px;
+      }
+
+      const result = [];
+      result.push(header);
+
+      for (const k of Object.keys(agg).sort()) {
+
+        const sums = agg[k].sum;
+        const counts = agg[k].count;
+
+        const avg = sums.map((s, idx) =>
+          counts[idx] > 0 ? s / counts[idx] : null
+        );
+
+        let d;
+
+        if (type === 'week') {
+
+          const [y, w] = k.split('-W').map(Number);
+          d = getDateOfISOWeek(w, y);
+
+        } else if (type === 'month') {
+
+          const [y, m] = k.split('-').map(Number);
+          d = new Date(y, m - 1, 1);
+
+        } else {
+
+          const y = Number(k);
+          d = new Date(y, 0, 1);
+
         }
 
-        /* グラフ領域の中央寄せ＆最大幅設定 */
-        #chart_div_detail,
-        #chart_div_week,
-        #chart_div_month,
-        #chart_div_year,
-        #chart_div_cumulative {
-            margin: 0 auto 60px auto;
-            max-width: 1000px;
-            height: 500px;
+        result.push([d, ...avg]);
+
+      }
+
+      return result;
+
+    }
+
+    function getWeekNumber(d) {
+
+      const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      const dayNum = date.getUTCDay() || 7;
+
+      date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+
+      const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+
+      return Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+
+    }
+
+    function getDateOfISOWeek(week, year) {
+
+      const simple = new Date(year, 0, 1 + (week - 1) * 7);
+      const dayOfWeek = simple.getDay();
+
+      const isoWeekStart = simple;
+
+      if (dayOfWeek <= 4) {
+        isoWeekStart.setDate(simple.getDate() - simple.getDay() + 1);
+      } else {
+        isoWeekStart.setDate(simple.getDate() + 8 - simple.getDay());
+      }
+
+      return isoWeekStart;
+
+    }
+
+    function cumulativeAverage(rawData) {
+
+      const header = rawData[0];
+      const result = [header];
+
+      let sums = [0, 0];
+      let counts = [0, 0];
+
+      for (let i = 1; i < rawData.length; i++) {
+
+        const row = rawData[i];
+        const date = row[0];
+
+        if (!(date instanceof Date)) continue;
+
+        for (let col = 1; col <= 2; col++) {
+
+          const val = row[col];
+
+          if (val === null || val === '' || isNaN(val)) continue;
+
+          sums[col - 1] += Number(val);
+          counts[col - 1] += 1;
+
         }
 
-        h1 {
-            margin-top: 40px;
-            margin-bottom: 20px;
-            color: #333;
-        }
-    </style>
+        const avg = sums.map((s, idx) =>
+          counts[idx] > 0 ? s / counts[idx] : null
+        );
+
+        result.push([date, ...avg]);
+
+      }
+
+      return result;
+
+    }
+
+    window.addEventListener('resize', () => {
+      google.charts.setOnLoadCallback(drawAllCharts);
+    });
+
+  </script>
+
+  <style>
+
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .height img {
+      max-width: 600px;
+      width: 90%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.15);
+      margin-bottom: 30px;
+    }
+
+    #chart_div_detail,
+    #chart_div_week,
+    #chart_div_month,
+    #chart_div_year,
+    #chart_div_cumulative,
+    #chart_div_fever {
+      margin: 0 auto 60px auto;
+      max-width: 1000px;
+      height: 500px;
+    }
+
+    h1 {
+      margin-top: 40px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+  </style>
+
 </head>
+
 <body>
-    <h1>我が家の身長</h1>
-    <p class="height">
-        <img src="height.jpg" alt="我が家の身長" />
-    </p>
 
-    <h1>コンディション（日別）</h1>
-    <div id="chart_div_detail"></div>
+  <h1>我が家の身長</h1>
 
-    <h1>コンディション（週平均）</h1>
-    <div id="chart_div_week"></div>
+  <p class="height">
+    <img src="height.jpg" alt="我が家の身長" />
+  </p>
 
-    <h1>コンディション（月平均）</h1>
-    <div id="chart_div_month"></div>
+  <h1>コンディション（日別）</h1>
+  <div id="chart_div_detail"></div>
 
-    <h1>コンディション（年平均）</h1>
-    <div id="chart_div_year"></div>
+  <h1>コンディション（週平均）</h1>
+  <div id="chart_div_week"></div>
 
-    <!-- ★追加：累積平均グラフ -->
-    <h1>コンディション（累積平均）</h1>
-    <div id="chart_div_cumulative"></div>
+  <h1>コンディション（月平均）</h1>
+  <div id="chart_div_month"></div>
 
-    <h1>ブログ</h1>
-    <a href="../00.blog/2026/February/260220.html">
-        2026年2月20日(金)
-        <br>発熱時期の追加
-    </a>
-    <br><br>    
-    <a href="../00.blog/2026/February/260224.html">
-        2026年2月24日(火)
-        <br>発熱時期のグラフ追加に伴うExcel→html変換処理の改修
-    </a>
-    <br><br>    
-    <a href="../00.blog/2026/February/260226.html">
-        2026年2月26日(木)
-        <br>conditioningsheetのブログ整理
-    </a>
-    <br><br>
-    <a href="../00.blog/2026/March/260301.html">
-        2026年3月1日(日)
-        <br>【Windows11】Pythonで「ModuleNotFoundError 'pandas'」が出たときの解決方法
-    </a>
-    <br><br>
-    <a href="../00.blog/2026/March/260302.html">
-        2026年3月2日(月)
-        <br>■exe化（Pythonスクリプトを実行ファイルにする方法）
-    </a>
-    <br><br>
-    <a href="../00.blog/2026/March/260303.html">
-        2026年3月3日(火)<br>
-        ■ Google Chartsで週平均・月平均・年平均・累積平均を実装
-    </a>
+  <h1>コンディション（年平均）</h1>
+  <div id="chart_div_year"></div>
+
+  <h1>コンディション（累積平均）</h1>
+  <div id="chart_div_cumulative"></div>
+
+  <h1>発熱状況</h1>
+  <div id="chart_div_fever"></div>
+
+  <h1>ブログ</h1>
+
+  <a href="../00.blog/2026/February/260220.html">
+    2026年2月20日(金)
+    <br>発熱時期の追加
+  </a>
+
+  <br><br>
+
+  <a href="../00.blog/2026/February/260224.html">
+    2026年2月24日(火)
+    <br>発熱時期のグラフ追加に伴うExcel→html変換処理の改修
+  </a>
+
+  <br><br>
+
+  <a href="../00.blog/2026/February/260226.html">
+    2026年2月26日(木)
+    <br>conditioningsheetのブログ整理
+  </a>
+
+  <br><br>
+
+  <a href="../00.blog/2026/March/260301.html">
+    2026年3月1日(日)
+    <br>【Windows11】Pythonで「ModuleNotFoundError 'pandas'」が出たときの解決方法
+  </a>
+
+  <br><br>
+
+  <a href="../00.blog/2026/March/260302.html">
+    2026年3月2日(月)
+    <br>■exe化（Pythonスクリプトを実行ファイルにする方法）
+  </a>
+
+  <br><br>
+
+  <a href="../00.blog/2026/March/260303.html">
+    2026年3月3日(火)
+    <br>■ Google Chartsで週平均・月平均・年平均・累積平均を実装
+  </a>
+
+  <a href="../00.blog/2026/March/260304.html">
+    2026年3月4日(水)
+    <br>Google Chartsの累積平均グラフのY軸調整
+  </a>
 </body>
 </html>
