@@ -1,0 +1,191 @@
+<!DOCTYPE html> 
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年3月4日(水) Conditioningsheet改修ログ③</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<script src="https://youonly.net/wp-content/plugins/highlighting-code-block/assets/js/prism.js"></script>
+</head>
+
+<body>
+
+<a href="./260303.html">前のブログ</a> | <a href="./260305.html">次のブログ</a>
+
+<h1>2026年3月4日(水) Conditioningsheet改修ログ③</h1>
+<h2>Google Chartsの累積平均グラフのY軸調整</h2>
+
+<p>
+Google Chartsで作成しているConditioningsheetのグラフ構造を整理し、<br>
+<strong>累積平均グラフのみY軸のmin / maxを個別設定できるように改修</strong>しました。
+</p>
+
+<p>
+また、ブログHTMLの構造についても見直しを行いました。
+</p>
+
+<hr>
+
+<h3>■ 累積平均グラフのY軸を個別設定</h3>
+
+<p>
+現在のConditioningsheetでは以下のグラフを表示しています。
+</p>
+
+<ul>
+<li>日別</li>
+<li>週平均</li>
+<li>月平均</li>
+<li>年平均</li>
+<li>累積平均</li>
+</ul>
+
+<p>
+このうち<strong>累積平均グラフのみデータの変動が小さい</strong>ため、  
+通常のY軸スケールでは変化が見えにくい状態でした。
+</p>
+
+<p>
+そこで<strong>累積平均グラフだけY軸の範囲を個別設定</strong>しました。
+</p>
+
+<h4>修正コード</h4>
+<pre><code class="language-javascript">
+drawChart(
+  'chart_div_cumulative',
+  cumulativeAverage(detailData),
+  '心拍数・体重（累積平均）',
+  {
+    vAxes: {
+      0: {
+        title: '安静心拍数',
+        viewWindow: { min: 45, max: 50 }
+      },
+      1: {
+        title: '体重',
+        viewWindow: { min: 81, max: 84 }
+      }
+    }
+  }
+);
+</code></pre>
+
+<p>
+これにより
+</p>
+
+<ul>
+<li>心拍数の細かな変化</li>
+<li>体重の長期トレンド</li>
+</ul>
+
+<p>
+が見やすくなりました。
+</p>
+
+<hr>
+
+<h3>■ Google Chartsの設計改善</h3>
+
+<p>
+グラフ描画処理は共通関数化しているため、  
+<strong>オプションを追加するだけで個別設定が可能</strong>になっています。
+</p>
+
+<pre><code class="language-javascript">
+function drawChart(containerId, dataArray, title, extraOptions = {}) {
+
+  const data = google.visualization.arrayToDataTable(dataArray);
+
+  const options = {
+    ...BASE_OPTIONS,
+    ...extraOptions,
+    title: title
+  };
+
+  const chart = new google.visualization.LineChart(
+    document.getElementById(containerId)
+  );
+
+  chart.draw(data, options);
+}
+</code></pre>
+
+<p>
+この構造にしておくと
+</p>
+
+<ul>
+<li>グラフ追加</li>
+<li>オプション変更</li>
+<li>軸調整</li>
+</ul>
+
+<p>
+などが簡単にできます。
+</p>
+
+<hr>
+
+<h3>■ HTML構造の見直し</h3>
+
+<p>
+ブログHTMLについても構造を確認しました。
+</p>
+
+<h4>NG例</h4>
+
+<pre><code class="language-html">
+&lt;head&gt;
+&lt;a href="./260303.html"&gt;前のブログ&lt;/a&gt;
+&lt;/head&gt;
+</code></pre>
+
+<p>
+これはHTML構造として正しくありません。
+</p>
+
+<h4>修正後</h4>
+
+<pre><code class="language-html">
+&lt;body&gt;
+
+&lt;a href="./260303.html"&gt;前のブログ&lt;/a&gt; |
+&lt;a href="./260305.html"&gt;次のブログ&lt;/a&gt;
+
+&lt;h1&gt;2026年3月4日(水) Conditioningsheet改修ログ③&lt;/h1&gt;
+</code></pre>
+
+<p>
+リンクなどの<strong>表示要素はbody内に配置する必要</strong>があります。
+</p>
+
+<hr>
+
+<h2>■ 今日の出来事</h2>
+
+今日はAM次男の保育所の参観に参加し、午後から在宅勤務しました。<br>
+
+<hr>
+
+<h2>■ 今日の進捗</h2>
+
+<h3><a href="./260304.html">ブログ</a></h3>
+
+<ul>
+<li>
+2026年3月4日(水) Conditioningsheet改修ログ③<br>
+→ Google Chartsの累積平均グラフのY軸調整
+</li>
+</ul>
+
+<hr>
+
+<h3>
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+</h3>
+
+</body>
+</html>
