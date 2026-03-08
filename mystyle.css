@@ -81,3 +81,58 @@ video{ width:400px; box-shadow:10px 10px 10px rgba(0,0,0,0,4);}
   height: 20px; /* Adjust this to match the size */
   vertical-align: middle;
 }
+
+body{
+  font-family: Arial, sans-serif;
+  background:#f7f7f7;
+  margin:0;
+  padding:0;
+  text-align:center;
+}
+
+h1{
+  margin-top:50px;
+  margin-bottom:25px;
+  color:#333;
+}
+
+.height img{
+  max-width:600px;
+  width:90%;
+  height:auto;
+  border-radius:8px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.15);
+  margin-bottom:40px;
+}
+
+#chart_div_detail,
+#chart_div_week,
+#chart_div_month,
+#chart_div_year,
+#chart_div_cumulative,
+#chart_div_fever{
+  margin:0 auto 70px auto;
+  max-width:1000px;
+  height:500px;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.blog{
+  max-width:700px;
+  margin:0 auto 80px auto;
+  text-align:left;
+}
+
+.blog a{
+  display:block;
+  padding:10px 0;
+  color:#1a4fd0;
+  text-decoration:none;
+}
+
+.blog a:hover{
+  text-decoration:underline;
+}
