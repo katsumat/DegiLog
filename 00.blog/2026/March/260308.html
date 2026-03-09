@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年03月08日 Google Chartsで週平均・月平均・年平均・累積平均グラフを実装</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<!-- Prism code highlight -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.js"></script>
+
+<style>
+
+body{
+max-width:900px;
+margin:auto;
+line-height:1.8;
+}
+
+h2{
+border-left:6px solid #4CAF50;
+padding-left:10px;
+}
+
+pre{
+background:#f6f8fa;
+padding:15px;
+overflow-x:auto;
+border-radius:5px;
+}
+
+#toc{
+background:#f5f5f5;
+padding:15px;
+margin:20px 0;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<p>
+<a href="./260306.html">← 前の記事</a> |
+<a href="./260309.html">次の記事 →</a>
+</p>
+
+<h1>2026年03月08日 Google Chartsで週平均・月平均・年平均・累積平均グラフを実装</h1>
+
+<div id="toc">
+<b>目次</b>
+<ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+
+<p>
+
+今日は自作の健康管理ページを改修。<br>
+これまで日別データのみ表示していたが、<br>
+
+<ul>
+<li>週平均</li>
+<li>月平均</li>
+<li>年平均</li>
+<li>累積平均</li>
+</ul>
+
+を追加し、体調の長期トレンドが分かるようにした。
+
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+
+<ul>
+
+<li>Google Chartsで平均グラフ追加</li>
+<li>週平均 / 月平均 / 年平均 / 累積平均を実装</li>
+<li>aggregateData()関数を作成</li>
+<li>累積平均計算ロジックを追加</li>
+<li>nullデータの安全処理を追加</li>
+
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>背景</h3>
+
+<p>
+
+これまでのコンディショングラフは日別のみだったため、<br>
+短期的な変動しか分からなかった。
+
+長期的な健康状態を把握するために
+
+<ul>
+<li>週平均</li>
+<li>月平均</li>
+<li>年平均</li>
+<li>累積平均</li>
+</ul>
+
+のグラフを追加した。
+
+</p>
+
+<h3>改修前</h3>
+
+<pre>
+
+日別グラフのみ
+
+・安静心拍数
+・体重
+
+短期の変動しか分からない
+
+</pre>
+
+<h3>改修後</h3>
+
+<pre>
+
+日別
+週平均
+月平均
+年平均
+累積平均
+
+長期トレンドを確認可能
+
+</pre>
+
+<h3>実装コード</h3>
+
+<pre><code class="language-javascript">
+
+function aggregateData(data, unit){
+
+  const result = [['日付','安静心拍数','体重']];
+  const map = {};
+
+  for(let i=1;i<data.length;i++){
+
+    const date = data[i][0];
+    const hr   = data[i][1];
+    const wt   = data[i][2];
+
+    let key;
+
+    if(unit==='week'){
+      const d = new Date(date);
+      d.setDate(d.getDate()-d.getDay());
+      key = d.toISOString().slice(0,10);
+    }
+
+    if(unit==='month'){
+      key = date.getFullYear() + '-' + (date.getMonth()+1);
+    }
+
+    if(unit==='year'){
+      key = date.getFullYear();
+    }
+
+    if(!map[key]) map[key] = {hr:0,wt:0,count:0,date:date};
+
+    if(hr!=null){
+      map[key].hr += hr;
+    }
+
+    if(wt!=null){
+      map[key].wt += wt;
+    }
+
+    map[key].count++;
+
+  }
+
+  for(const k in map){
+
+    const d = map[k];
+
+    result.push([
+      d.date,
+      d.hr/d.count || null,
+      d.wt/d.count || null
+    ]);
+
+  }
+
+  return result;
+}
+
+</code></pre>
+
+<h3>累積平均</h3>
+
+<pre><code class="language-javascript">
+
+function cumulativeAverage(data){
+
+  const result = [['日付','安静心拍数','体重']];
+
+  let sumHR = 0;
+  let sumWT = 0;
+  let count = 0;
+
+  for(let i=1;i<data.length;i++){
+
+    const date = data[i][0];
+    const hr   = data[i][1];
+    const wt   = data[i][2];
+
+    sumHR += hr;
+    sumWT += wt;
+    count++;
+
+    result.push([
+      date,
+      sumHR/count,
+      sumWT/count
+    ]);
+
+  }
+
+  return result;
+
+}
+
+</code></pre>
+
+<h3>ポイント</h3>
+
+<ul>
+
+<li>mapを使って期間ごとの平均値を計算</li>
+<li>nullデータを除外して計算</li>
+<li>Google ChartsのDataTable形式に変換</li>
+<li>累積平均で長期トレンドを可視化</li>
+
+</ul>
+
+<h3>デバッグで気付いたこと</h3>
+
+<ul>
+
+<li>aggregateData()が未定義だとグラフ描画が途中で停止</li>
+<li>null値の計算でNaNが発生する可能性</li>
+<li>Date型の再生成は不要</li>
+
+</ul>
+
+<h3>まとめ</h3>
+
+<p>
+
+今回の改修で
+
+<ul>
+
+<li>日別コンディション</li>
+<li>週平均トレンド</li>
+<li>月平均トレンド</li>
+<li>年平均トレンド</li>
+<li>累積平均の健康指標</li>
+
+</ul>
+
+を同時に確認できるようになった。
+
+日々の体調だけでなく、長期的な健康状態の把握が可能になった。
+
+</p>
+
+<hr>
+
+<h2>関連記事</h2>
+
+<ul>
+
+<li><a href="./260302.html">Pythonスクリプトのexe化</a></li>
+<li><a href="./260303.html">Google Chartsで平均グラフを実装</a></li>
+<li><a href="./260304.html">累積平均グラフのY軸調整</a></li>
+<li><a href="./260306.html">平熱継続日数グラフ</a></li>
+
+</ul>
+
+<hr>
+
+<h3>
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+</h3>
+
+<script>
+
+const tocList = document.getElementById("toc-list");
+const headers = document.querySelectorAll("h2,h3");
+
+headers.forEach((header,index)=>{
+
+const id = "section"+index;
+
+header.id = id;
+
+const li = document.createElement("li");
+const a = document.createElement("a");
+
+a.href="#"+id;
+a.textContent=header.textContent;
+
+li.appendChild(a);
+
+tocList.appendChild(li);
+
+});
+
+</script>
+
+</body>
+
+</html>
