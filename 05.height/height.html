@@ -178,6 +178,7 @@ function drawAllCharts(){
   });
 
 }
+
 function aggregateData(data, unit){
 
   const result = [['日付','安静心拍数','体重']];
@@ -207,9 +208,15 @@ function aggregateData(data, unit){
 
     if(!map[key]) map[key] = {hr:0,wt:0,count:0,date:date};
 
-    map[key].hr += hr;
-    map[key].wt += wt;
-    map[key].count++;
+if(hr!=null){
+  map[key].hr += hr;
+}
+
+if(wt!=null){
+  map[key].wt += wt;
+}
+
+map[key].count++;
 
   }
 
@@ -217,11 +224,11 @@ function aggregateData(data, unit){
 
     const d = map[k];
 
-    result.push([
-      d.date,
-      d.hr/d.count,
-      d.wt/d.count
-    ]);
+result.push([
+  d.date,
+  d.hr/d.count || null,
+  d.wt/d.count || null
+]);
 
   }
 
