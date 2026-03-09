@@ -178,7 +178,85 @@ function drawAllCharts(){
   });
 
 }
+function aggregateData(data, unit){
 
+  const result = [['日付','安静心拍数','体重']];
+  const map = {};
+
+  for(let i=1;i<data.length;i++){
+
+    const date = data[i][0];
+    const hr   = data[i][1];
+    const wt   = data[i][2];
+
+    let key;
+
+    if(unit==='week'){
+      const d = new Date(date);
+      d.setDate(d.getDate()-d.getDay());
+      key = d.toISOString().slice(0,10);
+    }
+
+    if(unit==='month'){
+      key = date.getFullYear() + '-' + date.getMonth();
+    }
+
+    if(unit==='year'){
+      key = date.getFullYear();
+    }
+
+    if(!map[key]) map[key] = {hr:0,wt:0,count:0,date:date};
+
+    map[key].hr += hr;
+    map[key].wt += wt;
+    map[key].count++;
+
+  }
+
+  for(const k in map){
+
+    const d = map[k];
+
+    result.push([
+      d.date,
+      d.hr/d.count,
+      d.wt/d.count
+    ]);
+
+  }
+
+  return result;
+}
+
+function cumulativeAverage(data){
+
+  const result = [['日付','安静心拍数','体重']];
+
+  let sumHR = 0;
+  let sumWT = 0;
+  let count = 0;
+
+  for(let i=1;i<data.length;i++){
+
+    const date = data[i][0];
+    const hr   = data[i][1];
+    const wt   = data[i][2];
+
+    sumHR += hr;
+    sumWT += wt;
+    count++;
+
+    result.push([
+      date,
+      sumHR/count,
+      sumWT/count
+    ]);
+
+  }
+
+  return result;
+
+}
 
 /* リサイズ時再描画 */
 
