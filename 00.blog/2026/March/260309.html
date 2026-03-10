@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年3月9日 Google Chartsの集計処理の改善</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<!-- Prism code highlight -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.js"></script>
+
+<style>
+
+body{
+max-width:900px;
+margin:auto;
+line-height:1.8;
+}
+
+h2{
+border-left:6px solid #4CAF50;
+padding-left:10px;
+}
+
+pre{
+background:#f6f8fa;
+padding:15px;
+overflow-x:auto;
+border-radius:5px;
+}
+
+#toc{
+background:#f5f5f5;
+padding:15px;
+margin:20px 0;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<p>
+<a href="./260306.html">← 前の記事</a> |
+<a href="./next.html">次の記事 →</a>
+</p>
+
+<h1>2026年3月9日 Google Chartsの集計処理の改善</h1>
+
+<div id="toc">
+<b>目次</b>
+<ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+
+<p>
+
+今日は出社しました。<br>
+ヘルプで参加している光電センサーテーマのテスト観点作成を進めました。<br>
+仕様書を確認しながらテストパターンを洗い出していたため、
+想定より時間はかかりましたが、センサーの動作理解が深まりました。<br><br>
+
+帰宅後は、個人で作成している健康管理ページ<br>
+「我が家の身長と私のコンディション」の改修を行いました。<br>
+Google Chartsを使った体重・安静心拍数のグラフについて、
+週平均・月平均などの集計処理を見直し、コードの整理を行いました。
+
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+
+<ul>
+
+<li>Google Chartsの集計処理（aggregateData）の改善</li>
+<li>null値を考慮した平均計算の実装</li>
+<li>月キーのソート問題の修正</li>
+<li>コード構造の整理</li>
+
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>背景</h3>
+
+<p>
+
+健康管理ページで体重と安静心拍数をGoogle Chartsで可視化しています。<br>
+
+現在表示しているグラフは以下です。
+
+<ul>
+
+<li>日別</li>
+<li>週平均</li>
+<li>月平均</li>
+<li>年平均</li>
+<li>累積平均</li>
+
+</ul>
+
+しかし集計処理を見直したところ、  
+平均計算やソート順に改善できる点がありました。
+
+</p>
+
+<h3>問題点</h3>
+
+<pre>
+
+・null値が平均計算に含まれる可能性
+・月キーのソート順が崩れる可能性
+・オブジェクトfor文の順序保証が弱い
+
+</pre>
+
+<h3>改修後</h3>
+
+<pre>
+
+・null値は平均計算から除外
+・月キーをゼロ埋め
+・Object.keys().sort()で時系列保証
+
+</pre>
+
+<h3>実装コード</h3>
+
+<pre><code class="language-javascript">
+
+function aggregateData(data, unit){
+
+  const result = [['日付','安静心拍数','体重']];
+  const map = {};
+
+  for(let i=1;i<data.length;i++){
+
+    const date = data[i][0];
+    const hr   = data[i][1];
+    const wt   = data[i][2];
+
+    let key;
+    let baseDate;
+
+    if(unit==='week'){
+      const d = new Date(date);
+      d.setDate(d.getDate()-d.getDay());
+      key = d.toISOString().slice(0,10);
+      baseDate = d;
+    }
+
+    if(unit==='month'){
+      key = date.getFullYear() + '-' +
+            String(date.getMonth()+1).padStart(2,'0');
+      baseDate = new Date(date.getFullYear(),date.getMonth(),1);
+    }
+
+    if(unit==='year'){
+      key = date.getFullYear();
+      baseDate = new Date(date.getFullYear(),0,1);
+    }
+
+    if(!map[key]){
+      map[key] = {
+        date: baseDate,
+        hrSum:0,
+        hrCount:0,
+        wtSum:0,
+        wtCount:0
+      };
+    }
+
+    if(hr!=null){
+      map[key].hrSum += hr;
+      map[key].hrCount++;
+    }
+
+    if(wt!=null){
+      map[key].wtSum += wt;
+      map[key].wtCount++;
+    }
+
+  }
+
+  Object.keys(map)
+  .sort()
+  .forEach(k=>{
+
+    const d = map[k];
+
+    result.push([
+      d.date,
+      d.hrCount ? d.hrSum/d.hrCount : null,
+      d.wtCount ? d.wtSum/d.wtCount : null
+    ]);
+
+  });
+
+  return result;
+
+}
+
+</code></pre>
+
+<h3>ポイント</h3>
+
+<ul>
+
+<li>null値は平均計算から除外する</li>
+<li>月キーをゼロ埋めしてソート順を安定させる</li>
+<li>Object.keys().sort()で時系列を保証する</li>
+
+</ul>
+
+<h3>まとめ</h3>
+
+<p>
+
+今回の改修で、
+
+<ul>
+
+<li>週平均</li>
+<li>月平均</li>
+<li>年平均</li>
+
+</ul>
+
+の集計処理が安定しました。
+
+Google Chartsのコードも関数分離によって整理され、
+グラフ処理の見通しがかなり良くなりました。
+
+今後は
+
+<ul>
+
+<li>移動平均グラフ</li>
+<li>スマホ表示の最適化</li>
+
+</ul>
+
+なども検討していきたいと思います。
+
+</p>
+
+<hr>
+
+<h2>関連記事</h2>
+
+<ul>
+
+<li><a href="./260302.html">Conditioningsheet改修ログ①</a></li>
+<li><a href="./260303.html">Conditioningsheet改修ログ②</a></li>
+<li><a href="./260304.html">Conditioningsheet改修ログ③</a></li>
+
+</ul>
+
+<hr>
+
+<h3>
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+</h3>
+
+<script>
+
+const tocList = document.getElementById("toc-list");
+const headers = document.querySelectorAll("h2,h3");
+
+headers.forEach((header,index)=>{
+
+const id = "section"+index;
+
+header.id = id;
+
+const li = document.createElement("li");
+const a = document.createElement("a");
+
+a.href="#"+id;
+a.textContent=header.textContent;
+
+li.appendChild(a);
+
+tocList.appendChild(li);
+
+});
+
+</script>
+
+</body>
+
+</html>
