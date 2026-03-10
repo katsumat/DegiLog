@@ -191,46 +191,60 @@ function aggregateData(data, unit){
     const wt   = data[i][2];
 
     let key;
+    let baseDate;
 
     if(unit==='week'){
       const d = new Date(date);
-      d.setDate(d.getDate()-d.getDay());
+      d.setDate(d.getDate()-d.getDay()); // 日曜開始
       key = d.toISOString().slice(0,10);
+      baseDate = d;
     }
 
     if(unit==='month'){
       key = date.getFullYear() + '-' + date.getMonth();
+      baseDate = new Date(date.getFullYear(),date.getMonth(),1);
     }
 
     if(unit==='year'){
       key = date.getFullYear();
+      baseDate = new Date(date.getFullYear(),0,1);
     }
 
-    if(!map[key]) map[key] = {hr:0,wt:0,count:0,date:date};
+    if(!map[key]){
+      map[key] = {
+        date: baseDate,
+        hrSum:0,
+        hrCount:0,
+        wtSum:0,
+        wtCount:0
+      };
+    }
 
-if(hr!=null){
-  map[key].hr += hr;
-}
+    if(hr!=null){
+      map[key].hrSum += hr;
+      map[key].hrCount++;
+    }
 
-if(wt!=null){
-  map[key].wt += wt;
-}
-
-map[key].count++;
-
-  }
-
-  for(const k in map){
-
-    const d = map[k];
-
-result.push([
-  d.date,
-  d.hr/d.count || null,
-  d.wt/d.count || null
-]);
+    if(wt!=null){
+      map[key].wtSum += wt;
+      map[key].wtCount++;
+    }
 
   }
+
+Object.keys(map)
+.sort()
+.forEach(k=>{
+
+  const d = map[k];
+
+  result.push([
+    d.date,
+    d.hrCount ? d.hrSum/d.hrCount : null,
+    d.wtCount ? d.wtSum/d.wtCount : null
+  ]);
+
+});
 
   return result;
 }
