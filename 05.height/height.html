@@ -195,19 +195,21 @@ function aggregateData(data, unit){
 
     if(unit==='week'){
       const d = new Date(date);
-      d.setDate(d.getDate()-d.getDay()); // 日曜開始
-      key = d.toISOString().slice(0,10);
+      d.setDate(d.getDate()-d.getDay());
+      key = d.getTime();
       baseDate = d;
     }
 
     if(unit==='month'){
-      key = date.getFullYear() + '-' + date.getMonth();
-      baseDate = new Date(date.getFullYear(),date.getMonth(),1);
+      const d = new Date(date.getFullYear(),date.getMonth(),1);
+      key = d.getTime();
+      baseDate = d;
     }
 
     if(unit==='year'){
-      key = date.getFullYear();
-      baseDate = new Date(date.getFullYear(),0,1);
+      const d = new Date(date.getFullYear(),0,1);
+      key = d.getTime();
+      baseDate = d;
     }
 
     if(!map[key]){
@@ -232,19 +234,20 @@ function aggregateData(data, unit){
 
   }
 
-Object.keys(map)
-.sort()
-.forEach(k=>{
+  Object.keys(map)
+  .map(Number)
+  .sort((a,b)=>a-b)
+  .forEach(k=>{
 
-  const d = map[k];
+    const d = map[k];
 
-  result.push([
-    d.date,
-    d.hrCount ? d.hrSum/d.hrCount : null,
-    d.wtCount ? d.wtSum/d.wtCount : null
-  ]);
+    result.push([
+      d.date,
+      d.hrCount ? d.hrSum/d.hrCount : null,
+      d.wtCount ? d.wtSum/d.wtCount : null
+    ]);
 
-});
+  });
 
   return result;
 }
