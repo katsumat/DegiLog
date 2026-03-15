@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>YYYY年MM月DD日 タイトル</title>
+<title>2026年3月13日 Prismによるコードハイライト導入とHTML記事テンプレート整理</title>
 
 <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
 
@@ -22,51 +22,41 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
 
 <body>
 
-<!-- ナビゲーション -->
-
 <p>
-<a href="./prev.html">← 前の記事</a> |
-<a href="./next.html">次の記事 →</a>
+<a href="./260312.html">← 前の記事</a> |
+<a href="./260314.html">次の記事 →</a>
 </p>
 
-<h1>YYYY年MM月DD日 タイトル</h1>
-
-<!-- 目次 -->
+<h1>2026年3月13日 Prismによるコードハイライト導入とHTML記事テンプレート整理</h1>
 
 <div id="toc">
 <b>目次</b>
 <ul id="toc-list"></ul>
 </div>
 
-<!-- 日記 -->
-
 <h2>今日の出来事</h2>
 
 <p>
 
-今日は在宅勤務しました。<br>
-テスト観点表に苦戦してしまい、時間がかかってしまいました。<br>
-来週は、環境テーマも進める必要があり、ちょっと暗雲が立ち込めてきました。
+今日は在宅勤務でした。<br>
+テスト観点表の作成に思った以上に時間がかかり、少し苦戦してしまいました。<br>
+来週は環境テーマの作業も進める必要があり、スケジュール的に少し厳しくなってきています。
 
 </p>
 
 <hr>
 
-<!-- 進捗 -->
-
 <h2>今日の進捗</h2>
 
 <ul>
 
-<li>作業内容</li>
-<li>機能追加</li>
-<li>バグ修正</li>
+<li>Prismによるコードハイライト導入</li>
+<li>HTML記事テンプレートの整理</li>
+<li>技術記事構成の見直し</li>
 
 </ul>
 
 <hr>
-
-<!-- 技術ログ -->
 
 <h2>技術ログ</h2>
 
@@ -74,7 +64,9 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
 
 <p>
 
-なぜこの改修を行ったか
+これまでブログの記事ではコードを &lt;pre&gt; タグのみで表示していた。<br>
+そのためコードはすべて黒文字で表示され、JavaScriptやHTMLの構文が少し読みづらかった。<br>
+技術記事として読みやすくするため、コードハイライトライブラリである Prism を導入することにした。
 
 </p>
 
@@ -82,8 +74,11 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
 
 <pre>
 
-体温グラフのみ
-健康状態が分かりにくい
+<pre>
+<script src="conditioningsheet.js"></script>
+</pre>
+
+コードはプレーンテキストとして表示される
 
 </pre>
 
@@ -91,36 +86,124 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
 
 <pre>
 
-体温 + 平熱継続日数
+<pre><code class="language-markup">
+&lt;script src="conditioningsheet.js"&gt;&lt;/script&gt;
+</code></pre>
+
+Prismにより構文ハイライトされる
 
 </pre>
 
 <h3>実装コード</h3>
 
-<pre><code class="language-javascript">
+<pre><code class="language-html">
 
-var options = {
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
 
-vAxes:{
-0:{title:'体温'},
-1:{title:'平熱継続日数'}
-},
-
-series:{
-0:{targetAxisIndex:0},
-1:{targetAxisIndex:1}
-}
-
-};
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
+</script>
 
 </code></pre>
+
+<p>
+
+Prismを使用する場合、コードは次のように書く。
+
+</p>
+
+<pre><code class="language-html">
+
+<pre><code class="language-javascript">
+
+// JavaScriptコード
+
+</code></pre>
+
+</code></pre>
+
+<h3>問題点の確認</h3>
+
+<p>
+
+記事作成中に、前日の記事を確認したところ  
+「累積平均関数」の説明の後に書く予定だった  
+<strong>「問題点」のセクションが抜けている</strong>ことに気づいた。
+
+</p>
+
+<p>
+
+技術記事では次の構造にすると読みやすい。
+
+</p>
+
+<pre>
+
+処理コード
+↓
+問題点
+↓
+改善コード
+
+</pre>
+
+<p>
+
+今回の累積平均処理では、
+
+</p>
+
+<pre>
+
+sum += null
+
+</pre>
+
+<p>
+
+が
+
+</p>
+
+<pre>
+
+0として扱われる
+
+</pre>
+
+<p>
+
+というJavaScriptの仕様により、
+
+</p>
+
+<pre>
+
+平均 = sum / count
+
+</pre>
+
+<p>
+
+の計算結果が崩れる可能性がある。
+
+</p>
+
+<p>
+
+そのため、nullの場合はカウントしない処理を追加する必要がある。
+
+</p>
 
 <h3>ポイント</h3>
 
 <ul>
 
-<li>Google ChartsはvAxesで第二軸</li>
-<li>seriesで軸割り当て</li>
+<li>Prismを使うとコードが読みやすくなる</li>
+<li>コード表示は pre + code タグを使用する</li>
+<li>技術記事は「問題 → 改善」の流れで書くと理解しやすい</li>
 
 </ul>
 
@@ -128,21 +211,19 @@ series:{
 
 <ul>
 
-<li>体温グラフ改善</li>
-<li>健康指標追加</li>
+<li>Prismを導入してコード表示を改善した</li>
+<li>HTML記事テンプレートを整理した</li>
+<li>技術記事の構成を見直した</li>
 
 </ul>
 
 <hr>
 
-<!-- 関連記事 -->
-
 <h2>関連記事</h2>
 
 <ul>
 
-<li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
-<li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
+<li><a href="./260312.html">JavaScript外部データ読み込みと累積平均の注意点</a></li>
 
 </ul>
 
@@ -153,8 +234,6 @@ series:{
 我が家の身長と私の体重
 </a>
 </h3>
-
-<!-- 目次生成スクリプト -->
 
 <script>
 
@@ -185,5 +264,4 @@ tocList.appendChild(li);
 </script>
 
 </body>
-
 </html>
