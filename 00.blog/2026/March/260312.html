@@ -142,6 +142,48 @@ function cumulativeAverage(data){
 }
 </code></pre>
 
+<h3>問題点</h3>
+
+<p>
+データに <code>null</code> が含まれる場合、平均値が崩れる可能性がある。
+</p>
+
+<p>
+JavaScriptでは
+</p>
+
+<pre>
+数値 + null = 数値
+</pre>
+
+<p>
+つまり
+</p>
+
+<pre>
+sum += null → 0として扱われる
+</pre>
+
+<p>
+しかし
+</p>
+
+<pre>
+count++
+</pre>
+
+<p>
+は増えてしまうため、
+</p>
+
+<pre>
+平均 = sum / count
+</pre>
+
+<p>
+の値が不正になる。
+</p>
+
 <h3>改善コード</h3>
 
 <pre><code class="language-javascript">
