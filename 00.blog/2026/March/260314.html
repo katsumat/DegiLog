@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>YYYY年MM月DD日 タイトル</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<!-- Prism (コードハイライト) -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
+</script>
+
+</head>
+
+<body>
+
+<!-- ナビゲーション -->
+
+<p>
+<a href="./prev.html">← 前の記事</a> |
+<a href="./next.html">次の記事 →</a>
+</p>
+
+<h1>YYYY年MM月DD日 タイトル</h1>
+
+<!-- 目次 -->
+
+<div id="toc">
+<b>目次</b>
+<ul id="toc-list"></ul>
+</div>
+
+<!-- 日記 -->
+
+<h2>今日の出来事</h2>
+
+<p>
+
+昨日の夜から次男が発熱してしまいました。<br>
+38.6度と高熱のためインフルエンザかと思い、病院に連れて行きました。<br>
+インフルエンザは陰性だったのでよかったです。<br>
+解熱剤をもらい、診察は終わったのですが、夕方また熱が上がってきてしんどそうでした。
+もらった解熱剤を飲んだら元気になり、ポケモンが見たい、と次男とテレビの取り合い。<br>
+とりあえず、早く治して、周りにうつさないでおくれ😅
+
+</p>
+
+<hr>
+
+<!-- 進捗 -->
+
+<h2>今日の進捗</h2>
+
+<ul>
+
+<li>作業内容</li>
+<li>機能追加</li>
+<li>バグ修正</li>
+
+</ul>
+
+<hr>
+
+<!-- 技術ログ -->
+
+<h2>技術ログ</h2>
+
+<h3>背景</h3>
+
+<p>
+
+なぜこの改修を行ったか
+
+</p>
+
+<h3>改修前</h3>
+
+<pre>
+
+体温グラフのみ
+健康状態が分かりにくい
+
+</pre>
+
+<h3>改修後</h3>
+
+<pre>
+
+体温 + 平熱継続日数
+
+</pre>
+
+<h3>実装コード</h3>
+
+<pre><code class="language-javascript">
+
+var options = {
+
+vAxes:{
+0:{title:'体温'},
+1:{title:'平熱継続日数'}
+},
+
+series:{
+0:{targetAxisIndex:0},
+1:{targetAxisIndex:1}
+}
+
+};
+
+</code></pre>
+
+<h3>ポイント</h3>
+
+<ul>
+
+<li>Google ChartsはvAxesで第二軸</li>
+<li>seriesで軸割り当て</li>
+
+</ul>
+
+<h3>まとめ</h3>
+
+<ul>
+
+<li>体温グラフ改善</li>
+<li>健康指標追加</li>
+
+</ul>
+
+<hr>
+
+<!-- 関連記事 -->
+
+<h2>関連記事</h2>
+
+<ul>
+
+<li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
+<li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
+
+</ul>
+
+<hr>
+
+<h3>
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+</h3>
+
+<!-- 目次生成スクリプト -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const tocList = document.getElementById("toc-list");
+const headers = document.querySelectorAll("h2,h3");
+
+headers.forEach((header,index)=>{
+
+const id = "section"+index;
+
+header.id = id;
+
+const li = document.createElement("li");
+const a = document.createElement("a");
+
+a.href = "#" + id;
+a.textContent = header.textContent;
+
+li.appendChild(a);
+tocList.appendChild(li);
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

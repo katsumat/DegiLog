@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年3月12日(木) JavaScript外部データ読み込みと累積平均の注意点</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<!-- Prism (コードハイライト) -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+
+</head>
+
+<body>
+
+<p>
+<a href="./260311.html">← 前の記事</a> |
+<a href="./260313.html">次の記事 →</a>
+</p>
+
+<h1>2026年3月12日(木) JavaScript外部データ読み込みと累積平均の注意点</h1>
+
+<div id="toc">
+<b>目次</b>
+<ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+
+<p>
+今日は出社。<br>
+Google Chartsで作成している体調グラフのコードを整理している中で、
+外部JavaScriptファイルのデータ読み込みの仕組みと、累積平均の計算処理について疑問が出たため整理した。
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+
+<ul>
+<li>conditioningsheet.js のデータ読み込み仕組みを整理</li>
+<li>累積平均関数 cumulativeAverage() の挙動確認</li>
+<li>null データがある場合の平均計算問題を確認</li>
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>背景</h3>
+
+<p>
+Google Chartsのデータは <code>conditioningsheet.js</code> から読み込んでいるが、
+どのようにHTMLからデータが利用できるのかを整理した。
+</p>
+
+<h3>外部JavaScriptデータの読み込み</h3>
+
+<p>HTMLでは次のようにJSファイルを読み込んでいる。</p>
+
+<pre><code class="language-markup">&lt;script src="conditioningsheet.js"&gt;&lt;/script&gt;</code></pre>
+
+<p>ブラウザはこのタグを読み込むと次の処理を行う。</p>
+
+<pre>
+JSファイルを読み込む
+↓
+中のJavaScriptを実行
+↓
+変数が作成される
+</pre>
+
+<p>例えば <code>conditioningsheet.js</code> が次のようになっている。</p>
+
+<pre><code class="language-javascript">
+const conditioningData = [
+['日付','体温','安静心拍数','体重','私','奥さん','長女','長男','次男'],
+[new Date(2022,9,1),36.4,47,81.4,null,null,null,null,null],
+[new Date(2022,9,2),36.5,46,81.7,null,null,null,null,null]
+];
+</code></pre>
+
+<p>このコードが実行されると、ブラウザ内に</p>
+
+<pre>conditioningData</pre>
+
+<p>という変数が作成される。</p>
+
+<p>そのためHTMLのスクリプトから</p>
+
+<pre><code class="language-javascript">
+const rawData = conditioningData;
+</code></pre>
+
+<p>のように直接利用することができる。</p>
+
+<h3>累積平均関数</h3>
+
+<pre><code class="language-javascript">
+function cumulativeAverage(data){
+
+  const result = [['日付','安静心拍数','体重']];
+
+  let sumHR = 0;
+  let sumWT = 0;
+  let count = 0;
+
+  for(let i=1;i<data.length;i++){
+
+    const date = data[i][0];
+    const hr   = data[i][1];
+    const wt   = data[i][2];
+
+    sumHR += hr;
+    sumWT += wt;
+    count++;
+
+    result.push([
+      date,
+      sumHR/count,
+      sumWT/count
+    ]);
+
+  }
+
+  return result;
+
+}
+</code></pre>
+
+<h3>問題点</h3>
+
+<p>
+データに <code>null</code> が含まれる場合、平均値が崩れる可能性がある。
+</p>
+
+<p>
+JavaScriptでは
+</p>
+
+<pre>
+数値 + null = 数値
+</pre>
+
+<p>
+つまり
+</p>
+
+<pre>
+sum += null → 0として扱われる
+</pre>
+
+<p>
+しかし
+</p>
+
+<pre>
+count++
+</pre>
+
+<p>
+は増えてしまうため、
+</p>
+
+<pre>
+平均 = sum / count
+</pre>
+
+<p>
+の値が不正になる。
+</p>
+
+<h3>改善コード</h3>
+
+<pre><code class="language-javascript">
+function cumulativeAverage(data){
+
+  const result = [['日付','安静心拍数','体重']];
+
+  let sumHR = 0;
+  let sumWT = 0;
+  let countHR = 0;
+  let countWT = 0;
+
+  for(let i=1;i<data.length;i++){
+
+    const date = data[i][0];
+    const hr   = data[i][1];
+    const wt   = data[i][2];
+
+    if(hr != null){
+      sumHR += hr;
+      countHR++;
+    }
+
+    if(wt != null){
+      sumWT += wt;
+      countWT++;
+    }
+
+    result.push([
+      date,
+      countHR ? sumHR/countHR : null,
+      countWT ? sumWT/countWT : null
+    ]);
+
+  }
+
+  return result;
+
+}
+</code></pre>
+
+<hr>
+
+<h2>関連記事</h2>
+
+<ul>
+<li><a href="./260303.html">Google Chartsで週平均・月平均・年平均・累積平均を実装</a></li>
+<li><a href="./260306.html">Google Chartsで平熱継続日数0を発熱として表示する</a></li>
+</ul>
+
+<hr>
+
+<h3>
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+</h3>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const tocList = document.getElementById("toc-list");
+const headers = document.querySelectorAll("h2,h3");
+
+headers.forEach((header,index)=>{
+
+const id = "section"+index;
+
+header.id = id;
+
+const li = document.createElement("li");
+const a = document.createElement("a");
+
+a.href = "#" + id;
+a.textContent = header.textContent;
+
+li.appendChild(a);
+tocList.appendChild(li);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

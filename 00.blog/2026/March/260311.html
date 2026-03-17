@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年3月11日(水) Google Charts 月平均グラフの計算ズレ修正</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<!-- Prism -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
+</script>
+
+</head>
+
+<body>
+
+<p>
+<a href="./260310.html">← 2026年3月10日(火)</a> |
+<a href="./260312.html">2026年3月12日(木) →</a>
+</p>
+
+<h1>2026年3月11日(水) Google Charts 月平均グラフの計算ズレ修正</h1>
+
+<div id="toc">
+<b>目次</b>
+<ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+
+<p>
+
+今日は出社しました。<br>
+光電テーマの評価全体の見積もり対応を行いました。<br>
+また環境テーマも優先度は低いものの進めてほしいとのことで、<br>
+タスクが重なり少し忙しい一日でした。
+
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+
+<ul>
+
+<li>Google Charts 月平均グラフの不具合調査</li>
+<li>平均計算ロジック修正</li>
+<li>ブログ整理</li>
+
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>背景</h3>
+
+<p>
+
+コンディション管理ページでは次のグラフを表示している。
+
+</p>
+
+<ul>
+
+<li>日別</li>
+<li>週平均</li>
+<li>月平均</li>
+<li>年平均</li>
+<li>累積平均</li>
+
+</ul>
+
+<p>
+
+しかし月平均グラフで  
+<strong>一部の月の平均値が正しく表示されない問題</strong>があった。
+
+</p>
+
+<h3>原因</h3>
+
+<p>
+
+月平均のキーを次のように作っていた。
+
+</p>
+
+<pre><code class="language-javascript">
+
+key = date.getFullYear() + '-' + date.getMonth();
+
+</code></pre>
+
+<p>
+
+JavaScriptの月は0〜11で表される。
+
+</p>
+
+<ul>
+
+<li>0 = 1月</li>
+<li>1 = 2月</li>
+<li>...</li>
+<li>11 = 12月</li>
+
+</ul>
+
+<p>
+
+さらに
+
+</p>
+
+<pre>
+
+Object.keys(map).sort()
+
+</pre>
+
+<p>
+
+は文字列ソートのため次の順序になる。
+
+</p>
+
+<pre>
+
+2022-1
+2022-10
+2022-11
+2022-2
+
+</pre>
+
+<p>
+
+この結果、月順が崩れる場合があった。
+
+</p>
+
+<h3>改修前</h3>
+
+<pre><code class="language-javascript">
+
+if(unit==='month'){
+
+key = date.getFullYear() + '-' + date.getMonth();
+baseDate = new Date(date.getFullYear(),date.getMonth(),1);
+
+}
+
+</code></pre>
+
+<h3>改修後</h3>
+
+<p>
+
+キーを timestamp に変更した。
+
+</p>
+
+<pre><code class="language-javascript">
+
+if(unit==='month'){
+
+const d = new Date(date.getFullYear(),date.getMonth(),1);
+
+key = d.getTime();
+baseDate = d;
+
+}
+
+</code></pre>
+
+<p>
+
+さらに数値ソートに変更。
+
+</p>
+
+<pre><code class="language-javascript">
+
+Object.keys(map)
+.map(Number)
+.sort((a,b)=>a-b)
+.forEach(k=>{
+
+const d = map[k];
+
+result.push([
+d.date,
+d.hrCount ? d.hrSum/d.hrCount : null,
+d.wtCount ? d.wtSum/d.wtCount : null
+]);
+
+});
+
+</code></pre>
+
+<h3>ポイント</h3>
+
+<ul>
+
+<li>JavaScriptの月は0〜11</li>
+<li>sort()は文字列ソート</li>
+<li>Date.getTime()をキーにすると安全</li>
+
+</ul>
+
+<h3>まとめ</h3>
+
+<ul>
+
+<li>月平均グラフのズレを修正</li>
+<li>timestampキーで安定化</li>
+<li>ソート問題を回避</li>
+
+</ul>
+
+<hr>
+
+<h2>関連記事</h2>
+
+<ul>
+
+<li><a href="./260303.html">Google Chartsで週平均・月平均・年平均・累積平均を実装</a></li>
+<li><a href="./260305.html">Google Charts 発熱状況グラフの改修</a></li>
+
+</ul>
+
+<hr>
+
+<h3>
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+</h3>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const tocList = document.getElementById("toc-list");
+const headers = document.querySelectorAll("h2,h3");
+
+headers.forEach((header,index)=>{
+
+const id = "section"+index;
+
+header.id = id;
+
+const li = document.createElement("li");
+const a = document.createElement("a");
+
+a.href = "#" + id;
+a.textContent = header.textContent;
+
+li.appendChild(a);
+tocList.appendChild(li);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

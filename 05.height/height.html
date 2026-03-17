@@ -258,7 +258,8 @@ function cumulativeAverage(data){
 
   let sumHR = 0;
   let sumWT = 0;
-  let count = 0;
+  let countHR = 0;
+  let countWT = 0;
 
   for(let i=1;i<data.length;i++){
 
@@ -266,20 +267,25 @@ function cumulativeAverage(data){
     const hr   = data[i][1];
     const wt   = data[i][2];
 
-    sumHR += hr;
-    sumWT += wt;
-    count++;
+    if(hr != null){
+      sumHR += hr;
+      countHR++;
+    }
+
+    if(wt != null){
+      sumWT += wt;
+      countWT++;
+    }
 
     result.push([
       date,
-      sumHR/count,
-      sumWT/count
+      countHR ? sumHR/countHR : null,
+      countWT ? sumWT/countWT : null
     ]);
 
   }
 
   return result;
-
 }
 
 /* リサイズ時再描画 */
