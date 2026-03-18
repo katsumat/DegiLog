@@ -45,7 +45,8 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
 <p>
 
 出社して業務を行った。<br>
-普段通りの開発作業を進めつつ、空き時間で資格試験の学習を実施。
+通勤の電車の中で資格試験の学習を進めた。<br>
+最近、子供たちの習い事が増えてきており、奥さんが忙しさに悩んでいる様子で、家庭とのバランスについて少し考えさせられた。
 
 </p>
 
@@ -151,4 +152,36 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
 </a>
 </h3>
 
-<!-- 目次生成スクリ
+<!-- 目次生成スクリプト -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const tocList = document.getElementById("toc-list");
+const headers = document.querySelectorAll("h2,h3");
+
+headers.forEach((header,index)=>{
+
+const id = "section"+index;
+
+header.id = id;
+
+const li = document.createElement("li");
+const a = document.createElement("a");
+
+a.href = "#" + id;
+a.textContent = header.textContent;
+
+li.appendChild(a);
+tocList.appendChild(li);
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
