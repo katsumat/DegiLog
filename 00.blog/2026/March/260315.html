@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>YYYY年MM月DD日 タイトル</title>
+<title>2026年03月19日 PCでレイアウトが右に寄る問題の原因と解決</title>
 
 <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
 
@@ -29,7 +29,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
 <a href="./next.html">次の記事 →</a>
 </p>
 
-<h1>YYYY年MM月DD日 タイトル</h1>
+<h1>PCでレイアウトが右に寄る問題の原因と解決</h1>
 
 <!-- 目次 -->
 
@@ -44,13 +44,13 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
 
 <p>
 
-次男の熱が下がりました。よかった(*^^*)<br>
-長女の模試の復習を一緒にして朝は過ごしました。<br>
-お昼は次男の友達親子とカフェへ。<br>
-奥さんと次男はそのまま友達親子とガレリアのカメマルランドへ。<br>
-長女と長男と私は、イオンでUFOキャッチャー。<br>
-夜は家族でさがの温泉へ。
-いろいろあって充実した一日でした。
+次男の熱が下がりました。よかったです(^^)。<br>
+朝は長女の模試の復習に付き合いました。<br>
+お昼は次男の友達親子と一緒にカフェへ。<br>
+その後、奥さんと次男はそのまま友達親子とガレリアのカメマルランドへ行きました。<br>
+長女と長男と私は、イオンでUFOキャッチャーを楽しみました。<br>
+夜は家族でさがの温泉へ。<br>
+いろいろあって、充実した一日でした。
 
 </p>
 
@@ -62,9 +62,9 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
 
 <ul>
 
-<li>作業内容</li>
-<li>機能追加</li>
-<li>バグ修正</li>
+<li>CSSレイアウトの不具合調査</li>
+<li>flexレイアウトの見直し</li>
+<li>不要な指定の削除・整理</li>
 
 </ul>
 
@@ -78,53 +78,95 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
 
 <p>
 
-なぜこの改修を行ったか
+スマホでは正常表示されるが、PCブラウザで表示すると
+コンテンツが右に寄ってしまう問題が発生した。
 
 </p>
 
-<h3>改修前</h3>
+<h3>原因①：width:100vw</h3>
 
-<pre>
+<pre><code class="language-css">
 
-体温グラフのみ
-健康状態が分かりにくい
-
-</pre>
-
-<h3>改修後</h3>
-
-<pre>
-
-体温 + 平熱継続日数
-
-</pre>
-
-<h3>実装コード</h3>
-
-<pre><code class="language-javascript">
-
-var options = {
-
-vAxes:{
-0:{title:'体温'},
-1:{title:'平熱継続日数'}
-},
-
-series:{
-0:{targetAxisIndex:0},
-1:{targetAxisIndex:1}
+.base {
+  display:flex;
+  flex-direction:row;
+  width:100vw;
+  height:100vh;
 }
 
-};
+</code></pre>
+
+<p>
+
+100vwはスクロールバーを含むため、
+PCでは横にはみ出してしまう。<br>
+その結果、全体が右にズレて見える。
+
+</p>
+
+<h3>対策①</h3>
+
+<pre><code class="language-css">
+
+.base {
+  display:flex;
+  flex-direction:row;
+  width:100%;
+}
 
 </code></pre>
+
+<p>
+
+またはwidth自体を削除してもOK。
+
+</p>
+
+<h3>原因②：サイドバー構造による見え方</h3>
+
+<pre><code class="language-css">
+
+body {
+  max-width:900px;
+  margin:auto;
+}
+
+.class1 { width:150px; }  /* サイドバー */
+.class2 { width:100%; }  /* メイン */
+
+</code></pre>
+
+<p>
+
+左にサイドバーがあるため、
+視覚的に「右に寄っている」ように見えるだけだった。
+
+</p>
+
+<h3>対策②</h3>
+
+<pre><code class="language-css">
+
+.base {
+  display:flex;
+  flex-direction:row;
+}
+
+</code></pre>
+
+<p>
+
+不要なwidth指定を削除することで自然なレイアウトに。
+
+</p>
 
 <h3>ポイント</h3>
 
 <ul>
 
-<li>Google ChartsはvAxesで第二軸</li>
-<li>seriesで軸割り当て</li>
+<li>100vwはスクロールバー込みになるので注意</li>
+<li>flexレイアウトではwidth指定が意外と邪魔になる</li>
+<li>サイドバー構成は「ズレ」ではなく仕様の見え方の場合もある</li>
 
 </ul>
 
@@ -132,8 +174,9 @@ series:{
 
 <ul>
 
-<li>体温グラフ改善</li>
-<li>健康指標追加</li>
+<li>主原因は width:100vw</li>
+<li>削除または100%で解決</li>
+<li>レイアウトは構造で見え方が変わる</li>
 
 </ul>
 
@@ -145,8 +188,8 @@ series:{
 
 <ul>
 
-<li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
-<li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
+<li><a href="./20260318.html">CSSレイアウト調整メモ</a></li>
+<li><a href="./20260317.html">flexレイアウト入門</a></li>
 
 </ul>
 
