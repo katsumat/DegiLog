@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年03月19日(木) 体重管理を見直す（数値だけでは弱い）</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
+</script>
+
+</head>
+
+<body>
+
+<p>
+<a href="./260318.html">← 前の記事</a> |
+<a href="./260320.html">次の記事 →</a>
+</p>
+
+<h1>2026年03月19日(木) 体重管理を見直す（数値だけでは弱い）</h1>
+
+<div id="toc">
+<b>目次</b>
+<ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+
+<p>
+体重の記録は続いているが、どうも「管理している感」が弱い。<br>
+数値は取れているが、増減の理由が分からない。<br>
+<br>
+このままだと「記録しているだけ」で終わると感じたため、整理する。
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+
+<ul>
+<li>体重管理の問題点を整理</li>
+<li>何が足りないかを洗い出し</li>
+<li>次の改善方針を決定</li>
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>背景</h3>
+
+<p>
+現在の体重管理は「体重の数値のみ」。<br>
+しかしこれでは以下が分からない：
+</p>
+
+<ul>
+<li>なぜ増えたのか</li>
+<li>なぜ減ったのか</li>
+<li>何を変えればいいのか</li>
+</ul>
+
+<p>
+つまり、結果しか見ておらず「原因」が存在しない状態。
+</p>
+
+<h3>改修前</h3>
+
+<pre>
+・体重のみ記録
+・グラフ化のみ
+
+→ 状態は見えるが改善できない
+</pre>
+
+<h3>改修後（方針）</h3>
+
+<pre>
+① 体の状態
+・体重
+・体脂肪
+・体調
+
+② 入力（原因）
+・摂取カロリー
+・食事内容
+
+③ 出力（消費）
+・歩数
+・運動
+
+④ 収支
+・カロリー収支
+
+⑤ 仮説
+・増減の理由
+
+⑥ 次の行動
+・明日の改善
+</pre>
+
+<h3>実装イメージ</h3>
+
+<pre><code class="language-javascript">
+
+const record = {
+
+weight: 70.2,
+bodyFat: 18.5,
+
+intakeCal: 2200,
+burnCal: 2000,
+
+steps: 6500,
+
+note: "外食で塩分多め",
+action: "明日は歩数+3000"
+
+};
+
+</code></pre>
+
+<h3>ポイント</h3>
+
+<ul>
+<li>体重は「結果」として扱う</li>
+<li>主役はカロリー収支と行動</li>
+<li>必ず「仮説」と「次の行動」をセットにする</li>
+</ul>
+
+<h3>まとめ</h3>
+
+<ul>
+<li>体重だけの管理は弱い</li>
+<li>原因（食事・運動）を記録する必要がある</li>
+<li>記録 → 仮説 → 改善の流れを作る</li>
+</ul>
+
+<hr>
+
+<h2>関連記事</h2>
+
+<ul>
+<li><a href="./20260319.html">体重管理フォーマットを作る</a></li>
+<li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
+</ul>
+
+<hr>
+
+<h3>
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+</h3>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const tocList = document.getElementById("toc-list");
+const headers = document.querySelectorAll("h2,h3");
+
+headers.forEach((header,index)=>{
+
+const id = "section"+index;
+
+header.id = id;
+
+const li = document.createElement("li");
+const a = document.createElement("a");
+
+a.href = "#" + id;
+a.textContent = header.textContent;
+
+li.appendChild(a);
+tocList.appendChild(li);
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
