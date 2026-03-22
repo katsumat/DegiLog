@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>YYYY年MM月DD日(曜日) 体重管理記録</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<!-- Prism (コードハイライト) -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
+</script>
+
+<style>
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0;
+}
+th,td{
+  border:1px solid #ccc;
+  padding:8px;
+  text-align:left;
+  vertical-align:top;
+}
+th{
+  background:#f5f5f5;
+}
+.memo{
+  background:#fafafa;
+  padding:12px;
+  border-left:4px solid #999;
+  margin:12px 0;
+}
+.point{
+  background:#f9f9f9;
+  padding:12px;
+  margin:12px 0;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- ナビゲーション -->
+
+<p>
+<a href="./prev.html">← 前の記事</a> |
+<a href="./next.html">次の記事 →</a>
+</p>
+
+<h1>YYYY年MM月DD日(曜日) 体重管理記録</h1>
+
+<!-- 目次 -->
+
+<div id="toc">
+<b>目次</b>
+<ul id="toc-list"></ul>
+</div>
+
+<!-- 今日の出来事 -->
+
+<h2>今日の出来事</h2>
+
+<p>
+その日の出来事を書く。<br>
+出社・在宅・家族イベント・外食・間食が増えた理由などもここに記録する。<br>
+例：出社日で昼はチャーハン。夜は少し遅くなった。ランニング実施。
+</p>
+
+<hr>
+
+<!-- 体重・体調 -->
+
+<h2>体重・体調</h2>
+
+<table>
+<tr>
+<th>項目</th>
+<th>記録</th>
+</tr>
+<tr>
+<td>朝の体重</td>
+<td>○○kg</td>
+</tr>
+<tr>
+<td>前日比</td>
+<td>+0.0kg / -0.0kg</td>
+</tr>
+<tr>
+<td>体脂肪率</td>
+<td>○○%（必要なら）</td>
+</tr>
+<tr>
+<td>体調</td>
+<td>良い / 普通 / 少し疲れ気味 / だるい</td>
+</tr>
+<tr>
+<td>睡眠</td>
+<td>○時間○分</td>
+</tr>
+<tr>
+<td>便通</td>
+<td>あり / なし</td>
+</tr>
+</table>
+
+<div class="memo">
+<b>メモ</b><br>
+朝のだるさ、空腹感、むくみ、疲労感などを簡単に書く。
+</div>
+
+<hr>
+
+<!-- 食事記録 -->
+
+<h2>食事記録</h2>
+
+<h3>朝食</h3>
+<ul>
+<li>食パン 1枚</li>
+<li>ミロ</li>
+<li>スープ</li>
+</ul>
+
+<h3>昼食</h3>
+<ul>
+<li>チャーハン</li>
+<li>うめぼし 2個</li>
+<li>いちご 2個</li>
+</ul>
+
+<h3>夕食</h3>
+<ul>
+<li>ここに記録</li>
+</ul>
+
+<h3>間食・飲み物</h3>
+<ul>
+<li>缶コーヒー（無糖）</li>
+<li>セブンイレブンの揚げどり 1個</li>
+<li>お菓子があればここに記録</li>
+</ul>
+
+<div class="memo">
+<b>食事メモ</b><br>
+食べすぎたもの、よかった選択、たんぱく質不足、野菜不足などを一言で書く。<br>
+例：無糖コーヒーにできたのはよかった。夜は揚げ物が多めだった。
+</div>
+
+<hr>
+
+<!-- 運動記録 -->
+
+<h2>運動記録</h2>
+
+<table>
+<tr>
+<th>種目</th>
+<th>内容</th>
+</tr>
+<tr>
+<td>有酸素運動</td>
+<td>ランニング ○km / ○分</td>
+</tr>
+<tr>
+<td>歩数</td>
+<td>○○歩</td>
+</tr>
+<tr>
+<td>筋トレ</td>
+<td>あり / なし</td>
+</tr>
+<tr>
+<td>消費カロリー</td>
+<td>分かれば記録</td>
+</tr>
+</table>
+
+<div class="memo">
+<b>運動メモ</b><br>
+きつさ、継続できた理由、走った時間帯などを書く。<br>
+例：夕方にランニング。距離は短めでも継続できた。
+</div>
+
+<hr>
+
+<!-- 今日の振り返り -->
+
+<h2>今日の振り返り</h2>
+
+<h3>よかったこと</h3>
+<ul>
+<li>無糖の飲み物を選べた</li>
+<li>運動を継続できた</li>
+<li>食事を記録できた</li>
+</ul>
+
+<h3>改善したいこと</h3>
+<ul>
+<li>夜ご飯の量を少し抑える</li>
+<li>たんぱく質をもう少し増やす</li>
+<li>間食のタイミングを見直す</li>
+</ul>
+
+<h3>明日に向けて</h3>
+<ul>
+<li>朝の体重を必ず記録する</li>
+<li>昼食後の間食を控えめにする</li>
+<li>短時間でも体を動かす</li>
+</ul>
+
+<hr>
+
+<!-- 維持するためのポイント -->
+
+<h2>維持するためのポイント</h2>
+
+<div class="point">
+<ul>
+<li>完璧を目指さず、まずは毎日記録する</li>
+<li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+<li>増えた日だけで判断せず、数日単位で流れを見る</li>
+<li>できたことを1つでも書いて、継続しやすくする</li>
+</ul>
+</div>
+
+<hr>
+
+<!-- 関連記事 -->
+
+<h2>関連記事</h2>
+
+<ul>
+<li><a href="./YYYYMMDD.html">食事記録を始めた日の記事</a></li>
+<li><a href="./YYYYMMDD.html">体重維持のために意識したこと</a></li>
+<li><a href="./YYYYMMDD.html">ランニングを記録した日の記事</a></li>
+</ul>
+
+<hr>
+
+<h3>
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+</h3>
+
+<!-- 目次生成スクリプト -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const tocList = document.getElementById("toc-list");
+const headers = document.querySelectorAll("h2,h3");
+
+headers.forEach((header,index)=>{
+
+const id = "section"+index;
+
+header.id = id;
+
+const li = document.createElement("li");
+const a = document.createElement("a");
+
+a.href = "#" + id;
+a.textContent = header.textContent;
+
+li.appendChild(a);
+tocList.appendChild(li);
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
