@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年3月17日 体重推移の振り返り</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
+</script>
+
+</head>
+
+<body>
+
+<p>
+<a href="./260316.html">← 前の記事</a> |
+<a href="./260318.html">次の記事 →</a>
+</p>
+
+<h1>2026年3月17日 体重推移の振り返り</h1>
+
+<div id="toc">
+<b>目次</b>
+<ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+
+<p>
+体重記録がある程度溜まってきたので、ここで一度全体を整理した。<br>
+ここ半年以上の流れを見て、現状と課題を確認。
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+
+<ul>
+<li>2025年6月〜2026年3月の体重データ整理</li>
+<li>グラフによる可視化</li>
+<li>増減パターンの分析</li>
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>背景</h3>
+
+<p>
+日々の体重は記録しているが、全体の流れを把握できていなかった。<br>
+特にリバウンドの原因と、現在の状態を明確にしたかった。
+</p>
+
+<h3>分析結果</h3>
+
+<pre>
+減量 → 停滞 → リバウンド → 回復
+という明確なフェーズを確認
+</pre>
+
+<h3>グラフ</h3>
+
+<div id="chart_div" style="width:100%; height:500px;"></div>
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<script>
+google.charts.load('current', {'packages':['corechart']});
+google.charts.setOnLoadCallback(drawChart);
+
+function drawChart() {
+
+const data = new google.visualization.arrayToDataTable([
+['日付', '体重'],
+
+[new Date(2025,5,1),82.6],
+[new Date(2025,6,1),82.15],
+[new Date(2025,7,1),83.9],
+[new Date(2025,8,1),83.4],
+[new Date(2025,9,1),80.4],
+[new Date(2025,10,1),80.3],
+[new Date(2025,11,1),81.8],
+[new Date(2026,0,1),86.5],
+[new Date(2026,1,1),84.8],
+[new Date(2026,2,1),86.0],
+[new Date(2026,2,17),83.9]
+
+]);
+
+const options = {
+title: '体重推移',
+legend: { position: 'none' },
+hAxis: { title: '日付' },
+vAxis: { title: '体重 (kg)' }
+};
+
+const chart = new google.visualization.LineChart(document.getElementById('chart_div'));
+chart.draw(data, options);
+
+}
+</script>
+
+<h3>ポイント</h3>
+
+<ul>
+<li>6月〜10月：順調な減量（約-3kg）</li>
+<li>10月後半〜11月：停滞期</li>
+<li>12月：リバウンド（+5kg以上）</li>
+<li>2月以降：増加停止 → 回復傾向</li>
+</ul>
+
+<h3>直近の状況</h3>
+
+<ul>
+<li>85kg前後で安定</li>
+<li>3月に入り84kg台へ減少</li>
+<li>まだ日々の変動は大きい</li>
+</ul>
+
+<h3>考察</h3>
+
+<ul>
+<li>減量自体は問題なくできている</li>
+<li>問題は維持フェーズで崩れること</li>
+<li>今回はリバウンド後に戻せている点が改善</li>
+</ul>
+
+<h3>まとめ</h3>
+
+<ul>
+<li>現在は回復フェーズ</li>
+<li>無理に減らさず安定を優先</li>
+<li>84〜85kgを維持しつつ次の減量へ</li>
+</ul>
+
+<hr>
+
+<h3>
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+</h3>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const tocList = document.getElementById("toc-list");
+const headers = document.querySelectorAll("h2,h3");
+
+headers.forEach((header,index)=>{
+
+const id = "section"+index;
+
+header.id = id;
+
+const li = document.createElement("li");
+const a = document.createElement("a");
+
+a.href = "#" + id;
+a.textContent = header.textContent;
+
+li.appendChild(a);
+tocList.appendChild(li);
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
