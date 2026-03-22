@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>YYYY年MM月DD日 タイトル</title>
+<title>2026年3月14日(金) preタグ内で&lt;が崩れる原因と対策</title>
 
 <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
 
@@ -18,135 +18,148 @@ href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
 src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
 </script>
 
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js">
+</script>
+
 </head>
 
 <body>
 
-<!-- ナビゲーション -->
-
 <p>
-<a href="./prev.html">← 前の記事</a> |
-<a href="./next.html">次の記事 →</a>
+<a href="./260313.html">← 前の記事</a> |
+<a href="./260315.html">次の記事 →</a>
 </p>
 
-<h1>YYYY年MM月DD日 タイトル</h1>
-
-<!-- 目次 -->
+<h1>2026年3月14日(金) preタグ内で&lt;が崩れる原因と対策</h1>
 
 <div id="toc">
 <b>目次</b>
 <ul id="toc-list"></ul>
 </div>
 
-<!-- 日記 -->
-
 <h2>今日の出来事</h2>
-
 <p>
-
 昨日の夜から次男が発熱してしまいました。<br>
-38.6度と高熱のためインフルエンザかと思い、病院に連れて行きました。<br>
-インフルエンザは陰性だったのでよかったです。<br>
-解熱剤をもらい、診察は終わったのですが、夕方また熱が上がってきてしんどそうでした。
-もらった解熱剤を飲んだら元気になり、ポケモンが見たい、と次男とテレビの取り合い。<br>
-とりあえず、早く治して、周りにうつさないでおくれ😅
-
+38.6度と高熱だったためインフルエンザを疑い、病院へ連れて行くことに。<br>
+検査の結果は陰性でひと安心。<br>
+解熱剤をもらって帰宅しました。<br>
+<br>
+しかし夕方になると再び熱が上がり、しんどそうな様子…。<br>
+もう一度解熱剤を飲ませると元気になり、「ポケモンが見たい！」と復活。<br>
+気づけば次男とテレビの取り合いに（笑）<br>
+<br>
+とりあえず早く良くなって、家族にうつさないでほしいところです😅
 </p>
 
-<hr>
 
-<!-- 進捗 -->
+<hr>
 
 <h2>今日の進捗</h2>
 
 <ul>
-
-<li>作業内容</li>
-<li>機能追加</li>
-<li>バグ修正</li>
-
+<li>preタグ内の表示崩れ原因を特定</li>
+<li>&lt; のエスケープ対応を実施</li>
+<li>安全な記述ルールを整理</li>
 </ul>
 
 <hr>
 
-<!-- 技術ログ -->
-
 <h2>技術ログ</h2>
 
-<h3>背景</h3>
+<h3>問題</h3>
 
 <p>
-
-なぜこの改修を行ったか
-
+preタグ内のコードが途中で崩れる現象が発生した。
 </p>
 
-<h3>改修前</h3>
+<pre><code class="language-javascript">
+for(let i=1;i&lt;data.length;i++){
+</code></pre>
+
+<p>
+特に「&lt;」を含むコードで表示が乱れる。
+</p>
+
+<h3>原因</h3>
+
+<p>
+HTMLでは「&lt;」はタグ開始として解釈されるため、
+</p>
 
 <pre>
-
-体温グラフのみ
-健康状態が分かりにくい
-
+i&lt;data.length
 </pre>
 
-<h3>改修後</h3>
+<p>
+のようなコードは、ブラウザに
+</p>
 
 <pre>
-
-体温 + 平熱継続日数
-
+&lt;data&gt; タグ
 </pre>
 
-<h3>実装コード</h3>
+<p>
+として誤認識される。
+</p>
+
+<p>
+その結果、DOM構造が崩れ、改行やレイアウトが壊れる。
+</p>
+
+<h3>対策</h3>
+
+<p>
+HTML内でコードを書く場合は、以下のようにエスケープする。
+</p>
 
 <pre><code class="language-javascript">
+for(let i=1;i&lt;data.length;i++){
+</code></pre>
 
-var options = {
+<ul>
+<li>&lt; → &amp;lt;</li>
+<li>&gt; → &amp;gt;</li>
+<li>&amp; → &amp;amp;</li>
+</ul>
 
-vAxes:{
-0:{title:'体温'},
-1:{title:'平熱継続日数'}
-},
+<h3>修正例</h3>
 
-series:{
-0:{targetAxisIndex:0},
-1:{targetAxisIndex:1}
-}
+<p>修正前</p>
 
-};
+<pre><code class="language-javascript">
+for(let i=1;i<data.length;i++){
+</code></pre>
 
+<p>修正後</p>
+
+<pre><code class="language-javascript">
+for(let i=1;i&lt;data.length;i++){
 </code></pre>
 
 <h3>ポイント</h3>
 
 <ul>
-
-<li>Google ChartsはvAxesで第二軸</li>
-<li>seriesで軸割り当て</li>
-
+<li>preタグでもHTMLパースは行われる</li>
+<li>&lt; は必ずエスケープする</li>
+<li>Prismを使っていても回避できない</li>
 </ul>
 
 <h3>まとめ</h3>
 
 <ul>
-
-<li>体温グラフ改善</li>
-<li>健康指標追加</li>
-
+<li>原因はHTMLの仕様</li>
+<li>&lt; をそのまま書くとタグ扱いされる</li>
+<li>必ず &amp;lt; に変換すること</li>
 </ul>
 
 <hr>
 
-<!-- 関連記事 -->
-
 <h2>関連記事</h2>
 
 <ul>
-
-<li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
-<li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
-
+<li><a href="./260312.html">外部JavaScriptデータ読み込みと累積平均</a></li>
+<li><a href="./260313.html">累積平均のnull対策</a></li>
 </ul>
 
 <hr>
@@ -156,8 +169,6 @@ series:{
 我が家の身長と私の体重
 </a>
 </h3>
-
-<!-- 目次生成スクリプト -->
 
 <script>
 
