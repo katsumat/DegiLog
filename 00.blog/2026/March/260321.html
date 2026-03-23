@@ -262,23 +262,26 @@ JIS X 0160:2021において、ライフサイクルモデルの目的を達成�
 </h3>
 
 <script>
-document.addEventListener("DOMContentLoaded",function(){
-const tocList = document.getElementById("toc-list");
-const headers = document.querySelectorAll("h2,h3");
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2,h3");
 
-headers.forEach((header,index)=>{
-const id = "section"+index;
-header.id = id;
+  headers.forEach((header, index) => {
+    const id = header.id || ("section" + index);
 
-const li = document.createElement("li");
-const a = document.createElement("a");
+    if (!header.id) {
+      header.id = id;
+    }
 
-a.href = "#" + id;
-a.textContent = header.textContent;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
 
-li.appendChild(a);
-tocList.appendChild(li);
-});
+    a.href = "#" + id;
+    a.textContent = header.textContent;
+
+    li.appendChild(a);
+    tocList.appendChild(li);
+  });
 });
 </script>
 

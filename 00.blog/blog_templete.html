@@ -156,31 +156,27 @@ series:{
 <!-- 目次生成スクリプト -->
 
 <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2,h3");
 
-document.addEventListener("DOMContentLoaded",function(){
+  headers.forEach((header, index) => {
+    const id = header.id || ("section" + index);
 
-const tocList = document.getElementById("toc-list");
-const headers = document.querySelectorAll("h2,h3");
+    if (!header.id) {
+      header.id = id;
+    }
 
-headers.forEach((header,index)=>{
+    const li = document.createElement("li");
+    const a = document.createElement("a");
 
-const id = "section"+index;
+    a.href = "#" + id;
+    a.textContent = header.textContent;
 
-header.id = id;
-
-const li = document.createElement("li");
-const a = document.createElement("a");
-
-a.href = "#" + id;
-a.textContent = header.textContent;
-
-li.appendChild(a);
-tocList.appendChild(li);
-
+    li.appendChild(a);
+    tocList.appendChild(li);
+  });
 });
-
-});
-
 </script>
 
 </body>
