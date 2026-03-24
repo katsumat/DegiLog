@@ -1,9 +1,11 @@
 body {
   background: beige;
   color: black;
-  max-width:900px;
-  margin:auto;
+  max-width: 900px;
+  margin: auto;
   line-height: 1.8;
+  font-size: 16px;
+  padding-bottom: 80px;
 }
 
 /* 見出し */
@@ -13,7 +15,7 @@ h1 {
   color: white;
   font-size: 1.5em;
   border-radius: 8px;
-  padding-left: 10px;
+  padding: 8px 10px;
 }
 
 h2 {
@@ -21,8 +23,8 @@ h2 {
   color: white;
   font-size: 1.2em;
   border-radius: 8px;
-  padding-left: 10px;
-  margin-top:40px;
+  padding: 8px 10px;
+  margin-top: 40px;
 }
 
 h3 {
@@ -30,10 +32,12 @@ h3 {
   color: #806050;
   font-size: 1.0em;
   border-radius: 8px;
-  padding-left: 10px;
+  padding: 6px 10px;
 }
 
-p { line-height: 1.5em; }
+p {
+  line-height: 1.8em;
+}
 
 em {
   font-style: normal;
@@ -41,13 +45,21 @@ em {
   color: red;
 }
 
-strong {color: #ff6666;}
+strong {
+  color: #ff6666;
+}
 
-a { text-decoration: none; }
+a {
+  text-decoration: none;
+}
 
-a:link { color: darkblue; }
+a:link {
+  color: darkblue;
+}
 
-a:visited { color: purple; }
+a:visited {
+  color: purple;
+}
 
 a:hover {
   color: darkorange;
@@ -56,168 +68,245 @@ a:hover {
 
 /* 画像 */
 
-p.welcome { text-align: center; }
-p.welcome img { box-shadow: 4px 4px 4px; }
+p.welcome {
+  text-align: center;
+}
 
-p.height { text-align: center; }
-p.height img { box-shadow: 4px 4px 4px; width:800px; }
+p.welcome img {
+  box-shadow: 4px 4px 4px;
+}
 
-p.blog { text-align: center; }
-p.blog img { box-shadow: 4px 4px 4px; width: 600px; }
+p.height {
+  text-align: center;
+}
 
-p.blog_m { text-align: center; }
-p.blog_m img { box-shadow: 4px 4px 4px; width: 400px; }
+p.height img {
+  box-shadow: 4px 4px 4px;
+  width: 800px;
+  max-width: 100%;
+  height: auto;
+}
 
-p.blog_s { text-align: center; }
-p.blog_s img { box-shadow: 4px 4px 4px; width: 200px; }
+p.blog {
+  text-align: center;
+}
+
+p.blog img {
+  box-shadow: 4px 4px 4px;
+  width: 600px;
+  max-width: 100%;
+  height: auto;
+}
+
+p.blog_m {
+  text-align: center;
+}
+
+p.blog_m img {
+  box-shadow: 4px 4px 4px;
+  width: 400px;
+  max-width: 100%;
+  height: auto;
+}
+
+p.blog_s {
+  text-align: center;
+}
+
+p.blog_s img {
+  box-shadow: 4px 4px 4px;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+}
 
 /* コード表示 */
 
-code{
-  overflow:auto;
-  background:#EEEEEE;
-  padding:3px 6px;
-  border-radius:4px;
-  font-family:monospace;
+code {
+  overflow: auto;
+  background: #EEEEEE;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-family: monospace;
 }
 
-pre{
-  background:#EEEEEE;
-  padding:15px;
-  overflow:auto;
-  border-radius:5px;
-  font-family:monospace;
+pre {
+  background: #EEEEEE;
+  padding: 15px;
+  overflow: auto;
+  border-radius: 5px;
+  font-family: monospace;
 }
 
 /* Prism VSCode風 */
 
 .hcb_wrap.hcb_wrap code,
 .hcb_wrap.hcb_wrap pre {
-  color:#9cdcfe!important;
-  background:#1e1e1e!important;
+  color: #9cdcfe !important;
+  background: #1e1e1e !important;
 }
 
-.token.keyword { color:#c586c0!important; }
-.token.keyword.def { color:#569cd6!important; font-style:initial!important; }
-.token.string { color:#ce9178!important; }
-.token.comment { color:#7ba85f!important; }
-.token.class-name { color:#38cdae!important; }
-.token.function { color:#dcdcaa!important; }
+.token.keyword { color: #c586c0 !important; }
+.token.keyword.def { color: #569cd6 !important; font-style: initial !important; }
+.token.string { color: #ce9178 !important; }
+.token.comment { color: #7ba85f !important; }
+.token.class-name { color: #38cdae !important; }
+.token.function { color: #dcdcaa !important; }
 .token.operator,
-.token.punctuation { color:#c8c8c8!important; }
-.token.number { color:#bcd2b0!important; }
-.token.boolean { color:#569cd6!important; }
-.token.interpolation .token.punctuation { color:#569cd6!important; }
-.token.builtin { color:#e3e3e3!important; }
+.token.punctuation { color: #c8c8c8 !important; }
+.token.number { color: #bcd2b0 !important; }
+.token.boolean { color: #569cd6 !important; }
+.token.interpolation .token.punctuation { color: #569cd6 !important; }
+.token.builtin { color: #e3e3e3 !important; }
 
 /* 目次 */
 
-#toc{
-  background:#f5f5f5;
-  padding:15px;
-  margin:20px 0;
-  border-radius:5px;
+#toc {
+  background: #fffaf0;
+  padding: 15px;
+  margin: 20px 0;
+  border-radius: 5px;
 }
 
-#toc ul{
-  padding-left:20px;
+#toc ul {
+  padding-left: 20px;
 }
 
 /* フレーム */
 
 .base {
-  display:flex;
-  flex-direction:row;
-  width:100%;
-  height:100vh;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: 100vh;
 }
 
-.class1 { width:150px; }
+.class1 {
+  width: 150px;
+}
 
 .class2 {
-  display:flex;
-  flex-direction:column;
-  width:100%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
 /* テーブル */
 
-table, th {
-  text-align:center;
-  border:2px solid darkorange;
+table {
+  width: 100%;
+  border-collapse: collapse;
 }
 
-td, th { padding:4px; }
+table, th, td {
+  border: 2px solid darkorange;
+}
 
-th { background:gold; }
+th {
+  background: gold;
+  text-align: center;
+  padding: 6px;
+}
 
 td {
-  background:lemonchiffon;
-  text-align:left;
-  border:2px solid darkorange;
+  background: lemonchiffon;
+  text-align: left;
+  padding: 6px;
+  vertical-align: top;
 }
 
 /* 分数表示 */
 
 .fraction {
-  display:inline-block;
-  text-align:center;
-  vertical-align:middle;
-  margin:0 0.2em;
+  display: inline-block;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 0.2em;
 }
 
 .fraction > span {
-  display:block;
-  padding:0.1em 0;
+  display: block;
+  padding: 0.1em 0;
 }
 
 .fraction .numerator {
-  border-bottom:1px solid #000;
+  border-bottom: 1px solid #000;
 }
 
 .fraction .denominator {
-  margin-top:0.0em;
+  margin-top: 0.0em;
 }
 
 /* 動画 */
 
-video{
-  width:400px;
-  box-shadow:10px 10px 10px rgba(0,0,0,0.4);
+video {
+  width: 400px;
+  max-width: 100%;
+  box-shadow: 10px 10px 10px rgba(0,0,0,0.4);
 }
 
 /* 囲み文字 */
 
 .boxed-text {
-  border:2px solid black;
-  display:inline-block;
-  padding:1px;
-  font-size:12px;
-  text-align:center;
-  width:50px;
-  height:20px;
-  vertical-align:middle;
+  border: 2px solid black;
+  display: inline-block;
+  padding: 1px;
+  font-size: 12px;
+  text-align: center;
+  width: 50px;
+  height: 20px;
+  vertical-align: middle;
 }
 
 /* スマホ */
 
-@media (max-width:576px){
+@media (max-width: 576px) {
 
-  body{
-    margin-left:10px;
-    margin-right:10px;
+  body {
+    margin-left: 10px;
+    margin-right: 10px;
+    font-size: 15px;
+    line-height: 1.8;
   }
 
-  h1 img{
-    width:280px;
+  h1 {
+    font-size: 1.2em;
+    padding: 8px 10px;
   }
 
-  p.height img{
-    width:95%;
+  h2 {
+    font-size: 1.05em;
+    padding: 8px 10px;
   }
 
-  p.blog img{
-    width:95%;
+  h3 {
+    font-size: 0.95em;
+    padding: 6px 10px;
   }
 
+  h1 img {
+    width: 280px;
+    max-width: 100%;
+  }
+
+  p.height img,
+  p.blog img,
+  p.blog_m img,
+  p.blog_s img {
+    width: 95%;
+    height: auto;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  th, td {
+    padding: 5px;
+  }
+
+  pre {
+    padding: 10px;
+    font-size: 13px;
+  }
 }
