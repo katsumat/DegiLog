@@ -1,8 +1,6 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="ja">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
@@ -10,20 +8,57 @@
 
 <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
 
-<!-- Prism (コードハイライト) -->
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<!-- Prism -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 
-<script defer
-src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
-</script>
+<style>
+body{
+  max-width:900px;
+  margin:auto;
+  line-height:1.8;
+  padding:10px;
+}
+
+h2{
+  border-left:6px solid #4CAF50;
+  padding-left:10px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0;
+}
+
+th,td{
+  border:1px solid #ccc;
+  padding:8px;
+}
+
+th{
+  background:#f5f5f5;
+}
+
+.memo{
+  background:#fafafa;
+  padding:12px;
+  border-left:4px solid #999;
+  margin:12px 0;
+}
+
+#toc{
+  background:#f5f5f5;
+  padding:10px;
+  margin:15px 0;
+}
+</style>
 
 </head>
 
 <body>
 
-<!-- ナビゲーション -->
-
+<!-- ナビ -->
 <p>
 <a href="./prev.html">← 前の記事</a> |
 <a href="./next.html">次の記事 →</a>
@@ -32,153 +67,33 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js">
 <h1>YYYY年MM月DD日(曜日) タイトル</h1>
 
 <!-- 目次 -->
-
 <div id="toc">
 <b>目次</b>
-<ul id="toc-list"></ul>
+<ul>
+<li><a href="#today">今日の出来事</a></li>
+<li><a href="#data">記録</a></li>
+<li><a href="#learn">学び</a></li>
+</ul>
 </div>
 
-<!-- 日記 -->
-
-<h2>今日の出来事</h2>
-
+<h2 id="today">■ 今日の出来事</h2>
 <p>
-
-日常ログを書く。<br>
-出社、在宅、イベントなど。
-
+ここに出来事を書く
 </p>
 
-<hr>
+<h2 id="data">■ 記録</h2>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>体重</td><td>-- kg</td></tr>
+<tr><td>体脂肪率</td><td>-- %</td></tr>
+<tr><td>BMI</td><td>--</td></tr>
+<tr><td>食事</td><td>--</td></tr>
+</table>
 
-<!-- 進捗 -->
-
-<h2>今日の進捗</h2>
-
-<ul>
-
-<li>作業内容</li>
-<li>機能追加</li>
-<li>バグ修正</li>
-
-</ul>
-
-<hr>
-
-<!-- 技術ログ -->
-
-<h2>技術ログ</h2>
-
-<h3>背景</h3>
-
-<p>
-
-なぜこの改修を行ったか
-
-</p>
-
-<h3>改修前</h3>
-
-<pre>
-
-体温グラフのみ
-健康状態が分かりにくい
-
-</pre>
-
-<h3>改修後</h3>
-
-<pre>
-
-体温 + 平熱継続日数
-
-</pre>
-
-<h3>実装コード</h3>
-
-<pre><code class="language-javascript">
-
-var options = {
-
-vAxes:{
-0:{title:'体温'},
-1:{title:'平熱継続日数'}
-},
-
-series:{
-0:{targetAxisIndex:0},
-1:{targetAxisIndex:1}
-}
-
-};
-
-</code></pre>
-
-<h3>ポイント</h3>
-
-<ul>
-
-<li>Google ChartsはvAxesで第二軸</li>
-<li>seriesで軸割り当て</li>
-
-</ul>
-
-<h3>まとめ</h3>
-
-<ul>
-
-<li>体温グラフ改善</li>
-<li>健康指標追加</li>
-
-</ul>
-
-<hr>
-
-<!-- 関連記事 -->
-
-<h2>関連記事</h2>
-
-<ul>
-
-<li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
-<li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
-
-</ul>
-
-<hr>
-
-<h3>
-<a href="../../../05.height/height.html">
-我が家の身長と私の体重
-</a>
-</h3>
-
-<!-- 目次生成スクリプト -->
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const tocList = document.getElementById("toc-list");
-  const headers = document.querySelectorAll("h2,h3");
-
-  headers.forEach((header, index) => {
-    const id = header.id || ("section" + index);
-
-    if (!header.id) {
-      header.id = id;
-    }
-
-    const li = document.createElement("li");
-    const a = document.createElement("a");
-
-    a.href = "#" + id;
-    a.textContent = header.textContent;
-
-    li.appendChild(a);
-    tocList.appendChild(li);
-  });
-});
-</script>
+<h2 id="learn">■ 学び・気づき</h2>
+<div class="memo">
+ここに気づきや改善を書く
+</div>
 
 </body>
-
 </html>
