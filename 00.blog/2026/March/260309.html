@@ -48,7 +48,7 @@ border-radius:5px;
 <body>
 
 <p>
-<a href="./260309.html">← 前の記事</a> |
+<a href="./260308.html">← 前の記事</a> |
 <a href="./260310.html">次の記事 →</a>
 </p>
 
@@ -276,28 +276,41 @@ Google Chartsのコードも関数分離によって整理され、
 </h3>
 
 <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
 
-const tocList = document.getElementById("toc-list");
-const headers = document.querySelectorAll("h2,h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
 
-headers.forEach((header,index)=>{
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
 
-const id = "section"+index;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
 
-header.id = id;
-
-const li = document.createElement("li");
-const a = document.createElement("a");
-
-a.href="#"+id;
-a.textContent=header.textContent;
-
-li.appendChild(a);
-
-tocList.appendChild(li);
-
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
 });
-
 </script>
 
 </body>
