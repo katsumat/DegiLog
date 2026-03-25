@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年3月26日(木) ブログ目次表示の修正と体重記録</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<!-- Prism (コードハイライト) -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+<style>
+.memo{
+  background:#fafafa;
+  padding:12px;
+  border-left:4px solid #999;
+  margin:12px 0;
+}
+.point{
+  background:#fff8e8;
+  padding:12px;
+  border-left:4px solid darkorange;
+  margin:12px 0;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- ナビゲーション -->
+<p>
+<a href="./260325.html">← 前の記事</a> |
+<a href="./260327.html">次の記事 →</a>
+</p>
+
+<h1>2026年3月26日(木) ブログ目次表示の修正と体重記録</h1>
+
+<!-- 目次 -->
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<!-- 今日の出来事 -->
+<h2>今日の出来事</h2>
+<p>
+朝に体重と体脂肪率を確認し、昨日のスコアは良かったのに体重があまり変わらなかった理由を振り返りました。<br>
+また、ブログの目次表示について見直しを行い、CSSだけでなく目次生成用のJavaScriptも修正して、見出し階層が分かる形に整えました。<br>
+ブログテンプレートも整理し、今後の日々の記録を続けやすい形に少しずつ改善しています。
+</p>
+
+<hr>
+
+<!-- 今日の進捗 -->
+<h2>今日の進捗</h2>
+<ul>
+  <li>ブログの目次デザインをシンプルな枠付き表示に調整</li>
+  <li>h2 / h3 の階層が反映されるように目次生成スクリプトを修正</li>
+  <li>今日の体重記録と振り返り内容をテンプレートへ反映</li>
+</ul>
+
+<hr>
+
+<!-- 技術ログ -->
+<h2>技術ログ</h2>
+
+<h3>背景</h3>
+<p>
+ブログの目次を画像のような階層表示に近づけたかったのですが、CSSを調整しただけでは、
+すべての項目が同じ階層の箇条書きとして表示されていました。<br>
+そのため、見た目の調整だけでなく、目次生成スクリプト側でも h2 と h3 を親子関係で扱うように見直しました。
+</p>
+
+<h3>改修前</h3>
+<pre>
+・CSSで目次の枠や余白は調整できていた
+・ただし h2 と h3 が同じ階層で並んでいた
+・「朝食」「昼食」「夕食」などの小見出しが親項目の子にならず、
+  目次がフラットな箇条書きになっていた
+</pre>
+
+<h3>改修後</h3>
+<pre>
+・目次を薄いグレー背景＋枠線付きのボックス表示に変更
+・h2 を親項目、h3 を子項目としてネスト表示するよう修正
+・「食事記録」の下に「朝食」「昼食」「夕食」、
+  「今日の振り返り」の下に「よかったこと」「改善したいこと」などが
+  階層構造で表示されるようになった
+</pre>
+
+<h3>実装コード</h3>
+<pre><code class="language-javascript">
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</code></pre>
+
+<h3>ポイント</h3>
+<ul>
+  <li>見た目が崩れる原因が CSS なのか HTML / JavaScript の構造なのかを切り分けることが大切だと再確認した</li>
+  <li>階層表示したい場合は、見出しの親子関係を DOM 上でも正しく作る必要がある</li>
+  <li>テンプレートを少しずつ整えることで、毎日の記録が続けやすくなる</li>
+</ul>
+
+<h3>まとめ</h3>
+<ul>
+  <li>目次表示の改善は、CSSだけでなくJavaScriptの修正も必要だった</li>
+  <li>h2 / h3 の構造を意識することで、見やすい目次になった</li>
+  <li>日々のブログを記録しながら、テンプレートも並行して育てていきたい</li>
+</ul>
+
+<hr>
+
+<!-- 体重・体調 -->
+<h2>体重・体調</h2>
+
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>朝の体重</td>
+    <td>83.7kg</td>
+  </tr>
+  <tr>
+    <td>前日比</td>
+    <td>記録なし</td>
+  </tr>
+  <tr>
+    <td>体脂肪率</td>
+    <td>26.3%</td>
+  </tr>
+  <tr>
+    <td>BMI</td>
+    <td>26.0</td>
+  </tr>
+  <tr>
+    <td>内臓脂肪</td>
+    <td>12.5レベル</td>
+  </tr>
+  <tr>
+    <td>体調</td>
+    <td>普通</td>
+  </tr>
+  <tr>
+    <td>睡眠</td>
+    <td>記録なし</td>
+  </tr>
+  <tr>
+    <td>便通</td>
+    <td>記録なし</td>
+  </tr>
+</table>
+
+<div class="memo">
+  <b>メモ</b><br>
+  昨日のスコアは良かったものの、今日の体重は大きく変わりませんでした。<br>
+  体重は1日単位では、水分量・塩分・食事の残り・筋肉疲労によるむくみなどの影響を受けやすいため、
+  良い行動をしていてもすぐ数値に出ないことがあります。<br>
+  数日単位で流れを見ることを意識したいです。
+</div>
+
+<hr>
+
+<!-- 食事記録 -->
+<h2>食事記録</h2>
+
+<h3>朝食</h3>
+<ul>
+  <li>ミロ</li>
+</ul>
+
+<h3>昼食</h3>
+<ul>
+  <li>記録なし</li>
+</ul>
+
+<h3>夕食</h3>
+<ul>
+  <li>記録なし</li>
+</ul>
+
+<h3>間食・飲み物</h3>
+<ul>
+  <li>記録なし</li>
+</ul>
+
+<div class="memo">
+  <b>食事メモ</b><br>
+  今日は食事全体の記録はまだ少なめでした。<br>
+  体重の変化を見やすくするためにも、できる範囲で朝食・昼食・夕食・間食を継続して残していきたいです。
+</div>
+
+<hr>
+
+<!-- 運動記録 -->
+<h2>運動記録</h2>
+
+<table>
+  <tr>
+    <th>種目</th>
+    <th>内容</th>
+  </tr>
+  <tr>
+    <td>有酸素運動</td>
+    <td>記録なし</td>
+  </tr>
+  <tr>
+    <td>歩数</td>
+    <td>記録なし</td>
+  </tr>
+  <tr>
+    <td>筋トレ</td>
+    <td>記録なし</td>
+  </tr>
+  <tr>
+    <td>消費カロリー</td>
+    <td>記録なし</td>
+  </tr>
+</table>
+
+<div class="memo">
+  <b>運動メモ</b><br>
+  今日の主な記録は、体重確認とブログの改善作業でした。<br>
+  運動量も合わせて残せるようになると、体重の増減との関係がより見えやすくなりそうです。
+</div>
+
+<hr>
+
+<!-- 今日の振り返り -->
+<h2>今日の振り返り</h2>
+
+<h3>よかったこと</h3>
+<ul>
+  <li>目次表示の不自然さをそのままにせず、原因を切り分けて修正できた</li>
+  <li>体重がすぐに減っていなくても、短期の数字だけで判断しない視点を持てた</li>
+  <li>ブログテンプレートを改善しながら記録を続けられている</li>
+</ul>
+
+<h3>改善したいこと</h3>
+<ul>
+  <li>食事内容や睡眠時間など、体重に関係する情報をもう少し丁寧に残したい</li>
+  <li>前日比が分かるように、毎日の記録を揃えていきたい</li>
+  <li>運動記録もあわせて残して、振り返りの材料を増やしたい</li>
+</ul>
+
+<h3>明日に向けて</h3>
+<ul>
+  <li>体重は1日ではなく数日単位の流れで確認する</li>
+  <li>食事・体調・運動の記録を少しでも続ける</li>
+  <li>ブログテンプレートを使いながら、無理なく更新を続ける</li>
+</ul>
+
+<hr>
+
+<!-- 維持するためのポイント -->
+<h2>維持するためのポイント</h2>
+
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、数日単位で流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- 関連記事 -->
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./260325.html">2026年3月25日(水) ChatGPTの修正と見直し</a></li>
+  <li><a href="./260324.html">2026年3月24日(火) リンク先が飛ばない原因の確認</a></li>
+  <li><a href="./260323.html">2026年3月23日(月) 体重管理記録の整理</a></li>
+</ul>
+
+<hr>
+
+<h3>
+  <a href="../../../05.height/height.html">
+    我が家の身長と私の体重
+  </a>
+</h3>
+
+<!-- 目次生成スクリプト -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>

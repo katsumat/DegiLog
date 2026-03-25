@@ -247,31 +247,41 @@ d.wtCount ? d.wtSum/d.wtCount : null
 </h3>
 
 <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
 
-document.addEventListener("DOMContentLoaded",function(){
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
 
-const tocList = document.getElementById("toc-list");
-const headers = document.querySelectorAll("h2,h3");
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
 
-headers.forEach((header,index)=>{
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
 
-const id = "section"+index;
-
-header.id = id;
-
-const li = document.createElement("li");
-const a = document.createElement("a");
-
-a.href = "#" + id;
-a.textContent = header.textContent;
-
-li.appendChild(a);
-tocList.appendChild(li);
-
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
 });
-
-});
-
 </script>
 
 </body>
