@@ -29,6 +29,20 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   border-left:4px solid darkorange;
   margin:12px 0;
 }
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0;
+}
+th,td{
+  border:1px solid #ccc;
+  padding:8px;
+  text-align:left;
+  vertical-align:top;
+}
+th{
+  background:#f5f5f5;
+}
 </style>
 
 </head>
@@ -52,9 +66,12 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 <!-- 今日の出来事 -->
 <h2>今日の出来事</h2>
 <p>
-朝に体重と体脂肪率を確認し、昨日のスコアは良かったのに体重があまり変わらなかった理由を振り返りました。<br>
-また、ブログの目次表示について見直しを行い、CSSだけでなく目次生成用のJavaScriptも修正して、見出し階層が分かる形に整えました。<br>
-ブログテンプレートも整理し、今後の日々の記録を続けやすい形に少しずつ改善しています。
+朝に体重と体脂肪率を確認し、睡眠や便通、朝食、ランニングまで含めて1日の流れを細かく記録しました。<br>
+昨日のスコアは良かったのに体重が大きく変わらなかった理由についても振り返り、
+睡眠不足や水分量、塩分、便通などが体重に影響することを再確認しました。<br>
+また、ブログの目次表示について見直しを行い、CSSだけでなく目次生成用のJavaScriptも修正して、
+見出し階層が分かる形に整えました。<br>
+体調管理の記録とブログ改善の両方を進められた1日でした。
 </p>
 
 <hr>
@@ -64,7 +81,8 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 <ul>
   <li>ブログの目次デザインをシンプルな枠付き表示に調整</li>
   <li>h2 / h3 の階層が反映されるように目次生成スクリプトを修正</li>
-  <li>今日の体重記録と振り返り内容をテンプレートへ反映</li>
+  <li>体重・睡眠・便通・食事・運動の記録をテンプレートへ反映</li>
+  <li>夜の活動量データまで含めて1日の振り返りを整理</li>
 </ul>
 
 <hr>
@@ -97,8 +115,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 </pre>
 
 <h3>実装コード</h3>
-<pre><code class="language-javascript">
-document.addEventListener("DOMContentLoaded", function () {
+<pre><code class="language-javascript">document.addEventListener("DOMContentLoaded", function () {
   const tocList = document.getElementById("toc-list");
   const headers = document.querySelectorAll("h2, h3");
 
@@ -132,8 +149,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   });
-});
-</code></pre>
+});</code></pre>
 
 <h3>ポイント</h3>
 <ul>
@@ -164,8 +180,12 @@ document.addEventListener("DOMContentLoaded", function () {
     <td>83.7kg</td>
   </tr>
   <tr>
+    <td>夜の体重</td>
+    <td>83.9kg</td>
+  </tr>
+  <tr>
     <td>前日比</td>
-    <td>記録なし</td>
+    <td>大きな変化なし</td>
   </tr>
   <tr>
     <td>体脂肪率</td>
@@ -185,20 +205,21 @@ document.addEventListener("DOMContentLoaded", function () {
   </tr>
   <tr>
     <td>睡眠</td>
-    <td>記録なし</td>
+    <td>5時間39分 / 睡眠効率77% / 深い睡眠55分 / レム睡眠1時間17分</td>
   </tr>
   <tr>
     <td>便通</td>
-    <td>記録なし</td>
+    <td>朝2回。1回目は「ほそほそ」、2回目は「ふわふわ」。どちらもカレー色</td>
   </tr>
 </table>
 
 <div class="memo">
   <b>メモ</b><br>
-  昨日のスコアは良かったものの、今日の体重は大きく変わりませんでした。<br>
-  体重は1日単位では、水分量・塩分・食事の残り・筋肉疲労によるむくみなどの影響を受けやすいため、
+  昨日のスコアは良かったものの、今日の朝の体重は大きく変わりませんでした。<br>
+  睡眠不足や水分量、塩分、食事の残り、筋肉疲労によるむくみなどの影響で、
   良い行動をしていてもすぐ数値に出ないことがあります。<br>
-  数日単位で流れを見ることを意識したいです。
+  夜は83.9kgまで増えていましたが、これは食事や水分の影響が大きいと考えられます。<br>
+  1日単位ではなく、数日単位で流れを見ることを意識したいです。
 </div>
 
 <hr>
@@ -209,27 +230,37 @@ document.addEventListener("DOMContentLoaded", function () {
 <h3>朝食</h3>
 <ul>
   <li>ミロ</li>
+  <li>シリアル＋牛乳</li>
+  <li>ヨーグルト</li>
 </ul>
 
 <h3>昼食</h3>
 <ul>
-  <li>記録なし</li>
+  <li>カレーライス</li>
+  <li>チーズトッピング</li>
+  <li>キムチ</li>
 </ul>
 
 <h3>夕食</h3>
 <ul>
-  <li>記録なし</li>
+  <li>ご飯（少量）</li>
+  <li>味噌汁</li>
+  <li>コロッケ</li>
+  <li>サラダ</li>
+  <li>ポテトサラダ</li>
 </ul>
 
 <h3>間食・飲み物</h3>
 <ul>
-  <li>記録なし</li>
+  <li>ミロ</li>
+  <li>水分補給を意識</li>
 </ul>
 
 <div class="memo">
   <b>食事メモ</b><br>
-  今日は食事全体の記録はまだ少なめでした。<br>
-  体重の変化を見やすくするためにも、できる範囲で朝食・昼食・夕食・間食を継続して残していきたいです。
+  朝はミロ、シリアル、ヨーグルトで腸の動きを意識した内容にできました。<br>
+  昼はカレーライスでややカロリー高めでしたが、夜はご飯を少なめにして帳尻を合わせる形にしました。<br>
+  1日全体で見ると、食べすぎを避けながら調整できたと思います。
 </div>
 
 <hr>
@@ -244,26 +275,30 @@ document.addEventListener("DOMContentLoaded", function () {
   </tr>
   <tr>
     <td>有酸素運動</td>
-    <td>記録なし</td>
+    <td>ランニング 3.80km / 28分53秒 / 平均ペース 7:35 min/km / 376kcal</td>
   </tr>
   <tr>
     <td>歩数</td>
-    <td>記録なし</td>
+    <td>7,252歩</td>
   </tr>
   <tr>
-    <td>筋トレ</td>
-    <td>記録なし</td>
+    <td>活動時間</td>
+    <td>52分</td>
   </tr>
   <tr>
     <td>消費カロリー</td>
-    <td>記録なし</td>
+    <td>活動量 570 / 450kcal達成、合計消費 2,743kcal</td>
+  </tr>
+  <tr>
+    <td>平均心拍数</td>
+    <td>156bpm</td>
   </tr>
 </table>
 
 <div class="memo">
   <b>運動メモ</b><br>
-  今日の主な記録は、体重確認とブログの改善作業でした。<br>
-  運動量も合わせて残せるようになると、体重の増減との関係がより見えやすくなりそうです。
+  朝のランニングでしっかり体を動かすことができ、活動量も目標を達成しました。<br>
+  トレーニング頻度・量・回復時間はいずれも最適評価となっており、全体としてかなり良い運動日だったと思います。
 </div>
 
 <hr>
@@ -274,22 +309,24 @@ document.addEventListener("DOMContentLoaded", function () {
 <h3>よかったこと</h3>
 <ul>
   <li>目次表示の不自然さをそのままにせず、原因を切り分けて修正できた</li>
-  <li>体重がすぐに減っていなくても、短期の数字だけで判断しない視点を持てた</li>
-  <li>ブログテンプレートを改善しながら記録を続けられている</li>
+  <li>睡眠、便通、食事、運動まで含めて1日の流れを細かく記録できた</li>
+  <li>朝にランニングを実施し、活動量の目標も達成できた</li>
+  <li>昼のカレーのあと、夜の食事量で調整できた</li>
 </ul>
 
 <h3>改善したいこと</h3>
 <ul>
-  <li>食事内容や睡眠時間など、体重に関係する情報をもう少し丁寧に残したい</li>
-  <li>前日比が分かるように、毎日の記録を揃えていきたい</li>
-  <li>運動記録もあわせて残して、振り返りの材料を増やしたい</li>
+  <li>睡眠時間が5時間39分と短めだったため、もう少し早く寝たい</li>
+  <li>体重の増減を1日単位で気にしすぎず、数日単位で判断したい</li>
+  <li>食事量の記録をさらに具体的に残せるようにしたい</li>
 </ul>
 
 <h3>明日に向けて</h3>
 <ul>
-  <li>体重は1日ではなく数日単位の流れで確認する</li>
-  <li>食事・体調・運動の記録を少しでも続ける</li>
-  <li>ブログテンプレートを使いながら、無理なく更新を続ける</li>
+  <li>体重は明日の朝の変化を確認し、流れで見る</li>
+  <li>睡眠時間をしっかり確保する</li>
+  <li>食事・体調・運動の記録を引き続き続ける</li>
+  <li>ブログテンプレートも無理なく整えていく</li>
 </ul>
 
 <hr>
@@ -300,7 +337,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <div class="point">
   <ul>
     <li>完璧を目指さず、まずは毎日記録する</li>
-    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>体重だけでなく、睡眠・便通・食事・運動も合わせて見る</li>
     <li>増えた日だけで判断せず、数日単位で流れを見る</li>
     <li>できたことを1つでも書いて、継続しやすくする</li>
   </ul>
