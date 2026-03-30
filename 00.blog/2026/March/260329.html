@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年3月29日(日) レベル判定におけるノイズ対策の比較検討</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<!-- Prism (コードハイライト) -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- ナビゲーション -->
+<p>
+<a href="./260328.html">← 前の記事</a> |
+<a href="./260330.html">次の記事 →</a>
+</p>
+
+<h1>2026年3月29日(日) レベル判定におけるノイズ対策の比較検討</h1>
+
+<!-- 目次 -->
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<!-- 今日の出来事 -->
+<h2>今日の出来事</h2>
+<p>
+朝は食パンと目玉焼き、ヨーグルトでスタート。<br>
+昼は餃子の王将でしっかり食べてしまい、午後はやや頭痛気味。<br>
+軽く歩いて血流を回しつつ調整した。<br>
+夜はキャベツとキムチ中心でリカバリー。<br>
+<br>
+技術面では、レベル判定におけるノイズ耐性について、
+「ランダムノイズ」と「単発スパイク」を分離して考える整理を行った。
+</p>
+
+<hr>
+
+<!-- 今日の進捗 -->
+<h2>今日の進捗</h2>
+<ul>
+  <li>食べすぎ後のリカバリー（夜調整 + 水分 + 歩行）を実施</li>
+  <li>レベル判定におけるノイズモデルを整理（ガウス + スパイク）</li>
+  <li>平均 / クリッピング / 中央値 / パルスカウントの比較軸を定義</li>
+  <li>ヒステリシス幅とフィルタ処理のトレードオフを整理</li>
+</ul>
+<hr>
+
+<!-- 技術ログ -->
+<h2>技術ログ</h2>
+
+<h3>背景</h3>
+<p>
+レベル判定を伴う入力系では、ランダムノイズに対する耐性設計は比較的容易だが、
+単発のスパイクノイズが混入した場合に誤判定が発生しやすい。<br>
+<br>
+特に以下の2種類のノイズが混在する場合、設計指針が変わる：<br>
+<ul>
+<li>ガウスノイズ（連続的・分散小）</li>
+<li>スパイクノイズ（離散的・振幅大）</li>
+</ul>
+<br>
+本検討では、この2種類を分離して扱い、
+フィルタ構成ごとの特性を整理した。
+</p>
+
+<h3>検討条件</h3>
+<pre>
+・対象：判定境界付近の信号
+・ノイズモデル：
+    - ガウスノイズ（微小変動）
+    - 単発スパイク（外れ値）
+・サンプリング：一定周期で複数回取得
+・評価軸：
+    - 誤判定率
+    - 応答性
+    - 判定マージン依存性
+</pre>
+
+<h3>改修前</h3>
+<pre>
+ヒステリシスのみで安定化を図る構成。
+
+問題点：
+・ガウスノイズ → 幅を広げれば対応可能
+・スパイクノイズ → 1発で誤判定
+
+→ ノイズの性質を区別していなかった
+</pre>
+
+<h3>改修後</h3>
+<pre>
+ノイズを2種類に分離して対策を設計：
+
+① ガウスノイズ → 平均処理で低減
+② スパイクノイズ → 外れ値処理で除去
+
+構成：
+・クリッピング処理（振幅制限）
+・中央値処理（外れ値除去）
+・平均処理（分散低減）
+
+→ 判定マージンに依存しない設計へ
+</pre>
+
+<h3>実装コード</h3>
+<pre><code class="language-c">
+// クリッピング処理（外れ値制限）
+float clip(float x, float upper, float lower)
+{
+    if (x &gt; upper) return upper;
+    if (x &lt; lower) return lower;
+    return x;
+}
+
+// 移動平均
+float average(float* buf, int n)
+{
+    float sum = 0;
+    for(int i=0;i&lt;n;i++) sum += buf[i];
+    return sum &frasl; n;
+}
+</code></pre>
+
+<h3>比較対象</h3>
+<ul>
+  <li>パルスカウント（非フィルタ）</li>
+  <li>単純平均（LPF）</li>
+  <li>クリッピング + 平均（外れ値制限 + LPF）</li>
+  <li>中央値（ロバストフィルタ）</li>
+  <li>中央値 + 平均（ロバスト + 分散低減）</li>
+</ul>
+
+<h3>ポイント</h3>
+<ul>
+  <li>平均は「分散低減」には強いが「外れ値」に弱い</li>
+  <li>中央値は「外れ値」に強いが「ノイズ低減」は限定的</li>
+  <li>クリッピングは外れ値の影響を限定できる</li>
+  <li>パルスカウントは最も応答性が高いが最も不安定</li>
+  <li>ヒステリシスは最後の砦であり、前段の処理設計が重要</li>
+</ul>
+
+<h3>まとめ</h3>
+<ul>
+  <li>ノイズは「ガウス」と「スパイク」で分けて設計するべき</li>
+  <li>平均だけでは実環境のノイズには不十分</li>
+  <li>クリッピング or 中央値で外れ値を処理するのが有効</li>
+  <li>ヒステリシス幅はフィルタ設計次第で縮小可能</li>
+  <li>最適構成は「外れ値処理 + 平均」</li>
+</ul>
+
+<hr>
+
+<!-- 体重・体調 -->
+<h2>体重・体調</h2>
+
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>朝の体重</td>
+    <td>83.4kg</td>
+  </tr>
+  <tr>
+    <td>前日比</td>
+    <td>-0.3kg</td>
+  </tr>
+  <tr>
+    <td>体脂肪率</td>
+    <td>25.7%</td>
+  </tr>
+  <tr>
+    <td>BMI</td>
+    <td>25.9</td>
+  </tr>
+  <tr>
+    <td>体調</td>
+    <td>頭痛あり / 少し疲れ気味</td>
+  </tr>
+  <tr>
+    <td>睡眠</td>
+    <td>9時間1分</td>
+  </tr>
+  <tr>
+    <td>便通回数</td>
+    <td>1回</td>
+  </tr>
+</table>
+
+<div class="memo">
+  <b>メモ</b><br>
+  午後から頭痛があり、水分補給や軽い運動で様子を見た。<br>
+  昼食がやや重かったが、夜に調整して整えることができた。
+</div>
+
+<hr>
+
+<!-- 食事記録 -->
+<h2>食事記録</h2>
+
+<h3>朝食</h3>
+<ul>
+  <li>食パン</li>
+  <li>目玉焼き</li>
+  <li>ヨーグルト</li>
+  <li>コーヒー</li>
+</ul>
+
+<h3>昼食</h3>
+<ul>
+  <li>唐揚げ 5個</li>
+  <li>餃子 4個＋1切れ</li>
+  <li>チャーハン 小盛り</li>
+  <li>ラーメン 少量（子どもの残り）</li>
+</ul>
+
+<h3>夕食</h3>
+<ul>
+  <li>キャベツ</li>
+  <li>キムチ</li>
+  <li>カレースープ</li>
+</ul>
+
+<h3>間食・飲み物</h3>
+<ul>
+  <li>どら焼き</li>
+  <li>コーヒー</li>
+  <li>ルイボスティー</li>
+  <li>水</li>
+  <li>麦茶 500ml</li>
+  <li>リンゴ酢 1杯</li>
+</ul>
+
+<div class="memo">
+  <b>食事メモ</b><br>
+  昼は外食で食べすぎ気味だったが、夜にキャベツ・キムチ・カレースープで軽めに調整した。<br>
+  水分もしっかり取れており、食べすぎた後のリカバリーとしては良い流れだった。
+</div>
+
+<hr>
+
+<!-- 運動記録 -->
+<h2>運動記録</h2>
+
+<table>
+  <tr>
+    <th>種目</th>
+    <th>内容</th>
+  </tr>
+  <tr>
+    <td>有酸素運動</td>
+    <td>軽い散歩</td>
+  </tr>
+  <tr>
+    <td>歩数</td>
+    <td>8,247歩</td>
+  </tr>
+  <tr>
+    <td>筋トレ</td>
+    <td>なし</td>
+  </tr>
+  <tr>
+    <td>消費カロリー</td>
+    <td>2,548kcal</td>
+  </tr>
+</table>
+
+<div class="memo">
+  <b>運動メモ</b><br>
+  頭痛があったため無理はせず、軽い散歩で対応した。<br>
+  食後に少しでも動いたことで、食べすぎた日の調整としては良い形になった。
+</div>
+
+<hr>
+
+<!-- 今日の振り返り -->
+<h2>今日の振り返り</h2>
+
+<h3>よかったこと</h3>
+<ul>
+  <li>昼に食べすぎても、夜にしっかり調整できた</li>
+  <li>水分補給を意識して行えた</li>
+  <li>歩数をしっかり確保できた</li>
+  <li>技術面では、ノイズ対策を感覚ではなく条件ベースで整理できた</li>
+</ul>
+
+<h3>改善したいこと</h3>
+<ul>
+  <li>昼食の量はもう少し抑えたい</li>
+  <li>頭痛が出る前に休息や水分補給を意識したい</li>
+  <li>仕事中や車移動中の座りっぱなし対策を考えたい</li>
+  <li>技術面では、実機に近い条件で中央値窓幅や平均窓長をさらに詰めたい</li>
+</ul>
+
+<h3>明日に向けて</h3>
+<ul>
+  <li>朝食は抜かず、たんぱく質も意識する</li>
+  <li>昼食を食べすぎたら夜で調整する流れを継続する</li>
+  <li>頭痛がある日は無理せず整えることを優先する</li>
+  <li>ノイズ対策は、実装しやすい形に落とし込めるよう整理を進める</li>
+</ul>
+
+<hr>
+
+<!-- 維持するためのポイント -->
+<h2>維持するためのポイント</h2>
+
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、数日単位で流れを見る</li>
+    <li>食べすぎた日は、夜と翌日で整える意識を持つ</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- 関連記事 -->
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./260328.html">2026年3月28日(土) 体重管理ログ</a></li>
+  <li><a href="./260330.html">2026年3月30日(月) 体重管理ログ</a></li>
+  <li><a href="../../../05.height/height.html">我が家の身長と私の体重</a></li>
+</ul>
+
+<hr>
+
+<h3>
+  <a href="../../../05.height/height.html">
+    我が家の身長と私の体重
+  </a>
+</h3>
+
+<!-- 目次生成スクリプト -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
