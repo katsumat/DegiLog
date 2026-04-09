@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年4月5日(日) クリッピング位置と128回平均のばらつき比較シミュレーション</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<!-- Prism (コードハイライト) -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+<style>
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0;
+}
+th,td{
+  border:1px solid #ccc;
+  padding:8px;
+  text-align:left;
+  vertical-align:top;
+}
+th{
+  background:#f5f5f5;
+}
+.memo{
+  background:#fafafa;
+  padding:12px;
+  border-left:4px solid #999;
+  margin:12px 0;
+}
+.point{
+  background:#fff8e8;
+  padding:12px;
+  border-left:4px solid #faaf64;
+  margin:12px 0;
+}
+pre{
+  background:#f7f7f7;
+  padding:12px;
+  overflow-x:auto;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- ナビゲーション -->
+<p>
+<a href="./260404.html">← 前の記事</a> |
+<a href="./260406.html">次の記事 →</a>
+</p>
+
+<h1>2026年4月5日(日) クリッピング位置と128回平均のばらつき比較シミュレーション</h1>
+
+<!-- 目次 -->
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<!-- 今日の出来事 -->
+<h2>今日の出来事</h2>
+<p>
+朝の体重は83.1kgで、前日より0.4kg減った。<br>
+一方で体調は悪く、診察の結果は溶連菌だった。体温は38.1℃まで上がり、完全に療養日となった。<br>
+次男が企画して市内の公園で「逃走中」をやる予定だったが、自分は参加できず、みんなは自分抜きで実施した。少し寂しさはあったが、次男が企画して実行できたことは成長を感じる出来事でもあった。<br>
+この日は無理をせず、抗生剤と頓服を飲み、水分補給と消化の良い食事を優先して過ごした。
+</p>
+
+<hr>
+
+<!-- 今日の進捗 -->
+<h2>今日の進捗</h2>
+<ul>
+  <li>体調不良のため、仕事や技術作業は進めず療養を優先した</li>
+  <li>受診して原因を確認し、治療を開始できた</li>
+  <li>食事・水分・服薬を整えて回復に専念した</li>
+</ul>
+
+<hr>
+
+<!-- 技術ログ -->
+<h2>技術ログ</h2>
+
+<h3>背景</h3>
+<p>
+レベル判定を伴う入力系では、ランダムノイズに対する耐性は平均処理により確保できるが、
+単発のスパイクノイズによって誤判定が発生する課題がある。<br>
+<br>
+従来は判定マージンやヒステリシス幅により安定化を図ることが多いが、
+本検討では「誤判定率」を設計指標とし、
+入力信号の分布制御によって安定化する方針とした。
+</p>
+
+<h3>検討条件</h3>
+<pre>
+・ノイズモデル：
+    - ガウスノイズ（σ = 12mV）
+    - 単発スパイク（外れ値）
+
+・比較対象：
+    A. 16回加算
+       → クリッピング処理
+       → 8回平均
+
+    B. 1回ごとにクリッピング処理
+       → 128回移動平均
+
+・クリッピング条件：
+    ON点 = +k mV
+    OFF点 = -k mV
+
+・評価内容：
+    - 最終出力ばらつき（1サンプル換算）
+    - クリッピング発動率
+    - 理論値への収束条件
+</pre>
+
+<h3>処理構成</h3>
+<pre>
+【A. 16×8方式】
+① 16回サンプリングして加算
+② 加算値に対してクリッピング処理
+③ その結果を8回平均
+④ 最終値として評価
+
+【B. 128回方式】
+① 1サンプルごとにクリッピング処理
+② 128回移動平均
+③ 最終値として評価
+</pre>
+
+<h3>基準ケースのシミュレーション結果</h3>
+<pre>
+【16回加算 → クリッピング → 8回平均】
+・16回加算値の標準偏差：約48mV
+・8回平均後（加算スケール）：約16.9mV
+・最終出力（1サンプル換算）：約1.06mV
+・クリッピング発動率：約0.02%
+
+【毎回クリッピング → 128回平均】
+・クリッピング閾値が十分広い場合、
+  最終出力は理論値 12 / √128 ≒ 1.06mV に近づく
+</pre>
+
+<h3>kを3mV刻みで変化させたシミュレーション結果</h3>
+<p>
+ON点=+k mV、OFF点=-k mV とし、kを3mV刻みで変化させて比較した。
+ノイズは平均0mV、標準偏差12mVのガウスノイズとした。
+</p>
+
+<table>
+  <tr>
+    <th>k [mV]</th>
+    <th>16回加算→clip→8回平均<br>最終出力σ [mV]</th>
+    <th>16×8方式<br>clip率 [%]</th>
+    <th>毎回clip→128回平均<br>最終出力σ [mV]</th>
+    <th>128回方式<br>clip率 [%]</th>
+  </tr>
+  <tr><td>3</td><td>0.762</td><td>31.731</td><td>0.247</td><td>80.259</td></tr>
+  <tr><td>6</td><td>1.018</td><td>4.550</td><td>0.456</td><td>61.708</td></tr>
+  <tr><td>9</td><td>1.058</td><td>0.270</td><td>0.628</td><td>45.326</td></tr>
+  <tr><td>12</td><td>1.061</td><td>0.006</td><td>0.762</td><td>31.731</td></tr>
+  <tr><td>15</td><td>1.061</td><td>0.000</td><td>0.863</td><td>21.130</td></tr>
+  <tr><td>18</td><td>1.061</td><td>0.000</td><td>0.936</td><td>13.361</td></tr>
+  <tr><td>21</td><td>1.061</td><td>0.000</td><td>0.986</td><td>8.012</td></tr>
+  <tr><td>24</td><td>1.061</td><td>0.000</td><td>1.018</td><td>4.550</td></tr>
+  <tr><td>27</td><td>1.061</td><td>0.000</td><td>1.037</td><td>2.699</td></tr>
+  <tr><td>30</td><td>1.061</td><td>0.000</td><td>1.048</td><td>1.586</td></tr>
+  <tr><td>33</td><td>1.061</td><td>0.000</td><td>1.054</td><td>0.967</td></tr>
+  <tr><td>36</td><td>1.061</td><td>0.000</td><td>1.058</td><td>0.270</td></tr>
+  <tr><td>39</td><td>1.061</td><td>0.000</td><td>1.060</td><td>0.116</td></tr>
+  <tr><td>42</td><td>1.061</td><td>0.000</td><td>1.061</td><td>0.039</td></tr>
+  <tr><td>45</td><td>1.061</td><td>0.000</td><td>1.061</td><td>0.011</td></tr>
+  <tr><td>48</td><td>1.061</td><td>0.000</td><td>1.062</td><td>0.006</td></tr>
+</table>
+
+<h3>理論値1.06mVへの収束</h3>
+<pre>
+・理論値（クリッピングなし）：
+    12 / √128 ≒ 1.06mV
+
+・128回方式では、kが小さいと毎回クリッピングの影響で
+  理論値より小さい値となる
+
+・k ≒ 36mV（約3σ）で
+    最終出力σ ≒ 1.058mV
+    clip率 ≒ 0.270%
+
+・k ≒ 39mV以降で
+    最終出力σ ≒ 1.060mV 以上
+  となり、ほぼ理論値に一致する
+</pre>
+
+<h3>考察</h3>
+<p>
+16回加算後にクリッピングする方式では、kを9mV以上に広げると
+クリッピング発動率が急激に低下し、最終出力ばらつきは
+128サンプル平均相当の理論値約1.06mVにほぼ一致した。<br>
+<br>
+一方、毎回クリッピングしてから128回平均する方式では、
+kを24mVまで広げてもなお理論値より小さい値を示し、
+kを約36〜39mVまで広げて初めて理論値にほぼ一致した。<br>
+<br>
+これは各サンプルの分布の裾が毎回切り詰められるためであり、
+平均処理だけでなく分布制限の効果が最終出力に反映されていることを示す。<br>
+<br>
+したがって、毎回クリッピング方式は閾値が狭い場合に強いばらつき低減効果を示すが、
+その一方で通常ノイズに対しても分布制限が強く作用するため、
+clip率と併せて評価することが重要である。
+</p>
+
+<h3>設計指針</h3>
+<ul>
+  <li>誤判定率を基準に平均回数を決定する</li>
+  <li>ガウスノイズ主体なら、平均回数が最終ばらつきを支配する</li>
+  <li>スパイクノイズ対策には、前段での外れ値処理が有効</li>
+  <li>毎回クリッピング方式では、kをσに対してどこへ置くかが設計パラメータになる</li>
+  <li>理論値ベースで設計したい場合、128回方式では少なくとも約3σ以上の閾値が必要となる</li>
+</ul>
+
+<h3>まとめ</h3>
+<ul>
+  <li>16×8方式は、比較的狭いkでも早く理論値へ収束する</li>
+  <li>128回方式は、kが小さいほど分布を強く制限し、見かけ上のばらつきが小さくなる</li>
+  <li>128回方式が理論値1.06mVへほぼ一致するのは、kが約36〜39mV以上の領域だった</li>
+  <li>平均処理と外れ値処理は分けて評価する必要がある</li>
+</ul>
+
+<hr>
+
+<!-- 体重・体調 -->
+<h2>体重・体調</h2>
+
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>朝の体重</td>
+    <td>83.1kg</td>
+  </tr>
+  <tr>
+    <td>前日比</td>
+    <td>-0.4kg</td>
+  </tr>
+  <tr>
+    <td>体脂肪率</td>
+    <td>記録なし</td>
+  </tr>
+  <tr>
+    <td>BMI</td>
+    <td>記録なし</td>
+  </tr>
+  <tr>
+    <td>体調</td>
+    <td>だるい（溶連菌、発熱38.1℃）</td>
+  </tr>
+  <tr>
+    <td>睡眠</td>
+    <td>睡眠効率56%で質はかなり低め</td>
+  </tr>
+  <tr>
+    <td>便通回数</td>
+    <td>記録なし</td>
+  </tr>
+</table>
+
+<div class="memo">
+  <b>メモ</b><br>
+  朝は体重が落ちていたが、発熱と食事量低下、脱水気味の影響もありそう。体調は明らかに不調で、ダイエットより回復優先の日だった。
+</div>
+
+<hr>
+
+<!-- 食事記録 -->
+<h2>食事記録</h2>
+
+<h3>朝食</h3>
+<ul>
+  <li>マンゴーゼリー（マルチビタミン）</li>
+  <li>柏餅</li>
+</ul>
+
+<h3>昼食</h3>
+<ul>
+  <li>ヨーグルト</li>
+  <li>柏餅 1個</li>
+</ul>
+
+<h3>夕食</h3>
+<ul>
+  <li>うどん</li>
+</ul>
+
+<h3>間食・飲み物</h3>
+<ul>
+  <li>アクエリアスORS</li>
+  <li>抗生剤</li>
+  <li>頓服</li>
+</ul>
+
+<div class="memo">
+  <b>食事メモ</b><br>
+  発熱と喉の不調がある中で、ヨーグルト・柏餅・うどん・ORSという消化が良く、体に負担の少ない構成にできた。たんぱく質はやや少なめだが、療養食としてはかなり良い流れだった。
+</div>
+
+<hr>
+
+<!-- 運動記録 -->
+<h2>運動記録</h2>
+
+<table>
+  <tr>
+    <th>種目</th>
+    <th>内容</th>
+  </tr>
+  <tr>
+    <td>有酸素運動</td>
+    <td>なし（療養）</td>
+  </tr>
+  <tr>
+    <td>歩数</td>
+    <td>1,527歩</td>
+  </tr>
+  <tr>
+    <td>筋トレ</td>
+    <td>なし</td>
+  </tr>
+  <tr>
+    <td>消費カロリー</td>
+    <td>2,086 kcal</td>
+  </tr>
+</table>
+
+<div class="memo">
+  <b>運動メモ</b><br>
+  溶連菌による発熱のため終日休養。活動量は最低限で、歩数も少なめ。意図的に動かなかったのは正しい判断で、回復優先の1日となった。
+</div>
+
+<hr>
+
+<!-- 今日の振り返り -->
+<h2>今日の振り返り</h2>
+
+<h3>よかったこと</h3>
+<ul>
+  <li>受診して原因がはっきりし、抗生剤で治療開始できた</li>
+  <li>無理せず療養モードに切り替えられた</li>
+  <li>食事と水分補給を回復向けに整えられた</li>
+</ul>
+
+<h3>改善したいこと</h3>
+<ul>
+  <li>体調悪化の初期段階で、もう少し早く休養モードへ切り替えたかった</li>
+  <li>睡眠の質がかなり悪かったため、回復のための休息時間をしっかり確保したい</li>
+</ul>
+
+<h3>明日に向けて</h3>
+<ul>
+  <li>抗生剤を飲み切る</li>
+  <li>水分補給を継続する</li>
+  <li>熱と喉の痛みがどう変わるか確認する</li>
+</ul>
+
+<hr>
+
+<!-- 維持するためのポイント -->
+<h2>維持するためのポイント</h2>
+
+<div class="point">
+  <ul>
+    <li>体調不良の日は、体重より回復を優先する</li>
+    <li>感染症のときは抗生剤・水分・休養を最優先にする</li>
+    <li>一時的な体重減少は脱水の影響もあるため、数字だけで判断しない</li>
+    <li>参加できなかった出来事も、家族の成長を感じる記録として残しておく</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- 関連記事 -->
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./260404.html">2026年4月4日(土)の記録</a></li>
+  <li><a href="./260406.html">2026年4月6日(月)の記録</a></li>
+  <li><a href="./260407.html">2026年4月7日(火)の記録</a></li>
+</ul>
+
+<hr>
+
+<h3>
+  <a href="../../../05.height/height.html">
+    我が家の身長と私の体重
+  </a>
+</h3>
+
+<!-- 目次生成スクリプト -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
