@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年4月16日(木) JSTQB学習と体調管理の継続</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+<style>
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0;
+}
+th,td{
+  border:1px solid #ccc;
+  padding:8px;
+  text-align:left;
+  vertical-align:top;
+}
+th{
+  background:#f5f5f5;
+}
+.memo{
+  background:#fafafa;
+  padding:12px;
+  border-left:4px solid #999;
+  margin:12px 0;
+}
+.point{
+  background:#fff8ef;
+  padding:12px;
+  border-left:4px solid #f0ad4e;
+  margin:12px 0;
+}
+</style>
+
+</head>
+
+<body>
+
+<p>
+<a href="./260415.html">← 前の記事</a> |
+<a href="./260417.html">次の記事 →</a>
+</p>
+
+<h1>2026年4月16日(木) JSTQB学習と体調管理の継続</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>
+通常通りの平日。<br>
+業務をこなしながら、JSTQBの学習を継続した。<br>
+体重・睡眠・食事・活動量の記録も続け、生活全体を振り返る一日になった。<br>
+睡眠、食事、歩数、便通の流れがそろい、体調管理の土台が整ってきていると感じた。<br>
+学習面では、単なる問題演習にとどまらず、解説内容をもとに用語の意味や関係性まで掘り下げて整理できた。
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>JSTQB問題演習を継続</li>
+  <li>テストレベル・SDLC・シフトレフト戦略の理解整理</li>
+  <li>リスクメトリクス、四象限モデル、テスト担当者のスキルを復習</li>
+  <li>似た用語の違いを「目的・視点・対象」で整理</li>
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>学習テーマ</h3>
+<p>
+今日はJSTQBの学習として、<b>テストレベル</b>、<b>SDLC</b>、<b>シフトレフト戦略</b>、
+<b>リスクメトリクス</b>、<b>テストの四象限</b>、
+<b>テスト担当者に求められるスキル</b>、
+<b>テストの独立性</b>といった基本概念を問題演習ベースで整理した。<br>
+単語を個別に覚えるのではなく、
+「何を表す用語か」「誰の視点か」「どの場面で使うか」という観点で見直したことで、
+単発の暗記より理解が深まった。
+</p>
+
+<h3>今回扱った主な論点</h3>
+<table>
+<tr><th>テーマ</th><th>整理した内容</th></tr>
+<tr><td>静的テスト</td><td>プロジェクトドキュメント、モデル、コードなどは確認対象になるが、人による解釈が困難なものは適さない</td></tr>
+<tr><td>よいテストの実践例</td><td>品質コントロール、テストレベル、早期テストの原則、シフトレフト戦略の組み合わせを確認</td></tr>
+<tr><td>SDLC</td><td>Software Development Life Cycle の略であり、要求・設計・実装・テスト・運用までの流れとして理解</td></tr>
+<tr><td>シフトレフト戦略</td><td>テストやレビューを後工程ではなく前工程に寄せて、早い段階で欠陥を見つける考え方として整理</td></tr>
+<tr><td>リスクメトリクス</td><td>リスクを測る指標であり、残留リスクレベルが含まれることを確認</td></tr>
+<tr><td>四象限モデル</td><td>第2象限と第3象限はどちらもビジネス指向であることを整理</td></tr>
+<tr><td>テスト担当者のスキル</td><td>特に重要なのは優れたコミュニケーションスキルであることを確認</td></tr>
+<tr><td>テストレベル</td><td>コンポーネント、統合、システム、受け入れの各レベルの違いと役割を再確認</td></tr>
+<tr><td>シーケンシャルなSDLCモデル</td><td>あるテストレベルの終了基準が、次のテストレベルの開始基準の一部になることが多い</td></tr>
+<tr><td>テストの独立性</td><td>客観性向上のメリットがある一方、独立しすぎると孤立や情報共有不足のリスクがある</td></tr>
+</table>
+
+<h3>今回の問題演習で理解が深まった点</h3>
+<ul>
+  <li>JSTQBでは、単語の定義そのものよりも、「その用語がどのカテゴリに属するか」を問う問題が多い</li>
+  <li>たとえば、進捗状況はプロジェクト管理、欠陥密度は品質メトリクス、可用性は品質特性、残留リスクレベルはリスクメトリクスというように分類できる</li>
+  <li>四象限モデルは、手動か自動かで分けるのではなく、ビジネス指向かテクノロジー指向か、チーム支援か製品批評かで考える</li>
+  <li>テスト担当者に必要なのは「見つける力」だけでなく、「伝える力」であり、コミュニケーションスキルが重視される</li>
+  <li>テストの独立性は常に強ければよいわけではなく、独立性と協調性のバランスが重要になる</li>
+</ul>
+
+<h3>SDLCとシフトレフト戦略の整理</h3>
+<p>
+SDLCは <b>Software Development Life Cycle</b> の略で、
+ソフトウェアを作る流れ全体を表す。<br>
+要求、設計、実装、テスト、運用といった工程の中で、
+テストは最後だけに存在するのではなく、各段階に関わる。<br>
+この理解を踏まえると、シフトレフト戦略は
+「テストを前倒しする」という単純な話ではなく、
+<b>上流工程の成果物レビューや早期確認を強化して、後工程での手戻りを減らす考え方</b>として理解できた。
+</p>
+
+<div class="memo">
+<b>整理メモ</b><br>
+SDLCは「流れ全体」。<br>
+シフトレフトは「その流れの中で、テストやレビューを左側＝上流側に寄せる戦略」。<br>
+この2つを混同しないように意識した。
+</div>
+
+<h3>テストレベルの整理</h3>
+<p>
+テストレベルは、開発対象の粒度や目的に応じて分かれる。<br>
+今回の学習では、次のように整理した。
+</p>
+
+<table>
+<tr><th>テストレベル</th><th>主な確認対象</th><th>見方</th></tr>
+<tr><td>コンポーネントテスト</td><td>個々の部品や関数、モジュール</td><td>部品単位で正しく動くかを見る</td></tr>
+<tr><td>統合テスト</td><td>部品同士、システム同士のつながり</td><td>インタフェースや連携を確認する</td></tr>
+<tr><td>システムテスト</td><td>システム全体</td><td>要求を満たしているかを全体で見る</td></tr>
+<tr><td>受け入れテスト</td><td>利用者・業務観点での適合性</td><td>実運用で受け入れられるかを見る</td></tr>
+</table>
+
+<div class="memo">
+<b>覚え方のメモ</b><br>
+テストレベルは、<br>
+「部品を見る → つながりを見る → 全体を見る → 使えるかを見る」<br>
+という流れで考えると整理しやすかった。
+</div>
+
+<h3>今回の学習で印象に残った設問</h3>
+
+<h4>1. リスクメトリクス</h4>
+<p>
+「残留リスクレベル」がリスクメトリクスに含まれるという問題では、
+進捗状況、欠陥密度、可用性との違いを整理できた。<br>
+言葉が似ていても、<b>プロジェクト管理・品質特性・品質メトリクス・リスクメトリクス</b>は
+それぞれ別の枠組みで考える必要があると実感した。
+</p>
+
+<h4>2. テストの四象限</h4>
+<p>
+第2象限と第3象限の共通点は、どちらも<b>ビジネス指向</b>であること。<br>
+以前は「自動化向きか」「手動が多いか」で見てしまいがちだったが、
+本来はビジネス視点か技術視点かで捉えるモデルであることを再確認した。
+</p>
+
+<h4>3. テスト担当者のスキル</h4>
+<p>
+重要スキルとして「優れたコミュニケーションスキル」が正解だった問題では、
+欠陥を見つけるだけでなく、<b>相手に建設的に伝えること</b>が大切だと再確認した。<br>
+実務でも、正しい内容を伝えるだけでなく、相手が受け取りやすい形で伝える力が必要だと感じる。
+</p>
+
+<h4>4. テストの独立性</h4>
+<p>
+テストの独立性は、客観性を高めるメリットがある一方で、
+独立性が高すぎるとテスト担当者が孤立し、
+協調性や情報共有に問題が出ることが欠点になる。<br>
+「独立しているほどよい」と単純に考えるのではなく、
+<b>客観性と連携のバランス</b>が重要だと整理できた。
+</p>
+
+<h4>5. シーケンシャルなSDLCモデル</h4>
+<p>
+あるテストレベルの終了基準が、次のテストレベルの開始基準の一部になる、という考え方を確認した。<br>
+これはウォーターフォール型のような順番型の開発で特に自然であり、
+工程間のつながりを意識する良い整理になった。
+</p>
+
+<h3>自分なりの整理メモ</h3>
+<div class="point">
+<ul>
+  <li>JSTQBは「用語暗記」だけでは足りず、「どの分類の話か」を見抜くことが大切</li>
+  <li>問題文を読んだら、まず「対象」「目的」「視点」を確認する</li>
+  <li>SDLCは全体の流れ、テストレベルはその中の具体的な段階</li>
+  <li>シフトレフトは前倒し、四象限は視点の整理、独立性は客観性と協調性のバランスで考える</li>
+</ul>
+</div>
+
+<h3>学習して感じたこと</h3>
+<p>
+JSTQBは、ただ知識を問うだけではなく、
+似た用語を混同せずに整理できているかを確認する試験だと感じた。<br>
+今回のやり取りでは、
+「SDLCは略称か」
+「シフトレフト戦略とは何か」
+「リスクメトリクスとは何か」
+といった基本用語から一つずつ言葉の意味を押さえ直したことで、
+問題の正答だけでなく、背景理解まで深められた。<br>
+用語の丸暗記よりも、<b>目的・視点・対象で分類して覚える</b>ほうが、
+本番でも実務でも役立つ整理方法だと感じた。
+</p>
+
+<h3>まとめ</h3>
+<ul>
+  <li>用語単体ではなく、役割と目的で整理すると理解しやすい</li>
+  <li>テストレベルは対象の大きさと視点の違いで覚えると混乱しにくい</li>
+  <li>SDLCとシフトレフト戦略の関係を分けて理解できた</li>
+  <li>リスクメトリクス、四象限、独立性など、頻出論点を問題ベースで整理できた</li>
+  <li>今後も問題演習を通して、曖昧な用語の区別を強化していきたい</li>
+</ul>
+
+<hr>
+
+<h2>体重・体調</h2>
+
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>朝の体重</td><td>82.5kg</td></tr>
+<tr><td>前日比</td><td>+0.3kg</td></tr>
+<tr><td>体脂肪率</td><td>25.6%</td></tr>
+<tr><td>BMI</td><td>25.5</td></tr>
+<tr><td>内臓脂肪レベル</td><td>12.5</td></tr>
+<tr><td>便通回数</td><td>2回</td></tr>
+<tr><td>体調</td><td>良好</td></tr>
+<tr><td>睡眠</td><td>6時間35分</td></tr>
+<tr><td>睡眠効率</td><td>89%</td></tr>
+<tr><td>安静時心拍数</td><td>50 bpm</td></tr>
+<tr><td>体温</td><td>36.7℃</td></tr>
+<tr><td>体表温</td><td>+0.2℃</td></tr>
+</table>
+
+<div class="memo">
+<b>メモ</b><br>
+睡眠の質は良好で、回復指数や睡眠評価も高めだった。<br>
+便通も2回あり、食事・活動・回復の流れがそろった一日だった。
+</div>
+
+<hr>
+
+<h2>食事記録</h2>
+
+<h3>朝食</h3>
+<ul>
+<li>温泉卵</li>
+<li>ヨーグルト</li>
+<li>シリアル＋牛乳</li>
+<li>ミロ</li>
+</ul>
+
+<h3>昼食</h3>
+<ul>
+<li>力うどん（もち・卵焼き入り）</li>
+</ul>
+
+<h3>夕食</h3>
+<ul>
+<li>ごはん</li>
+<li>鶏肉</li>
+<li>チーズ</li>
+<li>生卵</li>
+<li>キムチ</li>
+</ul>
+
+<h3>間食・飲み物</h3>
+<ul>
+<li>お茶</li>
+<li>水分補給</li>
+</ul>
+
+<div class="memo">
+<b>食事メモ</b><br>
+朝はたんぱく質と乳製品を含む構成で、昼は炭水化物寄り、夜は鶏肉・卵・キムチでバランスを取り返せた。<br>
+1日全体では調整がうまくできた印象。
+</div>
+
+<hr>
+
+<h2>運動記録</h2>
+
+<table>
+<tr><th>種目</th><th>内容</th></tr>
+<tr><td>有酸素運動</td><td>日常活動中心</td></tr>
+<tr><td>歩数</td><td>11,023歩</td></tr>
+<tr><td>活動時間</td><td>1時間23分</td></tr>
+<tr><td>運動目標達成</td><td>544 / 450 kcal</td></tr>
+<tr><td>合計消費カロリー</td><td>2,734 kcal</td></tr>
+<tr><td>筋トレ</td><td>なし</td></tr>
+</table>
+
+<div class="memo">
+<b>運動メモ</b><br>
+1万歩を超えてしっかり動けた日。<br>
+トレーニング頻度・量の評価も高く、活動面でも良い流れだった。
+</div>
+
+<hr>
+
+<h2>今日の振り返り</h2>
+
+<h3>よかったこと</h3>
+<ul>
+<li>JSTQB学習を継続できた</li>
+<li>SDLCやシフトレフト戦略の理解が深まった</li>
+<li>睡眠・食事・活動量のバランスがよかった</li>
+<li>便通や歩数も含めて全体の流れが整っていた</li>
+</ul>
+
+<h3>改善したいこと</h3>
+<ul>
+<li>昼食の炭水化物量はやや多めだった</li>
+<li>体温の実測値も残せると振り返りやすい</li>
+<li>JSTQBの用語整理を継続して、曖昧な言葉を減らしたい</li>
+</ul>
+
+<h3>明日に向けて</h3>
+<ul>
+<li>JSTQB継続</li>
+<li>問題演習のたびに用語の分類メモを残す</li>
+<li>食事バランスを維持する</li>
+<li>無理のない範囲で活動量を保つ</li>
+</ul>
+
+<hr>
+
+<h2>維持するためのポイント</h2>
+
+<div class="point">
+<ul>
+<li>継続最優先</li>
+<li>睡眠・食事・活動の3つをそろえる</li>
+<li>理解ベースで学習を積み上げる</li>
+<li>JSTQBは丸暗記ではなく、用語の役割で整理する</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+<li><a href="./260415.html">2026年4月15日</a></li>
+<li><a href="./260417.html">2026年4月17日</a></li>
+</ul>
+
+<hr>
+
+<h3>
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+</h3>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3, h4");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let currentH3Li = null;
+  let currentSubSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    const tag = header.tagName.toLowerCase();
+
+    if (tag === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+      currentH3Li = null;
+      currentSubSubUl = null;
+    } else if (tag === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+      currentH3Li = li;
+      currentSubSubUl = null;
+    } else if (tag === "h4") {
+      if (!currentH3Li) {
+        if (!currentSubUl && currentH2Li) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        if (currentSubUl) {
+          currentSubUl.appendChild(li);
+        } else {
+          tocList.appendChild(li);
+        }
+      } else {
+        if (!currentSubSubUl) {
+          currentSubSubUl = document.createElement("ul");
+          currentH3Li.appendChild(currentSubSubUl);
+        }
+        currentSubSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
