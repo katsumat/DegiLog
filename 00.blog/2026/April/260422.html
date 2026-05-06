@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年4月22日(水) JSTQB学習（カバレッジ・四象限・BVA理解が深まった日）</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+</head>
+
+<body>
+
+<p>
+<a href="./260421.html">← 前の記事</a> |
+<a href="./260423.html">次の記事 →</a>
+</p>
+
+<h1>2026年4月22日(水) JSTQB学習（カバレッジ・四象限・BVA理解が深まった日）</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>
+体調は回復傾向で、無理をせず通常生活に戻していった1日。<br>
+日中の活動量は十分に確保でき、歩数は11,000歩を超えた。<br>
+運動として追い込むことは避けたが、日常活動としては良い負荷だった。<br>
+<br>
+食事は朝・昼ともに整った内容で、夜も大きく崩れることはなかった。<br>
+全体として回復と減量のバランスがうまく取れた1日だった。<br>
+<br>
+また、JSTQBの問題演習を進め、テスト設計技法やカバレッジの理解が一段深まった。
+</p>
+
+<h2>技術ログ（JSTQB学習）</h2>
+
+<h3>テストの四象限モデル</h3>
+<p>
+第三象限は「ユーザ視点での品質評価」を行う領域であり、使用性テストが該当する。<br>
+四象限は「技術/ビジネス × 支援/批評」で整理すると理解しやすい。<br>
+特に第三象限は「使いやすさ・UX」と覚えると判断しやすい。
+</p>
+
+<h3>境界値分析（BVA）</h3>
+<p>
+境界値は「条件が切り替わる値」であり、仕様またはコード中の比較条件から識別する。<br>
+一般的には以下を確認する。<br>
+・比較演算子（&gt;、&lt;、&gt;=、&lt;=）<br>
+・範囲チェック<br>
+・配列サイズ、ループ条件<br>
+<br>
+テスト値としては「境界値の前後」を選択する（例：59, 60, 61）。<br>
+なお、JSTQBでは仕様ベースで考えるのが基本。
+</p>
+
+<h3>カバレッジの違い</h3>
+<p>
+カバレッジは以下の強さで整理できる。<br>
+パス &gt; 条件 &gt; ブランチ &gt; ステートメント<br>
+<br>
+ブランチカバレッジは「分岐のtrue/false」を確認するが、<br>
+条件の組み合わせまでは保証しないため、特定パスでのみ発生するバグは見逃す可能性がある。
+</p>
+
+<h3>ブランチカバレッジの注意点</h3>
+<pre><code class="language-c">
+if (A) {
+    if (B) {
+        // バグあり
+    }
+}
+</code></pre>
+<p>
+ブランチカバレッジ100%でも、A=true &amp;&amp; B=true を通らないケースがあり得る。<br>
+つまり「分岐単体は網羅しても、組み合わせは保証しない」という点が重要。
+</p>
+
+<h3>テスト自動化のメリット・デメリット</h3>
+<p>
+メリット：<br>
+・迅速なフィードバック<br>
+・回帰テストの高速化<br>
+・客観的な評価<br>
+<br>
+デメリット：<br>
+・保守コストが高い<br>
+・見積もりが難しい<br>
+<br>
+特に「保守が容易になる」は誤りとして問われやすい。
+</p>
+
+<h3>メンテナンステスト</h3>
+<p>
+テスト範囲は「変更のリスク」に依存する。<br>
+影響範囲や不具合の重大度を基準に、リスクベースでテスト範囲を決定する。
+</p>
+
+<h3>テストの独立性</h3>
+<p>
+独立性のメリットは客観性の向上だが、<br>
+デメリットとして「コミュニケーション不足」や「情報共有の遅れ」がある。<br>
+独立性＝良いだけではなく、バランスが重要。
+</p>
+
+<h3>非機能テストツール</h3>
+<p>
+非機能テストは「性能・セキュリティ・信頼性」など品質特性を評価する。<br>
+UIが仕様通りかを確認するのは機能テストであり、非機能には該当しない。
+</p>
+
+<h2>体重・体調</h2>
+<table>
+<tr><th>項目</th><th>値</th></tr>
+<tr><td>体重</td><td>82.2 kg</td></tr>
+<tr><td>体脂肪率</td><td>25.7 %</td></tr>
+<tr><td>BMI</td><td>25.5</td></tr>
+<tr><td>内臓脂肪レベル</td><td>12.5</td></tr>
+<tr><td>便通</td><td>1回</td></tr>
+<tr><td>体調</td><td>回復傾向</td></tr>
+</table>
+
+<h2>コンディション</h2>
+<table>
+<tr><th>項目</th><th>値</th></tr>
+<tr><td>コンディションスコア</td><td>85（最適）</td></tr>
+<tr><td>回復指数</td><td>良好</td></tr>
+<tr><td>睡眠</td><td>良好</td></tr>
+<tr><td>睡眠バランス</td><td>最適</td></tr>
+<tr><td>睡眠規則性</td><td>要注意</td></tr>
+<tr><td>体表温</td><td>+0.1 ℃</td></tr>
+</table>
+
+<h2>睡眠</h2>
+<table>
+<tr><th>項目</th><th>値</th></tr>
+<tr><td>睡眠時間</td><td>6時間52分</td></tr>
+<tr><td>睡眠効率</td><td>82 %</td></tr>
+<tr><td>深い睡眠</td><td>1時間35分（23%）</td></tr>
+<tr><td>レム睡眠</td><td>1時間14分（18%）</td></tr>
+<tr><td>入眠潜時</td><td>25分</td></tr>
+<tr><td>安静時心拍数</td><td>47 bpm</td></tr>
+<tr><td>心拍変動</td><td>34 ms</td></tr>
+</table>
+
+<h2>活動量</h2>
+<table>
+<tr><th>項目</th><th>値</th></tr>
+<tr><td>歩数</td><td>11,159 歩</td></tr>
+<tr><td>活動時間</td><td>1時間14分</td></tr>
+<tr><td>消費カロリー</td><td>2,677 kcal</td></tr>
+<tr><td>日間目標達成度</td><td>良好</td></tr>
+</table>
+
+<h2>食事</h2>
+
+<h3>朝食</h3>
+<p>
+ごはん、納豆、味噌汁、ちりめん・昆布の佃煮。
+</p>
+
+<h3>昼食</h3>
+<p>
+ごはん、野菜炒め（キャベツ・人参・ピーマン・豚肉）、味噌汁。
+</p>
+
+<h3>夕食</h3>
+<p>
+ごはん、餃子、味噌汁、かぼちゃと厚揚げの煮物。
+</p>
+
+<h2>振り返り</h2>
+<p>
+コンディションは非常に良好で、回復と減量の両立ができた1日。<br>
+加えてJSTQBの理解が進み、特に「カバレッジの限界」と「境界値分析」の理解が深まった。<br>
+<br>
+知識が単発ではなく繋がってきており、試験対策としても手応えを感じる。<br>
+この流れを継続したい。
+</p>
+
+<h3>
+  <a href="../../../05.height/height.html">
+    我が家の身長と私の体重
+  </a>
+</h3>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
