@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年4月24日(金) 回復を維持しながら食事調整できた日</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+</head>
+
+<body>
+
+<p>
+<a href="./260423.html">← 前の記事</a> |
+<a href="./260425.html">次の記事 →</a>
+</p>
+
+<h1>2026年4月24日(金) 回復を維持しながら食事調整できた日</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>
+睡眠時間はやや短めだったものの、安静時心拍数は低く、
+身体の回復状態は比較的良好だった。<br>
+日中は大きく崩れることなく過ごせており、
+活動量も自然に確保できた。<br>
+<br>
+食事は朝からやや多めのスタートだったが、
+夜にしっかり調整できたことで、
+全体としてはバランス良くまとめることができた。<br>
+「無理に減らす」のではなく、
+整えながら継続する感覚を維持できた1日だった。
+</p>
+
+<h2>体重・体調</h2>
+<table>
+<tr><th>項目</th><th>値</th></tr>
+<tr><td>体重</td><td>82.5 kg</td></tr>
+<tr><td>体脂肪率</td><td>25.2 %</td></tr>
+<tr><td>BMI</td><td>25.6</td></tr>
+<tr><td>内臓脂肪レベル</td><td>12.5</td></tr>
+<tr><td>便通</td><td>1回</td></tr>
+<tr><td>体調</td><td>回復傾向</td></tr>
+</table>
+
+<h2>コンディション</h2>
+<table>
+<tr><th>項目</th><th>値</th></tr>
+<tr><td>睡眠効率</td><td>89 %</td></tr>
+<tr><td>安眠度</td><td>良好</td></tr>
+<tr><td>トレーニング量</td><td>最適</td></tr>
+<tr><td>タイミング</td><td>最適</td></tr>
+<tr><td>日間目標達成度</td><td>良好</td></tr>
+</table>
+
+<h2>睡眠</h2>
+<table>
+<tr><th>項目</th><th>値</th></tr>
+<tr><td>睡眠時間</td><td>6時間16分</td></tr>
+<tr><td>睡眠効率</td><td>89 %</td></tr>
+<tr><td>深い睡眠</td><td>57分（15%）</td></tr>
+<tr><td>レム睡眠</td><td>1時間7分（18%）</td></tr>
+<tr><td>入眠潜時</td><td>6分</td></tr>
+<tr><td>安静時心拍数</td><td>49 bpm</td></tr>
+</table>
+
+<h2>活動量</h2>
+<table>
+<tr><th>項目</th><th>値</th></tr>
+<tr><td>活動量</td><td>自然に維持</td></tr>
+<tr><td>回復状態</td><td>良好</td></tr>
+</table>
+
+<h2>食事</h2>
+
+<h3>朝食①</h3>
+<p>
+ヨーグルト、ミロ。
+</p>
+
+<h3>朝食②</h3>
+<p>
+卵かけご飯、納豆、味噌汁。
+</p>
+
+<h3>昼食</h3>
+<p>
+あんかけご飯。
+</p>
+
+<h3>夕食</h3>
+<p>
+鶏肉と野菜のトマト煮、
+ブロッコリー、キムチ、
+少量のご飯、味噌汁。
+</p>
+
+<h2>振り返り</h2>
+<p>
+朝と昼はやや糖質寄りになったものの、
+夜にしっかり調整できたことで、
+全体としてはかなり良いバランスにまとめることができた。<br>
+<br>
+特に夜は、
+たんぱく質・野菜・発酵食品・汁物を組み合わせられており、
+回復と減量の両立を意識した内容にできた。<br>
+<br>
+睡眠時間はまだ改善余地があるため、
+次は「7時間以上の睡眠」を安定させ、
+さらにコンディションを整えていきたい。
+</p>
+
+<h3>
+  <a href="../../../05.height/height.html">
+    我が家の身長と私の体重
+  </a>
+</h3>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
