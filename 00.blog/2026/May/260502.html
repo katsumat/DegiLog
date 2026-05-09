@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年5月2日(土) 大井川鐵道と新幹線で私の実家へ移動した日</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+</head>
+
+<body>
+
+<p>
+<a href="./260501.html">← 前の記事</a> |
+<a href="./260503.html">次の記事 →</a>
+</p>
+
+<h1>2026年5月2日(土) 大井川鐵道と新幹線で実家へ移動した充実した日</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>
+今日は家族で大井川鐵道へ行き、
+レトロ車両やトーマス号を楽しんだ。<br>
+自然に囲まれた景色の中で電車を間近に見ることができ、
+子供たちもかなり嬉しそうな様子だった。<br>
+特にトーマス号は迫力があり、
+写真撮影も含めてかなり思い出に残る時間になったと思う。<br>
+<br>
+車内も昔ながらの雰囲気があり、
+昭和感のある座席や窓からの景色を楽しみながら移動できた。<br>
+家族写真もたくさん撮ることができ、
+GWらしいイベント感の強い1日だった。<br>
+<br>
+その後は電車と新幹線を乗り継いで実家へ移動した。<br>
+移動距離はかなり長かったが、
+子供たちも最後まで頑張って移動できていたと思う。<br>
+活動量も多く、
+かなり疲労感のある1日だったが、
+充実感も大きかった。
+</p>
+
+<h2>体重・体調</h2>
+<table>
+<tr><th>項目</th><th>値</th></tr>
+<tr><td>体重</td><td>83.7 kg</td></tr>
+<tr><td>体調</td><td>活動量が多くやや疲労感あり</td></tr>
+</table>
+
+<h2>食事</h2>
+
+<h3>朝食</h3>
+<p>
+柏餅、<br>
+リンゴジュース、<br>
+スティックパン 1本、<br>
+ワッフル 1個。
+</p>
+
+<h3>昼食</h3>
+<p>
+納豆巻き、<br>
+ファミチキ、<br>
+大きめのおにぎり 1個。
+</p>
+
+<h3>夕食</h3>
+<p>
+ビール（プレミアムモルツ）、<br>
+巻き寿司、<br>
+にぎり寿司（少量）、<br>
+ハンバーグ、<br>
+春巻き、<br>
+りんごジュース。<br>
+※一部は子供の残り。
+</p>
+
+<h2>振り返り</h2>
+<p>
+今日はかなり移動量と活動量が多い1日だった。<br>
+大井川鐵道では、
+自然の中を走るレトロ車両やトーマス号を楽しめ、
+家族イベントとしてかなり満足感の高い時間になったと思う。<br>
+<br>
+その後は新幹線移動もあり、
+体力的にはかなり消耗した。<br>
+ただ、
+子供たちも楽しそうに過ごしており、
+家族全体として良いGWの思い出になった。<br>
+<br>
+食事については、
+移動日ということもあり、
+やや高カロリー寄りにはなったが、
+活動量自体もかなり多かった。<br>
+完全な減量モードというよりは、
+イベント日として楽しみながら過ごせた1日だったと思う。<br>
+今後はまた通常モードへ戻し、
+体調を整えながら減量を継続していきたい。
+</p>
+
+<h2>
+  <a href="../../../05.height/height.html">
+    我が家の身長と私の体重
+  </a>
+</h2>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
