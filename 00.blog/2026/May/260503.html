@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年5月3日(日) 家族で東京へ出かけて弟家族と再会できた日</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+</head>
+
+<body>
+
+<p>
+<a href="./260502.html">← 前の記事</a> |
+<a href="./260504.html">次の記事 →</a>
+</p>
+
+<h1>2026年5月3日(日) 家族で東京へ出かけて弟家族と再会できた日</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>
+今日は埼玉から東京へ移動し、
+弟家族や父母と合流して過ごした。<br>
+久しぶりに家族みんなで集まることができ、
+かなり賑やかな1日だったと思う。<br>
+<br>
+弟夫婦の8か月の赤ちゃんにも会うことができた。<br>
+まだ小さいながらも表情が豊かで、
+笑ったり周囲を見回したりする姿がかなり可愛かった。<br>
+家族全体が自然と笑顔になるような空気感があり、
+癒やされる時間になったと思う。<br>
+<br>
+子供たちも親戚同士で楽しそうに過ごしており、
+GWらしい家族イベント感のある1日だった。<br>
+移動や外食も多かったが、
+歩数自体もかなり伸び、
+活動量の高い1日になった。
+</p>
+
+<h2>体重・体調</h2>
+<table>
+<tr><th>項目</th><th>値</th></tr>
+<tr><td>体重</td><td>83.7 kg</td></tr>
+<tr><td>睡眠</td><td>8時間16分</td></tr>
+<tr><td>睡眠スコア</td><td>88（最適）</td></tr>
+<tr><td>安静時心拍数</td><td>45 bpm</td></tr>
+<tr><td>歩数</td><td>14,379歩</td></tr>
+<tr><td>活動時間</td><td>2時間45分</td></tr>
+<tr><td>体調</td><td>活動量は多かったが全体的なコンディションは良好</td></tr>
+</table>
+
+<h2>食事</h2>
+
+<h3>朝食</h3>
+<p>
+柏餅、<br>
+リンゴジュース、<br>
+スティックパン 1本、<br>
+ワッフル 1個。
+</p>
+
+<h3>昼食</h3>
+<p>
+納豆巻き、<br>
+ファミチキ、<br>
+大きめのおにぎり 1個。
+</p>
+
+<h3>夕食</h3>
+<p>
+味噌ラーメン（コーン・もやし・バター）、<br>
+もつ煮、<br>
+エビスビール 1本、<br>
+よもぎ柏餅。
+</p>
+
+<h2>振り返り</h2>
+<p>
+今日は家族や親戚と過ごす時間が中心となり、
+GWらしいイベント感の強い1日だった。<br>
+弟家族の赤ちゃんにも会うことができ、
+家族全体で穏やかな時間を共有できたのが印象的だった。<br>
+<br>
+食事については、
+外食や間食も多く、
+減量という意味ではややオーバー寄りの日だったと思う。<br>
+ただ、
+歩数は1.4万歩を超えており、
+活動量自体はかなり高かった。<br>
+<br>
+また、
+睡眠状態もかなり良好で、
+回復状態としては非常に良いコンディションだった。<br>
+体重は一時的に増える可能性はあるものの、
+水分や塩分の影響が大きいと考えられる。<br>
+<br>
+GW期間中はイベントも多いため、
+楽しむ日と整える日を切り替えながら、
+無理なく体調管理を続けていきたい。
+</p>
+
+<h2>
+  <a href="../../../05.height/height.html">
+    我が家の身長と私の体重
+  </a>
+</h2>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
