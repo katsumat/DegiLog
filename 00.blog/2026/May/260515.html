@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年5月15日(金) 次男の参観日とDevOps学習</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./260514.html">← 前の記事</a> |
+<a href="./260516.html">次の記事 →</a>
+</p>
+<h1>2026年5月15日(金) 次男の参観日とDevOps学習</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+<h2>今日の出来事</h2>
+<p>
+今日は午前中に次男の参観日がありました。<br>
+参観では下駄づくりを行い、親子で一緒に工作を楽しみました。普段の学校での様子を見ることができ、成長を感じる良い機会になりました。<br>
+午後からは出社し、仕事を進めました。午前は家族時間、午後は仕事、夜は職場の結成会という、かなり予定の詰まった一日でした。
+</p>
+<hr>
+<h2>今日の進捗</h2>
+<ul>
+  <li>午前は次男の参観日に参加</li>
+  <li>参観で下駄づくりを実施</li>
+  <li>午後から出社</li>
+  <li>通勤時間や空き時間にJSTQB Foundationの学習を実施</li>
+  <li>夜は職場の結成会に参加予定</li>
+</ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+今日はJSTQB Foundationの学習として、DevOps、CI/CD、デリバリーパイプライン、インスペクション、テストレベル、経験ベースのテスト技法などを復習しました。<br>
+問題演習では、用語の意味だけでなく、それぞれがどの分類に属するのかを意識して学習しました。
+</p>
+<h3>DevOpsとは</h3>
+<p>
+DevOpsは「Development（開発）」と「Operations（運用）」を組み合わせた言葉です。<br>
+開発チームと運用チームが共通の目標に向かって協力し、より高品質なソフトウェアを素早く提供することを目的とした考え方です。
+</p>
+<p>
+従来は、開発側は「早くリリースしたい」、運用側は「安定して動かしたい」というように、目的がずれやすいことがありました。<br>
+DevOpsでは、このギャップを埋めて、開発・テスト・運用が協力して継続的に価値を届けることを重視します。
+</p>
+<h3>DevOpsのテスト面での利点</h3>
+<ul>
+  <li>コード品質に対する迅速なフィードバックを得られる</li>
+  <li>変更が既存コードに悪影響を与えるかを早く確認できる</li>
+  <li>CIにより、コンポーネントテストや静的解析を早い段階で実施できる</li>
+  <li>テストのシフトレフトを促進できる</li>
+  <li>CI/CDにより、安定したテスト環境の構築を容易にできる</li>
+  <li>性能や信頼性など、非機能品質特性への観点が増える</li>
+  <li>自動リグレッションテストにより、リグレッションリスクを下げられる</li>
+</ul>
+<h3>CI/CDについて</h3>
+<p>
+CIは Continuous Integration の略で、日本語では継続的インテグレーションと呼ばれます。<br>
+開発者がコードを頻繁に統合し、そのたびに自動ビルドや自動テストを行う仕組みです。
+</p>
+<p>
+CDは Continuous Delivery または Continuous Deployment の略です。<br>
+テスト済みのソフトウェアを、いつでもリリースできる状態に保つことを目的とします。
+</p>
+<h3>デリバリーパイプラインとは</h3>
+<p>
+デリバリーパイプラインとは、コード変更をビルド、テスト、品質確認、リリースまで流す一連の自動化された仕組みです。<br>
+工場の生産ラインのように、ソースコードが工程を順番に流れていくイメージです。
+</p>
+<pre><code class="language-text">コード修正
+↓
+Gitへpush
+↓
+自動ビルド
+↓
+自動テスト
+↓
+静的解析
+↓
+統合テスト
+↓
+デプロイ
+↓
+リリース</code></pre>
+<p>
+デリバリーパイプラインを整備することで、手動作業によるミスを減らし、変更に対するフィードバックを早く得られます。<br>
+一方で、CI/CDツールの導入や保守、自動テストの作成には追加のリソースが必要になります。
+</p>
+<h3>インスペクションとは</h3>
+<p>
+Inspection は英語で「検査」「点検」「精査」という意味です。<br>
+ソフトウェア開発では、設計書、ソースコード、テスト仕様書などの成果物を正式な手順に従って確認し、欠陥を発見するレビュー手法を指します。
+</p>
+<p>
+JSTQBでは、インスペクションはレビュー手法の中でも最も形式的なものとして扱われます。<br>
+主な目的は、新しいアイデアを出すことではなく、成果物に含まれる欠陥をできるだけ多く発見することです。
+</p>
+<h3>レビュー手法の整理</h3>
+<table>
+  <tr>
+    <th>レビュー手法</th>
+    <th>特徴</th>
+  </tr>
+  <tr>
+    <td>非公式レビュー</td>
+    <td>気軽に行うレビュー</td>
+  </tr>
+  <tr>
+    <td>ウォークスルー</td>
+    <td>作成者が主導して説明するレビュー</td>
+  </tr>
+  <tr>
+    <td>テクニカルレビュー</td>
+    <td>技術的な議論や合意形成を重視するレビュー</td>
+  </tr>
+  <tr>
+    <td>インスペクション</td>
+    <td>最も形式的で、欠陥検出を重視するレビュー</td>
+  </tr>
+</table>
+<h3>テストレベルの整理</h3>
+<table>
+  <tr>
+    <th>テストレベル</th>
+    <th>確認する内容</th>
+  </tr>
+  <tr>
+    <td>コンポーネントテスト</td>
+    <td>部品単体を確認する</td>
+  </tr>
+  <tr>
+    <td>コンポーネント統合テスト</td>
+    <td>コンポーネント間のインターフェースや相互作用を確認する</td>
+  </tr>
+  <tr>
+    <td>システムテスト</td>
+    <td>システム全体が要求を満たすか確認する</td>
+  </tr>
+  <tr>
+    <td>システム統合テスト</td>
+    <td>対象システムと他システム・外部サービスとの連携を確認する</td>
+  </tr>
+  <tr>
+    <td>受入テスト</td>
+    <td>ユーザーや顧客のビジネスニーズを満たしているか確認する</td>
+  </tr>
+</table>
+<h3>経験ベースのテスト技法</h3>
+<p>
+経験ベースのテスト技法は、テスターの経験、知識、直感を活用するテスト技法です。<br>
+代表例として、探索的テスト、エラー推測、チェックリストベースドテストがあります。
+</p>
+<table>
+  <tr>
+    <th>技法</th>
+    <th>内容</th>
+  </tr>
+  <tr>
+    <td>探索的テスト</td>
+    <td>テスト設計と実行を同時に進めながら、経験をもとに確認する</td>
+  </tr>
+  <tr>
+    <td>エラー推測</td>
+    <td>過去の経験から欠陥が出そうな箇所を推測してテストする</td>
+  </tr>
+  <tr>
+    <td>チェックリストベースドテスト</td>
+    <td>経験から作成されたチェックリストを使って確認する</td>
+  </tr>
+</table>
+<p>
+一方で、ユーザビリティテストは「使いやすさ」を確認するテストタイプであり、経験ベースのテスト技法そのものではありません。
+</p>
+<h3>ポイント</h3>
+<ul>
+  <li>DevOpsは開発と運用の協力を重視する</li>
+  <li>CI/CDは自動化によって早いフィードバックを得る仕組み</li>
+  <li>デリバリーパイプラインはコード変更からリリースまでの自動化された流れ</li>
+  <li>インスペクションは最も形式的なレビューで、欠陥検出が主目的</li>
+  <li>システム統合テストは外部システムとのインターフェース確認が中心</li>
+  <li>経験ベース技法には探索的テスト、エラー推測、チェックリストベースドテストがある</li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>今日はJSTQBの中でも、実務とつながりやすいDevOpsやレビュー技法を学習できた</li>
+  <li>用語の丸暗記ではなく、分類と目的を意識すると理解しやすいと感じた</li>
+  <li>似た用語を区別する力をつけることが、正答率向上につながりそう</li>
+</ul>
+<hr>
+<h2>体重・体調</h2>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>朝の体重</td>
+    <td>82.4kg</td>
+  </tr>
+  <tr>
+    <td>前日比</td>
+    <td>未記録</td>
+  </tr>
+  <tr>
+    <td>体脂肪率</td>
+    <td>25.2%</td>
+  </tr>
+  <tr>
+    <td>BMI</td>
+    <td>25.6</td>
+  </tr>
+  <tr>
+    <td>便通回数</td>
+    <td>未記録</td>
+  </tr>
+  <tr>
+    <td>体調</td>
+    <td>良好</td>
+  </tr>
+  <tr>
+    <td>睡眠</td>
+    <td>6時間30分</td>
+  </tr>
+  <tr>
+    <td>睡眠効率</td>
+    <td>85%</td>
+  </tr>
+  <tr>
+    <td>安静時心拍数</td>
+    <td>48bpm</td>
+  </tr>
+  <tr>
+    <td>体温</td>
+    <td>+0.1℃</td>
+  </tr>
+</table>
+<div class="memo">
+  <b>メモ</b><br>
+  コンディションスコアは81で良好。睡眠規則性は最適で、安静時心拍数も低めに安定していた。回復指数は要注意だったため、夜の飲み会では食べすぎ・飲みすぎに注意したい。
+</div>
+<hr>
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<ul>
+  <li>ご飯</li>
+  <li>卵</li>
+  <li>ウインナー</li>
+  <li>納豆</li>
+  <li>れんこんのおかず</li>
+</ul>
+<h3>昼食</h3>
+<ul>
+  <li>王将の卵とじうどん</li>
+</ul>
+<h3>夕食</h3>
+<ul>
+  <li>職場の結成会</li>
+</ul>
+<h3>間食・飲み物</h3>
+<ul>
+  <li>未記録</li>
+</ul>
+<div class="memo">
+  <b>食事メモ</b><br>
+  朝食は納豆、卵、ご飯を中心にした和食で、たんぱく質をしっかり取れた。昼食の卵とじうどんは温かく、午後の出社前にちょうど良い内容だった。夜は飲み会のため、締めの炭水化物や揚げ物の食べすぎに注意したい。
+</div>
+<hr>
+<h2>運動記録</h2>
+<table>
+  <tr>
+    <th>種目</th>
+    <th>内容</th>
+  </tr>
+  <tr>
+    <td>有酸素運動</td>
+    <td>前日ウォーキング複数回</td>
+  </tr>
+  <tr>
+    <td>歩数</td>
+    <td>前日 11,469歩</td>
+  </tr>
+  <tr>
+    <td>筋トレ</td>
+    <td>なし</td>
+  </tr>
+  <tr>
+    <td>消費カロリー</td>
+    <td>前日 2,718kcal</td>
+  </tr>
+</table>
+<div class="memo">
+  <b>運動メモ</b><br>
+  前日はアクティビティスコア86で最適。ステイアクティブは10時間44分、活動時間は1時間だった。高強度ではなく、日中にこまめに歩けていた点が良かった。
+</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>よかったこと</h3>
+<ul>
+  <li>午前中に次男の参観日に参加できた</li>
+  <li>下駄づくりを通して、子どもの成長を感じられた</li>
+  <li>午後から出社し、仕事へ切り替えられた</li>
+  <li>JSTQBの学習を継続できた</li>
+  <li>DevOpsやインスペクションなど、実務にもつながる内容を整理できた</li>
+</ul>
+<h3>改善したいこと</h3>
+<ul>
+  <li>夜の飲み会で食べすぎ・飲みすぎに注意する</li>
+  <li>回復指数が要注意だったため、夜更かししすぎない</li>
+  <li>学習内容は用語だけでなく、分類と目的もセットで覚える</li>
+</ul>
+<h3>明日に向けて</h3>
+<ul>
+  <li>飲み会翌日の体重変化を冷静に確認する</li>
+  <li>水分をしっかり取る</li>
+  <li>睡眠時間を確保する</li>
+  <li>JSTQBは間違えた問題を中心に復習する</li>
+</ul>
+<hr>
+<h2>維持するためのポイント</h2>
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、数日単位で流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./20260514.html">2026年5月14日(木) JSTQB学習と体調管理</a></li>
+  <li><a href="./20260516.html">2026年5月16日(土) 体調と食事の振り返り</a></li>
+  <li><a href="./20260512.html">2026年5月12日(火) テストレベルとレビュー技法の学習</a></li>
+</ul>
+<hr>
+<h2>
+  <a href="../../2026.html">
+    ブログ
+  </a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">
+    我が家の身長と私の体重
+  </a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
