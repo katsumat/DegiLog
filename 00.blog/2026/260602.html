@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年06月02日(火) GitHubコミットメッセージ学習 BSP・typo・cherry-pickを理解する</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<!-- Prism (コードハイライト) -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<!-- ナビゲーション -->
+<p>
+<a href="./20260601.html">← 前の記事</a> |
+<a href="./20260603.html">次の記事 →</a>
+</p>
+<h1>2026年06月02日(火) GitHubコミットメッセージ学習 BSP・typo・cherry-pickを理解する</h1>
+<!-- 目次 -->
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+<!-- 今日の出来事 -->
+<h2>今日の出来事</h2>
+<p>
+朝の体重は82.3kg。前日の夜は83.1kgだったため、夜から朝にかけて0.8kg減少した。<br>
+睡眠時間は4時間58分と短く、睡眠負債も5時間と多めだったが、体重はしっかり落ちていた。<br>
+朝食は卵かけご飯と納豆、昼食はうどんと天ぷら。<br>
+通勤時間にはGitHubでSTM32CubeG4やVS Codeのコミットメッセージを読み、英語表現と技術的な意味を確認した。
+</p>
+<hr>
+<!-- 今日の進捗 -->
+<h2>今日の進捗</h2>
+<ul>
+  <li>朝の体重・体脂肪率・BMIを記録した</li>
+  <li>睡眠スコアとコンディションを確認した</li>
+  <li>朝食と昼食を記録した</li>
+  <li>GitHubのコミットメッセージを読んで英語表現を学習した</li>
+</ul>
+<hr>
+<!-- 技術ログ -->
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+GitHubのコミットメッセージを題材に、英語表現と変更内容の読み取りを学習した。<br>
+STM32CubeG4では、BSPやDOC関連のコミットを確認し、VS Codeではcherry-pickによるバグ修正コミットを確認した。
+</p>
+<h3>BSPとは</h3>
+<p>
+BSPは <b>Board Support Package</b> の略で、特定の評価ボードや開発ボードを動かすためのライブラリ群を指す。<br>
+STM32Cubeでは、LED、ボタン、外部部品、評価ボード固有の機能を扱いやすくするために用意されている。
+</p>
+<pre><code class="language-c">BSP_LED_On(LED2);
+BSP_LED_Off(LED2);
+BSP_PB_GetState(BUTTON_USER);</code></pre>
+<h3>GitHubコミットメッセージの学習</h3>
+<ul>
+  <li><b>Release v1.6.3</b>：バージョン1.6.3のリリース用コミット</li>
+  <li><b>[BSP] Upload new fixes</b>：BSP関連の修正を反映するコミット</li>
+  <li><b>[DOC] Replace links...</b>：ドキュメント内のリンクを置き換えるコミット</li>
+  <li><b>Fix typos</b>：README.mdなどの誤字・脱字を修正するコミット</li>
+  <li><b>Update __PKHBT and __PKHTB to improve intrinsics performance</b>：CMSISのintrinsic性能改善に関するコミット</li>
+  <li><b>[cherry-pick] Fix infinite loading issue</b>：mainブランチの修正をreleaseブランチへ取り込むコミット</li>
+</ul>
+<h3>英語表現メモ</h3>
+<ul>
+  <li><b>typo</b>：タイプミス、誤字・脱字</li>
+  <li><b>Fix</b>：修正する</li>
+  <li><b>Replace A with B</b>：AをBに置き換える</li>
+  <li><b>improve performance</b>：性能を改善する</li>
+  <li><b>cherry-pick</b>：別ブランチの特定コミットを取り込む</li>
+  <li><b>infinite loading</b>：無限ロード</li>
+  <li><b>refactor</b>：振る舞いを変えずに内部構造を整理する</li>
+</ul>
+<h3>ポイント</h3>
+<ul>
+  <li>コミットメッセージの先頭タグを見ると、変更対象の層が分かりやすい</li>
+  <li>[BSP]、[DOC]、[HAL]、[CMSIS] などはSTM32Cube系でよく出てくる</li>
+  <li>変更行数が少なくても、バグ修正として重要なコミットがある</li>
+  <li>コミットメッセージだけでなく、変更ファイル名とdiffも合わせて見ると理解しやすい</li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>GitHubのコミットメッセージは、英語学習と実務理解の両方に役立つ</li>
+  <li>STM32CubeG4は組み込み開発に近い題材として読みやすい</li>
+  <li>VS Codeのコミットは、バグ修正やリファクタリング表現の学習に向いている</li>
+</ul>
+<hr>
+<!-- 体重・体調 -->
+<h2>体重・体調</h2>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>朝の体重</td>
+    <td>82.3kg</td>
+  </tr>
+  <tr>
+    <td>前日比</td>
+    <td>-0.2kg</td>
+  </tr>
+  <tr>
+    <td>体脂肪率</td>
+    <td>25.8%</td>
+  </tr>
+  <tr>
+    <td>BMI</td>
+    <td>25.5</td>
+  </tr>
+  <tr>
+    <td>体調</td>
+    <td>少し疲れ気味</td>
+  </tr>
+  <tr>
+    <td>睡眠</td>
+    <td>4時間58分</td>
+  </tr>
+  <tr>
+    <td>睡眠効率</td>
+    <td>86%</td>
+  </tr>
+  <tr>
+    <td>安静時心拍数</td>
+    <td>50bpm</td>
+  </tr>
+  <tr>
+    <td>体温</td>
+    <td>-0.2℃</td>
+  </tr>
+  <tr>
+    <td>体組成レベル</td>
+    <td>12.5レベル</td>
+  </tr>
+</table>
+<div class="memo">
+  <b>メモ</b><br>
+  睡眠時間は短く、睡眠負債も5時間と多かった。<br>
+  それでも前日夜83.1kgから朝82.3kgまで落ちており、体重の流れは悪くなかった。<br>
+  睡眠の質は一定程度保てていたが、日中は無理をしすぎないようにしたい。
+</div>
+<hr>
+<!-- 食事記録 -->
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<ul>
+  <li>卵かけご飯</li>
+  <li>納豆</li>
+</ul>
+<h3>昼食</h3>
+<ul>
+  <li>うどん</li>
+  <li>鶏天</li>
+  <li>ちくわ天</li>
+  <li>お茶</li>
+</ul>
+<h3>間食・飲み物</h3>
+<ul>
+  <li>お茶</li>
+</ul>
+<div class="memo">
+  <b>食事メモ</b><br>
+  朝食は卵と納豆でたんぱく質を確保できた。<br>
+  昼食はうどんで消化は良さそうだが、天ぷらが多めで脂質はやや高め。<br>
+  野菜が少なめだったため、夕食では野菜や汁物を足せるとバランスが良くなる。
+</div>
+<hr>
+<!-- 今日の振り返り -->
+<h2>今日の振り返り</h2>
+<h3>よかったこと</h3>
+<ul>
+  <li>睡眠不足でも体重が82.3kgまで下がった</li>
+  <li>朝食でたんぱく質を取れた</li>
+  <li>GitHubのコミットメッセージを複数読み、英語表現を学習できた</li>
+  <li>BSP、typo、cherry-pick、refactorなどの意味を整理できた</li>
+</ul>
+<h3>改善したいこと</h3>
+<ul>
+  <li>睡眠時間が4時間58分と短かった</li>
+  <li>昼食は揚げ物が多く、野菜が少なめだった</li>
+  <li>睡眠負債が増えているため、早めに寝る意識を持ちたい</li>
+</ul>
+<h3>明日に向けて</h3>
+<ul>
+  <li>まずは睡眠時間を確保する</li>
+  <li>食事はたんぱく質と野菜を意識する</li>
+  <li>GitHubのコミットメッセージ学習を継続する</li>
+  <li>体重は1日単位ではなく数日単位の流れで見る</li>
+</ul>
+<hr>
+<!-- 維持するためのポイント -->
+<h2>維持するためのポイント</h2>
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、数日単位で流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+<hr>
+<!-- 関連記事 -->
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./20260601.html">2026年06月01日(月) 体重管理と日々の記録</a></li>
+  <li><a href="./20260603.html">2026年06月03日(水) 体重管理と食事記録</a></li>
+  <li><a href="./20260531.html">2026年05月31日(日) JSTQB試験翌日の記録</a></li>
+</ul>
+<hr>
+<h2>
+  <a href="../../2026.html">
+    ブログ
+  </a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">
+    我が家の身長と私の体重
+  </a>
+</h2>
+<!-- 目次生成スクリプト -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
