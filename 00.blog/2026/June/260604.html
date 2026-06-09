@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年06月04日(木)     FreeRTOSのACLとVS Codeの画像最適化コミットを読む</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<!-- Prism (コードハイライト) -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<!-- ナビゲーション -->
+<p>
+<a href="./260603.html">← 前の記事</a> |
+<a href="./260605.html">次の記事 →</a>
+</p>
+<h1>2026年06月04日(木) FreeRTOSのACLとVS Codeの画像最適化コミットを読む</h1>
+<!-- 目次 -->
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+<!-- 今日の出来事 -->
+<h2>今日の出来事</h2>
+<p>
+朝の体重は81.8kgで、久しぶりに81kg台へ戻った。<br>
+通勤の電車の中では、GitHubのコミットメッセージを読む勉強をした。FreeRTOS-KernelやVS CodeのPull Requestを見ながら、英語のコミットメッセージやレビューコメントの意味を確認した。
+</p>
+<hr>
+<!-- 今日の進捗 -->
+<h2>今日の進捗</h2>
+<ul>
+  <li>GitHubのコミットメッセージを読んだ</li>
+  <li>FreeRTOS-KernelのPull Requestを確認した</li>
+  <li>VS CodeのPull RequestとCopilotレビューコメントを読んだ</li>
+  <li>英単語と技術用語を整理した</li>
+</ul>
+<hr>
+<!-- 技術ログ -->
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+通勤中にGitHubのコミットメッセージを読み、実際の開発で使われる英語表現を確認した。<br>
+FreeRTOS-Kernelでは、<b>kernel</b> がOSの中核部分を意味することを確認した。また、<b>ACL</b> は Access Control List の略で、誰がどのリソースへアクセスできるかを管理する一覧であることを学んだ。
+</p>
+<p>
+VS CodeのPull Requestでは、<b>Don't sneak in bugs :)</b> という表現を読んだ。<br>
+sneak は snake とは異なり、「こっそり入り込む」「忍び込む」という意味で、ここでは「バグをこっそり紛れ込ませないでね」という開発者らしい冗談の表現だった。
+</p>
+<p>
+また、<b>downscale/optimize image attachments</b> というコミットでは、添付画像を縮小・最適化する変更を確認した。<br>
+thumbnail はサムネイル、reuse は再利用、optimize は最適化という意味で、画像表示の負荷や容量を減らす改善だと理解した。
+</p>
+<h3>ポイント</h3>
+<ul>
+  <li><b>kernel</b> はOSやRTOSの中核部分を表す</li>
+  <li><b>ACL</b> はアクセス制御リストで、権限管理に関係する</li>
+  <li><b>Highlight important info</b> は重要情報を強調するという意味</li>
+  <li><b>sneak</b> は「こっそり入り込む」で、snake「ヘビ」とは別の単語</li>
+  <li><b>workbench</b> はVS Codeでは作業領域や機能エリアを指す</li>
+  <li><b>thumbnail</b> は縮小画像、<b>downscale</b> は画像などを縮小すること</li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>実際のGitHubコミットを読むと、教科書的な英語ではなく現場の英語表現に触れられる</li>
+  <li>コミットメッセージは短いが、技術用語が詰まっていて学習効果が高い</li>
+  <li>通勤時間に数件読むだけでも、英語と技術の両方の勉強になる</li>
+</ul>
+<hr>
+<!-- 体重・体調 -->
+<h2>体重・体調</h2>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>朝の体重</td>
+    <td>81.8kg</td>
+  </tr>
+  <tr>
+    <td>前日比</td>
+    <td>-0.2kg</td>
+  </tr>
+  <tr>
+    <td>体脂肪率</td>
+    <td>25.5%</td>
+  </tr>
+  <tr>
+    <td>BMI</td>
+    <td>25.4</td>
+  </tr>
+  <tr>
+    <td>内臓脂肪レベル</td>
+    <td>12.0レベル</td>
+  </tr>
+  <tr>
+    <td>体調</td>
+    <td>良好</td>
+  </tr>
+  <tr>
+    <td>睡眠</td>
+    <td>5時間49分</td>
+  </tr>
+  <tr>
+    <td>睡眠効率</td>
+    <td>90%</td>
+  </tr>
+  <tr>
+    <td>安静時心拍数</td>
+    <td>49bpm</td>
+  </tr>
+  <tr>
+    <td>体温</td>
+    <td>+0.2℃</td>
+  </tr>
+</table>
+<div class="memo">
+  <b>メモ</b><br>
+  睡眠時間はやや短めだったが、睡眠効率は90%で良好。安静時心拍数も49bpmと低く、回復状態は悪くなかった。体重は81.8kgまで下がり、81kg台に戻ることができた。
+</div>
+<hr>
+<!-- 食事記録 -->
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<ul>
+  <li>混ぜご飯</li>
+  <li>卵黄</li>
+  <li>味噌汁</li>
+  <li>納豆</li>
+</ul>
+<h3>昼食</h3>
+<ul>
+  <li>ご飯</li>
+  <li>豆腐ハンバーグ</li>
+  <li>千切りキャベツ</li>
+  <li>味噌汁</li>
+  <li>お茶</li>
+</ul>
+<h3>夕食</h3>
+<ul>
+  <li>キムチ、チーズ、卵黄、野菜をのせたご飯</li>
+  <li>豆腐、ちくわ、野菜入りの味噌汁</li>
+</ul>
+<h3>間食・飲み物</h3>
+<ul>
+  <li>ブルーベリーマフィン</li>
+  <li>お茶</li>
+</ul>
+<div class="memo">
+  <b>食事メモ</b><br>
+  朝は納豆と卵でたんぱく質を補えた。昼は豆腐ハンバーグで、通常のハンバーグより軽めの選択ができた。夜はキムチや味噌汁で発酵食品を取りつつ、野菜も入れられた。間食にマフィンを食べたが、全体としては大きく崩れなかった。
+</div>
+<hr>
+<!-- 運動記録 -->
+<h2>運動記録</h2>
+<table>
+  <tr>
+    <th>種目</th>
+    <th>内容</th>
+  </tr>
+  <tr>
+    <td>有酸素運動</td>
+    <td>通勤での移動</td>
+  </tr>
+</table>
+<div class="memo">
+  <b>運動メモ</b><br>
+  特別な運動はしていないが、通勤中の移動はあった。体重が81kg台に戻ったので、無理に運動を増やすよりも、食事と睡眠の安定を優先したい。
+</div>
+<hr>
+<!-- 今日の振り返り -->
+<h2>今日の振り返り</h2>
+<h3>よかったこと</h3>
+<ul>
+  <li>朝の体重が81.8kgまで下がった</li>
+  <li>通勤時間を使ってGitHubコミットメッセージを読めた</li>
+  <li>kernel、ACL、sneak、workbench、thumbnailなどの英単語を学べた</li>
+  <li>昼食で豆腐ハンバーグを選べた</li>
+  <li>夜も野菜や発酵食品を取り入れられた</li>
+</ul>
+<h3>改善したいこと</h3>
+<ul>
+  <li>睡眠時間が5時間49分と短めだったので、もう少し早く寝たい</li>
+  <li>間食は量を決めて食べるようにしたい</li>
+  <li>歩数や運動量も記録できると、体重変化の理由が見えやすくなる</li>
+</ul>
+<h3>明日に向けて</h3>
+<ul>
+  <li>81kg台を維持できるように、夕食の量と塩分に気を付ける</li>
+  <li>GitHubコミットメッセージ読解を継続する</li>
+  <li>JSTQB Advanced Test Analystのシラバスも少しずつ確認する</li>
+</ul>
+<hr>
+<!-- 維持するためのポイント -->
+<h2>維持するためのポイント</h2>
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、数日単位で流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+<hr>
+<h2>
+  <a href="../../2026.html">
+    ブログ
+  </a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">
+    我が家の身長と私の体重
+  </a>
+</h2>
+<!-- 目次生成スクリプト -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
