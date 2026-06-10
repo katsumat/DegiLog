@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2026年6月7日(日) 睡眠と活動量が整った一日</title>
+<title>2026年6月7日(日) CTF Loaderの仕組みを学ぶ</title>
 <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
 <!-- Prism (コードハイライト) -->
 <link rel="stylesheet"
@@ -17,7 +17,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 <a href="./260606.html">← 前の記事</a> |
 <a href="./260608.html">次の記事 →</a>
 </p>
-<h1>2026年6月7日(日) 睡眠と活動量が整った一日</h1>
+<h1>2026年6月7日(日) CTF Loaderの仕組みを学ぶ</h1>
 <!-- 目次 -->
 <div id="toc">
   <b>目次</b>
@@ -29,6 +29,32 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 睡眠スコアが高く、活動量も多い一日だった。<br>
 ランニングとウォーキングでしっかり体を動かし、コンディションも良好だった。
 </p>
+<hr>
+
+<!-- 技術ログ -->
+<h2>技術ログ</h2>
+
+<h3>学習内容</h3>
+<p>
+Windowsのタスクマネージャーに表示される「CTF Loader（ctfmon.exe）」について調査した。
+</p>
+
+<h3>ポイント</h3>
+<ul>
+  <li>CTFは「Collaborative Translation Framework」の略称</li>
+  <li>日本語入力（IME）、音声入力、手書き入力などの文字入力機能を管理するWindows標準プロセス</li>
+  <li>通常は「C:\Windows\System32\ctfmon.exe」に配置されている</li>
+  <li>CPU使用率0%、メモリ使用量約100MBで動作しており異常は見られなかった</li>
+  <li>プロセスを終了するとIMEや言語切替が正常に動作しなくなる場合がある</li>
+</ul>
+
+<h3>まとめ</h3>
+<ul>
+  <li>CTF LoaderはWindows標準機能のため基本的に停止不要</li>
+  <li>高負荷や不審な動作がある場合は実行ファイルの保存場所を確認する</li>
+  <li>System32配下で動作していれば正常と判断できる</li>
+</ul>
+
 <hr>
 <!-- 体重・体調 -->
 <h2>体重・体調</h2>
