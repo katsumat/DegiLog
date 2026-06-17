@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年6月16日(火) 品質特性の見分け方と同値分割法の理解</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./260615.html">← 前の記事</a> |
+<a href="./260617.html">次の記事 →</a>
+</p>
+<h1>2026年6月16日(火) 品質特性の見分け方と同値分割法の理解</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+<h2>今日の出来事</h2>
+<p>
+睡眠時間は短めだったが、朝の体重は82.2kgまで下がった。<br>
+朝食はカレーライスに卵を入れ、ミロを飲んだ。昼食はうどんと小鉢で軽めにした。<br>
+学習ではJSTQB Advanced Level テストアナリストの品質特性を中心に復習した。
+</p>
+<hr>
+<h2>今日の進捗</h2>
+<ul>
+  <li>体重・睡眠・食事を記録した</li>
+  <li>テストアナリストの品質特性を学習した</li>
+  <li>同値分割法とデシジョンテーブルの違いを整理した</li>
+</ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+JSTQB Advanced Level テストアナリストの学習として、品質特性を確認した。<br>
+特にテストアナリストで重要になる、機能適合性、使用性、移植性、相互運用性を中心に学習した。
+</p>
+<h3>ポイント</h3>
+<ul>
+  <li>処理が遅い場合は性能効率性の問題になる</li>
+  <li>操作しやすさ、分かりやすさは使用性に関係する</li>
+  <li>複数メーカーのIO-Linkマスタで動作することは相互運用性に関係する</li>
+  <li>Windows版をLinux版へ移植する話は移植性に関係する</li>
+  <li>同値分割は代表値を選び、デシジョンテーブルは条件の組み合わせを見る</li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>品質特性はキーワードで見分けることが重要</li>
+  <li>テストアナリストでは使用性・機能適合性・移植性・相互運用性を重点的に見る</li>
+  <li>業務のIO-Linkセンサの例に置き換えると理解しやすい</li>
+</ul>
+<hr>
+<h2>体重・体調</h2>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>朝の体重</td>
+    <td>82.2kg</td>
+  </tr>
+  <tr>
+    <td>前日比</td>
+    <td>-0.7kg</td>
+  </tr>
+  <tr>
+    <td>体脂肪率</td>
+    <td>25.0%</td>
+  </tr>
+  <tr>
+    <td>BMI</td>
+    <td>25.5</td>
+  </tr>
+  <tr>
+    <td>内臓脂肪レベル</td>
+    <td>12.0</td>
+  </tr>
+  <tr>
+    <td>体調</td>
+    <td>少し疲れ気味</td>
+  </tr>
+  <tr>
+    <td>睡眠</td>
+    <td>4時間31分</td>
+  </tr>
+  <tr>
+    <td>睡眠効率</td>
+    <td>89%</td>
+  </tr>
+  <tr>
+    <td>安静時心拍数</td>
+    <td>53bpm</td>
+  </tr>
+</table>
+<div class="memo">
+  <b>メモ</b><br>
+  睡眠負債は5時間30分と多め。睡眠時間は短かったが、睡眠効率は89%で、体重は前回より減少した。
+</div>
+<hr>
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<ul>
+  <li>カレーライス</li>
+  <li>卵</li>
+  <li>ミロ</li>
+</ul>
+<h3>昼食</h3>
+<ul>
+  <li>うどん</li>
+  <li>小鉢</li>
+  <li>お茶</li>
+</ul>
+<div class="memo">
+  <b>食事メモ</b><br>
+  朝はしっかり食べ、昼は軽め。睡眠不足の日なので、夕方以降の空腹や食べすぎに注意したい。
+</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>よかったこと</h3>
+<ul>
+  <li>体重が82.2kgまで下がった</li>
+  <li>睡眠不足でも食事記録を続けられた</li>
+  <li>品質特性の問題演習ができた</li>
+</ul>
+<h3>改善したいこと</h3>
+<ul>
+  <li>睡眠時間をもう少し確保する</li>
+  <li>野菜とたんぱく質を意識して増やす</li>
+</ul>
+<h3>明日に向けて</h3>
+<ul>
+  <li>82kg前半を維持する</li>
+  <li>テストアナリストの品質特性を継続して復習する</li>
+</ul>
+<hr>
+<h2>維持するためのポイント</h2>
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、数日単位で流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./260615.html">前日の記録</a></li>
+  <li><a href="./260617.html">翌日の記録</a></li>
+</ul>
+<hr>
+<h2>
+  <a href="../../2026.html">
+    ブログ
+  </a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">
+    我が家の身長と私の体重
+  </a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
