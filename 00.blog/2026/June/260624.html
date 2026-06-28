@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>2026年6月24日(水) テストオラクルとローレベルテストケースを学習</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+
+<body>
+
+<p>
+<a href="./260623.html">← 前の記事</a> |
+<a href="./260625.html">次の記事 →</a>
+</p>
+
+<h1>2026年6月24日(水) テストオラクルとローレベルテストケースを学習</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>
+今日はテストアナリストのシラバスを読み進めた。<br>
+「ローレベルテストケース」「ハイレベルテストケース」「テストオラクル」について学習した。
+</p>
+<p>
+食事は朝・昼・夜とも記録できた。<br>
+活動量も多く、歩数は12,392歩まで伸びた。
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>JSTQB Advanced Level テストアナリストのシラバスを学習</li>
+  <li>ローレベルテストケースとハイレベルテストケースの違いを確認</li>
+  <li>「自明でない欠陥」「テストオラクル」の意味を整理</li>
+  <li>食事・体重・睡眠・活動量を記録</li>
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>学習内容</h3>
+<p>
+テストケース設計に関する内容を学習した。<br>
+ローレベルテストケースは、手順や入力値、期待結果を詳細に記載するテストケースであり、経験の少ないテスト担当者でも同じように実行しやすい。
+</p>
+<p>
+一方で、ハイレベルテストケースは、テストの目的や観点を中心に記載するため、作成や保守はしやすいが、実行者の経験に依存しやすい。
+</p>
+
+<h3>ポイント</h3>
+<ul>
+  <li>ローレベルテストケースは、再現性が高く、監査や証跡に向いている</li>
+  <li>ローレベルテストケースを詳細に設計することで、仕様書の曖昧さや漏れなど、自明でない欠陥を見つけやすい</li>
+  <li>ハイレベルテストケースは柔軟性があり、経験豊富なテスタの知識を活かしやすい</li>
+  <li>テストオラクルとは、テスト結果が正しいかどうかを判断するための基準や情報源のこと</li>
+  <li>仕様書、設計書、規格、既存製品の動作、計算式などがテストオラクルになり得る</li>
+</ul>
+
+<h3>まとめ</h3>
+<ul>
+  <li>「テスト結果」だけでは合否は判断できず、正しさを判断する基準が必要</li>
+  <li>その判断基準がテストオラクルである</li>
+  <li>自分の業務では、センサ仕様書、IO-Link規格、検出距離表、K値・Hys値の設計資料などがオラクルになる</li>
+</ul>
+
+<hr>
+
+<h2>体重・体調</h2>
+
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>朝の体重</td>
+    <td>83.6kg</td>
+  </tr>
+  <tr>
+    <td>夜の体重</td>
+    <td>83.8kg</td>
+  </tr>
+  <tr>
+    <td>前日比</td>
+    <td>+0.9kg</td>
+  </tr>
+  <tr>
+    <td>体脂肪率</td>
+    <td>26.6%</td>
+  </tr>
+  <tr>
+    <td>BMI</td>
+    <td>26.0</td>
+  </tr>
+  <tr>
+    <td>内臓脂肪レベル</td>
+    <td>12.5</td>
+  </tr>
+  <tr>
+    <td>体調</td>
+    <td>普通</td>
+  </tr>
+  <tr>
+    <td>睡眠</td>
+    <td>5時間8分</td>
+  </tr>
+  <tr>
+    <td>睡眠効率</td>
+    <td>88%</td>
+  </tr>
+  <tr>
+    <td>安静時心拍数</td>
+    <td>51bpm</td>
+  </tr>
+  <tr>
+    <td>血中酸素ウェルネス</td>
+    <td>96%</td>
+  </tr>
+</table>
+
+<div class="memo">
+  <b>メモ</b><br>
+  睡眠スコアは72で良好。睡眠効率は高かったが、実睡眠時間は5時間8分と短め。睡眠負債は2時間30分で中程度だった。
+</div>
+
+<hr>
+
+<h2>食事記録</h2>
+
+<h3>朝食</h3>
+<ul>
+  <li>ご飯</li>
+  <li>さばと玉ねぎの煮物</li>
+  <li>昆布</li>
+</ul>
+
+<h3>昼食</h3>
+<ul>
+  <li>かけうどん</li>
+  <li>かき揚げ</li>
+  <li>お茶</li>
+</ul>
+
+<h3>夕食</h3>
+<ul>
+  <li>豚肉と野菜の春雨炒め</li>
+  <li>白菜</li>
+  <li>にんじん</li>
+  <li>玉ねぎ</li>
+  <li>卵</li>
+</ul>
+
+<h3>間食・飲み物</h3>
+<ul>
+  <li>記録なし</li>
+</ul>
+
+<div class="memo">
+  <b>食事メモ</b><br>
+  推定摂取カロリーは1,170〜1,530kcal程度。<br>
+  朝は魚、夜は豚肉と卵でたんぱく質を取れた。昼はうどん中心だったが、全体として食事量は控えめだった。
+</div>
+
+<hr>
+
+<h2>運動記録</h2>
+
+<table>
+  <tr>
+    <th>種目</th>
+    <th>内容</th>
+  </tr>
+  <tr>
+    <td>有酸素運動</td>
+    <td>ウォーキング 2.81km / 49分</td>
+  </tr>
+  <tr>
+    <td>歩数</td>
+    <td>12,392歩</td>
+  </tr>
+  <tr>
+    <td>筋トレ</td>
+    <td>なし</td>
+  </tr>
+  <tr>
+    <td>消費カロリー</td>
+    <td>2,718kcal</td>
+  </tr>
+  <tr>
+    <td>運動目標</td>
+    <td>548 / 450kcal</td>
+  </tr>
+</table>
+
+<div class="memo">
+  <b>運動メモ</b><br>
+  朝と夜にウォーキングを実施。活動スコアは88で最適。12,000歩以上歩けたので、体重管理としては良い一日だった。
+</div>
+
+<hr>
+
+<h2>今日の振り返り</h2>
+
+<h3>よかったこと</h3>
+<ul>
+  <li>テストアナリストの学習を進められた</li>
+  <li>テストオラクルの意味を理解できた</li>
+  <li>食事を3食とも記録できた</li>
+  <li>12,392歩歩けた</li>
+  <li>夜体重が朝から+0.2kgに抑えられた</li>
+</ul>
+
+<h3>改善したいこと</h3>
+<ul>
+  <li>睡眠時間が5時間8分と短かった</li>
+  <li>昼食が炭水化物中心だった</li>
+  <li>睡眠負債が2時間30分あるため、早めに寝たい</li>
+</ul>
+
+<h3>明日に向けて</h3>
+<ul>
+  <li>6時間以上の睡眠を目指す</li>
+  <li>昼食か夕食でたんぱく質を意識する</li>
+  <li>体重は1日単位ではなく、数日単位の流れで見る</li>
+  <li>テストアナリストのシラバス学習を継続する</li>
+</ul>
+
+<hr>
+
+<h2>維持するためのポイント</h2>
+
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、数日単位で流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./260623.html">2026年6月23日(火) 体重・食事記録</a></li>
+  <li><a href="./260615.html">2026年6月15日(月) テストアナリスト学習計画</a></li>
+</ul>
+
+<hr>
+
+<h2>
+  <a href="../../2026.html">
+    ブログ
+  </a>
+</h2>
+
+<hr>
+
+<h2>
+  <a href="../../../05.height/height.html">
+    我が家の身長と私の体重
+  </a>
+</h2>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
