@@ -1,103 +1,91 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
 <title>YYYY年MM月DD日(曜日) タイトル</title>
-
 <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
-
-<!-- Prism (コードハイライト) -->
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
-
 <script defer
 src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-
 </head>
-
 <body>
-
-<!-- ナビゲーション -->
 <p>
 <a href="./YYYYMMDD.html">← 前の記事</a> |
 <a href="./YYYYMMDD.html">次の記事 →</a>
 </p>
-
 <h1>YYYY年MM月DD日(曜日) タイトル</h1>
-
-<!-- 目次 -->
 <div id="toc">
   <b>目次</b>
   <ul id="toc-list"></ul>
 </div>
-
-<!-- 今日の出来事 -->
 <h2>今日の出来事</h2>
 <p>
 その日の出来事を書く。<br>
 出社・在宅・家族イベント・外食・学習・送り迎えなどを記録する。
 </p>
-
 <hr>
-
-<!-- 今日の進捗 -->
 <h2>今日の進捗</h2>
 <ul>
   <li>作業内容</li>
   <li>機能追加</li>
   <li>バグ修正</li>
 </ul>
-
 <hr>
-
-<!-- 技術ログ -->
 <h2>技術ログ</h2>
-
 <h3>学習内容</h3>
 <p>
 学習した内容を書く。
 </p>
-
 <h3>ポイント</h3>
 <ul>
   <li>実装時に意識した点</li>
   <li>学んだこと</li>
 </ul>
-
 <h3>まとめ</h3>
 <ul>
   <li>対応内容の要点</li>
   <li>次回に活かしたいこと</li>
 </ul>
-
 <hr>
-
-<!-- 体重・体調 -->
-<h2>体重・体調</h2>
-
+<h2>体重・体調・分析</h2>
 <table>
   <tr>
     <th>項目</th>
     <th>記録</th>
   </tr>
   <tr>
-    <td>朝の体重</td>
-    <td>○○kg</td>
+    <td>現在体重</td>
+    <td>○○.○kg</td>
+  </tr>
+  <tr>
+    <td>目標体重</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>目標まで</td>
+    <td>あと○○.○kg</td>
   </tr>
   <tr>
     <td>前日比</td>
-    <td>+0.0kg / -0.0kg</td>
+    <td>±○.○kg</td>
+  </tr>
+  <tr>
+    <td>前週比</td>
+    <td>±○.○kg</td>
   </tr>
   <tr>
     <td>体脂肪率</td>
-    <td>○○%</td>
+    <td>○○.○%</td>
   </tr>
   <tr>
     <td>BMI</td>
-    <td>○○</td>
+    <td>○○.○</td>
+  </tr>
+  <tr>
+    <td>内臓脂肪レベル</td>
+    <td>○○.○</td>
   </tr>
   <tr>
     <td>体調</td>
@@ -109,58 +97,154 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   </tr>
   <tr>
     <td>睡眠効率</td>
-    <td>%</td>
+    <td>○○%</td>
   </tr>
   <tr>
     <td>安静時心拍数</td>
-    <td>bpm</td>
+    <td>○○bpm</td>
   </tr>
   <tr>
     <td>体温</td>
-    <td>℃</td>
+    <td>±○.○℃</td>
   </tr>
 </table>
-
+<br>
+<h3>平均体重による分析</h3>
+<table>
+  <tr>
+    <th>分析項目</th>
+    <th>値</th>
+    <th>判定</th>
+  </tr>
+  <tr>
+    <td>日別</td>
+    <td>
+      現在体重 ○○.○kg<br>
+      前日比 ±○.○kg
+    </td>
+    <td>🟢 / 🟡 / 🔴</td>
+  </tr>
+  <tr>
+    <td>7日平均</td>
+    <td>
+      ○○.○○kg<br>
+      前週平均との差 ±○.○○kg
+    </td>
+    <td>🟢 / 🟡 / 🔴</td>
+  </tr>
+  <tr>
+    <td>28日平均</td>
+    <td>
+      ○○.○○kg<br>
+      前月平均との差 ±○.○○kg
+    </td>
+    <td>🟢 / 🟡 / 🔴</td>
+  </tr>
+  <tr>
+    <td>365日平均</td>
+    <td>
+      ○○.○○kg<br>
+      前年平均との差 ±○.○○kg
+    </td>
+    <td>🟢 / 🟡 / 🔴</td>
+  </tr>
+  <tr>
+    <td>累積平均</td>
+    <td>
+      ○○.○○kg<br>
+      記録開始時との差 ±○.○○kg
+    </td>
+    <td>🟢 / 🟡 / 🔴</td>
+  </tr>
+</table>
+<br>
+<h3>トレンド判定</h3>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>判定</th>
+  </tr>
+  <tr>
+    <td>短期（7日）</td>
+    <td>🟢 減量中 / 🟡 横ばい / 🔴 増加傾向</td>
+  </tr>
+  <tr>
+    <td>中期（28日）</td>
+    <td>🟢 改善傾向 / 🟡 横ばい / 🔴 リバウンド注意</td>
+  </tr>
+  <tr>
+    <td>長期（365日）</td>
+    <td>🟢 改善傾向 / 🟡 横ばい / 🔴 悪化傾向</td>
+  </tr>
+  <tr>
+    <td>リバウンド判定</td>
+    <td>なし / 注意 / リバウンド傾向</td>
+  </tr>
+  <tr>
+    <td>脂肪減少判定</td>
+    <td>★★★★★</td>
+  </tr>
+</table>
+<br>
+<h3>目標達成予測</h3>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>目標体重</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>残り</td>
+    <td>○○.○kg</td>
+  </tr>
+  <tr>
+    <td>最近の減量ペース</td>
+    <td>○○kg / 週</td>
+  </tr>
+  <tr>
+    <td>予想到達日</td>
+    <td>YYYY年MM月DD日</td>
+  </tr>
+  <tr>
+    <td>成功確率</td>
+    <td>★★★★★</td>
+  </tr>
+</table>
 <div class="memo">
-  <b>メモ</b><br>
-  朝のだるさ、空腹感、むくみ、疲労感などを簡単に書く。
+<b>今日の分析</b><br>
+・体重は○○.○kgで前日比±○.○kg。<br>
+・7日平均は○○.○○kgとなり、短期では○○傾向。<br>
+・28日平均は○○.○○kgで、中期では○○。<br>
+・365日平均は○○.○○kgで、長期では○○傾向。<br>
+・このペースを維持すると、75kg到達は○月頃の見込み。
 </div>
-
 <hr>
-
-<!-- 食事記録 -->
 <h2>食事記録</h2>
-
 <h3>朝食</h3>
 <ul>
   <li>ここに記録</li>
 </ul>
-
 <h3>昼食</h3>
 <ul>
   <li>ここに記録</li>
 </ul>
-
 <h3>夕食</h3>
 <ul>
   <li>ここに記録</li>
 </ul>
-
 <h3>間食・飲み物</h3>
 <ul>
   <li>ここに記録</li>
 </ul>
-
 <div class="memo">
   <b>食事メモ</b><br>
   食べすぎたもの、よかった選択、たんぱく質不足、野菜不足などを書く。
 </div>
-
 <hr>
-
-<!-- 運動記録 -->
 <h2>運動記録</h2>
-
 <table>
   <tr>
     <th>種目</th>
@@ -168,7 +252,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   </tr>
   <tr>
     <td>有酸素運動</td>
-    <td>ランニング ○km / ○分</td>
+    <td>ウォーキング ○km / ○分</td>
   </tr>
   <tr>
     <td>歩数</td>
@@ -180,95 +264,67 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   </tr>
   <tr>
     <td>消費カロリー</td>
-    <td>分かれば記録</td>
+    <td>○○kcal</td>
   </tr>
 </table>
-
 <div class="memo">
   <b>運動メモ</b><br>
-  きつさ、継続できた理由、走った時間帯などを書く。
+  きつさ、継続できた理由、歩いた時間帯などを書く。
 </div>
-
 <hr>
-
-<!-- 今日の振り返り -->
 <h2>今日の振り返り</h2>
-
 <h3>よかったこと</h3>
 <ul>
   <li>ここに記録</li>
 </ul>
-
 <h3>改善したいこと</h3>
 <ul>
   <li>ここに記録</li>
 </ul>
-
 <h3>明日に向けて</h3>
 <ul>
   <li>ここに記録</li>
 </ul>
-
 <hr>
-
-<!-- 維持するためのポイント -->
 <h2>維持するためのポイント</h2>
-
 <div class="point">
   <ul>
     <li>完璧を目指さず、まずは毎日記録する</li>
     <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
-    <li>増えた日だけで判断せず、数日単位で流れを見る</li>
+    <li>増えた日だけで判断せず、平均体重の流れを見る</li>
     <li>できたことを1つでも書いて、継続しやすくする</li>
   </ul>
 </div>
-
 <hr>
-
-<!-- 関連記事 -->
 <h2>関連記事</h2>
 <ul>
   <li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
   <li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
   <li><a href="./YYYYMMDD.html">関連記事タイトル</a></li>
 </ul>
-
 <hr>
-
 <h2>
-  <a href="../../2026.html">
-    ブログ
-  </a>
+  <a href="../../2026.html">ブログ</a>
 </h2>
-
 <hr>
-
 <h2>
-  <a href="../../../05.height/height.html">
-    我が家の身長と私の体重
-  </a>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
 </h2>
-
-<!-- 目次生成スクリプト -->
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const tocList = document.getElementById("toc-list");
   const headers = document.querySelectorAll("h2, h3");
-
   let currentH2Li = null;
   let currentSubUl = null;
   let sectionIndex = 0;
-
   headers.forEach((header) => {
     const id = header.id || ("section" + sectionIndex++);
     header.id = id;
-
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = "#" + id;
     a.textContent = header.textContent.trim();
     li.appendChild(a);
-
     if (header.tagName.toLowerCase() === "h2") {
       tocList.appendChild(li);
       currentH2Li = li;
@@ -287,6 +343,5 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
-
 </body>
 </html>
