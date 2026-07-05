@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><title>2026年7月1日(水) JSTQB Advanced Test Analyst 第3章 ブラックボックステスト技法の整理</title></title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+
+<body>
+<p>
+<a href="../June/260630.html">← 前の記事</a> |
+<a href="./260702.html">次の記事 →</a>
+</p>
+
+<h1>2026年7月1日(水) JSTQB Advanced Test Analyst 第3章 ブラックボックステスト技法の整理</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>
+今日はJSTQB Advanced Level テストアナリストの学習を進めた。<br>
+ブラックボックステスト技法について、同値分割、境界値分析、デシジョンテーブル、状態遷移、ペアワイズ、ユースケーステストを整理した。<br>
+また、Foundation Levelの「テストの7原則」について、シラバスと例題の形で勉強会資料も作成した。<br>
+体重は朝82.2kgで、82kg台前半を維持できた。
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>JSTQB Advanced Level テストアナリスト 第3章の復習</li>
+  <li>ブラックボックステスト技法の整理</li>
+  <li>Foundation Level「テストの7原則」の勉強会資料作成</li>
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>学習内容</h3>
+<p>
+JSTQB Advanced Level テストアナリストの第3章を中心に、ブラックボックステスト技法を学習した。
+</p>
+
+<h3>ポイント</h3>
+<ul>
+  <li>同値分割は、同じ処理になる入力値をグループ化して代表値をテストする技法</li>
+  <li>境界値分析は、境界付近で発生しやすい欠陥を狙う技法</li>
+  <li>デシジョンテーブルは、複数条件の組み合わせとアクションを整理する技法</li>
+  <li>状態遷移テストは、状態・イベント・遷移を確認する技法</li>
+  <li>ペアワイズテストは、組み合わせ爆発を抑えながら2因子間の組み合わせを網羅する技法</li>
+  <li>ユースケーステストは、利用者の操作シナリオを確認する技法</li>
+  <li>単一の最良の技法はなく、対象やリスクに応じて複数の技法を組み合わせることが重要</li>
+</ul>
+
+<h3>まとめ</h3>
+<ul>
+  <li>各テスト技法の違いと使いどころを整理できた</li>
+  <li>Advanced Levelでは、適用場面・制限事項・検出できる欠陥まで理解する必要がある</li>
+  <li>今後は例題を解きながら、技法の選択力を高めたい</li>
+</ul>
+
+<hr>
+
+<h2>体重・体調・分析</h2>
+
+<br>
+<h3>平均体重による分析</h3>
+<p>
+参考：
+<a href="../../../05.height/height.html">
+我が家の身長と私の体重
+</a>
+の平均体重分析を反映
+</p>
+
+<table>
+  <tr>
+    <th>分析項目</th>
+    <th>値</th>
+    <th>判定</th>
+  </tr>
+  <tr>
+    <td>日別</td>
+    <td>
+      現在体重 82.2kg<br>
+      前日比 -0.2kg
+    </td>
+    <td>🟢 減量方向</td>
+  </tr>
+  <tr>
+    <td>短期（7日平均）</td>
+    <td>
+      82.26kg<br>
+      前週比 -0.84kg
+    </td>
+    <td>🟢 減量中</td>
+  </tr>
+  <tr>
+    <td>中期（28日平均）</td>
+    <td>
+      82.20kg<br>
+      前月比 -0.55kg
+    </td>
+    <td>🟢 改善傾向</td>
+  </tr>
+  <tr>
+    <td>長期（365日平均）</td>
+    <td>
+      84.10kg<br>
+      前年比 -2.30kg
+    </td>
+    <td>🟢 改善傾向</td>
+  </tr>
+  <tr>
+    <td>累積平均</td>
+    <td>
+      84.62kg<br>
+      開始体重(81.4kg)比 +3.22kg
+    </td>
+    <td>🟡 開始時よりは高め</td>
+  </tr>
+</table>
+
+<br>
+<h3>目標達成予測</h3>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>目標体重</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>残り</td>
+    <td>7.2kg</td>
+  </tr>
+  <tr>
+    <td>最近の減量ペース</td>
+    <td>0.3〜0.5kg / 週</td>
+  </tr>
+  <tr>
+    <td>予想到達日</td>
+    <td>2026年10月上旬〜11月下旬</td>
+  </tr>
+  <tr>
+    <td>成功確率</td>
+    <td>★★★★☆</td>
+  </tr>
+</table>
+
+<br>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>体脂肪率</td>
+    <td>25.0%</td>
+  </tr>
+  <tr>
+    <td>BMI</td>
+    <td>25.5</td>
+  </tr>
+  <tr>
+    <td>内臓脂肪レベル</td>
+    <td>12.5</td>
+  </tr>
+  <tr>
+    <td>体調</td>
+    <td>良好</td>
+  </tr>
+  <tr>
+    <td>睡眠</td>
+    <td>5時間58分</td>
+  </tr>
+  <tr>
+    <td>睡眠効率</td>
+    <td>91%</td>
+  </tr>
+  <tr>
+    <td>安静時心拍数</td>
+    <td>51bpm</td>
+  </tr>
+  <tr>
+    <td>体温</td>
+    <td>+0.1℃</td>
+  </tr>
+</table>
+
+<div class="memo">
+<b>今日の分析</b><br>
+・体重は82.2kgで前日比-0.2kg。<br>
+・7日平均は82.26kgとなり、短期では減量傾向。<br>
+・28日平均は82.20kgで、中期でも改善傾向。<br>
+・365日平均は84.10kgで、長期でも改善傾向。<br>
+・82kg台前半を維持できており、リバウンドではなく減量方向と判断できる。
+</div>
+
+<hr>
+
+<h2>食事記録</h2>
+
+<h3>朝食</h3>
+<ul>
+  <li>ベリーヨーグルト</li>
+  <li>味噌汁</li>
+  <li>カフェオレ</li>
+</ul>
+
+<h3>昼食</h3>
+<ul>
+  <li>ご飯</li>
+  <li>焼き魚</li>
+  <li>もやし・ほうれん草・にんじんの和え物</li>
+  <li>油揚げときのこの味噌汁</li>
+</ul>
+
+<h3>夕食</h3>
+<ul>
+  <li>サラダチキン入りサラダ</li>
+  <li>もやし・きゅうり・ハムのサラダ</li>
+  <li>鮭とキャベツ・しめじのおかず</li>
+  <li>豆腐・わかめ・かぼちゃ入り味噌汁</li>
+</ul>
+
+<h3>間食・飲み物</h3>
+<ul>
+  <li>お茶</li>
+</ul>
+
+<div class="memo">
+  <b>食事メモ</b><br>
+  昼は焼き魚、夜は鮭とサラダチキンでたんぱく質をしっかり摂れた。<br>
+  野菜も多く、減量中として良い食事内容だった。マヨネーズはやや多めだが、全体としては良好。
+</div>
+
+<hr>
+
+<h2>運動記録</h2>
+<table>
+  <tr>
+    <th>種目</th>
+    <th>内容</th>
+  </tr>
+  <tr>
+    <td>有酸素運動</td>
+    <td>ウォーキング 合計1時間20分</td>
+  </tr>
+  <tr>
+    <td>歩数</td>
+    <td>13,011歩</td>
+  </tr>
+  <tr>
+    <td>筋トレ</td>
+    <td>なし</td>
+  </tr>
+  <tr>
+    <td>消費カロリー</td>
+    <td>アクティブ消費 623kcal / 合計消費 2,812kcal</td>
+  </tr>
+</table>
+
+<div class="memo">
+  <b>運動メモ</b><br>
+  朝と夜に分けてウォーキングを実施。<br>
+  13,000歩を超え、活動量は十分だった。減量にはかなり良い一日。
+</div>
+
+<hr>
+
+<h2>今日の振り返り</h2>
+
+<h3>よかったこと</h3>
+<ul>
+  <li>82kg台前半を維持できた</li>
+  <li>13,011歩歩けた</li>
+  <li>魚とサラダチキンでたんぱく質をしっかり摂れた</li>
+  <li>JSTQBのテスト技法を体系的に整理できた</li>
+</ul>
+
+<h3>改善したいこと</h3>
+<ul>
+  <li>睡眠時間をもう少し増やしたい</li>
+  <li>夕食のマヨネーズ量は少し控えめにする</li>
+  <li>学習内容は例題演習まで進めたい</li>
+</ul>
+
+<h3>明日に向けて</h3>
+<ul>
+  <li>82kg台を維持する</li>
+  <li>ウォーキングを継続する</li>
+  <li>JSTQB Advanced Levelの演習問題を解く</li>
+</ul>
+
+<hr>
+
+<h2>維持するためのポイント</h2>
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、平均体重の流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./20260630.html">JSTQBテスト技法の学習</a></li>
+  <li><a href="./20260629.html">Foundation Level 勉強会資料作成</a></li>
+  <li><a href="./20260628.html">テストアナリスト学習の継続</a></li>
+</ul>
+
+<hr>
+
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+
+<hr>
+
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>

@@ -12,8 +12,8 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 </head>
 <body>
 <p>
-<a href="./YYYYMMDD.html">← 前の記事</a> |
-<a href="./YYYYMMDD.html">次の記事 →</a>
+<a href="./YYMMDD.html">← 前の記事</a> |
+<a href="./YYMMDD.html">次の記事 →</a>
 </p>
 <h1>YYYY年MM月DD日(曜日) タイトル</h1>
 <div id="toc">
@@ -50,30 +50,110 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 </ul>
 <hr>
 <h2>体重・体調・分析</h2>
+<br>
+<h3>平均体重による分析</h3>
+<table>
+  <tr>
+    <th>分析項目</th>
+    <th>値</th>
+    <th>判定</th>
+  </tr>
+
+  <tr>
+    <td>日別</td>
+    <td>
+      現在体重 ○○.○kg<br>
+      前日比 ±○.○kg
+    </td>
+    <td>🟢 / 🟡 / 🔴</td>
+  </tr>
+
+  <tr>
+    <td>短期（7日平均）</td>
+    <td>
+      ○○.○○kg<br>
+      前週比 ±○.○○kg
+    </td>
+    <td>
+      🟢 減量中 /
+      🟡 横ばい /
+      🔴 増加傾向
+    </td>
+  </tr>
+
+  <tr>
+    <td>中期（28日平均）</td>
+    <td>
+      ○○.○○kg<br>
+      前月比 ±○.○○kg
+    </td>
+    <td>
+      🟢 改善傾向 /
+      🟡 横ばい /
+      🔴 リバウンド注意
+    </td>
+  </tr>
+
+  <tr>
+    <td>長期（365日平均）</td>
+    <td>
+      ○○.○○kg<br>
+      前年比 ±○.○○kg
+    </td>
+    <td>
+      🟢 改善傾向 /
+      🟡 横ばい /
+      🔴 悪化傾向
+    </td>
+  </tr>
+
+  <tr>
+    <td>累積平均</td>
+    <td>
+      ○○.○○kg<br>
+      開始体重(81.4kg)比 ±○.○○kg
+    </td>
+    <td>
+      🟢 /
+      🟡 /
+      🔴
+    </td>
+  </tr>
+</table>
+<br>
+<h3>目標達成予測</h3>
 <table>
   <tr>
     <th>項目</th>
     <th>記録</th>
   </tr>
   <tr>
-    <td>現在体重</td>
-    <td>○○.○kg</td>
-  </tr>
-  <tr>
     <td>目標体重</td>
     <td>75.0kg</td>
   </tr>
   <tr>
-    <td>目標まで</td>
-    <td>あと○○.○kg</td>
+    <td>残り</td>
+    <td>○○.○kg</td>
   </tr>
   <tr>
-    <td>前日比</td>
-    <td>±○.○kg</td>
+    <td>最近の減量ペース</td>
+    <td>○○kg / 週</td>
   </tr>
   <tr>
-    <td>前週比</td>
-    <td>±○.○kg</td>
+    <td>予想到達日</td>
+    <td>YYYY年MM月DD日</td>
+  </tr>
+  <tr>
+    <td>成功確率</td>
+    <td>★★★★★</td>
+  </tr>
+</table>
+<br>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
   </tr>
   <tr>
     <td>体脂肪率</td>
@@ -106,111 +186,6 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <tr>
     <td>体温</td>
     <td>±○.○℃</td>
-  </tr>
-</table>
-<br>
-<h3>平均体重による分析</h3>
-<table>
-  <tr>
-    <th>分析項目</th>
-    <th>値</th>
-    <th>判定</th>
-  </tr>
-  <tr>
-    <td>日別</td>
-    <td>
-      現在体重 ○○.○kg<br>
-      前日比 ±○.○kg
-    </td>
-    <td>🟢 / 🟡 / 🔴</td>
-  </tr>
-  <tr>
-    <td>7日平均</td>
-    <td>
-      ○○.○○kg<br>
-      前週平均との差 ±○.○○kg
-    </td>
-    <td>🟢 / 🟡 / 🔴</td>
-  </tr>
-  <tr>
-    <td>28日平均</td>
-    <td>
-      ○○.○○kg<br>
-      前月平均との差 ±○.○○kg
-    </td>
-    <td>🟢 / 🟡 / 🔴</td>
-  </tr>
-  <tr>
-    <td>365日平均</td>
-    <td>
-      ○○.○○kg<br>
-      前年平均との差 ±○.○○kg
-    </td>
-    <td>🟢 / 🟡 / 🔴</td>
-  </tr>
-  <tr>
-    <td>累積平均</td>
-    <td>
-      ○○.○○kg<br>
-      記録開始時との差 ±○.○○kg
-    </td>
-    <td>🟢 / 🟡 / 🔴</td>
-  </tr>
-</table>
-<br>
-<h3>トレンド判定</h3>
-<table>
-  <tr>
-    <th>項目</th>
-    <th>判定</th>
-  </tr>
-  <tr>
-    <td>短期（7日）</td>
-    <td>🟢 減量中 / 🟡 横ばい / 🔴 増加傾向</td>
-  </tr>
-  <tr>
-    <td>中期（28日）</td>
-    <td>🟢 改善傾向 / 🟡 横ばい / 🔴 リバウンド注意</td>
-  </tr>
-  <tr>
-    <td>長期（365日）</td>
-    <td>🟢 改善傾向 / 🟡 横ばい / 🔴 悪化傾向</td>
-  </tr>
-  <tr>
-    <td>リバウンド判定</td>
-    <td>なし / 注意 / リバウンド傾向</td>
-  </tr>
-  <tr>
-    <td>脂肪減少判定</td>
-    <td>★★★★★</td>
-  </tr>
-</table>
-<br>
-<h3>目標達成予測</h3>
-<table>
-  <tr>
-    <th>項目</th>
-    <th>記録</th>
-  </tr>
-  <tr>
-    <td>目標体重</td>
-    <td>75.0kg</td>
-  </tr>
-  <tr>
-    <td>残り</td>
-    <td>○○.○kg</td>
-  </tr>
-  <tr>
-    <td>最近の減量ペース</td>
-    <td>○○kg / 週</td>
-  </tr>
-  <tr>
-    <td>予想到達日</td>
-    <td>YYYY年MM月DD日</td>
-  </tr>
-  <tr>
-    <td>成功確率</td>
-    <td>★★★★★</td>
   </tr>
 </table>
 <div class="memo">
