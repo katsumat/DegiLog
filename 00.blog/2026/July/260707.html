@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年7月7日(火) JSTQBテスト活動とタスク・テストの役割の勉強会資料作成</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+</head>
+
+<body>
+
+<p>
+<a href="./260706.html">← 前の記事</a> |
+<a href="./260708.html">次の記事 →</a>
+</p>
+
+<h1>2026年7月7日(火) JSTQBテスト活動とタスク・テストの役割の勉強会資料作成</h1>
+
+<div id="toc">
+<b>目次</b>
+<ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+
+<p>
+朝の体重測定を実施。<br>
+朝食はグラノーラ・いちご入りヨーグルト・ミロ。<br>
+JSTQB Foundation Levelの勉強会資料作成を進めた。<br>
+「1.4 テスト活動」「1.4.5 テストの役割」「1.5.1 汎用的スキル」の資料を作成し、
+さらにテスト活動とタスクの完成版資料（12ページ）を作成した。
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+
+<ul>
+<li>1.4.1 テスト活動とタスク 勉強会資料完成</li>
+<li>1.4.5 テストの役割 勉強会資料作成</li>
+<li>1.5.1 テストに必要な汎用的スキル 勉強会資料作成</li>
+<li>テスト活動7つのフローチャート追加</li>
+<li>V字モデルとの対応図を整理</li>
+<li>分析・設計・実装の違いを比較表で整理</li>
+<li>JSTQB試験対策用の演習問題を追加</li>
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>学習内容</h3>
+
+<p>
+
+JSTQB Foundation Level 第1章を中心に学習。
+
+<ul>
+<li>テスト活動7つ</li>
+<li>テスト分析・設計・実装の違い</li>
+<li>テストマネジメントとテストをする役割</li>
+<li>コンテキストに応じたテストプロセス</li>
+<li>テスト担当者に必要な汎用的スキル</li>
+</ul>
+
+また、Advanced Level Test Analyst 第4章
+「ソフトウェア品質特性のテスト」の学習計画も立てた。
+
+</p>
+
+<h3>ポイント</h3>
+
+<ul>
+
+<li>分析＝「何をテストするか」</li>
+
+<li>設計＝「どのようにテストするか」</li>
+
+<li>実装＝「実行できる状態を準備する」</li>
+
+<li>テストはコンテキスト次第であることを再確認</li>
+
+<li>テスト活動は必ずしも順番ではなく、反復・並行して実施される</li>
+
+</ul>
+
+<h3>まとめ</h3>
+
+<ul>
+
+<li>Foundation Levelの勉強会資料が充実してきた。</li>
+
+<li>社内勉強会でそのまま使用できる品質まで仕上がってきた。</li>
+
+<li>今後はAdvanced Level Test Analyst第4章の学習を本格的に開始する。</li>
+
+</ul>
+
+<hr>
+
+<h2>体重・体調・分析</h2>
+
+<h3>平均体重による分析</h3>
+
+<table>
+
+<tr>
+
+<th>分析項目</th>
+
+<th>値</th>
+
+<th>判定</th>
+
+</tr>
+
+<tr>
+
+<td>日別</td>
+
+<td>
+
+現在体重 83.2kg<br>
+
+前日比 -0.2kg
+
+</td>
+
+<td>🟢 減量方向</td>
+
+</tr>
+
+<tr>
+
+<td>短期（7日平均）</td>
+
+<td>
+
+82.38kg<br>
+
+前週比 -0.45kg
+
+</td>
+
+<td>🟢 減量中</td>
+
+</tr>
+
+<tr>
+
+<td>中期（28日平均）</td>
+
+<td>
+
+82.46kg<br>
+
+前月比 +0.18kg
+
+</td>
+
+<td>🔴 リバウンド注意</td>
+
+</tr>
+
+<tr>
+
+<td>長期（365日平均）</td>
+
+<td>
+
+82.80kg<br>
+
+前年比 +0.09kg
+
+</td>
+
+<td>🟡 横ばい</td>
+
+</tr>
+
+<tr>
+
+<td>累積平均</td>
+
+<td>
+
+83.31kg<br>
+
+平均との差 -0.11kg
+
+</td>
+
+<td>🟢 平均より軽い</td>
+
+</tr>
+
+</table>
+
+<br>
+
+<h3>目標達成予測</h3>
+
+<table>
+
+<tr>
+
+<th>項目</th>
+
+<th>記録</th>
+
+</tr>
+
+<tr>
+
+<td>目標体重</td>
+
+<td>75.0kg</td>
+
+</tr>
+
+<tr>
+
+<td>残り</td>
+
+<td>8.2kg</td>
+
+</tr>
+
+<tr>
+
+<td>最近の減量ペース</td>
+
+<td>-0.04kg / 週</td>
+
+</tr>
+
+<tr>
+
+<td>予想到達日</td>
+
+<td>算出不可</td>
+
+</tr>
+
+<tr>
+
+<td>成功確率</td>
+
+<td>★★★☆☆</td>
+
+</tr>
+
+</table>
+
+<br>
+
+<h3>体組成・コンディション</h3>
+
+<table>
+
+<tr>
+
+<th>項目</th>
+
+<th>記録</th>
+
+</tr>
+
+<tr>
+
+<td>体脂肪率</td>
+
+<td>25.2%</td>
+
+</tr>
+
+<tr>
+
+<td>BMI</td>
+
+<td>25.8</td>
+
+</tr>
+
+<tr>
+
+<td>内臓脂肪レベル</td>
+
+<td>12.5</td>
+
+</tr>
+
+<tr>
+
+<td>体調</td>
+
+<td>普通</td>
+
+</tr>
+
+<tr>
+
+<td>睡眠</td>
+
+<td>未記録</td>
+
+</tr>
+
+<tr>
+
+<td>睡眠効率</td>
+
+<td>未記録</td>
+
+</tr>
+
+<tr>
+
+<td>安静時心拍数</td>
+
+<td>未記録</td>
+
+</tr>
+
+<tr>
+
+<td>体温</td>
+
+<td>未記録</td>
+
+</tr>
+
+</table>
+
+<div class="memo">
+
+<b>今日の分析</b><br>
+
+・体重は83.2kgで前日比-0.2kgとなり順調に減少。<br>
+
+・7日平均も減少傾向で短期的には減量が進んでいる。<br>
+
+・28日平均では依然リバウンド注意だが改善傾向が見え始めた。<br>
+
+・この調子を維持して82kg台前半を安定させたい。
+
+</div>
+
+<hr>
+
+<h2>食事記録</h2>
+
+<h3>朝食</h3>
+
+<ul>
+
+<li>Nature's Path Love Crunch オーガニックグラノーラ</li>
+
+<li>いちご入りヨーグルト</li>
+
+<li>ミロ</li>
+
+</ul>
+
+<h3>昼食</h3>
+
+<ul>
+
+<li>未記録</li>
+
+</ul>
+
+<h3>夕食</h3>
+
+<ul>
+
+<li>未記録</li>
+
+</ul>
+
+<h3>間食・飲み物</h3>
+
+<ul>
+
+<li>未記録</li>
+
+</ul>
+
+<div class="memo">
+
+<b>食事メモ</b><br>
+
+朝食はたんぱく質・カルシウム・食物繊維をバランスよく摂取できた。ダイエット中として良いスタート。
+
+</div>
+
+<hr>
+
+<h2>運動記録</h2>
+
+<table>
+
+<tr>
+
+<th>種目</th>
+
+<th>内容</th>
+
+</tr>
+
+<tr>
+
+<td>有酸素運動</td>
+
+<td>未記録</td>
+
+</tr>
+
+<tr>
+
+<td>歩数</td>
+
+<td>未記録</td>
+
+</tr>
+
+<tr>
+
+<td>筋トレ</td>
+
+<td>なし</td>
+
+</tr>
+
+<tr>
+
+<td>消費カロリー</td>
+
+<td>未記録</td>
+
+</tr>
+
+</table>
+
+<hr>
+
+<h2>今日の振り返り</h2>
+
+<h3>よかったこと</h3>
+
+<ul>
+
+<li>体重が減少した。</li>
+
+<li>JSTQB勉強会資料を大きく進められた。</li>
+
+<li>Advanced Levelの学習計画も立てられた。</li>
+
+</ul>
+
+<h3>改善したいこと</h3>
+
+<ul>
+
+<li>昼食・夕食・運動も継続して記録する。</li>
+
+</ul>
+
+<h3>明日に向けて</h3>
+
+<ul>
+
+<li>Advanced Level Test Analyst 第4章の学習開始。</li>
+
+<li>Foundation勉強会資料のブラッシュアップ。</li>
+
+</ul>
+
+<hr>
+
+<h2>維持するためのポイント</h2>
+
+<div class="point">
+
+<ul>
+
+<li>平均体重の推移を重視する。</li>
+
+<li>JSTQB学習を毎日継続する。</li>
+
+<li>食事・体重・学習を毎日記録する。</li>
+
+<li>82kg台前半を安定して維持する。</li>
+
+</ul>
+
+</div>
+
+<hr>
+
+<h2>関連記事</h2>
+
+<ul>
+
+<li><a href="./260706.html">2026年7月6日 JSTQBテスト活動の学習</a></li>
+
+<li><a href="./260708.html">2026年7月8日 体重・技術ログ</a></li>
+
+</ul>
+
+<hr>
+
+<h2>
+
+<a href="../../2026.html">ブログ</a>
+
+</h2>
+
+<hr>
+
+<h2>
+
+<a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+
+</h2>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+const tocList = document.getElementById("toc-list");
+const headers = document.querySelectorAll("h2, h3");
+let currentH2Li = null;
+let currentSubUl = null;
+let sectionIndex = 0;
+
+headers.forEach((header) => {
+const id = header.id || ("section" + sectionIndex++);
+header.id = id;
+
+const li = document.createElement("li");
+const a = document.createElement("a");
+a.href = "#" + id;
+a.textContent = header.textContent.trim();
+li.appendChild(a);
+
+if (header.tagName.toLowerCase() === "h2") {
+tocList.appendChild(li);
+currentH2Li = li;
+currentSubUl = null;
+} else {
+if (!currentSubUl) {
+currentSubUl = document.createElement("ul");
+currentH2Li.appendChild(currentSubUl);
+}
+currentSubUl.appendChild(li);
+}
+});
+});
+</script>
+
+</body>
+</html>
