@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年8月16日(日) JSTQB ATA 4.1 品質特性とテストアナリストの役割</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+
+<body>
+
+<p>
+<a href="./260815.html">← 前の記事</a> |
+<a href="./260817.html">次の記事 →</a>
+</p>
+
+<h1>2026年8月16日(日) JSTQB ATA 4.1 品質特性とテストアナリストの役割</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+
+<p>
+朝の体重は84.9kg。<br>
+今日は登山を開始した。<br>
+1日の歩数は19,092歩、活動時間は1時間52分となり、
+普段よりかなり活動量の多い1日となった。<br>
+<br>
+また、JSTQB Advanced Level テストアナリストの
+「4.1 イントロダクション」について勉強会資料を整理し、
+PowerPoint資料を作成した。
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+
+<ul>
+  <li>登山開始</li>
+  <li>19,092歩を記録</li>
+  <li>活動時間1時間52分</li>
+  <li>JSTQB ATA「4.1 イントロダクション」を学習</li>
+  <li>4.1の勉強会用資料を作成</li>
+  <li>勉強会資料をPowerPoint化</li>
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>JSTQB ATA 4.1 イントロダクション</h3>
+
+<p>
+4章では、テスト技法そのものではなく、
+ソフトウェアやシステムの品質をどのような観点で評価するかを学ぶ。<br>
+<br>
+4.1では、ISO/IEC 25010で定義されている品質特性を基に、
+テストアナリストが評価する品質特性と、
+テクニカルテストアナリストが評価する品質特性の違いを整理した。
+</p>
+
+<h3>品質特性とは</h3>
+
+<p>
+ソフトウェアの品質は、
+単に「機能が正しく動くか」だけでは判断できない。
+</p>
+
+<ul>
+  <li>必要な機能が正しく動作するか</li>
+  <li>使いやすいか</li>
+  <li>処理速度は十分か</li>
+  <li>障害に強いか</li>
+  <li>セキュリティ上の問題がないか</li>
+  <li>他のシステムと連携できるか</li>
+  <li>別の環境でも利用できるか</li>
+</ul>
+
+<p>
+このような品質の観点を体系的に整理したものが、
+ISO/IEC 25010の品質モデルである。
+</p>
+
+<h3>ISO/IEC 25010の主な品質特性</h3>
+
+<table>
+  <tr>
+    <th>品質特性</th>
+    <th>主な副特性</th>
+    <th>主な担当</th>
+  </tr>
+
+  <tr>
+    <td>機能適合性</td>
+    <td>
+      機能正確性<br>
+      機能適切性<br>
+      機能完全性
+    </td>
+    <td>テストアナリスト</td>
+  </tr>
+
+  <tr>
+    <td>信頼性</td>
+    <td>
+      成熟性<br>
+      障害許容性<br>
+      回復性<br>
+      可用性
+    </td>
+    <td>テクニカルテストアナリスト</td>
+  </tr>
+
+  <tr>
+    <td>使用性</td>
+    <td>
+      適切度認識性<br>
+      習得性<br>
+      運用操作性<br>
+      ユーザーインターフェース快美性<br>
+      ユーザーエラー防止性<br>
+      アクセシビリティ
+    </td>
+    <td>テストアナリスト</td>
+  </tr>
+
+  <tr>
+    <td>性能効率性</td>
+    <td>
+      時間効率性<br>
+      資源効率性<br>
+      容量満足性
+    </td>
+    <td>テクニカルテストアナリスト</td>
+  </tr>
+
+  <tr>
+    <td>保守性</td>
+    <td>
+      解析性<br>
+      修正性<br>
+      試験性<br>
+      モジュール性<br>
+      再利用性
+    </td>
+    <td>テクニカルテストアナリスト</td>
+  </tr>
+
+  <tr>
+    <td>移植性</td>
+    <td>
+      適応性<br>
+      設置性<br>
+      置換性
+    </td>
+    <td>
+      テストアナリスト<br>
+      テクニカルテストアナリスト
+    </td>
+  </tr>
+
+  <tr>
+    <td>セキュリティ</td>
+    <td>
+      機密性<br>
+      インテグリティ<br>
+      否認防止性<br>
+      責任追跡性<br>
+      真正性
+    </td>
+    <td>テクニカルテストアナリスト</td>
+  </tr>
+
+  <tr>
+    <td>互換性</td>
+    <td>共存性</td>
+    <td>テクニカルテストアナリスト</td>
+  </tr>
+
+  <tr>
+    <td>互換性</td>
+    <td>相互運用性</td>
+    <td>テストアナリスト</td>
+  </tr>
+</table>
+
+<h3>テストアナリストが主に扱う品質特性</h3>
+
+<ul>
+  <li>機能適合性</li>
+  <li>使用性</li>
+  <li>相互運用性</li>
+  <li>移植性の一部</li>
+</ul>
+
+<p>
+テストアナリストは、
+利用者やビジネスドメインに比較的近い品質特性を評価する。
+</p>
+
+<h3>テクニカルテストアナリストが主に扱う品質特性</h3>
+
+<ul>
+  <li>信頼性</li>
+  <li>性能効率性</li>
+  <li>保守性</li>
+  <li>セキュリティ</li>
+  <li>共存性</li>
+  <li>移植性の一部</li>
+</ul>
+
+<p>
+より技術的な知識や専用ツールが必要になる品質特性は、
+テクニカルテストアナリストが担当することが多い。
+</p>
+
+<h3>品質特性によってテスト戦略が変わる</h3>
+
+<p>
+品質特性によって必要になるテスト方法は異なる。
+</p>
+
+<ul>
+  <li>
+    <b>機能適合性</b><br>
+    要件・仕様に対して正しい結果になるかを確認する。
+  </li>
+
+  <li>
+    <b>使用性</b><br>
+    ユーザーが迷わず操作できるか、
+    操作ミスを起こしにくいかなどを確認する。
+  </li>
+
+  <li>
+    <b>性能効率性</b><br>
+    応答時間、CPU使用量、メモリ使用量などを測定する。
+  </li>
+
+  <li>
+    <b>相互運用性</b><br>
+    他システムや他コンポーネントと正しく情報交換できるか確認する。
+  </li>
+
+  <li>
+    <b>移植性</b><br>
+    異なるOSやハードウェア、実行環境でも利用できるか確認する。
+  </li>
+</ul>
+
+<div class="point">
+<b>重要な考え方</b><br>
+品質特性
+→ リスク
+→ テスト戦略
+→ テスト計画
+という流れで考える。
+</div>
+
+<h3>テスト計画で考慮すること</h3>
+
+<p>
+品質特性によっては、
+テスト実行直前になってから準備しても間に合わない。
+</p>
+
+<ul>
+  <li>専用のテスト環境</li>
+  <li>専用ツール</li>
+  <li>専門的なスキルを持つ人材</li>
+  <li>大量のテストデータ</li>
+  <li>十分なテスト実行時間</li>
+</ul>
+
+<p>
+そのため、どの品質特性を評価するかを早い段階で決め、
+テスト計画やテスト戦略に反映する必要がある。
+</p>
+
+<h3>品質特性は相互に影響する</h3>
+
+<p>
+各品質特性は完全に独立しているわけではなく、
+1つの問題が複数の品質特性へ影響することがある。
+</p>
+
+<p>
+例えば、検索機能自体は正しく動いていても、
+検索結果が表示されるまで30秒かかれば
+「性能効率性」の問題になる。<br>
+さらに、応答が遅いことでユーザーが使いにくいと感じれば、
+「使用性」にも影響する。
+</p>
+
+<h3>例題</h3>
+
+<div class="memo">
+<b>問題</b><br><br>
+
+あるECサイトで商品検索を実行すると、
+検索結果は正しく表示されるが、
+結果が表示されるまで30秒かかる。<br><br>
+
+最も直接的に問題となっている品質特性はどれか。<br><br>
+
+A. 機能適合性<br>
+B. 使用性<br>
+C. 性能効率性<br>
+D. 保守性
+</div>
+
+<h3>例題の解答・解説</h3>
+
+<div class="point">
+<b>正解：C. 性能効率性</b><br><br>
+
+商品検索そのものは正しく動作している。<br>
+問題となっているのは
+「結果が表示されるまで30秒かかる」
+という応答時間である。<br>
+<br>
+したがって、直接的には
+性能効率性の時間効率性に関する問題である。<br>
+<br>
+ただし、応答が遅いことで利用者が使いにくいと感じるため、
+結果として使用性にも影響する可能性がある。
+</div>
+
+<h3>まとめ</h3>
+
+<ul>
+  <li>品質は「機能が正しく動く」だけでは判断できない</li>
+  <li>ISO/IEC 25010では品質を複数の品質特性に分類している</li>
+  <li>テストアナリストは特に機能適合性・使用性などを評価する</li>
+  <li>品質特性によって必要なテスト戦略は異なる</li>
+  <li>テスト環境・ツール・人材は早い段階から準備する</li>
+  <li>1つの問題が複数の品質特性に影響することがある</li>
+</ul>
+
+<hr>
+
+<h2>体重・体調・分析</h2>
+
+<h3>今日の体重</h3>
+
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+
+  <tr>
+    <td>体重</td>
+    <td>84.9kg</td>
+  </tr>
+
+  <tr>
+    <td>目標体重</td>
+    <td>75.0kg</td>
+  </tr>
+
+  <tr>
+    <td>目標まで</td>
+    <td>9.9kg</td>
+  </tr>
+</table>
+
+<h3>コンディション</h3>
+
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+
+  <tr>
+    <td>コンディションスコア</td>
+    <td>94（最適）</td>
+  </tr>
+
+  <tr>
+    <td>ステイアクティブ</td>
+    <td>3時間39分 非活動</td>
+  </tr>
+
+  <tr>
+    <td>毎時間活動アラート</td>
+    <td>0件</td>
+  </tr>
+
+  <tr>
+    <td>日間目標達成度</td>
+    <td>良好</td>
+  </tr>
+
+  <tr>
+    <td>トレーニング頻度</td>
+    <td>最適</td>
+  </tr>
+
+  <tr>
+    <td>トレーニング量</td>
+    <td>最適</td>
+  </tr>
+
+  <tr>
+    <td>回復時間</td>
+    <td>最適</td>
+  </tr>
+</table>
+
+<div class="memo">
+<b>今日の分析</b><br>
+・朝の体重は84.9kg。<br>
+・目標の75.0kgまでは残り9.9kg。<br>
+・今日は登山を行い、活動時間・歩数ともに非常に多かった。<br>
+・コンディションスコアは94で「最適」。<br>
+・登山日は発汗による水分変動が大きいため、
+翌日の体重だけで減量の成否を判断せず、
+数日間の推移を見る。
+</div>
+
+<hr>
+
+<h2>運動記録</h2>
+
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+
+  <tr>
+    <td>活動時間</td>
+    <td>1時間52分</td>
+  </tr>
+
+  <tr>
+    <td>歩数</td>
+    <td>19,092歩</td>
+  </tr>
+
+  <tr>
+    <td>アクティブ消費</td>
+    <td>1,162kcal</td>
+  </tr>
+
+  <tr>
+    <td>合計消費</td>
+    <td>3,398kcal</td>
+  </tr>
+</table>
+
+<h3>記録されたアクティビティ</h3>
+
+<table>
+  <tr>
+    <th>開始時刻</th>
+    <th>種目</th>
+    <th>時間</th>
+    <th>距離</th>
+    <th>消費</th>
+  </tr>
+
+  <tr>
+    <td>5:58</td>
+    <td>ウォーキング</td>
+    <td>10分</td>
+    <td>-</td>
+    <td>27kcal</td>
+  </tr>
+
+  <tr>
+    <td>6:41</td>
+    <td>ハイキング</td>
+    <td>25分</td>
+    <td>0.76km</td>
+    <td>85kcal</td>
+  </tr>
+
+  <tr>
+    <td>7:07</td>
+    <td>ハイキング</td>
+    <td>25分</td>
+    <td>0.62km</td>
+    <td>158kcal</td>
+  </tr>
+
+  <tr>
+    <td>7:33</td>
+    <td>ハイキング</td>
+    <td>26分</td>
+    <td>0.66km</td>
+    <td>122kcal</td>
+  </tr>
+
+  <tr>
+    <td>14:41</td>
+    <td>ハイキング</td>
+    <td>15分</td>
+    <td>-</td>
+    <td>33kcal</td>
+  </tr>
+
+  <tr>
+    <td>15:26</td>
+    <td>ハイキング</td>
+    <td>11分</td>
+    <td>0.30km</td>
+    <td>35kcal</td>
+  </tr>
+</table>
+
+<div class="memo">
+<b>運動メモ</b><br>
+登山日ということもあり、
+活動時間は1時間52分、歩数は19,092歩となった。<br>
+アクティブ消費は1,162kcalで、
+日間目標450kcalを大きく上回った。<br>
+合計消費カロリーは3,398kcal。
+</div>
+
+<hr>
+
+<h2>今日の振り返り</h2>
+
+<h3>よかったこと</h3>
+
+<ul>
+  <li>登山を開始できた</li>
+  <li>19,092歩と十分な活動量を確保できた</li>
+  <li>コンディションスコア94で良好な状態だった</li>
+  <li>JSTQB ATA 4.1の内容を整理できた</li>
+  <li>勉強会用PowerPoint資料まで作成できた</li>
+</ul>
+
+<h3>明日に向けて</h3>
+
+<ul>
+  <li>登山後は水分と休養を十分に取る</li>
+  <li>体重の一時的な増減だけで判断しない</li>
+  <li>品質特性とテスト観点の対応を復習する</li>
+</ul>
+
+<hr>
+
+<h2>維持するためのポイント</h2>
+
+<div class="point">
+<ul>
+  <li>登山後は体重よりも水分補給と回復を優先する</li>
+  <li>活動量が多い日の翌日は無理に運動量を増やさない</li>
+  <li>体重は単日の値ではなく平均値の流れで見る</li>
+  <li>学習内容は資料化して、説明できる状態まで整理する</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>関連記事</h2>
+
+<ul>
+  <li><a href="./260815.html">2026年8月15日の記録</a></li>
+  <li><a href="./260817.html">2026年8月17日の記録</a></li>
+</ul>
+
+<hr>
+
+<h2>
+<a href="../../2026.html">ブログ</a>
+</h2>
+
+<hr>
+
+<h2>
+<a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+
+    } else if (header.tagName.toLowerCase() === "h3") {
+
+      if (!currentH2Li) {
+
+        tocList.appendChild(li);
+
+      } else {
+
+        if (!currentSubUl) {
+
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+
+        }
+
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
