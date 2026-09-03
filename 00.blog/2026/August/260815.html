@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年08月15日(土) ソフトウェア品質特性のテスト　蝶ヶ岳登山前日</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+
+<body>
+
+<p>
+<a href="./260814.html">← 前の記事</a> |
+<a href="./260816.html">次の記事 →</a>
+</p>
+
+<h1>2026年08月15日(土) ソフトウェア品質特性のテスト　蝶ヶ岳登山前日</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+
+<h2>今日の出来事</h2>
+
+<ul>
+  <li>GitHubの「DegiLog / 00.blog / 2026」でAugustフォルダを作る方法を確認した。</li>
+  <li>豊科駅周辺で歩ける散策コースを確認した。</li>
+  <li>昼食は豊科の「小柴屋」で食べた。</li>
+  <li>JSTQB Advanced Level テストアナリストの「4. ソフトウェア品質特性のテスト」を学習した。</li>
+  <li>スマートフォンでも開けて編集できる勉強会用PowerPoint資料を作成した。</li>
+  <li>ウォーキングとヨガを行い、1日の歩数は11,231歩だった。</li>
+</ul>
+
+
+<hr>
+
+
+<h2>今日の進捗</h2>
+
+<ul>
+  <li>GitHubで月別フォルダを作成する方法を確認。</li>
+  <li>「August/260815.html」のようにファイル名を指定することで、Augustフォルダを作成できることを確認。</li>
+  <li>JSTQB ATA「4. ソフトウェア品質特性のテスト」の勉強会資料を作成。</li>
+  <li>活動時間3時間3分を記録。</li>
+  <li>歩数11,231歩を記録。</li>
+  <li>アクティブカロリー718kcalで、600kcalの目標を達成。</li>
+</ul>
+
+
+<hr>
+
+
+<h2>技術ログ</h2>
+
+
+<h3>4. ソフトウェア品質特性のテスト</h3>
+
+<p>
+JSTQB Advanced Level テストアナリストの
+「4. ソフトウェア品質特性のテスト」について学習した。
+</p>
+
+<p>
+この章では、ソフトウェアやシステムの品質を特徴付ける
+品質特性をどのように評価し、
+それぞれに適したテストを行うかを学ぶ。
+</p>
+
+
+<h3>4.1 イントロダクション</h3>
+
+<p>
+これまでに学んだテスト技法を、
+ソフトウェアアプリケーションやシステムの
+品質特性を評価するためにどのように適用するかを学ぶ。
+</p>
+
+<p>
+テストアナリストは、
+利用者やビジネスの視点から品質を評価することが重要になる。
+</p>
+
+
+<h3>4.2 ビジネスドメインテストの品質特性</h3>
+
+<p>
+ビジネスドメインのテストでは、
+主に利用者から見たソフトウェアの品質を評価する。
+</p>
+
+<p>
+特に重要となる品質特性として、次の項目がある。
+</p>
+
+<ul>
+  <li>機能完全性</li>
+  <li>機能正確性</li>
+  <li>機能適切性</li>
+  <li>使用性</li>
+  <li>互換性</li>
+  <li>相互運用性</li>
+  <li>アクセシビリティ</li>
+  <li>習得性</li>
+  <li>運用操作性</li>
+  <li>ユーザーエラー防止性</li>
+  <li>ユーザーエクスペリエンス</li>
+</ul>
+
+
+<h3>機能完全性</h3>
+
+<p>
+必要とされる機能が、すべて実装されているかを確認する。
+</p>
+
+<div class="point">
+<b>例</b><br>
+注文システムに
+「商品選択」「注文」「支払い」「キャンセル」
+が必要である場合、それらすべてが提供されているか確認する。
+</div>
+
+
+<h3>機能正確性</h3>
+
+<p>
+機能が正しい結果を出すことを確認する。
+</p>
+
+<div class="point">
+<b>例</b><br>
+税込価格の計算機能で、
+入力した商品価格と税率から正しい金額が計算されるか確認する。
+</div>
+
+
+<h3>機能適切性</h3>
+
+<p>
+実装された機能が、
+利用者の目的達成に適したものであるかを確認する。
+</p>
+
+<div class="point">
+<b>ポイント</b><br>
+機能が存在するだけではなく、
+利用者が目的を達成しやすい設計になっていることも重要。
+</div>
+
+
+<h3>使用性</h3>
+
+<p>
+ユーザーがシステムを理解し、
+学習し、操作しやすいかを評価する。
+</p>
+
+<ul>
+  <li>習得性</li>
+  <li>運用操作性</li>
+  <li>ユーザーエラー防止性</li>
+  <li>アクセシビリティ</li>
+  <li>ユーザーエクスペリエンス</li>
+</ul>
+
+<p>
+使用性では、
+仕様書に書かれている要件だけではなく、
+ユーザーが期待する操作性を満たしているかという観点も重要になる。
+</p>
+
+
+<h3>使用性を評価する方法</h3>
+
+<p>
+使用性の評価には、
+ユーザーへのアンケートや評価指標を利用することがある。
+</p>
+
+<ul>
+  <li>SUMI（Software Usability Measurement Inventory）</li>
+  <li>WAMMI（Website Analysis and Measurement Inventory）</li>
+</ul>
+
+<p>
+SUMIはソフトウェアの使用性を評価するための質問票、
+WAMMIはWebサイトのユーザー体験や使用性を評価するための手法である。
+</p>
+
+
+<h3>互換性・相互運用性</h3>
+
+<p>
+他のシステムや製品と正しく連携できるかを確認する。
+</p>
+
+<div class="point">
+<b>例</b><br>
+別システムへデータを送信した際に、
+データ形式や内容が正しく解釈されるか確認する。
+</div>
+
+
+<h3>テストアナリストの役割</h3>
+
+<ul>
+  <li>品質特性に応じたテスト条件を決定する。</li>
+  <li>代表的な欠陥を想定する。</li>
+  <li>ソフトウェア開発ライフサイクルのどの段階でテストするかを考える。</li>
+  <li>機能品質と非機能品質の両方を意識する。</li>
+  <li>利用者の期待と実装結果の両方を確認する。</li>
+</ul>
+
+
+<h3>ポイント</h3>
+
+<ul>
+  <li>「機能がある」だけでは十分ではない。</li>
+  <li>正しい結果を出すことも確認する。</li>
+  <li>利用者の目的に適した機能になっているか確認する。</li>
+  <li>ユーザー視点で使用性を評価する。</li>
+  <li>品質特性によってテストの観点や方法を変える。</li>
+</ul>
+
+
+<h3>まとめ</h3>
+
+<ul>
+  <li>品質特性ごとに適したテストを行う必要がある。</li>
+  <li>機能完全性・機能正確性・機能適切性は似ているが確認する観点が異なる。</li>
+  <li>使用性では仕様だけでなくユーザーの期待も重要になる。</li>
+  <li>テストアナリストはビジネス・利用者視点で品質を評価する。</li>
+</ul>
+
+
+<hr>
+
+
+<h2>体重・体調・分析</h2>
+
+
+<h3>今日の体重</h3>
+
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+
+  <tr>
+    <td>体重</td>
+    <td>84.9kg</td>
+  </tr>
+
+  <tr>
+    <td>目標体重</td>
+    <td>75.0kg</td>
+  </tr>
+
+  <tr>
+    <td>目標まで</td>
+    <td>あと9.9kg</td>
+  </tr>
+</table>
+
+
+<div class="memo">
+<b>今日の分析</b><br>
+・体重は84.9kg。<br>
+・目標75.0kgまであと9.9kg。<br>
+・今日は11,231歩、活動時間3時間3分と活動量が多い1日だった。<br>
+・アクティブカロリーは718kcalで、600kcalの目標を達成した。<br>
+・外食が中心だったため、翌日の体重は塩分や水分量によって一時的に変動する可能性がある。
+</div>
+
+
+<hr>
+
+
+<h2>食事記録</h2>
+
+
+<h3>昼食</h3>
+
+<p>
+豊科の「小柴屋」で昼食。
+</p>
+
+<ul>
+  <li>サーモンの漬け丼</li>
+  <li>味噌汁</li>
+  <li>きゅうりとツナ系の小鉢</li>
+  <li>漬物</li>
+  <li>緑茶</li>
+</ul>
+
+<p>
+推定：約700～850kcal。
+</p>
+
+
+<h3>夕食</h3>
+
+<ul>
+  <li>霜降り牛肉</li>
+  <li>野菜</li>
+  <li>鍋料理</li>
+  <li>刺身（サーモン・えびなど）</li>
+  <li>茶碗蒸し</li>
+  <li>ご飯・釜飯系</li>
+</ul>
+
+<p>
+写真からの推定で約850～1,150kcal。
+</p>
+
+
+<div class="memo">
+<b>食事メモ</b><br>
+・昼食はサーモンが中心で、たんぱく質をしっかり取れた。<br>
+・夕食も牛肉や刺身など、たんぱく質の多い内容だった。<br>
+・昼食と夕食の記録分だけでは、推定約1,550～2,000kcal。<br>
+・外食中心のため脂質・塩分はやや多くなりやすい。<br>
+・翌日は水分補給と野菜を意識したい。
+</div>
+
+
+<hr>
+
+
+<h2>運動記録</h2>
+
+
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+
+  <tr>
+    <td>歩数</td>
+    <td>11,231歩</td>
+  </tr>
+
+  <tr>
+    <td>活動時間</td>
+    <td>3時間3分</td>
+  </tr>
+
+  <tr>
+    <td>アクティブカロリー</td>
+    <td>718kcal / 目標600kcal</td>
+  </tr>
+
+  <tr>
+    <td>合計消費カロリー</td>
+    <td>2,944kcal</td>
+  </tr>
+
+  <tr>
+    <td>ウォーキング</td>
+    <td>5回・合計132分</td>
+  </tr>
+
+  <tr>
+    <td>ヨガ</td>
+    <td>2回・合計51分</td>
+  </tr>
+</table>
+
+
+<h3>ウォーキング詳細</h3>
+
+<table>
+  <tr>
+    <th>開始</th>
+    <th>時間</th>
+    <th>距離</th>
+    <th>消費</th>
+  </tr>
+
+  <tr>
+    <td>9:26</td>
+    <td>27分</td>
+    <td>1.35km</td>
+    <td>73kcal</td>
+  </tr>
+
+  <tr>
+    <td>13:07</td>
+    <td>53分</td>
+    <td>1.26km</td>
+    <td>139kcal</td>
+  </tr>
+
+  <tr>
+    <td>15:16</td>
+    <td>11分</td>
+    <td>0.22km</td>
+    <td>41kcal</td>
+  </tr>
+
+  <tr>
+    <td>15:42</td>
+    <td>30分</td>
+    <td>記録画面では未表示</td>
+    <td>73kcal</td>
+  </tr>
+
+  <tr>
+    <td>19:56</td>
+    <td>11分</td>
+    <td>記録画面では未表示</td>
+    <td>37kcal</td>
+  </tr>
+</table>
+
+
+<h3>ヨガ詳細</h3>
+
+<table>
+  <tr>
+    <th>開始</th>
+    <th>時間</th>
+    <th>消費</th>
+  </tr>
+
+  <tr>
+    <td>20:50</td>
+    <td>41分</td>
+    <td>53kcal</td>
+  </tr>
+
+  <tr>
+    <td>21:32</td>
+    <td>10分</td>
+    <td>13kcal</td>
+  </tr>
+</table>
+
+
+<div class="memo">
+<b>運動メモ</b><br>
+・歩数は11,231歩で1万歩を超えた。<br>
+・ウォーキングに加えてヨガも実施できた。<br>
+・活動時間は合計3時間3分。<br>
+・アクティブカロリー718kcalで、600kcalの目標を達成した。<br>
+・豊科駅周辺で散策する機会もあり、普段より活動量の多い1日になった。
+</div>
+
+
+<hr>
+
+
+<h2>今日の振り返り</h2>
+
+
+<h3>よかったこと</h3>
+
+<ul>
+  <li>11,231歩歩くことができた。</li>
+  <li>アクティブカロリー600kcalの目標を達成できた。</li>
+  <li>ウォーキングだけでなくヨガも行えた。</li>
+  <li>昼・夕ともに魚や肉からたんぱく質を取れた。</li>
+  <li>JSTQB ATAの「ソフトウェア品質特性のテスト」の学習を進められた。</li>
+  <li>スマートフォンで編集できる勉強会資料を準備できた。</li>
+</ul>
+
+
+<h3>改善したいこと</h3>
+
+<ul>
+  <li>外食では脂質や塩分が増えやすいため、翌日の食事で調整する。</li>
+  <li>体重だけで判断せず、数日間の変化を見る。</li>
+</ul>
+
+
+<h3>明日に向けて</h3>
+
+<ul>
+  <li>十分に水分を取る。</li>
+  <li>野菜を意識して食べる。</li>
+  <li>活動量を確保しつつ、疲労を残さないようにする。</li>
+  <li>体重を継続して記録する。</li>
+</ul>
+
+
+<hr>
+
+
+<h2>維持するためのポイント</h2>
+
+<div class="point">
+
+<ul>
+  <li>完璧を目指さず、まずは毎日記録する。</li>
+  <li>体重だけでなく、食事・運動・体調も合わせて見る。</li>
+  <li>増えた日だけで判断せず、平均体重の流れを見る。</li>
+  <li>外食した翌日の体重増加は、水分や塩分の影響も考える。</li>
+  <li>運動できた日は「できたこと」として記録し、継続につなげる。</li>
+</ul>
+
+</div>
+
+
+<hr>
+
+
+<h2>
+<a href="../../2026.html">ブログ</a>
+</h2>
+
+
+<hr>
+
+
+<h2>
+<a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const tocList = document.getElementById("toc-list");
+
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+
+    const id = header.id || ("section" + sectionIndex++);
+
+    header.id = id;
+
+    const li = document.createElement("li");
+
+    const a = document.createElement("a");
+
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+
+      tocList.appendChild(li);
+
+      currentH2Li = li;
+      currentSubUl = null;
+
+    } else if (header.tagName.toLowerCase() === "h3") {
+
+      if (!currentH2Li) {
+
+        tocList.appendChild(li);
+
+      } else {
+
+        if (!currentSubUl) {
+
+          currentSubUl = document.createElement("ul");
+
+          currentH2Li.appendChild(currentSubUl);
+        }
+
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+
+</script>
+
+</body>
+</html>
