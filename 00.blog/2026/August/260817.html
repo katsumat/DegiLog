@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年8月17日(月) ビジネスドメインテストの品質特性と機能正確性テスト</title>
+
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+
+<body>
+
+<p>
+<a href="./260816.html">← 前の記事</a> |
+<a href="./260818.html">次の記事 →</a>
+</p>
+
+<h1>2026年8月17日(月) ビジネスドメインテストの品質特性と機能正確性テスト</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+
+<h2>今日の出来事</h2>
+
+<ul>
+  <li>JSTQB Advanced Level テストアナリストの学習を進めた</li>
+  <li>「4.2 ビジネスドメインテストの品質特性」の勉強会資料を作成した</li>
+  <li>「4.2.1 機能正確性テスト」の勉強会資料を作成した</li>
+  <li>PowerPoint資料をスマホでも開けるように互換版へ修正した</li>
+  <li>コペルニクスの生涯と地動説について調べた</li>
+  <li>夕方に21分間ウォーキングした</li>
+</ul>
+
+
+<hr>
+
+
+<h2>今日の進捗</h2>
+
+<ul>
+  <li>JSTQB ATA 4.2「ビジネスドメインテストの品質特性」を整理</li>
+  <li>4.2.1「機能正確性テスト」のポイントを整理</li>
+  <li>社内勉強会用PowerPoint資料を作成</li>
+  <li>スマートフォンで開けるPowerPoint形式へ修正</li>
+</ul>
+
+
+<hr>
+
+
+<h2>技術ログ</h2>
+
+
+<h3>4.2 ビジネスドメインテストの品質特性</h3>
+
+<p>
+テストアナリストは、ビジネスドメインに関係する品質特性の中でも、
+主に<strong>機能適合性</strong>に重点を置いてテストを行う。
+</p>
+
+<p>
+機能適合性テストでは、
+テスト対象が<strong>「何をするのか」</strong>に注目する。
+</p>
+
+<p>
+テストベースとしては、次のような情報を使用する。
+</p>
+
+<ul>
+  <li>要件</li>
+  <li>仕様</li>
+  <li>ドメイン知識</li>
+  <li>明示されたニーズ</li>
+  <li>暗黙のニーズ</li>
+</ul>
+
+<p>
+機能適合性テストは、実施するテストレベルや
+ソフトウェア開発ライフサイクル（SDLC）によって
+テスト対象やテスト方法が変化する。
+</p>
+
+
+<h3>テストレベルによる違い</h3>
+
+<table>
+  <tr>
+    <th>テストレベル</th>
+    <th>主な確認内容</th>
+  </tr>
+
+  <tr>
+    <td>統合テスト</td>
+    <td>
+      インターフェースを持つコンポーネント間の
+      機能適合性を確認する
+    </td>
+  </tr>
+
+  <tr>
+    <td>システムテスト</td>
+    <td>
+      システム全体として要求された機能を
+      適切に実現しているか確認する
+    </td>
+  </tr>
+
+  <tr>
+    <td>システムオブシステムズ</td>
+    <td>
+      統合された複数システムを通した
+      エンドツーエンドの動作を確認する
+    </td>
+  </tr>
+</table>
+
+
+<h3>アジャイル開発での機能適合性テスト</h3>
+
+<p>
+アジャイルソフトウェア開発では、
+一般的に次のようなテストを実施する。
+</p>
+
+<ul>
+  <li>
+    イテレーションで新しく実装する機能や
+    ユーザーストーリーに対するテスト
+  </li>
+
+  <li>
+    変更していない既存機能に対する
+    リグレッションテスト
+  </li>
+</ul>
+
+
+<h3>機能適合性と非機能テストの違い</h3>
+
+<table>
+  <tr>
+    <th>分類</th>
+    <th>注目するポイント</th>
+  </tr>
+
+  <tr>
+    <td>機能適合性</td>
+    <td>
+      システムが<strong>「何をするのか」</strong>
+    </td>
+  </tr>
+
+  <tr>
+    <td>非機能品質特性</td>
+    <td>
+      システムが<strong>「どのように動作するのか」</strong>
+    </td>
+  </tr>
+</table>
+
+
+<h3>4.2.1 機能正確性テスト</h3>
+
+<p>
+機能正確性テストでは、
+アプリケーションが明示的または暗黙的な要件に
+正しく準拠しているかを検証する。
+</p>
+
+<p>
+単純に機能が動作するかだけでなく、
+<strong>処理結果が正しいか</strong>を確認することが重要になる。
+</p>
+
+
+<h3>機能正確性テストで確認するもの</h3>
+
+<ul>
+  <li>入力したデータが正しく処理されるか</li>
+  <li>期待した結果が得られるか</li>
+  <li>計算結果の精度が正しいか</li>
+  <li>状態に応じた処理が正しいか</li>
+  <li>誤ったデータ処理が発生しないか</li>
+</ul>
+
+
+<h3>テストオラクル</h3>
+
+<p>
+機能正確性を判定するためには、
+実際の結果と比較するための
+<strong>テストオラクル</strong>が必要になる。
+</p>
+
+<p>
+テストオラクルには、例えば次のようなものを利用できる。
+</p>
+
+<ul>
+  <li>仕様書</li>
+  <li>要求仕様</li>
+  <li>既存システム</li>
+  <li>期待値を計算した結果</li>
+</ul>
+
+
+<h3>機能正確性テストの例</h3>
+
+<p>
+例えば商品の金額を計算するシステムを考える。
+</p>
+
+<table>
+  <tr>
+    <th>入力</th>
+    <th>期待結果</th>
+  </tr>
+
+  <tr>
+    <td>
+      商品価格：1,000円<br>
+      数量：3個
+    </td>
+    <td>3,000円</td>
+  </tr>
+</table>
+
+<p>
+画面に結果が表示されるだけでは十分ではなく、
+<strong>計算された値そのものが正しいこと</strong>を確認するのが
+機能正確性テストである。
+</p>
+
+
+<h3>ポイント</h3>
+
+<ul>
+  <li>
+    機能適合性テストでは
+    「システムが何をするか」に注目する
+  </li>
+
+  <li>
+    機能正確性テストでは
+    「処理結果が正しいか」を確認する
+  </li>
+
+  <li>
+    明示された要件だけでなく、
+    暗黙的な要件も対象になる
+  </li>
+
+  <li>
+    計算結果の精度も機能正確性の対象になる
+  </li>
+
+  <li>
+    仕様書や既存システムなどを
+    テストオラクルとして利用する
+  </li>
+
+  <li>
+    機能正確性テストは、
+    さまざまなテストレベルで実施できる
+  </li>
+</ul>
+
+
+<h3>まとめ</h3>
+
+<ul>
+  <li>
+    テストアナリストはビジネスドメインでは
+    主に機能適合性に注目する
+  </li>
+
+  <li>
+    機能適合性は
+    「要求された機能を適切に提供できているか」を確認する品質特性
+  </li>
+
+  <li>
+    機能正確性では
+    データ、状態、計算結果などが正しく処理されていることを確認する
+  </li>
+
+  <li>
+    正しい結果を判定するために
+    テストオラクルを明確にすることが重要
+  </li>
+</ul>
+
+
+<hr>
+
+
+<h2>食事記録</h2>
+
+
+<h3>昼食</h3>
+
+<ul>
+  <li>カツ丼</li>
+  <li>味噌汁</li>
+  <li>漬物</li>
+</ul>
+
+<div class="memo">
+  <b>昼食メモ</b><br>
+  カツと卵でたんぱく質を摂取。<br>
+  揚げ物とご飯の組み合わせのため、
+  脂質と炭水化物はやや多め。<br>
+  推定：約900～1,070kcal。
+</div>
+
+
+<h3>夕食</h3>
+
+<ul>
+  <li>雑穀ごはん</li>
+  <li>豚肉・玉ねぎ・なすの炒め物</li>
+  <li>豆腐・白菜などの汁物</li>
+  <li>トマト</li>
+  <li>ポテトサラダ</li>
+</ul>
+
+<div class="memo">
+  <b>夕食メモ</b><br>
+  豚肉でたんぱく質を確保し、
+  玉ねぎ・なす・トマトなど野菜も摂取できた。<br>
+  推定：約700～850kcal。
+</div>
+
+
+<hr>
+
+
+<h2>運動記録</h2>
+
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+
+  <tr>
+    <td>コンディションスコア</td>
+    <td>93（最適）</td>
+  </tr>
+
+  <tr>
+    <td>活動時間</td>
+    <td>21分</td>
+  </tr>
+
+  <tr>
+    <td>歩数</td>
+    <td>1,101歩</td>
+  </tr>
+
+  <tr>
+    <td>活動消費</td>
+    <td>75 / 450 kcal</td>
+  </tr>
+
+  <tr>
+    <td>合計消費カロリー</td>
+    <td>1,998kcal</td>
+  </tr>
+
+  <tr>
+    <td>ウォーキング</td>
+    <td>
+      18:37開始<br>
+      21分
+    </td>
+  </tr>
+
+  <tr>
+    <td>ウォーキング消費</td>
+    <td>39kcal</td>
+  </tr>
+
+  <tr>
+    <td>ウォーキング時心拍数</td>
+    <td>92bpm</td>
+  </tr>
+</table>
+
+
+<div class="memo">
+  <b>運動メモ</b><br>
+  夕方18時37分から21分間ウォーキング。<br>
+  歩数は1,101歩と少なめだったが、
+  ウォーキングを実施して体を動かすことができた。
+</div>
+
+
+<hr>
+
+
+<h2>今日の振り返り</h2>
+
+
+<h3>よかったこと</h3>
+
+<ul>
+  <li>21分間のウォーキングを実施できた</li>
+  <li>夕食では肉と野菜をバランスよく摂取できた</li>
+  <li>JSTQB ATAの学習を進めることができた</li>
+  <li>勉強会用PowerPoint資料を作成できた</li>
+  <li>スマホで開けるようPowerPoint資料を修正できた</li>
+</ul>
+
+
+<h3>改善したいこと</h3>
+
+<ul>
+  <li>1日の歩数が1,101歩と少なかった</li>
+  <li>昼食がカツ丼だったため、脂質と炭水化物が多めになった</li>
+</ul>
+
+
+<h3>明日に向けて</h3>
+
+<ul>
+  <li>短時間でも歩く時間を確保する</li>
+  <li>食事はたんぱく質と野菜を意識する</li>
+  <li>JSTQB ATAの学習を継続する</li>
+</ul>
+
+
+<hr>
+
+
+<h2>維持するためのポイント</h2>
+
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、平均体重の流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+
+
+<hr>
+
+
+<h2>関連記事</h2>
+
+<ul>
+  <li><a href="./260816.html">2026年8月16日の記録</a></li>
+  <li><a href="./260818.html">2026年8月18日の記録</a></li>
+</ul>
+
+
+<hr>
+
+
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+
+
+<hr>
+
+
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+
+    } else if (header.tagName.toLowerCase() === "h3") {
+
+      if (!currentH2Li) {
+
+        tocList.appendChild(li);
+
+      } else {
+
+        if (!currentSubUl) {
+
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
