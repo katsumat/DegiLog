@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年8月20日(木) 機能正確性テストの学習と体重管理</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+
+<body>
+
+<p>
+<a href="./260819.html">← 前の記事</a> |
+<a href="./260821.html">次の記事 →</a>
+</p>
+
+<h1>2026年8月20日(木) 機能正確性テストの学習と体重管理</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>
+朝の体重は84.3kgで、前日の84.6kgから0.3kg減少した。<br>
+ただし、7日平均・28日平均・365日平均はいずれも増加傾向となっており、
+1日単位ではなく平均体重の流れを見ながら減量を立て直していく必要がある。<br>
+<br>
+食事は朝・昼・夕食に加えて間食も記録した。<br>
+昼食はミートソーススパゲッティ、間食にはアイスとりんごのタルトを食べたため、
+1日の摂取量はやや多めとなった。<br>
+<br>
+運動ではウォーキング、サイクリング、ヨガを実施した。
+活動時間は合計51分だったが、歩数は3,024歩と日常の活動量は少なめだった。<br>
+<br>
+学習では、JSTQB Advanced Level テストアナリストの
+「4.2.1 機能正確性テスト」について勉強会資料を作成した。
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>JSTQB Advanced Level テストアナリスト 4.2.1「機能正確性テスト」を学習</li>
+  <li>機能正確性テストの勉強会資料を作成</li>
+  <li>体重・食事・運動の記録を実施</li>
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>4.2.1 機能正確性テスト</h3>
+
+<p>
+機能正確性テストでは、明示的または暗黙的な要件に対して、
+アプリケーションが正しい結果を返していることを検証する。
+</p>
+
+<p>
+単に機能が動作するかどうかだけではなく、
+計算結果やデータ処理の精度についても確認する。
+</p>
+
+<h3>テストのポイント</h3>
+
+<ul>
+  <li>仕様や要件に対して正しい結果が得られるかを確認する</li>
+  <li>計算処理では、期待される精度を満たしているかを確認する</li>
+  <li>正常なデータだけでなく、誤ったデータや境界値もテスト対象とする</li>
+  <li>テストオラクルと実際の結果を比較して正確性を判定する</li>
+  <li>第3章で学習したテスト技法を活用してテストケースを設計できる</li>
+</ul>
+
+<h3>具体例</h3>
+
+<p>
+例えば商品の割引価格を計算するシステムの場合、
+「10,000円の商品を10%割引すると9,000円になる」
+という期待結果と、システムが出力した結果を比較する。
+</p>
+
+<p>
+また、金額計算では丸め処理や小数点以下の扱いなども
+機能正確性に関係するため、境界値や特殊な入力値を使った確認も重要になる。
+</p>
+
+<h3>まとめ</h3>
+
+<ul>
+  <li>機能正確性は「要求された結果を正しく出せるか」を確認する品質特性</li>
+  <li>機能が実行できるだけでは十分ではなく、結果そのものの正しさを確認する</li>
+  <li>計算精度やデータ処理の正確性もテスト対象になる</li>
+  <li>仕様・要件から期待結果を明確にすることが重要</li>
+</ul>
+
+<hr>
+
+<h2>体重・体調・分析</h2>
+
+<h3>平均体重による分析</h3>
+
+<table>
+  <tr>
+    <th>分析項目</th>
+    <th>値</th>
+    <th>判定</th>
+  </tr>
+
+  <tr>
+    <td>日別</td>
+    <td>
+      現在体重 84.3kg<br>
+      前日比 -0.3kg
+    </td>
+    <td>🟢 減量方向</td>
+  </tr>
+
+  <tr>
+    <td>短期（7日平均）</td>
+    <td>
+      84.87kg<br>
+      前週比 +1.20kg
+    </td>
+    <td>🔴 増加傾向</td>
+  </tr>
+
+  <tr>
+    <td>中期（28日平均）</td>
+    <td>
+      83.07kg<br>
+      前月比 +0.95kg
+    </td>
+    <td>🔴 リバウンド注意</td>
+  </tr>
+
+  <tr>
+    <td>長期（365日平均）</td>
+    <td>
+      82.86kg<br>
+      前年比 +0.29kg
+    </td>
+    <td>🔴 悪化傾向</td>
+  </tr>
+
+  <tr>
+    <td>累積平均</td>
+    <td>
+      83.29kg<br>
+      累積平均との差 +1.01kg<br>
+      開始体重 81.4kg
+    </td>
+    <td>🔴 平均より重い</td>
+  </tr>
+</table>
+
+<br>
+
+<h3>目標達成予測</h3>
+
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+
+  <tr>
+    <td>目標体重</td>
+    <td>75.0kg</td>
+  </tr>
+
+  <tr>
+    <td>残り</td>
+    <td>9.3kg</td>
+  </tr>
+
+  <tr>
+    <td>最近の減量ペース</td>
+    <td>
+      -0.24kg / 週<br>
+      ※マイナスのため体重は増加方向
+    </td>
+  </tr>
+
+  <tr>
+    <td>予想到達日</td>
+    <td>算出不可</td>
+  </tr>
+
+  <tr>
+    <td>成功確率</td>
+    <td>★★★☆☆</td>
+  </tr>
+</table>
+
+<br>
+
+<h3>体組成・コンディション</h3>
+
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+
+  <tr>
+    <td>体脂肪率</td>
+    <td>24.9%</td>
+  </tr>
+
+  <tr>
+    <td>BMI</td>
+    <td>26.3</td>
+  </tr>
+
+  <tr>
+    <td>内臓脂肪レベル</td>
+    <td>12.5</td>
+  </tr>
+
+  <tr>
+    <td>体調</td>
+    <td>良好</td>
+  </tr>
+
+  <tr>
+    <td>コンディションスコア</td>
+    <td>84（良好）</td>
+  </tr>
+
+  <tr>
+    <td>睡眠</td>
+    <td>6時間53分</td>
+  </tr>
+
+  <tr>
+    <td>睡眠効率</td>
+    <td>88%</td>
+  </tr>
+
+  <tr>
+    <td>安静時心拍数</td>
+    <td>46bpm</td>
+  </tr>
+</table>
+
+<div class="memo">
+<b>今日の分析</b><br>
+・体重は84.3kgで前日比-0.3kgとなり、日単位では減少した。<br>
+・7日平均は84.87kgで前週比+1.20kgとなり、短期では増加傾向。<br>
+・28日平均は83.07kgで前月比+0.95kgとなり、中期でもリバウンドに注意が必要。<br>
+・365日平均は82.86kgで前年比+0.29kgとなり、長期でもわずかに増加している。<br>
+・最近の減量ペースは-0.24kg/週で、現在は減量ではなく増加方向。<br>
+・まずは体重増加を止め、7日平均を下げる流れに戻すことを優先する。
+</div>
+
+<hr>
+
+<h2>食事記録</h2>
+
+<h3>朝食</h3>
+<ul>
+  <li>ご飯 約150g</li>
+  <li>納豆 1パック</li>
+  <li>生卵 1個</li>
+  <li>梅干し 1個</li>
+  <li>わかめ・豆腐の味噌汁</li>
+  <li>推定 約465kcal</li>
+</ul>
+
+<h3>昼食</h3>
+<ul>
+  <li>ミートソーススパゲッティ</li>
+  <li>卵 1個</li>
+  <li>推定 約700kcal</li>
+</ul>
+
+<h3>夕食</h3>
+<ul>
+  <li>ご飯 約180～200g</li>
+  <li>麻婆豆腐</li>
+  <li>キャベツサラダ</li>
+  <li>サラダチキン</li>
+  <li>マヨネーズ・ドレッシング</li>
+  <li>汁物</li>
+  <li>推定 約900kcal</li>
+</ul>
+
+<h3>間食・飲み物</h3>
+<ul>
+  <li>ソフトクリーム系アイス</li>
+  <li>安曇野りんごのタルトケーキ</li>
+  <li>推定 約410kcal</li>
+</ul>
+
+<div class="memo">
+  <b>食事メモ</b><br>
+  1日の推定摂取カロリーは約2,475kcal。<br>
+  納豆、卵、麻婆豆腐、サラダチキンからたんぱく質をしっかり取ることができた。<br>
+  一方で、昼食のパスタと間食が重なり、減量中としては摂取量がやや多くなった。<br>
+  今後は間食量を抑えることが最も調整しやすいポイント。
+</div>
+
+<hr>
+
+<h2>運動記録</h2>
+
+<table>
+  <tr>
+    <th>種目</th>
+    <th>内容</th>
+  </tr>
+
+  <tr>
+    <td>ウォーキング</td>
+    <td>
+      0.36km / 11分 / 35kcal
+    </td>
+  </tr>
+
+  <tr>
+    <td>サイクリング</td>
+    <td>
+      2.15km / 21分 / 52kcal
+    </td>
+  </tr>
+
+  <tr>
+    <td>ヨガ</td>
+    <td>
+      19分 / 54kcal
+    </td>
+  </tr>
+
+  <tr>
+    <td>活動時間</td>
+    <td>51分</td>
+  </tr>
+
+  <tr>
+    <td>歩数</td>
+    <td>3,024歩</td>
+  </tr>
+
+  <tr>
+    <td>アクティブ消費</td>
+    <td>259 / 600kcal</td>
+  </tr>
+
+  <tr>
+    <td>合計消費カロリー</td>
+    <td>2,434kcal</td>
+  </tr>
+
+  <tr>
+    <td>トレーニング頻度</td>
+    <td>最適</td>
+  </tr>
+
+  <tr>
+    <td>トレーニング量</td>
+    <td>最適</td>
+  </tr>
+
+  <tr>
+    <td>回復時間</td>
+    <td>最適</td>
+  </tr>
+</table>
+
+<div class="memo">
+  <b>運動メモ</b><br>
+  ウォーキング、サイクリング、ヨガを合わせて51分運動できた。<br>
+  トレーニング頻度・量・回復時間はいずれも「最適」。<br>
+  一方、歩数は3,024歩と少なめだったため、
+  運動以外の日常活動をもう少し増やしたい。
+</div>
+
+<hr>
+
+<h2>今日の振り返り</h2>
+
+<h3>よかったこと</h3>
+<ul>
+  <li>前日から体重が0.3kg減少した</li>
+  <li>ウォーキング・サイクリング・ヨガを合計51分実施できた</li>
+  <li>納豆・卵・豆腐・サラダチキンなどからたんぱく質を取れた</li>
+  <li>食事と運動を1日通して記録できた</li>
+</ul>
+
+<h3>改善したいこと</h3>
+<ul>
+  <li>7日平均・28日平均とも増加しているため、食事量を少しずつ調整する</li>
+  <li>昼食と間食が重なり摂取カロリーが多くなった</li>
+  <li>歩数が3,024歩と少なかったため、日常の歩行量を増やす</li>
+</ul>
+
+<h3>明日に向けて</h3>
+<ul>
+  <li>1日の体重変動だけで判断せず、7日平均を重視する</li>
+  <li>まずは現在の体重増加傾向を止める</li>
+  <li>間食を控えめにする</li>
+  <li>可能であれば5,000歩以上を目指す</li>
+</ul>
+
+<hr>
+
+<h2>維持するためのポイント</h2>
+
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、平均体重の流れを見る</li>
+    <li>短期的には7日平均を下げることを目標にする</li>
+    <li>間食と日常活動量を調整して無理なく改善する</li>
+  </ul>
+</div>
+
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./260819.html">2026年8月19日の記録</a></li>
+  <li><a href="./260821.html">2026年8月21日の記録</a></li>
+</ul>
+
+<hr>
+
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+
+<hr>
+
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+
+    } else if (header.tagName.toLowerCase() === "h3") {
+
+      if (!currentH2Li) {
+
+        tocList.appendChild(li);
+
+      } else {
+
+        if (!currentSubUl) {
+
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+
+        }
+
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
