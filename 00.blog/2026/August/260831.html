@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年08月31日(月) 1万歩達成と環境適応性テストの学習</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<style>
+table { width:100%; border-collapse:collapse; margin:1em 0; }
+th, td { border:1px solid #ccc; padding:0.6em; text-align:left; overflow-wrap:anywhere; }
+th { background:#eef3f7; color:#222; }
+.memo, .point { padding:1em; margin:1em 0; background:#f3f7fa; color:#222; border-left:4px solid #5685a5; }
+.table-wrap { overflow-x:auto; }
+h2, h3 { scroll-margin-top:1em; }
+</style>
+</head>
+<body>
+<p>
+<a href="./260830.html">← 前の記事</a> |
+<a href="../September/260901.html">次の記事 →</a>
+</p>
+<h1>2026年08月31日(月) 1万歩達成と環境適応性テストの学習</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>
+8月最終日。朝の体重は84.8kgで、前日より0.8kg増加した。
+食事と活動を記録し、9月に向けて体重管理を振り返った。<br>
+朝食はミロとご飯なしのカレー。昼食・夕食も写真で記録した。
+活動は11,053歩、ウォーキングとヨガを合わせて1時間39分となった。<br>
+学習では、JSTQB Advanced Level テストアナリストの
+「4.2.6.2 環境適応性テスト」の社内勉強会資料を作成した。
+</p>
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>朝・昼・夕の食事、体重、睡眠、活動量を記録した。</li>
+  <li>11,053歩を達成し、アクティブ消費は目標450kcalに対して663kcalだった。</li>
+  <li>減量ペースの表示は「プラス＝減量、マイナス＝増加」と確認した。</li>
+  <li>環境適応性テストの勉強会資料を全12枚で作成。例題と解答・解説を別スライドにした。</li>
+  <li>資料は16:9、標準フォント、編集可能なテキスト・表を使ったスマホ互換性重視の構成とした。</li>
+</ul>
+<hr>
+
+<h2>技術ログ</h2>
+<h3>学習内容：4.2.6.2 環境適応性テスト</h3>
+<p>
+環境適応性テストでは、アプリケーションが意図した対象環境へ
+効果的・効率的に適応し、正しく機能するかを確認する。<br>
+対象環境とサポート対象バージョンを識別し、環境の組合せに対して、
+その構成要素を動かす機能適合性テストケースを選択することがポイントとなる。
+以下は今回の勉強会資料の要点と実務向けの例である。
+</p>
+
+<h3>対象環境を構成する要素</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>環境要素</th><th>具体例</th><th>確認観点</th></tr>
+  <tr><td>ハードウェア</td><td>CPU、メモリー、画面、周辺機器</td><td>構成差やデバイス依存の動作</td></tr>
+  <tr><td>OS</td><td>Windows、iOS、Android、Linux</td><td>サポート対象バージョン、権限の違い</td></tr>
+  <tr><td>ブラウザー</td><td>Edge、Chrome、Safari、Firefox</td><td>表示、入力、通信、保存の違い</td></tr>
+  <tr><td>ミドルウェア</td><td>DB、Webサーバー、ランタイム</td><td>接続方式、対応バージョン</td></tr>
+  <tr><td>クラウド</td><td>サービス、リージョン、構成</td><td>依存サービスや設定の違い</td></tr>
+</table>
+</div>
+
+<h3>テスト設計の進め方</h3>
+<ol>
+  <li><b>対象環境を識別する：</b>サポートする環境・バージョンと、実際に成立する組合せを一覧化する。</li>
+  <li><b>組合せを優先付けする：</b>利用頻度、環境更新の影響、障害発生時の影響から選ぶ。</li>
+  <li><b>機能テストケースを選ぶ：</b>ログイン、設定保存、データ表示、外部接続など、環境差が表れやすい機能を選ぶ。</li>
+  <li><b>実行結果を比較する：</b>環境ごとの動作、表示、応答、再接続などを確認する。</li>
+  <li><b>結果を記録する：</b>環境情報とともに、欠陥、仕様上の許容差、既知の制限を残す。</li>
+</ol>
+<p>
+組合せが多い場合は、同値分割やペアワイズ法も候補にする。
+ただし、組合せ数を減らすだけでなく、重要な環境や機能をカバーできているかを確認する。
+サポート対象外の環境は対象内と区別し、必要な確認の範囲を明示する。
+</p>
+
+<h3>実務例：センサー設定Webアプリ</h3>
+<p>
+機器接続、設定値の読み書き、測定値表示、設定ファイル保存を対象機能とした例。
+以下の構成は学習用の想定であり、実製品のサポート範囲を示すものではない。
+</p>
+<table>
+  <tr><th>環境</th><th>重点的に確認する機能</th></tr>
+  <tr><td>標準PC：Windows＋Edge</td><td>機器接続、設定の読み書き、表示、保存、回帰テスト</td></tr>
+  <tr><td>別ブラウザー：Windows＋Chrome</td><td>接続、設定変更、ファイル保存</td></tr>
+  <tr><td>現場タブレット：iPadOS＋Safari</td><td>表示、タッチ入力、再接続</td></tr>
+  <tr><td>旧バージョンのサポート対象環境</td><td>重要機能と既知のリスク</td></tr>
+  <tr><td>クラウド構成の違い</td><td>認証、通信、データ反映</td></tr>
+</table>
+
+<h3>例題</h3>
+<p>
+複数のOS・ブラウザー構成をサポートするWebアプリについて、
+環境適応性テストとして最も適切な進め方はどれか。
+</p>
+<ul>
+  <li>A：最新のWindowsとEdgeだけで、すべての機能を実行する。</li>
+  <li>B：対象環境の全組合せで、画面を表示できることだけを確認する。</li>
+  <li>C：対象環境の組合せを選び、環境差が表れやすい重要機能を実行する。</li>
+  <li>D：インストールとアンインストールの手順だけを確認する。</li>
+</ul>
+
+<h3>解答・解説</h3>
+<p><b>正解：C</b></p>
+<ul>
+  <li>Aは、ほかのサポート対象環境の確認が不足する。</li>
+  <li>Bは、画面表示だけでは入力・保存・通信などの動作を十分に確認できない。</li>
+  <li>Cは、対象環境の組合せと重要な機能テストを結び付けている。</li>
+  <li>Dは、主に設置性テストの観点である。</li>
+</ul>
+<p>PowerPointでは、例題を10枚目、解答・解説を11枚目に分けて配置した。</p>
+
+<h3>ポイント・まとめ</h3>
+<ul>
+  <li>意図した対象環境とサポート範囲を明確にする。</li>
+  <li>利用状況とリスクを基に、テストする環境の組合せを選ぶ。</li>
+  <li>環境内の構成要素を動かす機能テストを実行する。</li>
+  <li>環境ごとの差異と既知の制限を記録する。</li>
+  <li>自分たちの製品で環境差が出やすい機能と、最優先の環境を考える。</li>
+</ul>
+<hr>
+
+<h2>体重・体調・分析</h2>
+<h3>平均体重による分析</h3>
+<table>
+  <tr><th>分析項目</th><th>値</th><th>判定</th></tr>
+  <tr><td>日別</td><td>現在体重84.8kg<br>前日比＋0.8kg</td><td>🔴 前日より増加</td></tr>
+  <tr><td>短期（7日平均）</td><td>84.80kg<br>前週比＋0.10kg</td><td>🟡 小幅増加</td></tr>
+  <tr><td>中期（28日平均）</td><td>83.79kg<br>前月比＋1.79kg</td><td>🔴 増加傾向</td></tr>
+  <tr><td>長期（365日平均）</td><td>今回の会話では数値を確認できず</td><td>判定保留</td></tr>
+  <tr><td>累積平均</td><td>今回の会話では数値を確認できず<br>開始体重81.4kg</td><td>判定保留</td></tr>
+</table>
+
+<h3>目標達成予測</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>目標体重</td><td>75.0kg</td></tr>
+  <tr><td>残り</td><td>9.8kg</td></tr>
+  <tr><td>最近の減量ペース</td><td>表示値：－0.45kg／週<br>意味：週0.45kgの増加</td></tr>
+  <tr><td>予想到達日</td><td>算出不可。現在の増加ペースからは到達を予測できない。</td></tr>
+  <tr><td>成功確率</td><td>算出せず。確率を推定する根拠がないため。</td></tr>
+</table>
+<div class="memo">
+<b>減量ペースの符号について</b><br>
+この記録では「プラス＝減量」「マイナス＝増加」。<br>
+当初の会話で示された「約22週間後、2027年2月初旬に75kg到達」という予測は、
+符号の読み違いによるものとして取り消した。
+</div>
+
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>体脂肪率</td><td>26.4%</td></tr>
+  <tr><td>BMI</td><td>26.5</td></tr>
+  <tr><td>内臓脂肪レベル</td><td>13</td></tr>
+  <tr><td>体調</td><td>具体的な申告なし</td></tr>
+  <tr><td>睡眠</td><td>5時間37分</td></tr>
+  <tr><td>睡眠効率</td><td>83%</td></tr>
+  <tr><td>安静時心拍数</td><td>49bpm</td></tr>
+</table>
+<div class="memo">
+<b>今日の分析</b><br>
+・体重84.8kg、前日比＋0.8kg。体重だけでは増加分の内訳は判定できない。<br>
+・7日平均は前週比＋0.10kg、28日平均は前月比＋1.79kgで、平均値にも増加が見られる。<br>
+・報告した食事の推定値と活動計の総消費からは、計算上は摂取量が消費量を下回った。<br>
+・食事量と活動計の消費量には推定誤差があるため、実際の収支や脂肪減少量は確定できない。<br>
+・睡眠は5時間37分。翌日も食事・活動・睡眠を合わせて記録する。
+</div>
+
+<h3>9月1日朝の体重予測（当日の会話での予測）</h3>
+<p>
+予測値は<b>84.5kg</b>、予測範囲は<b>84.2〜84.8kg</b>とした。
+8月31日の84.8kgから0.3kg減少する想定だった。<br>
+これは食事・活動記録を基に会話内で示した参考予測であり、
+検証済みの予測モデルや統計的な信頼区間ではない。9月1日の実測値は本記事には含めない。
+</p>
+<hr>
+
+<h2>食事記録</h2>
+<p>料理名・量は当日の写真についての会話に基づく。カロリーは概算で、実測値ではない。</p>
+<h3>朝食</h3>
+<ul>
+  <li>ミロ1杯：約150〜180kcal（牛乳使用を仮定した当時の推定）</li>
+  <li>カレー、ご飯なし：約250〜350kcal</li>
+  <li><b>朝食合計：約400〜530kcal</b></li>
+</ul>
+<h3>昼食</h3>
+<ul>
+  <li>ご飯：約180〜200g、約280〜310kcal</li>
+  <li>豚キムチ・野菜炒め：約250〜350kcal</li>
+  <li>油揚げ入りみそ汁：約40〜60kcal</li>
+  <li>お茶：ほぼ0kcal</li>
+  <li><b>昼食合計：約570〜720kcal</b></li>
+</ul>
+<h3>夕食</h3>
+<ul>
+  <li>炊き込みご飯：約150g、約240〜280kcal</li>
+  <li>白身魚2切れのクリーム煮：約250〜350kcal</li>
+  <li>厚揚げとピーマンの煮物：約180〜250kcal</li>
+  <li>豆腐入りみそ汁：約60〜100kcal</li>
+  <li><b>夕食合計：約730〜980kcal</b></li>
+</ul>
+<h3>間食・飲み物</h3>
+<ul>
+  <li>ミロ、お茶は上記の食事に含めた。</li>
+  <li>その他の間食・飲酒は報告なし。摂取がなかったと断定はしない。</li>
+</ul>
+<div class="memo">
+<b>食事メモ</b><br>
+報告分の1日合計：約1,700〜2,230kcal。<br>
+朝食はご飯なし。昼は豚肉、夕食は魚・厚揚げ・豆腐を取り入れた。<br>
+カレー、キムチ、みそ汁、煮物などが重なったため、
+当日の会話では塩分量にも目を向けた。具体的な塩分摂取量は不明。
+</div>
+<hr>
+
+<h2>運動記録</h2>
+<table>
+  <tr><th>種目・項目</th><th>内容</th></tr>
+  <tr><td>有酸素運動</td><td>ウォーキング計5回、約82分</td></tr>
+  <tr><td>歩数</td><td>11,053歩</td></tr>
+  <tr><td>ヨガ</td><td>17分</td></tr>
+  <tr><td>筋トレ</td><td>別途の記録なし</td></tr>
+  <tr><td>活動時間</td><td>1時間39分</td></tr>
+  <tr><td>アクティビティスコア</td><td>93（アプリ判定：最適）</td></tr>
+  <tr><td>アクティブ消費</td><td>663kcal／目標450kcal（達成率約147%）</td></tr>
+  <tr><td>総消費カロリー</td><td>2,890kcal（活動計の推定値）</td></tr>
+  <tr><td>非活動時間</td><td>12時間1分</td></tr>
+</table>
+<div class="memo">
+<b>運動メモ</b><br>
+1万歩とアクティブ消費目標を達成した。ウォーキングに加えてヨガも行った。<br>
+推定摂取1,700〜2,230kcal－推定総消費2,890kcal＝約－1,190〜－660kcal。<br>
+総消費には活動分が含まれるため、663kcalは重ねて加算しない。
+この差は参考計算であり、実際のエネルギー収支を保証するものではない。
+</div>
+<hr>
+
+<h2>今日の振り返り</h2>
+<h3>よかったこと</h3>
+<ul>
+  <li>3食と活動量を記録できた。</li>
+  <li>11,053歩を達成し、ヨガも17分行った。</li>
+  <li>減量ペースの符号を訂正し、誤った到達予測を取り消した。</li>
+  <li>環境適応性テストの学習内容を社内勉強会資料にまとめた。</li>
+</ul>
+<h3>改善したいこと</h3>
+<ul>
+  <li>28日平均が増加しているため、1日の結果だけでなく継続的な記録で振り返る。</li>
+  <li>食事の量や調理内容も記録し、カロリー推定の幅を小さくしたい。</li>
+  <li>睡眠時間と、長く続く非活動時間の過ごし方を見直したい。</li>
+</ul>
+<h3>明日に向けて</h3>
+<ul>
+  <li>同じ条件で朝の体重を測り、参考予測84.5kgと実測を比較する。</li>
+  <li>体重の前日比と、7日・28日平均の変化を分けて確認する。</li>
+  <li>食事・活動・睡眠の記録を続ける。</li>
+  <li>学習した環境適応性の観点を、自分たちの製品のテストに当てはめる。</li>
+</ul>
+<hr>
+
+<h2>維持するためのポイント</h2>
+<div class="point">
+<ul>
+  <li>完璧を目指さず、まずは毎日記録する。</li>
+  <li>体重だけでなく、食事・運動・体調も合わせて見る。</li>
+  <li>増えた日だけで判断せず、平均体重の流れを見る。</li>
+  <li>できたことを1つでも書いて、継続しやすくする。</li>
+  <li>減量ペースの表示は「プラス＝減量、マイナス＝増加」と読む。</li>
+</ul>
+</div>
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./260830.html">2026年8月30日の記録</a></li>
+  <li><a href="../September/260901.html">2026年9月1日の記録</a></li>
+</ul>
+<hr>
+<h2><a href="../../2026.html">ブログ</a></h2>
+<hr>
+<h2><a href="../../../05.height/height.html">我が家の身長と私の体重</a></h2>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (!currentH2Li) {
+      tocList.appendChild(li);
+    } else {
+      if (!currentSubUl) {
+        currentSubUl = document.createElement("ul");
+        currentH2Li.appendChild(currentSubUl);
+      }
+      currentSubUl.appendChild(li);
+    }
+  });
+});
+</script>
+</body>
+</html>
