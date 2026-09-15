@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年9月2日(水) 発熱グラフの表示範囲と体重・活動記録</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./260901.html">← 前の記事</a> |
+<a href="./260903.html">次の記事 →</a>
+</p>
+<h1>2026年9月2日(水) 発熱グラフの表示範囲と体重・活動記録</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>
+朝の体重は84.0kgで、前日から0.8kg減少した。<br>
+朝食・昼食・夕食を写真で記録し、食事量を振り返った。<br>
+歩数は11,010歩、活動時間は1時間19分。<br>
+アクティビティスコアは91で、アプリ上の評価は「最適」だった。
+</p>
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>体重の日別値と7日・28日・365日平均を確認した。</li>
+  <li>3食の記録を整理し、写真から摂取カロリーを概算した。</li>
+  <li>ウォーキング5回と1日の活動量を記録した。</li>
+</ul>
+<hr>
+
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+このチャットで後日確認した、コンディションページの発熱グラフに関する内容を追記する。<br>
+発熱状況のグラフに新しいデータが表示されない原因を確認した。<br>
+提示したHTMLでは、横軸の表示上限が2026年6月1日に固定されていた。
+</p>
+
+<pre><code class="language-javascript">hAxis: {
+  title: '日付',
+  viewWindow: {
+    min: new Date('2024-09-01'),
+    max: new Date('2026-06-01')
+  }
+},</code></pre>
+
+<p>
+質問では「6月5日より後」としていたが、コード上の上限は6月1日だった。<br>
+データが存在していても、横軸の表示範囲から外れると表示されない。
+</p>
+
+<h3>ポイント</h3>
+<ul>
+  <li>データが描画されない場合は、データの有無に加えて軸の表示範囲を確認する。</li>
+  <li>最新データまで自動表示する場合は、固定した上限を削除する。</li>
+  <li>数値で指定するDateの月は0から始まるため、8は9月を表す。</li>
+</ul>
+
+<p>
+全データに合わせて横軸を自動調整する場合は、発熱グラフの設定を次のように変更する。
+</p>
+
+<pre><code class="language-javascript">hAxis: {
+  title: '日付'
+},</code></pre>
+
+<p>
+開始日だけ固定したい場合は、maxを削除してminを残す。
+</p>
+
+<pre><code class="language-javascript">hAxis: {
+  title: '日付',
+  viewWindow: {
+    min: new Date(2024, 8, 1)
+  }
+},</code></pre>
+
+<h3>まとめ</h3>
+<ul>
+  <li>新しいデータが表示されない原因は、横軸の上限日付が固定されていたこと。</li>
+  <li>上限を削除する修正案を整理した。</li>
+  <li>実サイトへの適用と表示確認は、このチャットでは未確認。</li>
+</ul>
+<hr>
+
+<h2>体重・体調・分析</h2>
+<p>
+体重・睡眠の数値は、このチャットに残る9月2日分の記録から転記した。
+</p>
+<br>
+
+<h3>平均体重による分析</h3>
+<table>
+  <tr>
+    <th>分析項目</th>
+    <th>値</th>
+    <th>判定</th>
+  </tr>
+  <tr>
+    <td>日別</td>
+    <td>
+      現在体重 84.0kg<br>
+      前日比 −0.8kg
+    </td>
+    <td>前日より減少</td>
+  </tr>
+  <tr>
+    <td>短期（7日平均）</td>
+    <td>
+      84.00kg<br>
+      前週比 ＋0.05kg
+    </td>
+    <td>🟡 ほぼ横ばい</td>
+  </tr>
+  <tr>
+    <td>中期（28日平均）</td>
+    <td>
+      84.01kg<br>
+      前月比 ＋2.09kg
+    </td>
+    <td>🔴 増加傾向</td>
+  </tr>
+  <tr>
+    <td>長期（365日平均）</td>
+    <td>
+      82.88kg<br>
+      前年比 ＋0.28kg
+    </td>
+    <td>やや増加傾向</td>
+  </tr>
+  <tr>
+    <td>累積平均</td>
+    <td>
+      開始体重：81.4kg
+    </td>
+    <td>判定保留</td>
+  </tr>
+</table>
+<br>
+
+<h3>目標達成予測</h3>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>目標体重</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>残り</td>
+    <td>9.0kg</td>
+  </tr>
+  <tr>
+    <td>最近の減量ペース</td>
+    <td>週約0.52kgの増加方向（当時の記録）</td>
+  </tr>
+  <tr>
+    <td>予想到達日</td>
+    <td>増加方向のため算出不可</td>
+  </tr>
+  <tr>
+    <td>成功確率</td>
+    <td>算出していない</td>
+  </tr>
+</table>
+
+<div class="memo">
+<b>表示の符号について</b><br>
+管理画面の「−0.52kg／週」は、この記録では減量ではなく増加方向を示す。<br>
+前日比や平均体重の差分とは区別して読む。
+</div>
+<br>
+
+<h3>体組成・コンディション</h3>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>体脂肪率</td>
+    <td>未確認</td>
+  </tr>
+  <tr>
+    <td>BMI</td>
+    <td>未確認</td>
+  </tr>
+  <tr>
+    <td>内臓脂肪レベル</td>
+    <td>未確認</td>
+  </tr>
+  <tr>
+    <td>体調</td>
+    <td>未確認</td>
+  </tr>
+  <tr>
+    <td>睡眠</td>
+    <td>5時間41分</td>
+  </tr>
+  <tr>
+    <td>睡眠効率</td>
+    <td>未確認</td>
+  </tr>
+  <tr>
+    <td>安静時心拍数</td>
+    <td>未確認</td>
+  </tr>
+</table>
+
+<div class="memo">
+<b>今日の分析</b><br>
+・体重は84.0kgで前日比−0.8kg。<br>
+・7日平均は84.00kgで、短期ではほぼ横ばい。<br>
+・28日平均は84.01kgで、前月より2.09kg高い。<br>
+・365日平均は82.88kgで、長期ではやや増加傾向。<br>
+・1日の減少だけでは、減量傾向に転じたとは判断できない。<br>
+・当時のペースは増加方向のため、75kgへの到達日は算出できない。
+</div>
+<hr>
+
+<h2>食事記録</h2>
+<p>
+料理名・量・カロリーは、当時の写真に対するチャット内の推定を含む。実測値ではない。
+</p>
+
+<h3>朝食</h3>
+<ul>
+  <li>雑穀ごはん・卵・梅干し：約360〜410kcal</li>
+  <li>納豆1パック：約90〜100kcal</li>
+  <li>味噌汁：約35〜50kcal</li>
+  <li>ヨーグルト：約100〜140kcal</li>
+</ul>
+<p>朝食合計：約585〜700kcal。</p>
+
+<h3>昼食</h3>
+<ul>
+  <li>ご飯（約180〜200gと推定）：約280〜310kcal</li>
+  <li>魚のトマトソースがけ（サバとして仮計算）：約300〜380kcal</li>
+  <li>千切りキャベツ・ドレッシング：約70〜100kcal</li>
+  <li>もやし入り味噌汁：約40〜60kcal</li>
+</ul>
+<p>昼食合計：約690〜850kcal。</p>
+
+<h3>夕食</h3>
+<ul>
+  <li>焼売（11個分として仮計算）：約330〜440kcal</li>
+  <li>ご飯：約280〜310kcal</li>
+  <li>卵・玉ねぎ・厚揚げらしき炒め物：約220〜300kcal</li>
+  <li>もやし・ハム・カニカマのサラダ：約100〜160kcal</li>
+  <li>ゴールドキウイ1個：約50〜60kcal</li>
+  <li>飲み物（種類未確認）：約80〜130kcalとして仮計算</li>
+</ul>
+<p>夕食合計：約1,060〜1,400kcal（飲み物を含む）。</p>
+
+<h3>間食・飲み物</h3>
+<ul>
+  <li>夕食時の飲み物は、夕食の合計に含めた。</li>
+  <li>写真の奥にあったビスコなどのお菓子は、食べたとの申告がないため合計に含めていない。</li>
+</ul>
+
+<div class="memo">
+  <b>食事メモ</b><br>
+  1日の摂取量は約2,335〜2,950kcal。<br>
+  夕食は概算で1,000kcalを超えた。ご飯と焼売の量を振り返る。<br>
+  アプリの合計消費2,765kcalとの差は、単純計算で−430〜＋185kcal。<br>
+  食事・消費とも推定を含むため、エネルギー収支が赤字か黒字かは断定できない。
+</div>
+<hr>
+
+<h2>運動記録</h2>
+<table>
+  <tr>
+    <th>種目</th>
+    <th>内容</th>
+  </tr>
+  <tr>
+    <td>有酸素運動</td>
+    <td>ウォーキング5回・合計5.57km／79分</td>
+  </tr>
+  <tr>
+    <td>歩数</td>
+    <td>11,010歩</td>
+  </tr>
+  <tr>
+    <td>消費カロリー</td>
+    <td>
+      ウォーキング5回の合計：322kcal<br>
+      活動目標の進捗：578／450kcal（約128%）<br>
+      1日の合計消費：2,765kcal（アプリ表示）
+    </td>
+  </tr>
+</table>
+
+<h3>ウォーキングの内訳</h3>
+<table>
+  <tr>
+    <th>開始時刻</th>
+    <th>距離</th>
+    <th>時間</th>
+    <th>消費カロリー</th>
+  </tr>
+  <tr>
+    <td>6:48</td>
+    <td>1.08km</td>
+    <td>14分</td>
+    <td>64kcal</td>
+  </tr>
+  <tr>
+    <td>8:02</td>
+    <td>1.15km</td>
+    <td>21分</td>
+    <td>92kcal</td>
+  </tr>
+  <tr>
+    <td>12:26</td>
+    <td>0.40km</td>
+    <td>10分</td>
+    <td>33kcal</td>
+  </tr>
+  <tr>
+    <td>18:44</td>
+    <td>1.36km</td>
+    <td>18分</td>
+    <td>75kcal</td>
+  </tr>
+  <tr>
+    <td>20:06</td>
+    <td>1.58km</td>
+    <td>16分</td>
+    <td>58kcal</td>
+  </tr>
+</table>
+
+<div class="memo">
+  <b>運動メモ</b><br>
+  朝・昼・夕方・夜に分けて歩き、活動時間は合計1時間19分だった。<br>
+  アクティビティスコアは91で「最適」。<br>
+  日間目標達成度、トレーニング頻度、トレーニング量、回復時間はいずれも「最適」だった。<>
+  非活動時間は12時間27分、毎時間活動のアラートは1件。<br>
+  ウォーキング消費、活動目標の進捗、合計消費は別の指標であり、足し合わせない。
+</div>
+<hr>
+
+<h2>今日の振り返り</h2>
+<h3>よかったこと</h3>
+<ul>
+  <li>1万歩を超え、活動目標を達成した。</li>
+  <li>3食を記録し、夕食の量を振り返る材料が残せた。</li>
+</ul>
+
+<h3>改善したいこと</h3>
+<ul>
+  <li>夕食のご飯と焼売の量を、盛り付ける段階で確認する。</li>
+  <li>非活動時間と睡眠時間も振り返る。</li>
+</ul>
+
+<h3>明日に向けて</h3>
+<ul>
+  <li>食事の量を記録し、推定の幅を小さくする。</li>
+  <li>体重の前日比だけでなく7日・28日平均を確認する。</li>
+</ul>
+<hr>
+
+<h2>維持するためのポイント</h2>
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、平均体重の流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+  <li>
+    <a href="../March/260305.html">
+      Google Charts 発熱状況グラフの改修
+    </a>
+  </li>
+  <li>
+    <a href="../March/260306.html">
+      Google Chartsで平熱継続日数0を発熱として表示する
+    </a>
+  </li>
+  <li>
+    <a href="../March/260311.html">
+      Google Charts 月平均グラフの計算ズレ修正
+    </a>
+  </li>
+</ul>
+<hr>
+
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
