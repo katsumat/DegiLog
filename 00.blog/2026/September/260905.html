@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年09月05日(土曜日) 体重83.2kg・長男が剣道6級合格・キーワード駆動テストの学習</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./260904.html">← 前の記事</a> |
+<a href="./260906.html">次の記事 →</a>
+</p>
+<h1>2026年09月05日(土曜日) 体重83.2kg・長男が剣道6級合格・キーワード駆動テストの学習</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>
+長男が、剣道の昇級試験で6級に合格した。<br>
+これまで練習を続けてきた成果が結果につながり、家族にとってもうれしい一日になった。<br>
+JSTQB Advanced Level テストアナリストの学習では、「6.2 キーワード駆動テスト」の勉強会資料を作成した。
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>JSTQB Advanced Level テストアナリスト「6.2 キーワード駆動テスト」を学習</li>
+  <li>勉強会用のPowerPoint資料を全18枚で作成</li>
+  <li>キーワードとテストデータの関係、担当者の役割、利点、失敗時の調査手順を整理</li>
+  <li>センサを題材にした例題と、次のスライドに解答・解説を配置</li>
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>6.2 キーワード駆動テスト</h3>
+<p>
+キーワード駆動テストは、テストアナリストが業務上の操作を表すキーワードと、
+その操作に必要なテストデータを用意してテストケースを記述する自動化手法である。<br>
+キーワードは「注文を取り消す」「しきい値を設定する」「出力を確認する」のように、
+利用者が理解しやすい高水準の言葉で表す。
+</p>
+
+<h3>キーワードを実行する仕組み</h3>
+<ol>
+  <li>ツールがキーワードとテストデータの並びを読み込む。</li>
+  <li>各キーワードに対応する実行可能なテストスクリプトを呼び出す。</li>
+  <li>スクリプトが操作を実行し、結果を確認する。</li>
+</ol>
+<p>
+1つのキーワードは、1つ以上の実行可能なテストスクリプトとして実装する。<br>
+キーワードとスクリプトを対応付けやすくするため、スクリプトはモジュール化して実装する。
+</p>
+
+<h3>担当者の役割</h3>
+<table>
+  <tr>
+    <th>担当者</th>
+    <th>主な役割</th>
+  </tr>
+  <tr>
+    <td>ドメインの専門家</td>
+    <td>業務に関連するキーワードを定義する</td>
+  </tr>
+  <tr>
+    <td>テストアナリスト</td>
+    <td>キーワードとテストデータの作成・保守、テストの実行、失敗の分析を行う</td>
+  </tr>
+  <tr>
+    <td>テスト自動化担当者</td>
+    <td>キーワードと低水準の操作を、自動テストスクリプトとして実装する</td>
+  </tr>
+</table>
+
+<h3>主な利点</h3>
+<ul>
+  <li>業務の専門家がキーワードを定義でき、テストケース仕様を効率よく作成できる</li>
+  <li>プログラムコードを理解しなくても、自動化されたテストケースを利用できる</li>
+  <li>機能やインターフェースが変わったとき、モジュール化したスクリプトを修正して保守できる</li>
+  <li>テストケース仕様を、実行するスクリプトの実装から独立させられる</li>
+</ul>
+
+<h3>自動テストが失敗したときの調査</h3>
+<p>
+自動テストの失敗原因は、テスト対象のアプリケーションだけとは限らない。<br>
+キーワード、入力データ、自動テストスクリプトにも原因がある可能性を考える。
+</p>
+<ol>
+  <li>同じデータを使い、同じテストケースを手動で実行する。</li>
+  <li>手動で故障が再現しない場合は、先行するテスト手順の順番や入力データを確認する。</li>
+  <li>原因を判断できない場合は、実行結果や調査情報をテクニカルテストアナリストまたは開発者へ渡す。</li>
+</ol>
+
+<h3>センサを使った例</h3>
+<table>
+  <tr>
+    <th>順番</th>
+    <th>キーワード</th>
+    <th>データ・期待値</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>初期状態へ戻す</td>
+    <td>対象センサ</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>しきい値を設定する</td>
+    <td>100</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>測定値を与える</td>
+    <td>120</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>出力を確認する</td>
+    <td>期待値：ON</td>
+  </tr>
+</table>
+
+<h3>まとめ</h3>
+<ul>
+  <li>キーワードとテストデータの配列によってテストケースを記述する</li>
+  <li>テスト仕様と実装を分離することで、利用しやすく保守しやすい自動テストを構築できる</li>
+  <li>キーワードを定義してもスクリプト開発は必要であり、実装にはプログラミングスキルが求められる</li>
+  <li>失敗時は同じデータによる手動実行から始め、キーワード・データ・スクリプトも調査する</li>
+</ul>
+
+<hr>
+
+<h2>体重・体調・分析</h2>
+<br>
+
+<h3>平均体重による分析</h3>
+<table>
+  <tr>
+    <th>分析項目</th>
+    <th>値</th>
+    <th>判定</th>
+  </tr>
+
+  <tr>
+    <td>日別</td>
+    <td>
+      現在体重 83.2kg<br>
+      前日比 -0.3kg
+    </td>
+    <td>🟢 減少</td>
+  </tr>
+
+  <tr>
+    <td>短期（7日平均）</td>
+    <td>
+      数値未確認<br>
+      直近の減量ペース -0.60kg / 週
+    </td>
+    <td>🟢 減量中</td>
+  </tr>
+
+  <tr>
+    <td>中期（28日平均）</td>
+    <td>
+      84.32kg<br>
+      前月比 +2.42kg
+    </td>
+    <td>🔴 リバウンド注意</td>
+  </tr>
+
+  <tr>
+    <td>長期（365日平均）</td>
+    <td>
+      数値未確認<br>
+      前年比 +0.28kg
+    </td>
+    <td>🔴 悪化傾向</td>
+  </tr>
+
+  <tr>
+    <td>累積平均</td>
+    <td>
+      83.29kg<br>
+      累積平均比 -0.09kg<br>
+      開始体重(81.4kg)
+    </td>
+    <td>🟡 累積平均をわずかに下回る</td>
+  </tr>
+</table>
+
+<br>
+
+<h3>目標達成予測</h3>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>目標体重</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>残り</td>
+    <td>8.2kg</td>
+  </tr>
+  <tr>
+    <td>最近の減量ペース</td>
+    <td>約0.60kg / 週</td>
+  </tr>
+  <tr>
+    <td>予想到達日</td>
+    <td>2026年12月上旬ごろ</td>
+  </tr>
+  <tr>
+    <td>成功確率</td>
+    <td>★★★☆☆</td>
+  </tr>
+</table>
+
+<br>
+
+<h3>体組成・コンディション</h3>
+<table>
+  <tr>
+    <th>項目</th>
+    <th>記録</th>
+  </tr>
+  <tr>
+    <td>体脂肪率</td>
+    <td>25.5%</td>
+  </tr>
+  <tr>
+    <td>BMI</td>
+    <td>25.6</td>
+  </tr>
+  <tr>
+    <td>内臓脂肪レベル</td>
+    <td>12.5</td>
+  </tr>
+  <tr>
+    <td>体調</td>
+    <td>良い</td>
+  </tr>
+  <tr>
+    <td>睡眠</td>
+    <td>7時間30分</td>
+  </tr>
+  <tr>
+    <td>睡眠効率</td>
+    <td>87%</td>
+  </tr>
+  <tr>
+    <td>安静時心拍数</td>
+    <td>48bpm</td>
+  </tr>
+</table>
+
+<div class="memo">
+<b>今日の分析</b><br>
+・体重は83.2kgで前日比-0.3kg。日別では減少した。<br>
+・直近は約-0.60kg/週の減量ペースで、短期では改善している。<br>
+・28日平均は84.32kgで前月比+2.42kgとなり、中期ではリバウンドに注意が必要。<br>
+・365日平均は前年比+0.28kgで、長期でもわずかに増加している。<br>
+・現在体重は累積平均83.29kgを0.09kg下回った。<br>
+・睡眠は7時間30分、睡眠効率は87%で、体調は良い。<br>
+・現在の減量ペースを維持できた場合、75kg到達は2026年12月上旬ごろの見込み。
+</div>
+
+<hr>
+
+<h2>食事記録</h2>
+
+<h3>朝食</h3>
+<ul>
+  <li>チョコ入りパンケーキ：約350〜450kcal</li>
+  <li>ゴールドキウイ1個：約50〜60kcal</li>
+  <li>ミロ（牛乳約200ml）：約150〜180kcal</li>
+  <li>朝食合計：約550〜690kcal（目安620kcal）</li>
+</ul>
+
+<h3>昼食</h3>
+<ul>
+  <li>卵とチーズのパスタ：約650〜800kcal</li>
+</ul>
+
+<h3>夕食</h3>
+<ul>
+  <li>鶏むね肉のサラダ：約270〜400kcal</li>
+  <li>雑穀ご飯（約180g）：約280〜310kcal</li>
+  <li>焼き魚：約220〜300kcal</li>
+  <li>天ぷら盛り合わせ：約300〜450kcal</li>
+  <li>ピーマン・きのこ・もやしの炒め物：約100〜170kcal</li>
+  <li>クラムチャウダー：約160〜230kcal</li>
+</ul>
+
+<h3>間食・飲み物</h3>
+<ul>
+  <li>森永ビヒダスヨーグルト・いちご1個：約45〜60kcal</li>
+</ul>
+
+<div class="memo">
+  <b>食事メモ</b><br>
+  1日の摂取量は約2,575〜3,410kcal、目安は約3,000kcal。<br>
+  朝食と昼食で糖質・脂質が多く、夕食もご飯、天ぷら、焼き魚、クラムチャウダーまで重なった。<br>
+  鶏むね肉や魚からたんぱく質は取れたが、減量中の食事としては全体量が多かった。<br>
+  塩分と炭水化物も多いため、翌朝は水分による一時的な体重増加が出る可能性がある。
+</div>
+
+<hr>
+
+<h2>運動記録</h2>
+<table>
+  <tr>
+    <th>種目</th>
+    <th>内容</th>
+  </tr>
+  <tr>
+    <td>有酸素運動</td>
+    <td>記録なし</td>
+  </tr>
+  <tr>
+    <td>歩数</td>
+    <td>未確認</td>
+  </tr>
+  <tr>
+    <td>筋トレ</td>
+    <td>記録なし</td>
+  </tr>
+  <tr>
+    <td>消費カロリー</td>
+    <td>未確認</td>
+  </tr>
+</table>
+
+<div class="memo">
+  <b>運動メモ</b><br>
+  運動量を確認できる記録はなかった。食事量が多い日は、無理のない範囲で歩く時間を確保したい。
+</div>
+
+<hr>
+
+<h2>今日の振り返り</h2>
+
+<h3>よかったこと</h3>
+<ul>
+  <li>長男が剣道の昇級試験で6級に合格した</li>
+  <li>体重が前日から0.3kg減り、累積平均も0.09kg下回った</li>
+  <li>7時間30分の睡眠を確保でき、体調も良かった</li>
+  <li>キーワード駆動テストの仕組みと役割分担を勉強会資料として整理できた</li>
+  <li>センサを使った具体例と例題・解答を作成できた</li>
+</ul>
+
+<h3>改善したいこと</h3>
+<ul>
+  <li>1日の摂取量が目安約3,000kcalとなり、減量中としては多かった</li>
+  <li>夕食で主食、揚げ物、汁物が重なったため、料理を選ぶ段階で量を調整する</li>
+  <li>運動量も記録し、食事と活動の両方から一日を振り返る</li>
+</ul>
+
+<h3>明日に向けて</h3>
+<ul>
+  <li>朝食と昼食は脂質を控え、野菜とたんぱく質を中心にする</li>
+  <li>夕食は主食と揚げ物の量を抑える</li>
+  <li>体重の一時的な増減ではなく、7日平均と28日平均の流れを確認する</li>
+</ul>
+
+<hr>
+
+<h2>維持するためのポイント</h2>
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、平均体重の流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./260904.html">2026年9月4日の記録</a></li>
+  <li><a href="./260906.html">2026年9月6日の記録</a></li>
+  <li><a href="./260907.html">2026年9月7日の記録</a></li>
+</ul>
+
+<hr>
+
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+
+<hr>
+
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
