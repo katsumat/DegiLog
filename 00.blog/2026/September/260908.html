@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年09月08日(火) ATA全章混合演習とデシジョンテーブルの復習</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./260907.html">← 前の記事</a> |
+<a href="./260909.html">次の記事 →</a>
+</p>
+<h1>2026年09月08日(火) ATA全章混合演習とデシジョンテーブルの復習</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+<h2>今日の出来事</h2>
+<p>
+朝の体重は84.4kgで、前日から0.3kg減少した。朝食・昼食・夕食を写真で記録した。<br>
+活動記録では11,319歩。朝と夕方にウォーキングを行い、夜は32分のヨガを実施した。<br>
+学習については、このチャットで取り組んだ9/8分のJSTQB Advanced Level テストアナリスト（ATA）の全章混合演習と復習内容をまとめる。
+</p>
+<hr>
+<h2>今日の進捗</h2>
+<ul>
+  <li>9/8分の学習計画を確認し、全章混合10問の演習を進めた。</li>
+  <li>第4問の誤答を確認し、デシジョンテーブルと境界値分析の着眼点の違いを復習した。</li>
+  <li>体重・食事・活動データを記録した。</li>
+</ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+9/5〜9/11は全章混合問題を毎日10問進める計画。9/8分も第1〜6章の理解度を確認する学習用オリジナル問題に取り組んだ。<br>
+今回の出題内容は次のとおり。全10問の得点は未確認のため、確認できた第4問の結果を記録する。
+</p>
+<ul>
+  <li>第1章：テスト分析と、設計・実装・実行などの活動の区別。</li>
+  <li>第2章：発生可能性と影響度によるリスク値の比較。</li>
+  <li>第3章：境界値分析、デシジョンテーブル、状態遷移テスト、探索的テスト。</li>
+  <li>第4章：機能完全性と相互運用性。</li>
+  <li>第5章：曖昧な要件をレビューし、テスト可能な条件にする。</li>
+  <li>第6章：キーワード駆動テストにおける業務操作と引数の定義。</li>
+</ul>
+<h3>ポイント</h3>
+<p>
+第4問では、送料の条件を「会員か否か」「購入額が5,000円以上か否か」の2つに分け、統合前の4通りを網羅することが求められた。<br>
+選んだ回答はD「非会員・5,000円」だったが、正解はC「会員・6,000円」だった。
+</p>
+<table>
+  <tr><th>会員区分</th><th>購入額の条件</th><th>実施状況</th></tr>
+  <tr><td>会員</td><td>5,000円未満</td><td>3,000円で実施済み</td></tr>
+  <tr><td>会員</td><td>5,000円以上</td><td>未実施。6,000円のケースを追加する</td></tr>
+  <tr><td>非会員</td><td>5,000円未満</td><td>3,000円で実施済み</td></tr>
+  <tr><td>非会員</td><td>5,000円以上</td><td>6,000円で実施済み</td></tr>
+</table>
+<ul>
+  <li>非会員・5,000円は、非会員・6,000円と同じ条件の組合せに該当する。</li>
+  <li>境界値分析では5,000円という境目に注目する。今回のデシジョンテーブルの問題では、未実施の条件の組合せに注目する。</li>
+  <li>会員は購入額によらず送料無料だが、今回は「統合前の4通りすべて」という指定があるため、会員の2通りも区別する。</li>
+  <li>相互運用性では、情報を送受信できるだけでなく、受け取った側で正しく解釈・利用できることまで確認する。</li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>問題文で指定されたテスト技法とカバレッジを最初に確認する。</li>
+  <li>条件の組合せを表にすると、実施済みと未実施を整理しやすい。</li>
+  <li>次の演習では、境界値と条件の組合せを区別して解答する。</li>
+</ul>
+<hr>
+<h2>体重・体調・分析</h2>
+<br>
+<h3>平均体重による分析</h3>
+<table>
+  <tr><th>分析項目</th><th>値</th><th>判定</th></tr>
+  <tr>
+    <td>日別</td>
+    <td>現在体重84.4kg<br>前日比−0.3kg（前日84.7kg）</td>
+    <td>🟢 減量方向</td>
+  </tr>
+  <tr>
+    <td>短期（7日平均）</td>
+    <td>83.96kg<br>前週比−0.83kg</td>
+    <td>🟢 減量中</td>
+  </tr>
+  <tr>
+    <td>中期（28日平均）</td>
+    <td>84.36kg<br>前月比＋2.20kg</td>
+    <td>🔴 リバウンド注意</td>
+  </tr>
+  <tr>
+    <td>長期（365日平均）</td>
+    <td>82.95kg<br>前年比＋0.34kg</td>
+    <td>🔴 悪化傾向</td>
+  </tr>
+  <tr>
+    <td>累積平均</td>
+    <td>83.30kg<br>現在体重と累積平均の差＋1.10kg<br>開始体重81.4kg</td>
+    <td>🔴 平均より重い</td>
+  </tr>
+</table>
+<br>
+<h3>目標達成予測</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>目標体重</td><td>75.0kg</td></tr>
+  <tr><td>残り</td><td>9.4kg</td></tr>
+  <tr><td>最近の減量ペース</td><td>−0.55kg / 週（管理表では増加方向を示す）</td></tr>
+  <tr><td>予想到達日</td><td>算出不可</td></tr>
+  <tr><td>管理表の参考評価</td><td>★★★☆☆（統計的な成功確率ではない）</td></tr>
+</table>
+<br>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>体脂肪率</td><td>26.1%</td></tr>
+  <tr><td>BMI</td><td>26.3</td></tr>
+  <tr><td>内臓脂肪レベル</td><td>13.0</td></tr>
+  <tr><td>体調</td><td>適切（管理表の記録）</td></tr>
+  <tr><td>睡眠</td><td>6時間59分</td></tr>
+  <tr><td>睡眠効率</td><td>89%</td></tr>
+  <tr><td>安静時心拍数</td><td>49bpm</td></tr>
+</table>
+<div class="memo">
+<b>今日の分析</b><br>
+・体重は84.4kgで前日比−0.3kg。<br>
+・7日平均は83.96kgで、前週比では減少している。<br>
+・28日平均は84.36kgで前月比＋2.20kgとなり、中期では増加が残っている。<br>
+・365日平均は82.95kgで、前年比＋0.34kg。<br>
+・管理表の「最近の減量ペース−0.55kg / 週」は増加方向の表示。7日平均の前週比とは区別し、75kgへの到達日は算出しない。
+</div>
+<hr>
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<ul>
+  <li>卵かけご飯、梅干し1個。</li>
+  <li>納豆1パック、味噌汁、ヨーグルト。</li>
+</ul>
+<h3>昼食</h3>
+<ul>
+  <li>ご飯、味噌汁。</li>
+  <li>豚肉と野菜のあんかけ炒めに見える主菜。写真ではキャベツ・にんじん・たけのこ・いんげんなどを確認。</li>
+</ul>
+<h3>夕食</h3>
+<ul>
+  <li>ハーブ入りサラダチキンに見える主菜と、キャベツ・レタス・キムチのサラダ。</li>
+  <li>なす・玉ねぎ・にんじんなどの炒め物。</li>
+  <li>味噌汁。</li>
+</ul>
+<div class="memo">
+  <b>食事メモ</b><br>
+  朝は卵・納豆・ヨーグルト、昼と夜は野菜を含む料理を記録した。<br>
+  写真からの概算は、朝450〜600kcal、昼500〜650kcal、夕350〜550kcal、合計約1,300〜1,800kcal。<br>
+  朝・昼のご飯は各150〜200g、朝のヨーグルトは100gと仮定した目安で、実測値ではない。飲み物や未記録の追加分は含めず、夕食のご飯も写真にないため計算に含めていない。油・調味料・実際の量によって変わる。
+</div>
+<hr>
+<h2>運動記録</h2>
+<table>
+  <tr><th>種目</th><th>内容</th></tr>
+  <tr><td>ウォーキング（6:47）</td><td>0.89km / 16分 / 66kcal / 平均心拍100bpm</td></tr>
+  <tr><td>ウォーキング（8:03）</td><td>1.60km / 23分 / 101kcal / 平均心拍99bpm</td></tr>
+  <tr><td>ウォーキング（17:53）</td><td>10分 / 59kcal / 平均心拍105bpm</td></tr>
+  <tr><td>ウォーキング（19:06）</td><td>0.92km / 11分 / 45kcal / 平均心拍92bpm</td></tr>
+  <tr><td>ヨガ（20:04）</td><td>32分 / 76kcal</td></tr>
+  <tr><td>歩数</td><td>11,319歩</td></tr>
+  <tr><td>活動時間</td><td>1時間32分</td></tr>
+  <tr><td>活動カロリーの目標進捗</td><td>644 / 550kcal</td></tr>
+  <tr><td>合計消費カロリー</td><td>2,833kcal（アプリ推定）</td></tr>
+  <tr><td>アクティビティスコア</td><td>86 / 最適</td></tr>
+  <tr><td>非活動時間</td><td>11時間22分</td></tr>
+  <tr><td>毎時間活動</td><td>2件のアラート</td></tr>
+</table>
+<div class="memo">
+  <b>運動メモ</b><br>
+  ウォーキングは4回で合計60分、ヨガは32分。表示された運動時間の合計は92分だった。<br>
+  距離が表示された3回のウォーキングは合計3.41km。17:53の10分間は距離が表示されていないため、総歩行距離には含めていない。<br>
+  日間目標達成度は「良好」、トレーニング頻度・量・回復時間は「最適」。<br>
+  個別運動の消費カロリー、活動カロリー、合計消費カロリーは範囲が異なるため、重ねて加算しない。
+</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>よかったこと</h3>
+<ul>
+  <li>体重と3食の写真、活動データをそろえて記録できた。</li>
+  <li>11,319歩と32分のヨガを記録し、活動カロリーの目標を達成した。</li>
+  <li>演習の誤答から、境界値と条件の組合せを区別するポイントを確認できた。</li>
+</ul>
+<h3>改善したいこと</h3>
+<ul>
+  <li>演習では、値の境目に注目する前に、問題文が求める網羅基準を確認する。</li>
+  <li>非活動時間11時間22分と2件のアラートも、活動量と合わせて振り返る。</li>
+  <li>食事量や飲み物の内容を補足し、写真による推定の幅を小さくする。</li>
+</ul>
+<h3>明日に向けて</h3>
+<ul>
+  <li>全章混合10問の学習を続け、迷った問題は判断の根拠も確認する。</li>
+  <li>同じ条件で体重を測り、7日平均と28日平均の流れを確認する。</li>
+  <li>食事・運動・体調の記録を継続する。</li>
+</ul>
+<hr>
+<h2>維持するためのポイント</h2>
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、平均体重の流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./260907.html">2026年09月07日の記録</a></li>
+</ul>
+<hr>
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
