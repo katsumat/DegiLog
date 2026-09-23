@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年09月07日(月) デシジョンテーブルとキーワード駆動テストの復習</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./260906.html">← 前の記事</a> |
+<a href="./260908.html">次の記事 →</a>
+</p>
+<h1>2026年09月07日(月) デシジョンテーブルとキーワード駆動テストの復習</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+<h2>今日の出来事</h2>
+<p>
+今日は在宅勤務。朝の体重は84.7kgで、前日より0.4kg増えた。<br>
+朝・昼・夕の食事を記録し、昼には15分のウォーキングを行った。<br>
+学習では、JSTQB Advanced Level テストアナリスト（ATA）の9月7日分として、第1〜6章の混合問題10問に取り組み、回答後に誤答を確認した。
+</p>
+<hr>
+<h2>今日の進捗</h2>
+<ul>
+  <li>体重・食事・睡眠・活動の記録を整理した。</li>
+  <li>在宅勤務の昼に0.60km・15分のウォーキングを実施した。</li>
+  <li>ATA混合問題に回答し、問4のデシジョンテーブルと問10のキーワード駆動テストを復習した。</li>
+</ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+シラバスの初回確認を終え、演習で弱点を見つけて復習する段階に入っている。<br>
+9月7日分は第1〜6章の混合問題10問。出題は学習用のオリジナル問題で、公式過去問ではない。<br>
+回答画面で確認できた誤答は問4と問10。全10問の採点結果は未確認のため、総合正答率は確定していない。
+</p>
+<table>
+  <tr><th>問題</th><th>回答</th><th>正解</th><th>復習内容</th></tr>
+  <tr><td>問4：デシジョンテーブル</td><td>D</td><td>B</td><td>「または」の条件と、送料が有料になる組合せ</td></tr>
+  <tr><td>問10：キーワード駆動テスト</td><td>B</td><td>A</td><td>テストアナリストと自動化エンジニアの役割分担</td></tr>
+</table>
+<h3>ポイント</h3>
+<p>
+<b>問4：送料無料の条件をデシジョンテーブルで整理する</b><br>
+送料無料の条件は「会員である、または購入額が5,000円以上」。どちらか一方でも満たせば無料になる。<br>
+設問で問われているのは「有料になる組合せ」なので、正解はBの「非会員で、購入額が5,000円未満」。選んだDは両方の条件を満たすため無料となる。
+</p>
+<table>
+  <tr><th>条件・結果</th><th>ルール1</th><th>ルール2</th><th>ルール3</th><th>ルール4</th></tr>
+  <tr><td>会員である</td><td>はい</td><td>はい</td><td>いいえ</td><td>いいえ</td></tr>
+  <tr><td>購入額が5,000円以上</td><td>はい</td><td>いいえ</td><td>はい</td><td>いいえ</td></tr>
+  <tr><td>送料</td><td>無料</td><td>無料</td><td>無料</td><td>有料</td></tr>
+</table>
+<p>
+<b>問10：キーワード駆動テストの役割分担</b><br>
+業務知識が豊富なテストアナリストが業務キーワードでシナリオを組み、自動化エンジニアが実行処理を実装する。<br>
+自動化エンジニアだけでシナリオと期待結果をすべて決め、テストアナリストが結果件数だけを見る分担では、業務知識を十分に生かせない。
+</p>
+<ul>
+  <li>テストアナリスト：何をテストするか、何を期待結果とするかを設計する。</li>
+  <li>自動化エンジニア：キーワードに対応する画面操作・結果取得などの実行処理を実装する。</li>
+  <li>例：「ログイン→商品を選択→注文→注文結果を確認」という業務シナリオと、その操作コードを分けて考える。</li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>条件だけでなく、「無料・有料のどちらを問われているか」まで確認する。</li>
+  <li>「または」は少なくとも一方が成立すればよい。成立しないのは両方とも満たさない場合。</li>
+  <li>自動化しても、業務知識に基づくシナリオと期待結果の設計は必要。</li>
+  <li>次回は誤答した2分野を、自分の言葉で理由まで説明できるか確認する。</li>
+</ul>
+<hr>
+<h2>体重・体調・分析</h2>
+<br>
+<h3>平均体重による分析</h3>
+<table>
+  <tr><th>分析項目</th><th>値</th><th>判定</th></tr>
+  <tr><td>日別</td><td>現在体重 84.7kg<br>前日比 ＋0.4kg</td><td>🟡 前日より増加。単日では傾向を判断しない</td></tr>
+  <tr><td>短期（7日平均）</td><td>84.01kg<br>前週比 −0.62kg</td><td>🟢 前週より低下</td></tr>
+  <tr><td>中期（28日平均）</td><td>84.38kg<br>前月比 ＋2.34kg</td><td>🔴 リバウンド注意</td></tr>
+  <tr><td>長期（365日平均）</td><td>平均・前年比ともに未確認</td><td>判定保留</td></tr>
+  <tr><td>累積平均</td><td>累積平均・累積平均比は未確認<br>開始体重 81.4kg</td><td>判定保留</td></tr>
+</table>
+<br>
+<h3>目標達成予測</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>目標体重</td><td>75.0kg</td></tr>
+  <tr><td>残り</td><td>9.7kg</td></tr>
+  <tr><td>最近の減量ペース</td><td>表の表示は −0.58kg／週（この表では週0.58kgの増加を意味する）</td></tr>
+  <tr><td>予想到達日</td><td>現時点では算出できない</td></tr>
+  <tr><td>成功確率</td><td>算出していない</td></tr>
+</table>
+<br>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>体脂肪率</td><td>25.9％（チャット内の画像読み取り記録）</td></tr>
+  <tr><td>BMI</td><td>未確認</td></tr>
+  <tr><td>内臓脂肪レベル</td><td>未確認</td></tr>
+  <tr><td>体調</td><td>自覚症状の記録なし</td></tr>
+  <tr><td>睡眠</td><td>7時間4分</td></tr>
+  <tr><td>睡眠効率</td><td>89％</td></tr>
+  <tr><td>安静時心拍数</td><td>未確認</td></tr>
+</table>
+<div class="memo">
+<b>今日の分析</b><br>
+・体重は84.7kgで前日比＋0.4kg。<br>
+・7日平均は84.01kg、前週比−0.62kgで、短期の平均は低下している。<br>
+・28日平均は84.38kg、前月比＋2.34kgで、中期では増加が残っている。<br>
+・365日平均と累積平均の数値は、このチャットで確認できた情報では不明。<br>
+・「最近の減量ペース」と「7日平均の前週比」は別の指標として扱う。<br>
+・目標到達日は無理に予測せず、今後の平均体重の推移を確認する。
+</div>
+<hr>
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<ul>
+  <li>ミロ</li>
+  <li>ヨーグルト</li>
+  <li>推定210〜300kcal。ミロは牛乳150〜200ml入り、ヨーグルトは100〜150gと仮定。実際の量・加糖の有無は未確認。</li>
+</ul>
+<h3>昼食</h3>
+<ul>
+  <li>ご飯、生卵、梅干し、納豆</li>
+  <li>サラダチキン（豆腐ハンバーグではないと訂正）</li>
+  <li>キャベツ・キムチのような付け合わせ、マヨネーズ（写真からの推定）</li>
+  <li>推定560〜750kcal、たんぱく質35〜45g。サラダチキンは80〜100gと仮定。</li>
+</ul>
+<h3>夕食</h3>
+<ul>
+  <li>そぼろ・炒り卵・青菜の三色丼（写真からの推定）</li>
+  <li>なす・油揚げの味噌汁（写真からの推定）</li>
+  <li>推定600〜840kcal、たんぱく質30〜45g。ご飯180〜200g、鶏そぼろと仮定。</li>
+</ul>
+<h3>間食・飲み物</h3>
+<ul>
+  <li>朝のミロ以外に、間食・追加の飲み物の申告なし（摂取なしと確定したわけではない）。</li>
+  <li>夕食の飲み物は種類未確認。カロリー推定では無糖として扱った。</li>
+</ul>
+<div class="memo">
+  <b>食事メモ</b><br>
+  3食の推定合計は1,370〜1,890kcal。食材・量・調味料に仮定を含む概算。<br>
+  昼は卵・納豆・サラダチキンなどを組み合わせた。<br>
+  アプリの合計消費2,335kcalとの差は、計算上445〜965kcalの消費超過。<br>
+  食事と消費量はともに推定であり、この差から翌朝の体重減少を断定することはできない。
+</div>
+<hr>
+<h2>運動記録</h2>
+<table>
+  <tr><th>種目</th><th>内容</th></tr>
+  <tr><td>有酸素運動</td><td>昼のウォーキング 0.60km／15分</td></tr>
+  <tr><td>歩数</td><td>2,700歩</td></tr>
+  <tr><td>筋トレ</td><td>記録なし</td></tr>
+  <tr><td>消費カロリー</td><td>合計消費2,335kcal（アプリ推定）<br>ウォーキング54kcal<br>活動目標200／300kcal（約67％）</td></tr>
+  <tr><td>アクティビティスコア</td><td>86（アプリ判定：最適）</td></tr>
+  <tr><td>非活動時間</td><td>12時間14分</td></tr>
+</table>
+<div class="memo">
+  <b>運動メモ</b><br>
+  在宅勤務でも昼に15分歩けた。一方、非活動時間は12時間14分と長かった。<br>
+  次の在宅日も昼の散歩を続け、仕事の区切りに立つ時間を作りたい。<br>
+  合計消費にウォーキング分を重ねて足さず、二重計上を避ける。
+</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>よかったこと</h3>
+<ul>
+  <li>3食と活動を記録し、一日の状況を振り返れた。</li>
+  <li>在宅勤務の昼にウォーキングができた。</li>
+  <li>ATAの問題に回答し、誤答の理由を確認できた。</li>
+</ul>
+<h3>改善したいこと</h3>
+<ul>
+  <li>非活動時間が長いため、仕事中も短い休憩で立つ機会を作る。</li>
+  <li>食事量や飲み物の内容も残し、カロリー推定の不確かさを減らす。</li>
+  <li>問題文の条件と、最後に問われている内容を分けて確認する。</li>
+</ul>
+<h3>明日に向けて</h3>
+<ul>
+  <li>同じ条件で体重を測り、日別の増減と平均の変化を分けて見る。</li>
+  <li>食事・活動の記録を継続する。</li>
+  <li>ATAの混合問題演習を続け、デシジョンテーブルとキーワード駆動テストを再確認する。</li>
+</ul>
+<hr>
+<h2>維持するためのポイント</h2>
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、平均体重の流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./260906.html">2026年09月06日(日)の記録</a></li>
+  <li><a href="./260908.html">2026年09月08日(火)の記録</a></li>
+</ul>
+<hr>
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
