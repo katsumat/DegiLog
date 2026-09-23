@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年09月09日(水) JSTQB ATA全章混合10問とテスト技法の整理</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./260908.html">← 前の記事</a> |
+<a href="./260910.html">次の記事 →</a>
+</p>
+<h1>2026年09月09日(水) JSTQB ATA全章混合10問とテスト技法の整理</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+<h2>今日の出来事</h2>
+<p>
+今日は出社勤務。朝の体重は84.0kgだった。<br>
+朝・昼・夕食を写真で記録し、夜には活動量を確認した。歩数は12,916歩。<br>
+このチャットでは、9/9分のJSTQB Advanced Test Analyst（ATA）の勉強予定を確認し、全章混合10問を用意した。
+</p>
+<hr>
+<h2>今日の進捗</h2>
+<ul>
+  <li>9/9分の学習内容を「第1〜6章の混合問題10問＋誤答復習」と確認した。</li>
+  <li>学習用のオリジナル問題10問を用意した。解答の提出・採点はまだ行っていない。</li>
+  <li>体重・食事・活動量を記録し、体脂肪率を25.7％に訂正した。</li>
+</ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+9/5〜9/11の学習計画は、全章混合問題を毎日10問解くこと。9/9分もこの計画に沿って進める。<br>
+時間の目安は、問題演習20〜30分、採点・誤答確認10分、シラバスや勉強会資料の復習10〜15分。<br>
+以下は、このチャットで用意した10問のテーマと確認ポイント。公式試験問題ではなく、学習用のオリジナル問題である。
+</p>
+<table>
+  <tr><th>問</th><th>テーマ</th><th>確認ポイント</th></tr>
+  <tr><td>1</td><td>テストプロセス</td><td>「大量注文でも速やかに処理」という曖昧な要件は、注文量・負荷条件・許容応答時間を関係者と明確にする。</td></tr>
+  <tr><td>2</td><td>リスクベースドテスト</td><td>故障の可能性と影響を考慮し、大幅に変更された決済処理を優先する。</td></tr>
+  <tr><td>3</td><td>同値分割</td><td>年齢を0未満、0〜17、18〜64、65〜120、120超の5区間に分け、有効・無効の両方を網羅する。</td></tr>
+  <tr><td>4</td><td>デシジョンテーブル</td><td>会員かどうかと購入額5,000円以上かどうかの、簡単化前の4組合せを網羅する。</td></tr>
+  <tr><td>5</td><td>状態遷移テスト</td><td>ログイン成功時の失敗回数リセットと、そこから3回連続失敗したときのロックを確認する。</td></tr>
+  <tr><td>6</td><td>探索的テスト</td><td>チャーターを定め、観察から学びながらテストを設計・実行し、記録を残す。</td></tr>
+  <tr><td>7</td><td>機能完全性</td><td>要求された年末調整機能の未実装は、必要な機能がそろっているかという問題である。</td></tr>
+  <tr><td>8</td><td>使用性評価</td><td>代表的な初回利用者に申請タスクを行ってもらい、完了率やつまずきを観察する。</td></tr>
+  <tr><td>9</td><td>レビュー</td><td>「10,000円以上は割引」「10,000円以下は割引なし」の重複を指摘し、10,000円での期待結果を明確にする。</td></tr>
+  <tr><td>10</td><td>キーワード駆動テスト</td><td>画面要素の識別子変更は共通実装側で修正し、影響するテストを再実行する。</td></tr>
+</table>
+<h3>ポイント</h3>
+<ul>
+  <li>同値分割は入力の区分、境界値分析は区分の境界、デシジョンテーブルは条件の組合せに着目する。</li>
+  <li>状態遷移では操作順序と途中の状態を確認する。今回の例は「失敗→失敗→成功→失敗→失敗→失敗」。</li>
+  <li>機能正確性は結果の正しさ、機能完全性は必要な機能の充足を確認する。</li>
+  <li>探索的テストでも目的と記録を持ち、単なる無計画な操作にしない。</li>
+  <li>問題の再掲時に選択肢の順番が変わったため、採点には最後に貼り付けた選択肢を使用する。</li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>全章混合10問の準備まで完了。正答率や弱点は、解答・採点後に確認する。</li>
+  <li>誤答は「知識不足・用語の混同・読み違い・技法の適用・2択の判断」に分類する。</li>
+  <li>間違えた問題や迷った問題は、該当するシラバス・勉強会資料へ戻って復習する。</li>
+</ul>
+<hr>
+<h2>体重・体調・分析</h2>
+<br>
+<h3>平均体重による分析</h3>
+<table>
+  <tr><th>分析項目</th><th>値</th><th>判定</th></tr>
+  <tr><td>日別</td><td>現在体重84.0kg<br>前日比−0.4kg（前日84.4kg）</td><td>🟢 減量方向</td></tr>
+  <tr><td>短期（7日平均）</td><td>83.96kg<br>前週比−0.78kg</td><td>🟢 減量中</td></tr>
+  <tr><td>中期（28日平均）</td><td>84.32kg<br>前月比＋2.04kg</td><td>🔴 リバウンド注意</td></tr>
+  <tr><td>長期（365日平均）</td><td>82.96kg<br>前年比＋0.35kg</td><td>🔴 増加傾向</td></tr>
+  <tr><td>累積平均</td><td>83.30kg<br>累積平均比＋0.70kg<br>開始体重81.4kg</td><td>🔴 平均より重い</td></tr>
+</table>
+<br>
+<h3>目標達成予測</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>目標体重</td><td>75.0kg</td></tr>
+  <tr><td>残り</td><td>9.0kg</td></tr>
+  <tr><td>最近の減量ペース</td><td>管理表の表示：−0.51kg／週<br>この表では週0.51kgの増加方向を意味する。</td></tr>
+  <tr><td>予想到達日</td><td>算出不可</td></tr>
+  <tr><td>成功確率</td><td>管理表の表示：★★★☆☆<br>統計的な成功確率としては扱わない。</td></tr>
+</table>
+<br>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>体脂肪率</td><td>25.7％（本人申告により訂正）</td></tr>
+  <tr><td>BMI</td><td>26.2</td></tr>
+  <tr><td>内臓脂肪レベル</td><td>12.5</td></tr>
+  <tr><td>体調</td><td>良好</td></tr>
+  <tr><td>睡眠</td><td>5時間46分</td></tr>
+  <tr><td>睡眠効率</td><td>84％</td></tr>
+  <tr><td>安静時心拍数</td><td>48bpm</td></tr>
+</table>
+<div class="memo">
+<b>今日の分析</b><br>
+・体重は84.0kgで前日比−0.4kg。<br>
+・7日平均は83.96kgで、前週より0.78kg低下している。<br>
+・28日平均は84.32kg、365日平均は82.96kgで、中長期には増加が残っている。<br>
+・短期の改善が続くか、日々の値と7日平均を合わせて確認する。<br>
+・管理表の「減量ペース」は増加方向のため、75kgへの到達日は予測しない。<br>
+・体脂肪率25.7％から計算した体脂肪量は約21.6kg、除脂肪量は約62.4kg。
+</div>
+<hr>
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<ul>
+  <li>卵かけご飯、梅干し1個</li>
+  <li>納豆1パック</li>
+  <li>マカロニサラダ（ハム・野菜入り）</li>
+  <li>写真からの推定：550〜700kcal</li>
+</ul>
+<h3>昼食</h3>
+<ul>
+  <li>野菜のかき揚げうどん、ねぎ</li>
+  <li>写真からの推定：450〜600kcal</li>
+</ul>
+<h3>夕食</h3>
+<ul>
+  <li>サラダチキン、千切り野菜、キムチの一皿</li>
+  <li>ご飯、ハンバーグ2個、目玉焼き1個</li>
+  <li>味噌汁</li>
+  <li>ちくわ・もやし・ピーマンの炒め物</li>
+  <li>写真からの推定：合計900〜1,300kcal</li>
+</ul>
+<div class="memo">
+  <b>食事メモ</b><br>
+  記録した食事の合計は約1,900〜2,600kcal。<br>
+  ご飯の量、ハンバーグの大きさ、調理油やドレッシングの量は未計量のため、概算である。写真の料理をすべて食べた想定で、写真以外の飲食は含めていない。<br>
+  朝は卵と納豆、夜はサラダチキンやハンバーグなどを食べた。夕食はサラダの後の主菜・ご飯・副菜まで含めて集計した。
+</div>
+<hr>
+<h2>運動記録</h2>
+<table>
+  <tr><th>種目</th><th>内容</th></tr>
+  <tr><td>有酸素運動</td><td>ウォーキング5回、合計4.98km／82分</td></tr>
+  <tr><td>歩数</td><td>12,916歩</td></tr>
+  <tr><td>活動時間</td><td>1時間22分</td></tr>
+  <tr><td>活動消費カロリー</td><td>632kcal／目標450kcal（約140％達成）</td></tr>
+  <tr><td>合計消費カロリー</td><td>2,851kcal（アプリ表示）</td></tr>
+  <tr><td>アクティビティスコア</td><td>88（最適）</td></tr>
+  <tr><td>非活動時間</td><td>10時間55分</td></tr>
+</table>
+<div class="memo">
+  <b>運動メモ</b><br>
+  ウォーキングは6:46に1.10km・16分、8:03に1.15km・23分、17:15に0.39km・10分、18:40に1.37km・21分、20:06に0.97km・12分。<br>
+  出社日に歩行量を確保し、活動目標を達成した。非活動時間も今後の確認ポイントとする。<br>
+  食事の推定値とアプリの合計消費を単純比較すると、約250〜950kcalの消費超過。活動消費632kcalは合計消費に重ねて加算しない。両方に推定誤差があるため、収支は参考値として扱う。
+</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>よかったこと</h3>
+<ul>
+  <li>体重が前日より0.4kg減少し、7日平均も前週より低下していた。</li>
+  <li>12,916歩を歩き、活動目標を達成できた。</li>
+  <li>食事の追加分も記録し、1日分の摂取量を概算できた。</li>
+  <li>ATA全章混合10問を用意し、次の演習内容を明確にできた。</li>
+</ul>
+<h3>改善したいこと</h3>
+<ul>
+  <li>食事写真だけでは量に幅が出るため、ご飯や主菜の量も分かる範囲で記録する。</li>
+  <li>非活動時間の長さと睡眠時間を、歩数と合わせて振り返る。</li>
+  <li>ATAは問題の準備で終わらず、解答・採点・誤答復習まで進める。</li>
+</ul>
+<h3>明日に向けて</h3>
+<ul>
+  <li>同じ条件で体重を測定し、7日平均の変化を確認する。</li>
+  <li>食事・活動・体調の記録を継続する。</li>
+  <li>用意した10問に解答し、迷った理由も残す。</li>
+</ul>
+<hr>
+<h2>維持するためのポイント</h2>
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、平均体重の流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./260908.html">2026年09月08日の記録</a></li>
+  <li><a href="./260907.html">2026年09月07日の記録</a></li>
+</ul>
+<hr>
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
