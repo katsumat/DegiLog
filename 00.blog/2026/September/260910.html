@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年09月10日(木) ATA混合演習10問全問正解・境界値と状態遷移の確認</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./260909.html">← 前の記事</a> |
+<a href="./260911.html">次の記事 →</a>
+</p>
+<h1>2026年09月10日(木) ATA混合演習10問全問正解・境界値と状態遷移の確認</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+<h2>今日の出来事</h2>
+<p>
+今日は出社。朝の体重は83.9kgで、前日から0.1kg減った。<br>
+朝食と昼食を写真で記録し、活動記録では11,950歩を確認した。<br>
+学習では、9/10分のJSTQB Advanced Level テストアナリスト（ATA）の混合演習に取り組み、10問すべて正解した。
+</p>
+<hr>
+<h2>今日の進捗</h2>
+<ul>
+  <li>ATA第1〜6章の混合演習10問を完了。結果は10問中10問正解、正答率100％。</li>
+  <li>同値分割・境界値分析・デシジョンテーブル・状態遷移の基本を確認した。</li>
+  <li>体重・体組成・睡眠・朝昼の食事・歩行の記録を整理した。</li>
+  <li>活動消費575kcalで、目標450kcalを達成した。</li>
+</ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+学習計画の「第1〜6章の混合問題を毎日10問」に沿って演習した。<br>
+今回の問題は、9/10専用の既存問題を再掲したものではなく、計画に合わせて新しく作成された練習問題である。公式問題ではない。<br>
+問1〜3を先に回答し、続いて問4〜10を回答。すべて正解した。
+</p>
+<table>
+  <tr><th>問</th><th>テーマ</th><th>回答・正解</th><th>確認した内容</th></tr>
+  <tr><td>1</td><td>テスト分析</td><td>B・正解</td><td>警報が出る条件・出ない条件など、「何をテストするか」を識別する。</td></tr>
+  <tr><td>2</td><td>リスクベースドテスト</td><td>D・正解</td><td>最近変更され、故障時の影響が大きい警報機能を優先する。</td></tr>
+  <tr><td>3</td><td>同値分割法</td><td>A・正解</td><td>有効範囲10〜100に対し、5・50・105で3つのパーティションを網羅する。</td></tr>
+  <tr><td>4</td><td>境界値分析</td><td>C・正解</td><td>下限は9・10・11、上限は99・100・101で境界とその前後を確認する。</td></tr>
+  <tr><td>5</td><td>デシジョンテーブル</td><td>B・正解</td><td>会員の購入金額を不問にすると、送料のルールを3個にまとめられる。</td></tr>
+  <tr><td>6</td><td>状態遷移テスト</td><td>D・正解</td><td>開始→停止→開始→異常検出→リセットで、4種類の有効な遷移を網羅する。</td></tr>
+  <tr><td>7</td><td>機能適切性</td><td>A・正解</td><td>利用者の目的・タスクの達成を、機能がどれだけ助けるかを確認する。</td></tr>
+  <tr><td>8</td><td>相互運用性</td><td>C・正解</td><td>異なるメーカーの機器間で情報を交換し、その意味を正しく扱えるか確認する。</td></tr>
+  <tr><td>9</td><td>レビュー</td><td>B・正解</td><td>「速やかに」「安全な状態」の基準を具体化し、合否を判断できる要件にする。</td></tr>
+  <tr><td>10</td><td>キーワード駆動テスト</td><td>D・正解</td><td>キーワードの意味・引数が同じなら、操作方法の変更を実装側で吸収する。</td></tr>
+</table>
+<h3>ポイント</h3>
+<ul>
+  <li>テスト分析ではテスト対象の条件を識別し、具体的な入力値・期待結果を作る設計や、実行処理の実装と区別する。</li>
+  <li>同値分割では各パーティションの代表値を選び、境界値分析では境界付近の欠陥を狙う。</li>
+  <li>デシジョンテーブルでは、結果に影響しない条件を「不問」として簡単化できる。</li>
+  <li>状態遷移では、訪れた状態だけでなく、通った遷移を確認する。</li>
+  <li>機能正確性は結果の正しさ、機能完全性は必要な機能の網羅、機能適切性は目的達成への役立ち方に着目する。</li>
+  <li>相互運用性は、情報が届くことだけでなく、交換した情報を正しく利用できることまで確認する。</li>
+  <li>キーワード駆動では、テストの意図と操作の実装を分離することが保守性につながる。</li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>基本確認の10問では、用語や技法の取り違えはなかった。</li>
+  <li>次は、条件が増えたデシジョンテーブルと、複数のテストケースからカバレッジを求める応用問題に進む。</li>
+  <li>今回の満点だけで本試験の合格可能性を判断せず、応用問題や時間制限のある演習でも確認する。</li>
+  <li>今後の誤答は、知識不足・用語の混同・読み違い・技法の適用・2択の判断に分けて振り返る。</li>
+</ul>
+<hr>
+<h2>体重・体調・分析</h2>
+<br>
+<h3>平均体重による分析</h3>
+<table>
+  <tr><th>分析項目</th><th>値</th><th>判定</th></tr>
+  <tr><td>日別</td><td>現在体重 83.9kg<br>前日体重 84.0kg<br>前日比 −0.1kg</td><td>🟢 前日より減少</td></tr>
+  <tr><td>短期（7日平均）</td><td>84.00kg<br>前週比 −0.43kg</td><td>🟢 前週より低下</td></tr>
+  <tr><td>中期（28日平均）</td><td>84.30kg<br>前月比 ＋1.97kg</td><td>🔴 前月より高い。リバウンド注意</td></tr>
+  <tr><td>長期（365日平均）</td><td>82.97kg<br>前年比 ＋0.36kg</td><td>🔴 前年より高い</td></tr>
+  <tr><td>累積平均</td><td>83.30kg<br>現在体重と累積平均との差 ＋0.60kg<br>開始体重 81.4kg</td><td>🔴 現在体重は累積平均より重い</td></tr>
+</table>
+<br>
+<h3>目標達成予測</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>目標体重</td><td>75.0kg</td></tr>
+  <tr><td>残り</td><td>8.9kg</td></tr>
+  <tr><td>最近の減量ペース</td><td>管理表表示：−0.49kg / 週。この欄の定義では増加方向を示す。</td></tr>
+  <tr><td>予想到達日</td><td>算出不可</td></tr>
+  <tr><td>成功確率</td><td>管理表表示：★★★☆☆。算出根拠は未確認で、統計的な成功確率ではない。</td></tr>
+</table>
+<br>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>体脂肪率</td><td>25.6％</td></tr>
+  <tr><td>BMI</td><td>26.2</td></tr>
+  <tr><td>内臓脂肪レベル</td><td>12.5</td></tr>
+  <tr><td>体調</td><td>良好</td></tr>
+  <tr><td>睡眠</td><td>6時間48分</td></tr>
+  <tr><td>睡眠効率</td><td>89％</td></tr>
+  <tr><td>安静時心拍数</td><td>47bpm</td></tr>
+</table>
+<div class="memo">
+<b>今日の分析</b><br>
+・体重は83.9kgで前日比−0.1kg。<br>
+・7日平均は84.00kg、前週比−0.43kgで、短期では低下している。<br>
+・28日平均は84.30kg、前月比＋1.97kgで、中期ではまだ高い状態。<br>
+・365日平均は82.97kg、前年比＋0.36kg。<br>
+・「7日平均の前週比」と「最近の減量ペース」は別の指標として扱う。減量ペース欄の−0.49kg/週を、週0.49kgの減量とは読まない。<br>
+・目標まであと8.9kg。現時点では75kgへの到達日は予測しない。
+</div>
+<hr>
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<ul>
+  <li>卵かけご飯。</li>
+  <li>納豆1パック。</li>
+  <li>わかめ入りの味噌汁。</li>
+  <li>ヨーグルトと思われる一品（写真からの推定）。</li>
+  <li>推定380〜500kcal、たんぱく質20〜25g。ご飯100〜150g、ヨーグルト100gと仮定。</li>
+</ul>
+<h3>昼食</h3>
+<ul>
+  <li>ご飯。</li>
+  <li>肉・キャベツ・にんじんなどのトマト煮に見える主菜。料理名と肉の種類は未確認。</li>
+  <li>味噌汁。</li>
+  <li>お茶と思われる飲み物。</li>
+  <li>推定500〜700kcal。ご飯150〜200gと仮定。</li>
+</ul>
+<h3>夕食</h3>
+<ul>
+  <li>このチャットでは未記録。</li>
+</ul>
+<h3>間食・飲み物</h3>
+<ul>
+  <li>昼食の飲み物以外は、このチャットでは未記録。</li>
+</ul>
+<div class="memo">
+  <b>食事メモ</b><br>
+  朝食と昼食の合計は約880〜1,200kcalと推定。量・調理油・調味料によって変わる。<br>
+  朝食では卵・納豆などからたんぱく質、昼食では主菜から野菜を取れた。<br>
+  夕食・間食が未記録のため、1日の摂取カロリーと最終的な収支は未確定。「未記録」は「食べていない」という意味ではない。
+</div>
+<hr>
+<h2>運動記録</h2>
+<table>
+  <tr><th>種目</th><th>内容</th></tr>
+  <tr><td>ウォーキング（6:50）</td><td>2.22km / 13分 / 63kcal / 心拍数102bpm（アプリ表示）</td></tr>
+  <tr><td>ウォーキング（8:03）</td><td>1.33km / 20分 / 86kcal / 心拍数96bpm</td></tr>
+  <tr><td>ウォーキング（12:30）</td><td>距離表示なし / 11分 / 40kcal / 心拍数99bpm</td></tr>
+  <tr><td>ウォーキング（18:49）</td><td>0.96km / 17分 / 75kcal / 心拍数89bpm</td></tr>
+  <tr><td>ウォーキング（20:31）</td><td>1.09km / 14分 / 58kcal / 心拍数88bpm</td></tr>
+  <tr><td>有酸素運動の合計</td><td>ウォーキング5回 / 75分 / 322kcal。距離表示のある4回分は計5.60km。</td></tr>
+  <tr><td>歩数</td><td>11,950歩</td></tr>
+  <tr><td>筋トレ</td><td>実施有無は未記録</td></tr>
+  <tr><td>活動消費カロリー</td><td>575kcal / 目標450kcal（達成率約128％）</td></tr>
+  <tr><td>合計消費カロリー</td><td>2,779kcal（アプリ推定）</td></tr>
+  <tr><td>アクティビティスコア</td><td>91（最適）</td></tr>
+  <tr><td>非活動時間</td><td>11時間41分</td></tr>
+  <tr><td>毎時間活動</td><td>アラート1件</td></tr>
+</table>
+<div class="memo">
+  <b>運動メモ</b><br>
+  朝・昼・夕方・夜に分けて歩き、活動時間は合計1時間15分となった。<br>
+  アプリでは、日間目標達成度・トレーニング頻度・トレーニング量・回復時間はいずれも「最適」。<br>
+  ウォーキング322kcalや活動消費575kcalを、合計消費2,779kcalへ重ねて加算しない。<br>
+  距離・時間・消費カロリーはアプリ表示値。6:50の2.22km・13分は歩行として速い値なので、距離の精度は確認の余地がある。
+</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>よかったこと</h3>
+<ul>
+  <li>ATA混合演習10問を全問正解できた。</li>
+  <li>11,950歩を歩き、活動目標を達成した。</li>
+  <li>体重と7日平均が低下しており、短期の変化を確認できた。</li>
+</ul>
+<h3>改善したいこと</h3>
+<ul>
+  <li>基本問題だけでなく、複数条件を扱う応用問題にも取り組む。</li>
+  <li>夕食・間食も記録し、1日の食事全体を把握できるようにする。</li>
+  <li>非活動時間が11時間41分あったため、座り続ける時間を振り返る。</li>
+</ul>
+<h3>明日に向けて</h3>
+<ul>
+  <li>学習計画に沿って演習を続け、正解の理由も自分の言葉で説明する。</li>
+  <li>同じ条件で体重を測定し、日別と平均の両方を確認する。</li>
+  <li>食事・活動・体調の記録を継続する。</li>
+</ul>
+<hr>
+<h2>維持するためのポイント</h2>
+<div class="point">
+  <ul>
+    <li>完璧を目指さず、まずは毎日記録する</li>
+    <li>体重だけでなく、食事・運動・体調も合わせて見る</li>
+    <li>増えた日だけで判断せず、平均体重の流れを見る</li>
+    <li>できたことを1つでも書いて、継続しやすくする</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./260909.html">2026年9月9日の記録</a></li>
+  <li><a href="./260908.html">2026年9月8日の記録</a></li>
+  <li><a href="./260907.html">2026年9月7日の記録</a></li>
+</ul>
+<hr>
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
