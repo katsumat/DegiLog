@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年10月07日(水) スマホ普及率の確認とATA学習の復習</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p><a href="./261006.html">← 前の記事</a> | <a href="./261008.html">次の記事 →</a></p>
+<h1>2026年10月07日(水) スマホ普及率の確認とATA学習の復習</h1>
+<div id="toc"><b>目次</b><ul id="toc-list"></ul></div>
+<h2>今日の出来事</h2>
+<p>日本のスマートフォン普及率を確認した。個人の保有率と世帯の保有率では、数字の意味が異なることを整理した。仕事や家族の出来事は未記録。</p>
+<hr>
+<h2>今日の進捗</h2>
+<ul>
+<li>日本のスマホ保有率と、使用率との違いを確認。</li>
+<li>10/7分のATA全章混合演習は、後日10/15に回答。結果と復習内容を以下に追記。</li>
+<li>次の課題：テスト分析とテスト設計の区別を定着させる。</li>
+</ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>総務省の2025年通信利用動向調査では、スマートフォンの個人保有率は78.9％、世帯保有率は91.8％。世帯保有率は家族の誰かが持っている世帯の割合であり、全員の保有を意味しない。また、保有率は毎日使用する人の割合とは異なる。</p>
+<p>参考：<a href="https://www.zeikei-news.co.jp/news/080610/">令和7年通信利用動向調査の紹介</a></p>
+<p><b>10/15追記：</b>11/3の受験に向け、10/7分のJSTQB ATA全章混合演習10問に取り組んだ。9問正解、正答率90％。当日10/7の実施実績とは分けて記録する。</p>
+<table>
+<tr><th>問</th><th>題材</th><th>回答</th><th>正解</th><th>結果</th></tr>
+<tr><td>1</td><td>テスト設計</td><td>A</td><td>C</td><td>不正解</td></tr>
+<tr><td>2</td><td>リスクに応じた優先順位</td><td>D</td><td>D</td><td>正解</td></tr>
+<tr><td>3</td><td>2値境界値分析</td><td>A</td><td>A</td><td>正解</td></tr>
+<tr><td>4</td><td>デシジョンテーブルの簡略化</td><td>B</td><td>B</td><td>正解</td></tr>
+<tr><td>5</td><td>0スイッチカバレッジ</td><td>C</td><td>C</td><td>正解</td></tr>
+<tr><td>6</td><td>ペアワイズテスト</td><td>B</td><td>B</td><td>正解</td></tr>
+<tr><td>7</td><td>習得性</td><td>D</td><td>D</td><td>正解</td></tr>
+<tr><td>8</td><td>仕様レビュー</td><td>A</td><td>A</td><td>正解</td></tr>
+<tr><td>9</td><td>欠陥レポート</td><td>C</td><td>C</td><td>正解</td></tr>
+<tr><td>10</td><td>キーワード駆動テスト</td><td>B</td><td>B</td><td>正解</td></tr>
+</table>
+<h3>ポイント</h3>
+<ul>
+<li>テスト分析は「何を確認するか」を識別する。テスト設計は具体的な入力値と期待結果を決め、テストケースを作る。実行結果をまとめる終了レポートは、テスト完了の活動。</li>
+<li>2値境界値分析：整数の有効範囲10〜20なら、9・10・20・21を選ぶ。</li>
+<li>会員は購入額に関係なく送料無料なら、会員の2ルールを統合し、購入額の条件を「－」にできる。4ルールを3ルールに簡略化できる。</li>
+<li>0スイッチカバレッジは個々の遷移の網羅率。対象4種類をすべて実行すれば100％。同じ遷移の繰り返しは種類数を増やさない。1スイッチは連続する2遷移、2スイッチは連続する3遷移を対象とする。</li>
+<li>ペアワイズは任意の2因子の値の組み合わせを網羅する。3因子すべての組み合わせの網羅は保証しない。</li>
+</ul>
+<table>
+<tr><th>品質副特性</th><th>評価の観点</th><th>センサ設定ツールの例</th></tr>
+<tr><td>機能適切性（機能適合性）</td><td>機能が利用者の業務目的に適しているか</td><td>100台に同じ設定を適用する業務を、適切な機能で支援できるか。</td></tr>
+<tr><td>習得性（使用性）</td><td>使い方を覚えやすいか</td><td>一括設定の手順を短時間で理解し、操作を習得できるか。</td></tr>
+</table>
+<p>機能が業務に適していても、操作を覚えにくいことはある。試験では「目的達成に役立つか」と「学びやすいか」のどちらを評価しているかに注目する。参考：ATAシラバスVersion 3.1.1.J03、4.2.2および4.2.5。</p>
+<p><a href="https://www.jstqb.jp/dl/jstqb.jpdlJSTQB-SyllabusALTA_V311.J03.pdf">JSTQB ATAシラバス</a>（原著：ISTQB、日本語翻訳：JSTQB）</p>
+<h3>まとめ</h3>
+<ul><li>統計は対象と指標を確認して読む。</li><li>ATAではテスト活動の目的と、品質特性の評価対象を区別する。</li><li>次回は具体例からテスト分析・設計・実装・実行を分類する。</li></ul>
+<hr>
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point"><b>記録を、体重を変える行動につなげる。</b><br>
+体重の結果と行動の実行を分けて評価する。結果が出ないときは方法を見直し、食事抜きや罰としての運動には頼らない。</div>
+<h3>今回の基準と目標</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>体重管理の開始</td><td>2026年3月22日、86.2kg</td></tr>
+<tr><td>見直し開始日</td><td>2026年9月10日</td></tr>
+<tr><td>開始時の7日平均</td><td>84.00kg（固定基準）</td></tr>
+<tr><td>4週間の仮目標</td><td>10月8日までに7日平均83.00kg。体調と実績を見て調整する。</td></tr>
+<tr><td>最終目標</td><td>75.0kg</td></tr>
+<tr><td>次の週次評価日</td><td>2026年10月8日</td></tr>
+</table>
+<h3>今週取り組む行動は2つに絞る</h3>
+<table><tr><th>項目</th><th>具体策</th><th>今日の結果</th></tr>
+<tr><td>食事の行動目標</td><td>未設定</td><td>未確認</td></tr>
+<tr><td>活動の行動目標</td><td>未設定</td><td>未確認</td></tr></table>
+<p>行動目標は週単位で決め、実行状況を確認する。</p>
+<hr>
+<h2>体重・体調・分析</h2>
+<h3>平均体重による分析</h3>
+<p>10/7の管理表の表示値を転記。元の日別データが揃っていないため、平均は再計算していない。集計期間・測定日数・欠測は未確認。差は今回−比較対象で、負は減少、正は増加。</p>
+<table><tr><th>分析項目</th><th>値</th><th>判定</th></tr>
+<tr><td>日別</td><td>82.6kg、前日比0.0kg</td><td>前日と同じ。脂肪の増減は判断しない。</td></tr>
+<tr><td>短期（7日平均）</td><td>83.20kg、管理表の前週比−0.35kg</td><td>表示上は低下。比較期間と測定日数は未確認。</td></tr>
+<tr><td>中期（28日平均）</td><td>83.49kg、管理表の前月比−0.83kg</td><td>表示上は低下。比較期間は未確認。</td></tr>
+<tr><td>長期（365日平均）</td><td>83.11kg、管理表の前年比＋0.49kg</td><td>表示上は上昇。比較期間は未確認。</td></tr>
+<tr><td>累積平均</td><td>83.30kg、現在体重との差−0.70kg</td><td>参考値。過去の基準81.4kgは2026年3月の開始体重とは別。</td></tr>
+</table>
+<h3>目標への進捗</h3>
+<table><tr><th>項目</th><th>記録</th></tr>
+<tr><td>目標体重</td><td>75.0kg</td></tr>
+<tr><td>現在体重から目標まで</td><td>7.6kg</td></tr>
+<tr><td>見直し開始時からの変化</td><td>7日平均83.20−84.00＝−0.80kg</td></tr>
+<tr><td>週平均体重の変化</td><td>管理表の前週比−0.35kg。期間・欠測未確認。</td></tr>
+<tr><td>到達時期の目安</td><td>未算出。管理表の予測は算出根拠を確認できないため採用しない。</td></tr>
+<tr><td>今週の実行状況</td><td>食事・活動とも未確認</td></tr></table>
+<h3>体組成・コンディション</h3>
+<table><tr><th>項目</th><th>記録</th></tr>
+<tr><td>体脂肪率</td><td>25.6％</td></tr>
+<tr><td>BMI</td><td>25.8</td></tr>
+<tr><td>内臓脂肪レベル</td><td>12.5</td></tr>
+<tr><td>体調</td><td>良好（管理表記載）</td></tr>
+<tr><td>睡眠</td><td>6時間25分</td></tr>
+<tr><td>睡眠効率</td><td>90％</td></tr>
+<tr><td>安静時心拍数</td><td>50bpm</td></tr>
+<tr><td>空腹感・疲労感</td><td>未確認</td></tr></table>
+<div class="memo"><b>今日の分析：事実・仮説・行動を分ける</b><br>
+事実：体重82.6kg。7日平均は固定基準より0.80kg低い。<br>
+行動：週目標の実行状況は未確認。<br>
+仮説：低下の原因は食事・活動記録が不足しているため判断保留。<br>
+次の行動：10月8日の評価で平均体重と実行状況を照合する。<br>
+判断保留：4週間の目標達成は期限日の記録を確認して評価する。</div>
+<hr>
+<h2>食事記録</h2>
+<p>朝の食事写真から確認できた内容を記録。製品名・重量・実際に食べた量は未確認。未記録を0kcalとは扱わない。</p>
+<h3>朝食</h3>
+<ul><li>写真上の内容：ロールパン1個、ウインナー3本、ヨーグルト、乳飲料に見える飲み物。追加の写真には豆腐・わかめなどの味噌汁1杯。</li>
+<li>主食はパン、たんぱく質源はウインナー・ヨーグルト・豆腐。飲み物の種類と各量は未確認。</li>
+<li>カロリー：未確定。製品や量の確認が不足。</li></ul>
+<h3>昼食</h3>
+<p>内容・量・追加分・カロリー：未確認。</p>
+<h3>夕食</h3>
+<p>内容・量・ご飯のおかわり・カロリー：未確認。</p>
+<h3>間食・飲み物</h3>
+<p>朝食写真の飲み物以外は未確認。砂糖・ミルク・アルコールの量、間食の有無も未確認。</p>
+<h3>1日の摂取量と収支の確認</h3>
+<table><tr><th>項目</th><th>記録</th></tr>
+<tr><td>摂取カロリー</td><td>未確定</td></tr>
+<tr><td>合計消費カロリー</td><td>未確認</td></tr>
+<tr><td>推定収支（摂取−合計消費）</td><td>算出不可</td></tr>
+<tr><td>記録の抜け・推定の不確かさ</td><td>昼食・夕食・間食、食品の量、消費量が未確認。</td></tr></table>
+<div class="memo"><b>食事の改善は「どこをどう変えるか」まで書く</b><br>
+予定外に増えたものとそのきっかけ：未確認。具体策は食事量を確認してから決める。歩いた分を自動的に食べ足さず、推定収支は平均体重と合わせて判断する。</div>
+<hr>
+<h2>運動記録</h2>
+<table><tr><th>種目</th><th>内容</th></tr>
+<tr><td>有酸素運動</td><td>種類・時間・距離は未確認</td></tr>
+<tr><td>歩数</td><td>未確認</td></tr>
+<tr><td>筋トレ</td><td>未確認</td></tr>
+<tr><td>活動消費カロリー</td><td>未確認</td></tr>
+<tr><td>合計消費カロリー</td><td>未確認</td></tr>
+<tr><td>座り続ける時間への対策</td><td>未確認</td></tr></table>
+<div class="memo"><b>運動メモ</b><br>活動目標の実行状況は未確認。個別運動と活動消費を合計消費へ二重加算しない。運動は体力と健康のためにも続け、痛みや強い疲労がある日は調整する。</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>減量につながる行動としてできたこと</h3>
+<p>体重・体調と朝の食事の記録がある。食事量の調整や活動目標の実行は未確認。</p>
+<h3>実行を妨げたことと対策</h3>
+<p>妨げになった場面は未確認。未確認の項目を、未実施と決めつけない。</p>
+<h3>明日に向けて</h3>
+<p>次の評価日は10月8日。具体的な行動と代替案は未設定。</p>
+<hr>
+<h2>週1回の評価と見直し</h2>
+<p>次の評価日：2026年10月8日。</p>
+<table><tr><th>確認項目</th><th>結果</th></tr>
+<tr><td>評価期間</td><td>10月8日に対象期間と欠測を確認</td></tr>
+<tr><td>平均体重の変化</td><td>10/7の7日平均83.20kg。期限日の評価は未確定。</td></tr>
+<tr><td>食事・活動目標の実行</td><td>未確認</td></tr>
+<tr><td>体調・空腹感・睡眠</td><td>体調良好、睡眠6時間25分。空腹感は未確認。</td></tr>
+<tr><td>来週の判断</td><td>評価後に決定</td></tr>
+<tr><td>変更する内容と次の確認日</td><td>変更は未定。次回10月8日。</td></tr></table>
+<div class="point"><b>見直しルール</b><ul>
+<li>平均体重が下がり、体調も良ければ今の行動を継続する。</li>
+<li>単日の増加や1週間の横ばいだけで食事量を大きく減らさない。</li>
+<li>2〜3週間低下が見られなければ量・追加分・活動・測定条件を点検する。運用上の目安であり、医学的診断ではない。</li>
+<li>目標を実行できなければ、実行しやすい内容へ変更する。</li>
+<li>実行できても低下しなければ食事か活動を1つ小さく変更し、次回確認する。</li>
+<li>強い空腹・めまい・疲労が続く場合は制限を強めず、医師や管理栄養士への相談も検討する。</li></ul></div>
+<hr>
+<h2>75kgに近づくための行動原則</h2>
+<div class="point"><ul>
+<li>毎週、実行する行動と確認日を決める。</li>
+<li>いつ・何を・どの量にするかを具体化する。</li>
+<li>結果が出ない方法は努力不足と決めつけず修正する。</li>
+<li>体重の結果と行動の実行を分け、数週間の流れで判断する。</li>
+<li>食べ過ぎた翌日も食事を抜かず、通常の食事へ戻す。</li>
+<li>体調を犠牲にせず、続けられる具体策を積み重ねる。</li></ul></div>
+<hr>
+<h2>関連記事</h2>
+<p>未設定</p>
+<hr>
+<h2><a href="../../2026.html">ブログ</a></h2>
+<hr>
+<h2><a href="../../../05.height/height.html">我が家の身長と私の体重</a></h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (!currentH2Li) {
+      tocList.appendChild(li);
+    } else {
+      if (!currentSubUl) {
+        currentSubUl = document.createElement("ul");
+        currentH2Li.appendChild(currentSubUl);
+      }
+      currentSubUl.appendChild(li);
+    }
+  });
+});
+</script>
+</body>
+</html>
