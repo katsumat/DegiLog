@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年11月08日(日) ES論文のキーセンテンスと論述マイルストーン</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+  <a href="./261107.html">← 前の記事</a> |
+  <a href="./261109.html">次の記事 →</a>
+</p>
+<h1>2026年11月08日(日) ES論文のキーセンテンスと論述マイルストーン</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>長男のロボット教室と次男のスイミングが終わったあと、鉄道ジオラマを見た。山のそばやビルの間を、模型の列車が走っていた。</p>
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>ESの令和5年度秋期・午後Ⅱ問3で、設問アの章立てを整理し、問題文の趣旨を示す2文を確認した。選定した基盤と、計測や通信に使う周辺機能を整理した。</li>
+  <li>組合せ論理回路の真理値表を作り、XORと反転の読み方を復習した。</li>
+</ul>
+<hr>
+
+<h2>技術ログ</h2>
+<h3>設問アの章立てとキーセンテンス</h3>
+<p>題材は、製造ラインでトリガに使うファイバセンサの開発。汎用品としてコストを抑えながら、ノイズによる誤トリガを抑え、必要な時刻までに検出信号を出すことが求められた。設問アではシステムの概要、開発の経緯、要件に対して選定した基盤、選定で最も重視した点の順に書く。</p>
+<p>問題文の終盤から、機能要件と非機能要件に合う基盤を選ぶことと、コストを踏まえてハードウェアとソフトウェアの分担を検討することを読み取った。基盤と要件の整合性や分担の根拠は設問イに、評価は設問ウにつなげる。</p>
+<p>基盤には、必要な周辺機能を備えたマイコンを選んだ。投受光やA/D変換の開始時刻はタイマで制御し、A/D変換器で受光信号を取り込み、計測値は通信で送る。設問イでは、平均化やヒステリシス幅の検討を、誤判定の抑制と応答時間を両立させるための設計として説明する。</p>
+
+<h3>組合せ論理回路の復習</h3>
+<p>波形問題では、XORの出力側とバッファの入力側の反転が打ち消し合う。真理値表から回路全体が入力の一致を判定すると分かり、観測した入力と出力からもう一方の入力を求めた。</p>
+
+<h3 id="study-links">参考書の学習リンク</h3>
+<p>アイテック『エンベデッドシステムスペシャリスト 合格論文の書き方・事例集』に掲載されているリンクをまとめた。論述マイルストーンは、本番を想定して答案の構成、執筆、見直しの時間配分を練習するための教材。</p>
+<ul>
+  <li><a href="https://questant.jp/q/es_ronbun" target="_blank" rel="noopener noreferrer">論述マイルストーンの入口（書籍アンケート）</a></li>
+  <li><a href="https://www.itec.co.jp/learn/publication/es_ronbun.html" target="_blank" rel="noopener noreferrer">アイテックの学習コンテンツ・補足資料</a></li>
+  <li><a href="https://www.itec.co.jp/learn/errata/" target="_blank" rel="noopener noreferrer">アイテック出版書籍の正誤表</a></li>
+  <li><a href="https://www.itec.co.jp/contact" target="_blank" rel="noopener noreferrer">アイテックの学習者向けお問い合わせ</a></li>
+  <li><a href="https://www.ipa.go.jp/shiken/index.html" target="_blank" rel="noopener noreferrer">IPAの情報処理技術者試験情報</a></li>
+</ul>
+<p>書籍の案内では、アンケート回答後に論述マイルストーンへ進める。論述マイルストーンと学習コンテンツの提供期限は2027年3月末。</p>
+<hr>
+
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+  <p>食事と活動の実行状況を記録し、体重は週平均で振り返る。行動目標は食事と活動で一つずつに絞る。</p>
+</div>
+<table>
+  <tr><th scope="row">体重管理の開始</th><td>2026年3月22日、86.2 kg</td></tr>
+  <tr><th scope="row">見直しの固定基準</th><td>2026年9月10日の7日平均、84.00 kg</td></tr>
+  <tr><th scope="row">4週間の仮目標</th><td>固定基準から−1.0 kg。達成判定は保留</td></tr>
+  <tr><th scope="row">最終目標</th><td>75.0 kg</td></tr>
+</table>
+<hr>
+
+<h2>体重・体調・分析</h2>
+<table>
+  <tr><th scope="row">朝の体重</th><td>84.6 kg（前日84.2 kgから＋0.4 kg）</td></tr>
+  <tr><th scope="row">7日平均</th><td>84.42 kg（管理表の表示値。固定基準との差は＋0.42 kg）</td></tr>
+  <tr><th scope="row">28日平均</th><td>83.65 kg（管理表の表示値）</td></tr>
+  <tr><th scope="row">体脂肪率</th><td>25.5％</td></tr>
+  <tr><th scope="row">目標までの差</th><td>9.6 kg</td></tr>
+</table>
+<p>7日平均と28日平均は管理表の表示を記録した。比較期間の測定日数は未確認。</p>
+<hr>
+
+<h2>食事記録</h2>
+<table>
+  <thead>
+    <tr><th scope="col">区分</th><th scope="col">記録</th><th scope="col">推定摂取量</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">朝食</th><td>ご飯162 gを計量。推定値はおかずを含む</td><td>600〜800 kcal</td></tr>
+    <tr><th scope="row">昼食</th><td>サガミの牡蠣丼と蕎麦</td><td>750〜1,050 kcal</td></tr>
+    <tr><th scope="row">夕食</th><td>おでん2皿（おかわり込み）、ひじきの煮物</td><td>480〜770 kcal</td></tr>
+    <tr><th scope="row">間食・飲み物</th><td>みかん、ブラックコーヒー、清涼飲料</td><td>113〜138 kcal</td></tr>
+  </tbody>
+</table>
+<p>夕食までの記録をもとに、摂取量は約1,940〜2,760 kcalと見積もった。清涼飲料は300 mLとして計算した。1日の合計消費は未確認で、カロリー収支は未算出。</p>
+<hr>
+
+<h2>運動記録</h2>
+<p>当日の歩数、運動時間、活動消費と合計消費は未確認。</p>
+<hr>
+
+<h2>今日の振り返り</h2>
+<p>設問アで要件と選定基準を先にそろえると、設問イで判断の根拠を述べ、設問ウで同じ要件に照らして評価できる。次は、選んだ基盤で応答時間をどこまで確保できるか、判定処理に使える時間を明確にして書く。</p>
+<hr>
+
+<h2>週1回の評価と見直し</h2>
+<p>11月13日（金）に、平均体重と、食事・活動で実行できたことを分けて確認する。前日に立てた今週の行動案は次のとおり。</p>
+<ul>
+  <li>食事は、夕食のご飯を量り、おかわりの有無を記録する。</li>
+  <li>活動は、昼休みに10分歩く。</li>
+</ul>
+<hr>
+
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>食事や活動の目標は、いつ、何を、どの程度行うかまで決める。</li>
+    <li>体重は平均の推移を見て、続けやすさや体調に合わせて行動を調整する。</li>
+  </ul>
+</div>
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261107.html">11月7日　LED点灯回路とタスクの期限判定</a></li>
+</ul>
+<hr>
+
+<h2><a href="../../2026.html">ブログ</a></h2>
+<hr>
+<h2><a href="../../../05.height/height.html">我が家の身長と私の体重</a></h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
