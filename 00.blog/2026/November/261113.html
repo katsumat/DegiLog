@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年11月13日(金) ファイバセンサのADCタイミングと検出距離の評価</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./261112.html">← 前の記事</a> |
+<a href="./261114.html">次の記事 →</a>
+</p>
+<h1>2026年11月13日(金) ファイバセンサのADCタイミングと検出距離の評価</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+<h2>今日の出来事</h2>
+<p>今日は出社。朝は、エンベデッドシステムスペシャリスト（ES）の論文の参考書を読み進めた。</p>
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>参考書の第4章と5.1〜5.3を読み、質問書と論文の記入方法、設問のキーワードを見出しと本文に反映する方法を確認した。</li>
+  <li>FA向け高速ファイバセンサの開発を題材に、設問ア〜ウの骨子と設問ウの全文案をまとめた。</li>
+  <li>知識問題では、令和4年度春期ネットワークスペシャリスト試験・午前Ⅱの問22を使い、量子アニーリングが組合せ最適化に特化した方式であることを確認した。</li>
+</ul>
+<hr>
+
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>質問書に書く製品名は「FA向け高速ファイバセンサ」とした。販売対象の分野は「工業制御・FA機器」である。FAはFactory Automationの略で、工場の自動化を指す。設問アでは、ソフトウェア開発リーダーとして、チームの開発管理と組込みソフトウェアの設計を担当したことを示す。</p>
+<p>データストリーミングのサンプル問題では、データの入力側、出力側、システム全体の特徴が設計の説明につながる。今回の題材では、受光波形を取得する入力側と、受光量を1 ms周期で通信側へ渡す出力側を取り上げる。検出応答時間を従来の50 µsから30 µsに短縮する目標も、設問アで明示する。</p>
+
+<h3>ポイント</h3>
+<p>長応答モードの評価では、A/D変換のサンプリング時刻が受光波形のピークから20 nsずれると、検出距離が約10％短くなった。そこで、サンプリング時刻のずれを20 ns以内に抑えるため、投光とA/D変換の開始をタイマで制御する方式を採用した。</p>
+<ol>
+  <li>投光制御ピンの立上りを時間基準とし、受光波形のピークをオシロスコープで測る。ADC入力端子の過渡波形をサンプリング開始の目印にし、その発生時刻に設定したサンプリング時間を加えて保持時刻を見積もる。</li>
+  <li>測定環境を固定し、設計値と波形観測で決めた基準の前後5クロックの範囲でADCの起動時刻を変える。各設定でADC値を1,024回分加算し、受光信号が最も大きくなる設定を求める。</li>
+  <li>応答時間が最も長いモードでも同じ範囲の各設定で検出距離を測り、受光信号が最大となった設定で検出距離も最長になるかを確かめる。</li>
+</ol>
+<p>1,024回分の加算値で比較するのは、各設定で得られる受光信号の大きさである。S/N比を示すには、ノイズ量も評価する。</p>
+
+<h3>まとめ</h3>
+<p>設問ウは「目標の達成度」「解決方法の評価」「今後の課題」の順にまとめた。次は、採用設定での受光ピークとADC保持時刻の差、最大検出距離、検出応答時間を実測値で示したい。通信についても、受光量が1 ms周期で更新されることをどこでどう測ったか、評価方法を具体化する。</p>
+<p>今後の課題として、使用温度や製品の個体差があっても、同じタイマ設定で時刻のずれを20 ns以内に抑えられるかを確認する案を立てた。</p>
+<hr>
+
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+  2026年3月から体重管理を続けている。今週決めた行動の実行状況と、平均体重の推移を週ごとに確認する。結果が伸び悩んだときは、負担や実行のしやすさを見ながら方法を見直す。
+</div>
+<h3>今回の基準と目標</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>体重管理の開始</td><td>2026年3月22日（86.2 kg）</td></tr>
+  <tr><td>見直し開始日・基準</td><td>2026年9月10日、7日平均84.00 kg</td></tr>
+  <tr><td>4週間の仮目標</td><td>2026年10月8日までに7日平均を83.00 kgへ。達成状況は未確認。</td></tr>
+  <tr><td>最終目標</td><td>75.0 kg</td></tr>
+  <tr><td>次の週次評価日</td><td>2026年11月20日（金）</td></tr>
+</table>
+<h3>今週取り組む行動は2つに絞る</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">今週の行動案</th><th scope="col">今日の結果</th></tr>
+  <tr><td>食事</td><td>夕食にご飯を食べる日は、約150 gを目安に量を記録する。</td><td>夕食の主食はビーフン。</td></tr>
+  <tr><td>活動</td><td>平日の昼休みに10分歩く。</td><td>12時43分から12分歩いた。</td></tr>
+</table>
+<hr>
+
+<h2>体重・体調・分析</h2>
+<h3>平均体重による分析</h3>
+<p>平均体重と比較値は、11月13日付の管理表の表示を用いた。</p>
+<table>
+  <tr><th scope="col">分析項目</th><th scope="col">値</th><th scope="col">比較</th></tr>
+  <tr><td>日別</td><td>84.4 kg</td><td>前日比 +0.3 kg（前日84.1 kg）</td></tr>
+  <tr><td>短期（7日平均）</td><td>84.50 kg</td><td>直前7日平均との差 +0.23 kg</td></tr>
+  <tr><td>中期（28日平均）</td><td>83.93 kg</td><td>管理表の前月比 +0.73 kg</td></tr>
+  <tr><td>長期（365日平均）</td><td>83.42 kg</td><td>管理表の前年比 +0.97 kg</td></tr>
+  <tr><td>累積平均</td><td>83.31 kg</td><td>現在体重との差 +1.09 kg。管理表の過去の開始値は81.4 kg。</td></tr>
+</table>
+<h3>目標への進捗</h3>
+<p>目標の75.0 kgまで9.4 kg。今週の7日平均は、見直し開始時の84.00 kgより0.50 kg高い。今後の週平均を見て到達時期を見積もる。</p>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>体脂肪率</td><td>26.2％（前日比 +0.3ポイント）</td></tr>
+  <tr><td>BMI</td><td>26.3</td></tr>
+  <tr><td>内臓脂肪レベル</td><td>13.0</td></tr>
+  <tr><td>合計睡眠</td><td>7時間12分（Oura）</td></tr>
+  <tr><td>睡眠効率</td><td>89％（Oura）</td></tr>
+  <tr><td>安静時心拍数</td><td>49 bpm（Oura）</td></tr>
+</table>
+<hr>
+
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<p>ご飯141 g、そぼろと卵、味噌汁、カップの飲み物。約440〜560 kcal（ご飯は計量、全体は写真から推定）。</p>
+<h3>昼食</h3>
+<p>豚骨風ラーメンとお茶。味玉半分、もやし、メンマ、きくらげ、紅しょうがが入っていた。約450〜650 kcal（写真から推定）。</p>
+<h3>夕食</h3>
+<p>肉と野菜の焼きビーフンにソースを追加した。鶏肉と野菜のサラダ、油揚げ入りの味噌汁。約570〜840 kcal（ソースを含む写真推定）。</p>
+<h3>間食・飲み物</h3>
+<p>ベビースター1袋（表示値102 kcal）、ピノ1個（約31 kcal）。</p>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>摂取カロリー</td><td>約1,590〜2,180 kcal（食事と間食の合計）</td></tr>
+  <tr><td>合計消費カロリー</td><td>2,796 kcal（Ouraの推定値）</td></tr>
+  <tr><td>推定収支（摂取−合計消費）</td><td>約−1,200〜−610 kcal</td></tr>
+</table>
+<p>摂取量と収支は、食事ごとの推定範囲を合計してから10 kcal単位に丸めた。</p>
+<hr>
+
+<h2>運動記録</h2>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">内容（Oura）</th></tr>
+  <tr><td>ウォーキング</td><td>7:05に21分・1.08 km、8:32に21分・1.11 km、12:43に12分・0.41 km、20:05に19分・1.33 km、21:50に13分。</td></tr>
+  <tr><td>活動時間</td><td>1時間26分</td></tr>
+  <tr><td>歩数</td><td>11,525歩</td></tr>
+  <tr><td>活動消費カロリー</td><td>598 kcal（推定値）</td></tr>
+</table>
+<hr>
+
+<h2>今日の振り返り</h2>
+<h3>減量につながる行動としてできたこと</h3>
+<p>昼休みに12分歩き、今日の10分という目標を達成した。朝はご飯を盛ってから量を確認できた。</p>
+<h3>実行を妨げたことと対策</h3>
+<p>夕食のソースや食後の間食も、食べた時点で量や個数を記録すると、1日の摂取量を見直しやすい。</p>
+<h3>明日に向けて</h3>
+<p>次の食事でも、盛り付けた主食の量と、後から足した分を記録する。</p>
+<hr>
+
+<h2>週1回の評価と見直し</h2>
+<table>
+  <tr><th scope="col">確認項目</th><th scope="col">結果</th></tr>
+  <tr><td>評価期間</td><td>11月7日〜11月13日（比較期間は10月31日〜11月6日）</td></tr>
+  <tr><td>平均体重の変化</td><td>84.27 kg → 84.50 kg（+0.23 kg）</td></tr>
+  <tr><td>活動の実行</td><td>11月12日は昼休みに23分、11月13日は12分歩いた。</td></tr>
+  <tr><td>次に確認すること</td><td>主食の量と昼休みの歩行を記録し、11月20日に7日平均と実行状況を確認する。</td></tr>
+</table>
+<div class="point">
+  <b>見直しルール</b>
+  <ul>
+    <li>平均体重が下がり、体調も良ければ、今の行動を続ける。</li>
+    <li>横ばいが2〜3週間続いたら、食事の量や追加分、活動と測定条件を見直す。</li>
+    <li>続けにくい行動は実行しやすい形に調整する。続けられている場合は、食事か活動のどちらか一つを小さく変えて確かめる。</li>
+  </ul>
+</div>
+<hr>
+
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>毎週、いつ何をどのくらい行うかと、確認日を決める。</li>
+    <li>行動の実行状況と平均体重を数週間の流れで評価する。</li>
+    <li>食べ過ぎた翌日は普段の食事に戻し、体調に合わせて続けられる行動を選ぶ。</li>
+  </ul>
+</div>
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261110.html">ファイバセンサの論文設計と20 nsのタイミング精度</a></li>
+  <li><a href="./261111.html">検出距離から決めた20 nsと400字の論文練習</a></li>
+</ul>
+<hr>
+
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
