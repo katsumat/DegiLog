@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年10月23日(金) JSTQB弱点補強で満点、組合せ表と状態遷移を復習</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p><a href="./261022.html">← 前の記事</a> | <a href="./261024.html">次の記事 →</a></p>
+<h1>2026年10月23日(金) JSTQB弱点補強で満点、組合せ表と状態遷移を復習</h1>
+<div id="toc"><b>目次</b><ul id="toc-list"></ul></div>
+
+<h2>今日の出来事</h2>
+<p>11月3日に予定しているJSTQB Advanced Level Test Analyst（ATA）の試験に向けて、弱点補強と記述式の演習に取り組んだ。選択式10問は全問正解。クラシフィケーションツリーの組合せ表も正確に作れた。一方、状態遷移テストでは1スイッチカバレッジに必要な最後の遷移ペアを見落とし、復習ポイントが明確になった。</p>
+<p>学習中には、AIの正式名称「Artificial Intelligence（人工知能）」も確認した。</p>
+<hr>
+
+<h2>今日の進捗</h2>
+<table>
+<tr><th>学習項目</th><th>結果</th><th>振り返り</th></tr>
+<tr><td>弱点補強の選択式</td><td>10問中10問正解（100％）</td><td>条件の読み取り、リスク評価、境界値、ツールなどを確認</td></tr>
+<tr><td>演習A：クラシフィケーションツリー</td><td>8組合せすべて正解</td><td>行番号のみ最終行を9から8へ修正</td></tr>
+<tr><td>演習B：状態遷移</td><td>3問中2問正解</td><td>1スイッチの遷移ペアが5組中4組で80％</td></tr>
+</table>
+<p>10月19日の40問模試は35/40問（87.5％）、10月20日は36/40問（90％）。今日の10問は満点だったが、問題数と難易度が異なるため、これだけで本番での得点を予測しない。10月24〜25日の通し模試で時間配分と応用力を確認する。</p>
+<hr>
+
+<h2>技術ログ</h2>
+<h3>弱点補強：選択問題10問</h3>
+<p>テスト分析時の仕様不足、2値境界値分析、0スイッチカバレッジ、クラシフィケーションツリー、決定表、リスクの再評価、技法の組合せ、無効遷移、テストデータ準備ツールと自動実行ツール、期待結果が不明確な場合の対応を確認した。10問すべて正解だった。</p>
+<ul>
+<li>境界値分析では、10〜100（両端を含む）に対し、2値アプローチで9・10・100・101を考える。</li>
+<li>変更後のリスク評価では、変更前の優先順位を使い回さず、新しい値で計算し直す。</li>
+<li>仕様の期待結果が不明確な場合、結果を勝手に決めず、関係者と明確化する。</li>
+<li>テストデータ準備とテスト自動実行では、支援する作業が異なる。</li>
+</ul>
+<h3>演習A：クラシフィケーションツリー</h3>
+<p>接続方式（USB・LAN）、表示言語（日本語・英語）、動作モード（通常・保守）の各2種類から、制約のない全組合せを作成した。必要件数は2×2×2＝8件。</p>
+<table>
+<tr><th>No.</th><th>接続方式</th><th>表示言語</th><th>動作モード</th></tr>
+<tr><td>1</td><td>USB</td><td>日本語</td><td>通常</td></tr>
+<tr><td>2</td><td>LAN</td><td>日本語</td><td>通常</td></tr>
+<tr><td>3</td><td>USB</td><td>英語</td><td>通常</td></tr>
+<tr><td>4</td><td>LAN</td><td>英語</td><td>通常</td></tr>
+<tr><td>5</td><td>USB</td><td>日本語</td><td>保守</td></tr>
+<tr><td>6</td><td>LAN</td><td>日本語</td><td>保守</td></tr>
+<tr><td>7</td><td>USB</td><td>英語</td><td>保守</td></tr>
+<tr><td>8</td><td>LAN</td><td>英語</td><td>保守</td></tr>
+</table>
+<p>実際の回答は最後の行番号だけ「9」となっていたが、組合せ自体に重複・漏れはなかった。全組合せと、任意の2分類の組合せを網羅するペアワイズでは目的が異なることも確認した。</p>
+<h3>演習B：状態遷移テスト</h3>
+<p>状態は「停止」「測定」「異常」。有効な遷移をT1＝停止→測定、T2＝測定→停止、T3＝測定→異常、T4＝異常→停止とした。</p>
+<table>
+<tr><th>課題</th><th>提出した回答</th><th>結果</th></tr>
+<tr><td>0スイッチ100％</td><td>T1→T2→T1→T3→T4</td><td>正解：有効遷移4種類を網羅</td></tr>
+<tr><td>1スイッチ100％</td><td>T1→T2→T1→T3→T4</td><td>不足：T4→T1が含まれず、5ペア中4ペア</td></tr>
+<tr><td>停止→異常を直接試みる</td><td>無効遷移を確認するテスト</td><td>正解</td></tr>
+</table>
+<p>1スイッチカバレッジの対象となる連続2遷移は、T1→T2、T1→T3、T2→T1、T3→T4、T4→T1の5組。<strong>T1→T2→T1→T3→T4→T1</strong>とすれば、5組すべてを網羅できる。</p>
+<div class="point"><b>今日の理解のポイント</b><br>0スイッチ＝すべての有効遷移を網羅。1スイッチ＝すべての有効な連続2遷移を網羅。経路の中で遷移が登場したかだけでなく、「どの遷移の後にどの遷移が続くか」を確認する。</div>
+<h3>用語の確認：AI</h3>
+<p>AIは<strong>Artificial Intelligence</strong>の略で、日本語では「人工知能」。Artificialは「人工の」、Intelligenceは「知能・知性」を意味する。</p>
+<h3>まとめ</h3>
+<p>選択式の弱点補強は満点、全組合せの作表も正確だった。状態遷移では、遷移単体の網羅から連続する遷移ペアの網羅へと考え方を切り替える必要がある。実際に経路を書いたことで、選択肢を選ぶだけでは気づきにくい弱点が分かった。</p>
+<hr>
+
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point"><b>単日の増減より、平均値と続けられる行動を見る。</b><br>食事を抜いたり急な運動量増加で帳尻を合わせるのではなく、睡眠・食事・活動の状態を観察して調整する。</div>
+<h3>基準と目標</h3>
+<table>
+<tr><th>項目</th><th>値・方針</th></tr>
+<tr><td>2026年3月22日の開始体重</td><td>86.2kg</td></tr>
+<tr><td>見直し開始</td><td>2026年9月10日</td></tr>
+<tr><td>見直し時の固定基準（7日平均）</td><td>84.00kg</td></tr>
+<tr><td>最終目標体重</td><td>75.0kg</td></tr>
+<tr><td>今後の確認</td><td>食事量と活動の記録を続け、7日・28日平均の推移を確認する</td></tr>
+</table>
+<hr>
+
+<h2>体重・体調・分析</h2>
+<h3>体重と移動平均</h3>
+<table>
+<tr><th>項目</th><th>10月23日の記録</th><th>見方</th></tr>
+<tr><td>体重</td><td>82.9kg</td><td>前日82.8kgから＋0.1kg</td></tr>
+<tr><td>体脂肪率</td><td>25.4％</td><td>日々の変動を長期の変化と混同しない</td></tr>
+<tr><td>7日平均</td><td>82.87kg</td><td>管理表の前週比＋0.14kg</td></tr>
+<tr><td>28日平均</td><td>83.01kg</td><td>管理表の前月比−0.82kg</td></tr>
+<tr><td>見直し時の固定基準との差</td><td>−1.13kg</td><td>84.00kgとの差。10月8日時点の達成判定とは別</td></tr>
+<tr><td>目標までの差</td><td>＋7.9kg</td><td>75.0kgに対する現在体重の差</td></tr>
+</table>
+<p>7日平均は管理表の比較値でやや増加、一方で28日平均は低下していた。日々の増減には水分量や食事の影響もあるため、体脂肪の増減を単日の測定値だけで断定しない。比較期間は管理表に表示された値を使用している。</p>
+<h3>睡眠・コンディション</h3>
+<table>
+<tr><th>項目</th><th>機器の表示</th></tr>
+<tr><td>実睡眠時間</td><td>7時間36分</td></tr>
+<tr><td>ベッドにいた時間</td><td>8時間17分</td></tr>
+<tr><td>睡眠スコア・効率</td><td>85・92％</td></tr>
+<tr><td>レム睡眠・深い睡眠</td><td>1時間38分・50分</td></tr>
+<tr><td>コンディションスコア</td><td>77</td></tr>
+<tr><td>安静時心拍数</td><td>49bpm</td></tr>
+<tr><td>HRV</td><td>34ms</td></tr>
+<tr><td>体表温の偏差</td><td>＋0.2℃</td></tr>
+<tr><td>呼吸数</td><td>16.8回／分</td></tr>
+<tr><td>回復指数</td><td>要注意</td></tr>
+</table>
+<p>睡眠時間は7時間を超えている一方、回復指数には注意表示があった。機器のスコアは参考指標として扱い、自覚的な疲れや体調とあわせて判断したい。</p>
+<hr>
+
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<p>ご飯100g、納豆、卵、キムチ、チーズ少量、ゴールドキウイ。炭水化物だけでなく、たんぱく質源や果物も組み合わせた朝食だった。</p>
+<p>写真や分量に基づく概算は約380〜460kcal。調味料・具材の量で変動する推定値であり、正確な計量値ではない。</p>
+<h3>食事全体について</h3>
+<p>その他の食事については、当日の食事区分・内容を確定できる情報だけを掲載する方針とした。食事の総摂取カロリーや1日の収支について、根拠のない合計値は出さない。</p>
+<hr>
+
+<h2>運動記録</h2>
+<p>この日の歩数・運動時間・消費カロリーについては、日付が一致する確定した集計値をここには掲載していない。翌日の活動と混同せず、機器の当日データに基づいて評価する。</p>
+<hr>
+
+<h2>今日の振り返り</h2>
+<h3>できたこと</h3>
+<p>弱点補強の10問で満点を取ることができた。また、クラシフィケーションツリーの全組合せ8件を、自分で漏れなく列挙できた。試験が近づく中で、知識を覚えるだけでなく使う練習が進んでいる。</p>
+<h3>改善すること</h3>
+<p>1スイッチカバレッジの問題では、T4の後にT1が続くペアを漏らした。状態遷移を扱う際は、すべての遷移ペアを先に洗い出し、作成した経路で一つずつチェックする。</p>
+<h3>明日に向けて</h3>
+<p>10月24〜25日は40問・120分の通し模試を予定している。10月19日の87.5％、20日の90％を踏まえ、次の模試では90％以上を目標にする。迷った問題や「変更後」「最少」「すべて」といった条件を見落としかけた問題も記録する。</p>
+<hr>
+
+<h2>週1回の評価と見直し</h2>
+<p>7日平均82.87kgは見直し開始時の84.00kgより1.13kg低い。管理表の前週比は＋0.14kgだが、28日平均は前月比較で低下している。目先の1日だけで評価を変えず、継続できる食事・活動の工夫と体調を合わせて確認する。次の週次評価は10月29日を目安とする。</p>
+<div class="point"><b>見直しルール</b><ul>
+<li>平均体重が下がり、体調も良ければ今の取り組みを継続する。</li>
+<li>停滞が続く場合、食事量や日々の活動の具体的な行動を一つずつ調整する。</li>
+<li>運動や食事制限で睡眠・回復を犠牲にしない。</li>
+</ul></div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+<li><a href="./261022.html">10月22日：デシジョンテーブルの簡単化とペアワイズ演習</a></li>
+<li><a href="./261020.html">10月20日：JSTQB ATA 模試40問</a></li>
+<li><a href="./261019.html">10月19日：JSTQB ATA 模試40問</a></li>
+</ul>
+<hr>
+<h2><a href="../../2026.html">ブログ</a></h2>
+<hr>
+<h2><a href="../../../05.height/height.html">我が家の身長と私の体重</a></h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
