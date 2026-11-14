@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年10月24日(土) ADC信号処理の比較検討とATA模試40問満点</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p><a href="./261023.html">← 前の記事</a> | <a href="./261025.html">次の記事 →</a></p>
+<h1>2026年10月24日(土) ADC信号処理の比較検討とATA模試40問満点</h1>
+<div id="toc"><b>目次</b><ul id="toc-list"></ul></div>
+
+<h2>今日の出来事</h2>
+<p>亀岡市のお祭りに行った。人がとても多く、混雑がきつかった。</p>
+<p>長女の模試の結果が振るわず、一緒に復習を進めた。自分の試験勉強に加えて、長女の勉強にも向き合う一日になった。</p>
+<p>プールで子どもたちが準備体操をする様子と、踏切を通過する電車を動画に残した。</p>
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+<li>ADC信号処理について、加算なし・8回加算・128回加算とクリッピングの比較を検討した。</li>
+<li>比較検討の内容を、技術マニュアルの構成を参考に結果書へ整理した。</li>
+<li>JSTQB ATA v3.1.1の学習用模試40問を完了。前半20問、後半20問とも全問正解した。</li>
+<li>長女と一緒に模試の復習を進めた。</li>
+</ul>
+<hr>
+
+<h2>技術ログ</h2>
+<h3>ADCの加算・クリッピングと誤判定率の比較</h3>
+<p>ADCノイズとヒステリシスの関係を整理し、加算なし・8回加算・128回加算について、クリッピングの有無による3σ値と誤判定率を比較した。表示LEDの点灯・消灯に伴うVDDAの変動や、周期性のあるノイズの可能性も検討した。</p>
+<p>結果書では処理構成、クリッピングによるばらつきの変化、ON/OFFの往復誤判定、更新方式の影響を整理した。独立した正規ノイズを仮定する理論モデルと実機の結果を分けて扱い、モデルの前提と実際のノイズの違いを確認することが次の課題となった。</p>
+
+<h3>JSTQB ATA・40問模試</h3>
+<p>11月3日の受験に向け、全章混合のオリジナル模試に取り組んだ。公式問題ではなく、今回は各問1点の学習用採点。</p>
+<table>
+<tr><th>区分</th><th>結果</th></tr>
+<tr><td>前半・問1〜20</td><td>20/20問正解</td></tr>
+<tr><td>後半・問21〜40</td><td>20/20問正解</td></tr>
+<tr><td>合計</td><td>40/40問正解・正答率100％</td></tr>
+<tr><td>今回の目標</td><td>30/40問以上を達成</td></tr>
+</table>
+
+<h3>ポイント</h3>
+<ul>
+<li>リスクは変更後の発生可能性と影響度で再計算する。</li>
+<li>2値境界値分析では、各境界を挟む隣接した値を選ぶ。</li>
+<li>状態遷移では、各遷移の終了状態と次の開始状態がつながるか確認する。</li>
+<li>0スイッチは個々の遷移、1スイッチは連続する2遷移のカバレッジを確認する。</li>
+<li>ペアワイズで全ペアをカバーしても、特定の3因子の相互作用まで保証されるわけではない。</li>
+<li>機能適切性・習得性、相互運用性・共存性など、似た品質特性を状況に応じて区別する。</li>
+<li>自動回帰テストが全件合格しても、追加要求のテストが揃っているかは別途確認する。</li>
+</ul>
+
+<h3>まとめ</h3>
+<p>今回は誤答なし。基本的な判断を問う問題が中心だったため、満点だけで本番への準備が十分とは決めず、次回は長めの状況文や複数条件を含む応用問題で確認する予定。</p>
+<hr>
+
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+<b>記録を、体重を変える行動につなげる。</b>
+<p>食事と活動の具体策を決め、行動の実行と平均体重の変化を分けて評価する。結果が出ない場合は方法を見直し、食事抜きや罰としての運動には頼らない。</p>
+</div>
+<h3>今回の基準と目標</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>体重管理の開始</td><td>2026年3月22日・86.2kg</td></tr>
+<tr><td>見直し開始</td><td>2026年9月10日</td></tr>
+<tr><td>固定基準の7日平均</td><td>84.00kg</td></tr>
+<tr><td>4週間の仮目標</td><td>10月8日までに7日平均を1.0kg減らす。達成状況は評価未確定。</td></tr>
+<tr><td>最終目標</td><td>75.0kg</td></tr>
+<tr><td>次の週次評価日</td><td>2026年10月29日</td></tr>
+</table>
+<h3>今週取り組む行動</h3>
+<table>
+<tr><th>項目</th><th>具体策</th><th>今日の結果</th></tr>
+<tr><td>食事の行動目標</td><td>未設定</td><td>未確認</td></tr>
+<tr><td>活動の行動目標</td><td>未設定</td><td>未確認</td></tr>
+</table>
+<hr>
+
+<h2>体重・体調・分析</h2>
+<h3>平均体重による分析</h3>
+<table>
+<tr><th>分析項目</th><th>値・判定</th></tr>
+<tr><td>当日の体重・前日比</td><td>測定値を確認できず、算出不可</td></tr>
+<tr><td>7日平均・直前7日平均との差</td><td>期間内の測定値が揃わず算出不可</td></tr>
+<tr><td>28日平均・直前28日平均との差</td><td>元データ不足のため算出不可</td></tr>
+<tr><td>365日平均</td><td>元データ不足のため算出不可</td></tr>
+<tr><td>累積平均</td><td>未確認。過去の記録開始時の基準81.4kgとは区別する。</td></tr>
+</table>
+<h3>目標への進捗</h3>
+<p>目標は75.0kg。当日の体重と期間平均を確認できていないため、目標までの差、固定基準84.00kgからの変化、週平均の変化と到達時期は算出しない。</p>
+
+<h3>体組成・コンディション</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>体脂肪率・BMI・内臓脂肪レベル</td><td>未確認</td></tr>
+<tr><td>体調・疲労感</td><td>お祭りの人出が多く、混雑がきつかった。</td></tr>
+<tr><td>睡眠スコア</td><td>86（Oura表示）</td></tr>
+<tr><td>合計睡眠</td><td>8時間7分</td></tr>
+<tr><td>ベッドにいた時間</td><td>10時間00分</td></tr>
+<tr><td>睡眠効率</td><td>81％</td></tr>
+<tr><td>レム睡眠</td><td>1時間48分・22％</td></tr>
+<tr><td>深い睡眠</td><td>1時間1分・12％</td></tr>
+<tr><td>平均血中酸素ウェルネス</td><td>95％（機器の推定値）</td></tr>
+<tr><td>コンディションスコア</td><td>75（Oura表示）</td></tr>
+<tr><td>安静時心拍数</td><td>49bpm</td></tr>
+<tr><td>心拍変動</td><td>34ミリ秒</td></tr>
+<tr><td>体表温の偏差</td><td>＋0.3℃（機器の基準からの偏差）</td></tr>
+<tr><td>呼吸数</td><td>17.0回/分</td></tr>
+</table>
+<div class="memo">
+<b>今日の分析</b>
+<p>睡眠時間は8時間7分。外出では混雑の負担を感じた。睡眠や体調の表示値は機器の推定として記録し、体重の増減や原因は判断を保留する。</p>
+</div>
+<hr>
+
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<p>内容・量は未確認。</p>
+<h3>昼食</h3>
+<p>時間帯を確定できる記録は未確認。確認できた食事は下記にまとめる。</p>
+<h3>夕食</h3>
+<p>内容・量は未確認。</p>
+<h3>確認できた食事・間食</h3>
+<ul>
+<li>卵入りのご飯料理と、茶色い具材が入った一皿。料理名と重量、具材の詳細は未確認。</li>
+<li>チョコレートのコーティングとトッピングがあるドーナツ1個の写真。商品名と実際に食べた量は未確認。</li>
+</ul>
+<p>写真だけでは油や具材の量、食べた量を確定できないため、カロリーは未確定。</p>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>摂取カロリー</td><td>食事と摂取量の確認不足により未確定</td></tr>
+<tr><td>合計消費カロリー</td><td>10月24日分は未確認</td></tr>
+<tr><td>推定収支（摂取−合計消費）</td><td>算出不可</td></tr>
+</table>
+<p>確認できない食事は0kcalにしない。次回の記録では、食べた量や追加分も合わせて残すことを改善案とする。</p>
+<hr>
+
+<h2>運動記録</h2>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>外出</td><td>亀岡市のお祭りへ出かけた。</td></tr>
+<tr><td>運動の種類・距離・時間</td><td>当日分は未確認</td></tr>
+<tr><td>歩数</td><td>当日分は未確認</td></tr>
+<tr><td>筋トレ</td><td>未確認</td></tr>
+<tr><td>活動消費・合計消費</td><td>当日分は未確認</td></tr>
+</table>
+<p>プールの動画は自身の運動として計上しない。活動と合計消費は重複加算せず、日付が異なる記録も混ぜない。</p>
+<hr>
+
+<h2>今日の振り返り</h2>
+<h3>取り組めたこと</h3>
+<p>ADC信号処理の比較検討を進め、ATAの40問模試では全問正解できた。長女の模試も一緒に復習した。</p>
+<h3>負担に感じたこと</h3>
+<p>お祭りは人が多すぎて、混雑がきつかった。</p>
+<h3>明日に向けて</h3>
+<p>ATAは長めの状況文と複数条件を含む応用問題で理解を確認する予定。食事や活動は、実際の量と当日分の数値を確認してから振り返る。</p>
+<hr>
+
+<h2>週1回の評価と見直し</h2>
+<p>次の評価日：10月29日。</p>
+<div class="point">
+<b>見直しルール</b>
+<ul>
+<li>平均体重と体調、行動の実行状況を分けて確認する。</li>
+<li>単日の増加だけで食事量を大きく減らさない。</li>
+<li>2〜3週間の傾向と記録の抜けを確認し、必要なら食事か活動の一つを小さく変更する。</li>
+<li>行動を実行しにくい場合は、続けやすい内容へ見直す。</li>
+<li>強い空腹や疲労などが続く場合は制限を強めず、体調を優先する。</li>
+</ul>
+</div>
+<hr>
+
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+<ul>
+<li>記録を出発点として、実行する行動と確認日を決める。</li>
+<li>いつ・何を・どの量にするかを具体的にする。</li>
+<li>結果が出ない方法は、努力不足と決めつけず見直す。</li>
+<li>体重の結果と行動の実行を分け、数週間の流れで判断する。</li>
+<li>食べ過ぎた翌日も食事を抜かず、通常の食事へ戻す。</li>
+<li>体調を犠牲にせず、続けられる具体策を積み重ねる。</li>
+</ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<p>未設定</p>
+<hr>
+<h2><a href="../../2026.html">ブログ</a></h2>
+<hr>
+<h2><a href="../../../05.height/height.html">我が家の身長と私の体重</a></h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  let currentH2Li = null, currentSubUl = null, sectionIndex = 0;
+  document.querySelectorAll("h2, h3").forEach(function (header) {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (!currentH2Li) {
+      tocList.appendChild(li);
+    } else {
+      if (!currentSubUl) {
+        currentSubUl = document.createElement("ul");
+        currentH2Li.appendChild(currentSubUl);
+      }
+      currentSubUl.appendChild(li);
+    }
+  });
+});
+</script>
+</body>
+</html>
