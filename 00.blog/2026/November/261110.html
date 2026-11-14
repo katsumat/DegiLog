@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年11月10日(火) ファイバセンサの論文設計と20 nsのタイミング精度</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./261109.html">← 前の記事</a> |
+<a href="./261111.html">次の記事 →</a>
+</p>
+<h1>2026年11月10日(火) ファイバセンサの論文設計と20 nsのタイミング精度</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>ファイバセンサの開発経験を題材に、エンベデッドシステムスペシャリスト（ES）の論文の参考書を読み進めた。学ぶ理由を考える中で、エンジニアとして目指したい仕事を言葉にした。トップページに載せる紹介文の構成も考えた。</p>
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>『エンベデッドシステムスペシャリスト 合格論文の書き方・事例集』の1.1・1.2・1.4・1.5と、第2章の2.1を読み進めた。</li>
+  <li>令和5年度秋期・午後Ⅱ問3を使い、問題文の趣旨と設問、自分の章立てを対応させる方法を確認した。</li>
+  <li>タイマを選んだ理由について、20 nsのタイミング精度とS/N比の関係を自分で一文に書いた。</li>
+  <li>デュプレックスシステム、IPコア、SoCの意味を手元の参考書でも確認した。</li>
+</ul>
+<hr>
+
+<h2>エンジニアとして目指すこと</h2>
+<p>開発設計の仕事は楽しい。70歳くらいまで設計に携わることを一つの目標に、最近は仕事の外でも学ぶ時間を取っている。</p>
+<p>エンジニアとして、小さくてもいいから、自分の名前が残る仕事がしたい。開発で生まれた工夫を特許として残したり、技術論文を社外で発表したりしたい。いつかは、実務で得た知見を一冊の本にまとめたい。</p>
+<p>以前、社内の昇級試験で、論文を思うように書けなかったことがある。まずは、開発で何を考え、なぜその設計を選んだのかを、自分の言葉で論文にまとめる力を身につけたい。</p>
+<p>トップページの紹介文は、「今年で40歳。」から始まる元の語りを生かし、「エンジニアとして目指すこと」という見出しを加える構成を考えた。</p>
+<hr>
+
+<h2>技術ログ</h2>
+<h3>問題文から章立てへつなげる</h3>
+<p>論文では、要求を分析し、機能要件と非機能要件に適合する基盤を選ぶことが問われている。さらに、コストを踏まえてハードウェアとソフトウェアの分担を検討した判断を説明する。</p>
+<p>参考書のp.27〜28では、問題文の各箇所に、自分の論文で使う節の番号を振っている。同じ番号を設問文にも書き込み、余白に「要件から何を選んだか」を短くメモする。</p>
+<table>
+  <thead>
+    <tr><th scope="col">参考書の番号</th><th scope="col">前回作った章立て</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1.3 要件に対して選定した基盤</td><td>1-2 要件に対して選定した基盤</td></tr>
+    <tr><td>1.4 選定で最も重要と考えた内容</td><td>1-3 選定で最も重要と考えた内容</td></tr>
+  </tbody>
+</table>
+<p>ファイバセンサの題材では、従来50 µsの検出応答を30 µsへ短縮する目標がある。投光やA/D変換開始の時刻を制御するため、タイマとA/D変換器を備えたSTM32F205を選んだ経験を、要件と結び付けて整理する。</p>
+
+<h3>判断の根拠を「なぜならば」で書く</h3>
+<p>参考書では、専門家としての考えと、その根拠を読み手に伝える箇所を「キラーメッセージ」と呼んでいる。「私はこう判断した」に続けて「なぜならば」と理由を書く方法を練習した。</p>
+<p>自分で書いたのは、受光信号の取得タイミングに20 nsの精度が必要で、時刻がずれるとS/N比が低下するという理由だった。「A/D変換はAC波形」と書いた箇所は、「A/D変換の対象となる受光信号」を主語にすると明確になる。</p>
+<p>今回の文章案では、20 nsを「投光を基準に定めたサンプリング時刻からの許容ずれ」と置いて、次のように整理した。</p>
+<blockquote>
+  <p>私は、投光とA/D変換開始の時刻をタイマで制御する構成を選んだ。なぜならば、受光信号の電圧は時間とともに変化し、サンプリング時刻がばらつくと、同じ受光条件でもA/D変換値が変動してS/N比が低下するからである。このため、投光を基準に定めたサンプリング時刻からのずれを20 ns以内に抑える必要があった。</p>
+</blockquote>
+<p>次は、20 nsという値を決めた根拠と、どの時刻を基準にした精度なのかを、当時の設計条件に照らして確かめる。検出応答の目標30 µsと、計測タイミングの精度20 nsは、それぞれの役割が伝わるように書く。</p>
+
+<h3>参考書で調べた用語</h3>
+<table>
+  <thead>
+    <tr><th scope="col">用語</th><th scope="col">確認した意味</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>デュプレックスシステム</td><td>現用系と待機系を用意し、現用系の故障時に待機系が処理を引き継ぐ二重化構成。</td></tr>
+    <tr><td>待機系の状態</td><td>コールドは停止、ウォームはシステムが起動してアプリが停止、ホットは同じアプリを動かして引継ぎに備える。</td></tr>
+    <tr><td>デュアルシステム</td><td>2台で同じ処理を行い、互いの結果を照合する構成。</td></tr>
+    <tr><td>IPコア</td><td>半導体設計に組み込んで再利用できる回路の設計資産。STM32F205に搭載されたArm Cortex-M3はCPUコアの例。</td></tr>
+    <tr><td>SoC</td><td>CPUやメモリなどの機能を1チップに集約したもの。IPコアの再利用によって、回路を一から設計する場合に比べて設計期間を短縮できる。</td></tr>
+  </tbody>
+</table>
+<p>IPはIntellectual Propertyの略。intellectualは知性や思考に関すること、propertyは財産や所有物を表す。回路の設計にも財産としての価値があると捉えると、IPコアという言葉が理解しやすくなった。</p>
+<p>手元の参考書では、デュプレックスシステムはp.55、IPコアとSoCはp.117に掲載されていた。関連問題として、平成31年度春期・午前Ⅱ問20のSoC開発の問題も確認した。</p>
+
+<h3>今回の試験形式と参考資料</h3>
+<p>11月10日に確認したIPAの案内では、令和8年度後期ESはCBT方式。科目B-2は120分の論述式で、3問から1問を選択する。読み手が判断と根拠をたどれるよう、段落を分けて書く練習を進める。</p>
+<ul>
+  <li><a href="https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_pm2_qs.pdf" target="_blank" rel="noopener noreferrer">IPA 令和5年度秋期・午後Ⅱ 問題冊子（問3）</a></li>
+  <li><a href="https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_es_am2_qs.pdf" target="_blank" rel="noopener noreferrer">IPA 平成31年度春期・午前Ⅱ 問題冊子（問20）</a></li>
+  <li><a href="https://www.ipa.go.jp/shiken/kubun/es.html" target="_blank" rel="noopener noreferrer">IPA エンベデッドシステムスペシャリスト試験</a></li>
+  <li><a href="https://www.st.com/resource/en/datasheet/stm32f205zc.pdf" target="_blank" rel="noopener noreferrer">STMicroelectronics STM32F205/207データシート</a></li>
+  <li><a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-007.pdf" target="_blank" rel="noopener noreferrer">Analog Devices サンプリング時刻のばらつきとS/N比の解説</a></li>
+</ul>
+<hr>
+
+<h2>減量の方針と今週の実行計画</h2>
+<p>体重は週平均の推移で振り返り、食事と活動は具体的に何を実行できたかを確認する。好きな仕事を長く続けるためにも、体調を整えながら75.0 kgを目指す。</p>
+<table>
+  <tr><th scope="row">体重管理の開始</th><td>2026年3月22日、86.2 kg</td></tr>
+  <tr><th scope="row">見直し開始日と固定基準</th><td>2026年9月10日、7日平均84.00 kg</td></tr>
+  <tr><th scope="row">4週間の仮目標</th><td>10月8日までに固定基準から−1.0 kg。期限時点の達成判定は保留。</td></tr>
+  <tr><th scope="row">最終目標</th><td>75.0 kg</td></tr>
+  <tr><th scope="row">次の週次評価日</th><td>2026年11月13日(金)</td></tr>
+</table>
+<h3>継続する行動案</h3>
+<p>今週の確定した行動目標は未確認。これまでの提案を、次の行動案として置く。</p>
+<table>
+  <thead>
+    <tr><th scope="col">項目</th><th scope="col">行動案</th><th scope="col">11月10日の記録</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">食事</th><td>夕食のご飯を量り、おかわりの有無も記録する。</td><td>朝143.5 g、昼113 gを計量。夕食の主食量と追加分は未確認。</td></tr>
+    <tr><th scope="row">活動</th><td>昼休みに10分歩く。</td><td>ウォーキング4回を記録。昼休みの実施は未確認。</td></tr>
+  </tbody>
+</table>
+<hr>
+
+<h2>体重・体調・分析</h2>
+<h3>体重と平均の推移</h3>
+<table>
+  <thead>
+    <tr><th scope="col">項目</th><th scope="col">11月10日の記録</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">朝の体重</th><td>85.1 kg。前日84.9 kgから＋0.2 kg。</td></tr>
+    <tr><th scope="row">7日平均</th><td>84.53 kg。管理表の前週差表示は＋0.48 kg。</td></tr>
+    <tr><th scope="row">28日平均</th><td>83.74 kg。管理表の前月差表示は＋0.45 kg。</td></tr>
+    <tr><th scope="row">365日平均</th><td>83.39 kg（管理表表示）。</td></tr>
+    <tr><th scope="row">累積平均</th><td>83.31 kg（管理表表示）。現在体重との差は＋1.79 kg。</td></tr>
+    <tr><th scope="row">固定基準との差</th><td>7日平均84.53 kg − 84.00 kg ＝ ＋0.53 kg。</td></tr>
+    <tr><th scope="row">75.0 kgまでの差</th><td>10.1 kg。</td></tr>
+  </tbody>
+</table>
+<p>平均値と比較表示は管理表から転記した。算出に使われた測定日数と比較期間の定義は未確認。到達時期は未算出とし、次の週次評価で食事と活動の記録を合わせて見直す。</p>
+<h3>体組成と11月10日朝のコンディション</h3>
+<table>
+  <tr><th scope="row">体脂肪率</th><td>26.3％</td></tr>
+  <tr><th scope="row">BMI・内臓脂肪レベル</th><td>26.6・12.5（管理表表示）</td></tr>
+  <tr><th scope="row">睡眠</th><td>7時間9分、睡眠スコア82、睡眠効率84％（Oura表示）</td></tr>
+  <tr><th scope="row">睡眠の内訳</th><td>レム睡眠1時間33分、深い睡眠52分（Oura推定）</td></tr>
+  <tr><th scope="row">コンディションスコア</th><td>81（Oura表示）</td></tr>
+  <tr><th scope="row">安静時心拍数・心拍変動</th><td>46 bpm・39 ms（Oura表示）</td></tr>
+  <tr><th scope="row">自覚的な体調・空腹感・疲労感</th><td>未記録</td></tr>
+</table>
+<hr>
+
+<h2>食事記録</h2>
+<table>
+  <thead>
+    <tr><th scope="col">区分</th><th scope="col">内容と量</th><th scope="col">参考推定</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">朝食</th><td>ご飯143.5 g、卵、納豆、梅干しとじゃこに見える具、ヨーグルト、ミロ。</td><td>約550〜750 kcal</td></tr>
+    <tr><th scope="row">昼食</th><td>ご飯113 g、ハンバーグに見える主菜と野菜入りソース、キャベツのサラダ、味噌汁。</td><td>約550〜850 kcal</td></tr>
+    <tr><th scope="row">夕食</th><td>豆腐と練り物の煮物、肉のスライスをのせたサラダ、味噌汁。</td><td>約450〜750 kcal</td></tr>
+    <tr><th scope="row">間食・追加の飲み物</th><td>内容・量とも未確認。</td><td>未算出</td></tr>
+  </tbody>
+</table>
+<p>ご飯の量は朝の計量表示と昼の記録を反映した。カロリーは写真の盛付量をもとにした幅のある推定で、料理名や材料の一部も見た目から整理した。飲料の量、調味料、食べ残し、おかわり・追加分は未確認。</p>
+<h3>1日の摂取量と収支</h3>
+<table>
+  <tr><th scope="row">記録された3食の参考合計</th><td>約1,550〜2,350 kcal（写真からの推定）</td></tr>
+  <tr><th scope="row">1日の摂取カロリー</th><td>間食や追加分の確認がそろっていないため未確定。</td></tr>
+  <tr><th scope="row">合計消費カロリー</th><td>2,738 kcal（11月10日のOura推定）</td></tr>
+  <tr><th scope="row">収支（摂取 − 合計消費）</th><td>摂取量が未確定のため算出保留。</td></tr>
+</table>
+<hr>
+
+<h2>運動記録</h2>
+<p>11月10日のOura記録は10,893歩、活動時間1時間7分、アクティビティスコア89。ウォーキングは朝と夜に計4回だった。</p>
+<table>
+  <thead>
+    <tr><th scope="col">開始時刻</th><th scope="col">時間</th><th scope="col">距離</th><th scope="col">消費量の表示</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>7:13</td><td>15分</td><td>1.23 km</td><td>68 kcal</td></tr>
+    <tr><td>8:27</td><td>22分</td><td>1.00 km</td><td>95 kcal</td></tr>
+    <tr><td>19:18</td><td>18分</td><td>0.92 km</td><td>80 kcal</td></tr>
+    <tr><td>20:36</td><td>12分</td><td>0.94 km</td><td>55 kcal</td></tr>
+    <tr><th scope="row">合計</th><td>67分</td><td>4.09 km</td><td>298 kcal</td></tr>
+  </tbody>
+</table>
+<table>
+  <tr><th scope="row">活動消費</th><td>552 kcal／目標450 kcal（Oura表示）</td></tr>
+  <tr><th scope="row">合計消費</th><td>2,738 kcal（Oura推定）</td></tr>
+  <tr><th scope="row">非活動時間</th><td>12時間3分、毎時間活動のアラート2件（Oura表示）</td></tr>
+  <tr><th scope="row">筋トレ</th><td>実施状況は未記録。</td></tr>
+</table>
+<p>ウォーキングの消費量と活動消費は、合計消費に含まれる。活動記録は、翌朝の画面で「昨日」と表示された11月10日分を反映した。</p>
+<hr>
+
+<h2>今日の振り返り</h2>
+<p>学ぶ理由を言葉にすると、論文を書く練習を続けたい理由もはっきりした。今日、自分で書いた一文には、20 nsという設計条件と、守りたいS/N比が入っていた。次は、その数値を決めた根拠を思い出し、判断の理由まで自分の言葉で書いてみる。</p>
+<p>食事では朝と昼のご飯を計量し、活動では4回のウォーキングを記録できた。体重の週平均と、実際に確認できた食事・活動を照らして振り返る。</p>
+<hr>
+
+<h2>週1回の評価と見直し</h2>
+<p>次の評価日は11月13日（金）。7日平均の推移と、食事の計量・追加分の記録、活動の実行状況を確認する。</p>
+<hr>
+
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>食事と活動の行動目標は、それぞれ一つに絞り、いつ、何を、どの程度行うかまで決める。</li>
+    <li>体重は平均の推移を見て、行動を実行できたかも合わせて振り返る。</li>
+    <li>空腹感や疲労、体調を記録し、続けられる方法に調整する。</li>
+  </ul>
+</div>
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261108.html">11月8日 ES論文のキーセンテンスと論述マイルストーン</a></li>
+  <li><a href="./261109.html">11月9日 七五三と十三参り、ESの排他制御</a></li>
+</ul>
+<hr>
+<h2><a href="../../2026.html">ブログ</a></h2>
+<hr>
+<h2><a href="../../../05.height/height.html">我が家の身長と私の体重</a></h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
