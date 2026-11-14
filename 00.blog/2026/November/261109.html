@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年11月09日(月) 七五三と十三参り、ESの排他制御</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./261108.html">← 前の記事</a> |
+<a href="./261110.html">次の記事 →</a>
+</p>
+<h1>2026年11月09日(月) 七五三と十三参り、ESの排他制御</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>次男の七五三と長女の十三参りで、家族でお参りに行った。長女は花柄の着物、次男は羽織袴。境内では、長女が次男を後ろから抱き寄せ、その隣に長男が並んで、きょうだい3人で記念写真を撮った。</p>
+<p>お参りのあとは、みんなで権太呂へ。ざるそばのセットを昼食に食べた。</p>
+<hr>
+
+<h2>今日の進捗</h2>
+<p>エンベデッドシステムスペシャリスト（ES）の午前Ⅱ（科目A-2）対策として、排他制御とタスク間同期について、学習用のオリジナル問題を3題解いた。問1では三つの仕組みの使い分けを取り違えた。問2では、ロックを取得できない測定タスクが解放待ちに入り、通信タスクが動くと答えられた。問3では、優先度継承の有無による実行順と待ち時間を見直した。</p>
+<hr>
+
+<h2>技術ログ</h2>
+<h3>ミューテックスとセマフォの使い分け</h3>
+<table>
+  <thead>
+    <tr><th scope="col">場面</th><th scope="col">仕組み</th><th scope="col">判断の根拠</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>二つのタスクでSPIバスを共有する</td><td>ミューテックス</td><td>バスを使うタスクがロックを取得し、転送を終えた同じタスクが解放する。</td></tr>
+    <tr><td>測定完了を別のタスクに知らせる</td><td>バイナリセマフォ</td><td>未処理の通知が最大1件なので、通知の有無を0と1で表せる。</td></tr>
+    <tr><td>送信用バッファ3本の空きを管理する</td><td>カウンティングセマフォ</td><td>空き本数を0〜3で管理し、使用時に減らして返却時に増やす。</td></tr>
+  </tbody>
+</table>
+
+<h3>優先度継承で待ち時間が変わる理由</h3>
+<p>練習問題では、低優先度の通信タスクLがロックを保持し、高優先度の測定タスクHはその解放を待つ。中優先度のログタスクMが実行可能になった時点で、Lの残り処理時間は4 µs、Mの処理時間は10 µs。切替時間を0として、そこからHがロックを取得するまでを比べた。</p>
+<table>
+  <thead>
+    <tr><th scope="col">優先度継承</th><th scope="col">Hが取得するまでの流れ</th><th scope="col">Hの待ち時間</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>なし</td><td>Mが先に実行 → Lが実行して解放 → Hが取得</td><td>10 ＋ 4 ＝ 14 µs</td></tr>
+    <tr><td>あり</td><td>LがHの優先度を引き継いで先に実行 → Lが解放 → Hが取得</td><td>4 µs</td></tr>
+  </tbody>
+</table>
+
+<h3>IPAの関連過去問</h3>
+<ul>
+  <li>2019年春期の午前Ⅱ・問7は優先度逆転の原因、問8はセマフォのP操作とV操作。 <a href="https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_es_am2_qs.pdf" target="_blank" rel="noopener noreferrer">IPA問題冊子</a></li>
+  <li>2023年秋期の午前Ⅱ・問6は、バイナリセマフォを使う二つのタスクがデッドロックする条件。 <a href="https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf" target="_blank" rel="noopener noreferrer">IPA問題冊子</a></li>
+</ul>
+<hr>
+
+<h2>減量の方針と今週の実行計画</h2>
+<p>体重は週平均で振り返り、食事と活動は決めた行動の実行状況をそれぞれ確認する。</p>
+<table>
+  <tr><th scope="row">体重管理の開始</th><td>2026年3月22日、86.2 kg</td></tr>
+  <tr><th scope="row">見直しの固定基準</th><td>2026年9月10日時点の7日平均、84.00 kg</td></tr>
+  <tr><th scope="row">4週間の仮目標</th><td>10月8日までに固定基準から−1.0 kg。達成判定は保留</td></tr>
+  <tr><th scope="row">最終目標</th><td>75.0 kg</td></tr>
+</table>
+<h3>今週の行動案</h3>
+<table>
+  <thead>
+    <tr><th scope="col">項目</th><th scope="col">行動案</th><th scope="col">11月9日の実行状況</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">食事</th><td>夕食のご飯を量り、おかわりの有無を記録する。</td><td>未確認</td></tr>
+    <tr><th scope="row">活動</th><td>昼休みに10分歩く。</td><td>昼休みの実施は未確認</td></tr>
+  </tbody>
+</table>
+<hr>
+
+<h2>体重・体調・分析</h2>
+<table>
+  <tr><th scope="row">朝の体重</th><td>84.9 kg（前日84.6 kgから＋0.3 kg）</td></tr>
+  <tr><th scope="row">体脂肪率</th><td>25.5％</td></tr>
+  <tr><th scope="row">7日平均</th><td>84.43 kg（管理表の表示値。固定基準との差は＋0.43 kg）</td></tr>
+  <tr><th scope="row">28日平均</th><td>83.69 kg（管理表の表示値）</td></tr>
+  <tr><th scope="row">75.0 kgまでの差</th><td>9.9 kg</td></tr>
+  <tr><th scope="row">11月9日朝の睡眠・体調</th><td>未確認</td></tr>
+</table>
+<p>直前の比較期間の平均や測定日数は未確認。単日の増減と週平均の変化を分けて見る。</p>
+<hr>
+
+<h2>食事記録</h2>
+<table>
+  <thead>
+    <tr><th scope="col">区分</th><th scope="col">内容</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">朝食</th><td>ごまパンのたまごサンド、サラダ、コーヒー</td></tr>
+    <tr><th scope="row">昼食</th><td>権太呂のざるそば、小盛りの炊き込みご飯、小鉢、漬物</td></tr>
+    <tr><th scope="row">間食</th><td>抹茶アイス、みかん1個</td></tr>
+    <tr><th scope="row">夕食</th><td>煮物、キムチ入りサラダ、本麒麟</td></tr>
+  </tbody>
+</table>
+
+<h3>1日の摂取量と収支</h3>
+<table>
+  <tr><th scope="row">摂取カロリー</th><td>約1,540〜2,180 kcal（食事記録からの推定）</td></tr>
+  <tr><th scope="row">合計消費カロリー</th><td>2,639 kcal（Ouraの推定値）</td></tr>
+  <tr><th scope="row">推定収支（摂取 − 合計消費）</th><td>約−1,100〜−460 kcal</td></tr>
+</table>
+<p>摂取量は料理の量や調味料を見積もった値。夕食の本麒麟は350 mL缶1本と仮定した。</p>
+<hr>
+
+<h2>運動記録</h2>
+<p>Ouraでは7,822歩、活動時間51分、活動消費429 kcal（目標250 kcal）、アクティビティスコア93。活動消費は合計消費に含まれる。</p>
+<table>
+  <thead>
+    <tr><th scope="col">ウォーキングの開始</th><th scope="col">時間</th><th scope="col">距離</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>10:02</td><td>16分</td><td>0.41 km</td></tr>
+    <tr><td>15:39</td><td>12分</td><td>0.37 km</td></tr>
+    <tr><td>20:10</td><td>23分</td><td>0.70 km</td></tr>
+  </tbody>
+</table>
+<hr>
+
+<h2>今日の振り返り</h2>
+<p>問3では、Mが先に動くと14 µsかかることは計算できたが、その結果を継承ありのケースに当てはめていた。次は、ロックの保持者と待ち状態のタスクを書き出し、実行できるタスク同士の優先度を比べてから時間を計算する。</p>
+<hr>
+
+<h2>週1回の評価と見直し</h2>
+<p>次の評価日は11月13日（金）。体重の週平均と、今週の食事・活動の実行状況を確認する。</p>
+<hr>
+
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>食事や活動の目標は、いつ、何を、どの程度行うかまで決める。</li>
+    <li>体重は平均の推移を見て、続けやすさや体調に合わせて行動を調整する。</li>
+  </ul>
+</div>
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261108.html">11月8日　ES論文のキーセンテンスと論述マイルストーン</a></li>
+</ul>
+<hr>
+
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
