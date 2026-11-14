@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年11月11日(水) 検出距離から決めた20 nsと400字の論文練習</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./261110.html">← 前の記事</a> |
+<a href="./261112.html">次の記事 →</a>
+</p>
+<h1>2026年11月11日(水) 検出距離から決めた20 nsと400字の論文練習</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+<h2>今日の出来事</h2>
+<p>今日は6時半に起きた。Ouraの睡眠バランスが「要注意」だったので理由を確認した。何だったかは忘れてしまった。</p>
+<p>寝室からリビングに降りると、長女がもう起きていた。普段より早くて珍しいと思っていると、妻も起きてきた。これはもっと珍しい。今日は次男の遠足で、お弁当を作るためだった。失礼しました🙂‍↕️</p>
+<p>家族の支度が重なると、洗面台が混んで自分の準備がなかなか進まない。起きてすぐなら空いているので、これからは起床直後に洗面を済ませ、歯磨きだけ朝食後にしよう。</p>
+
+<hr>
+<h2>今日の進捗</h2>
+<ul>
+  <li>エンベデッドシステムスペシャリスト試験の論文対策で、評価基準、作文と論文の違い、論文の題材の集め方を確認した。</li>
+  <li>朝の出来事を400字の論文風の文章に整え、ファイバセンサの設問イではサンプリング時刻の要求精度を決めた根拠を文章にした。</li>
+  <li>次は、投光とA/D変換開始をタイマで連動させた構成と、その評価条件を整理する。</li>
+</ul>
+
+<hr>
+<h2>技術ログ</h2>
+<h3>検出距離から決めた20 ns</h3>
+<p>ファイバセンサの設問イでは、投光とA/D変換開始の時刻をタイマで制御する構成を選んだ理由を整理した。サンプリング時刻がばらつくと、同じ受光条件でもA/D変換値が変動し、S/N比が低下する。</p>
+<p>応答時間の長いモードでは、受光波形のピークからサンプリング時刻が20 nsずれると、検出距離が約10％短くなる。この関係を根拠に、投光を基準に定めたサンプリング時刻からのずれを20 ns以内に抑えることを設計要件とした。</p>
+<p>検出距離への影響は要求値を決めた根拠になる。タイマを選んだ理由を書く段落では、投光を起点にA/D変換開始の時刻をどう定め、必要な精度を確保する構成にしたかを示す。</p>
+
+<h3>朝の作文を400字の論文風に整える</h3>
+<p>参考書の演習に沿って、冒頭に自分の判断を置き、根拠、具体例、考察を続けた。朝の支度では、洗面を起床直後に済ませる方針を明示し、効果を確認する方法も添えた。</p>
+<details>
+  <summary>400字の練習文を読む</summary>
+  <p>朝の支度を円滑に進めるため、私は洗面を起床直後に済ませ、歯磨きだけを朝食後に行う方針とした。家族の支度が重なる時間帯には洗面台が混み、自分の準備が進みにくくなる。起床直後なら他の家族が使っていないため、空いているうちに洗面を済ませられる。</p>
+  <p>具体的には、今朝は6時半に起床した。寝室からリビングに降りると、長女が既に起きていた。その後、妻も起きてきた。妻は次男の遠足に持たせる弁当を作るため、普段より早く起きた。この経験から、家族の予定によって支度を始める時刻が変わり、洗面台が混む時間帯も日によって異なり得ると判断した。</p>
+  <p>洗面を前倒しすると、朝食後に洗面台を使う時間を短くできる。今後は、手順を変える前後で、洗面台が空くまでの待ち時間と支度が終わる時刻を記録し、支度が円滑に進んだかを確かめる。家族が洗面台を使う時間が重なる場合は、空いている時間帯を把握し、自分で調整できる手順を見直すことが重要である。</p>
+</details>
+
+<h3>設問に合わせて論文の題材を組み立てる</h3>
+<ul>
+  <li>設問に沿って章を立て、問題文のキーセンテンスを確認する。経験から課題・判断・根拠を洗い出し、要約を作って本文を書く。</li>
+  <li>設問イやウで手順を説明するときは、重視した点と判断の根拠を示す。</li>
+  <li>参考書のカメラの事例では、撮影中に再検知すると動画データの上書きが起き得る。テストでは発生条件と原因の絞り込みを、設計では上書きを避けるためにリングバッファを選んだ判断を中心に書ける。</li>
+  <li>科目B-1の最後の5分は、空欄に加え、解答済みの設問で対象・条件・単位が合っているかの確認にも使う。</li>
+</ul>
+
+<h3>CBTでの出題形式と解答方法</h3>
+<p>IPAの実施案内で、今回のCBTでも従来の出題範囲、出題形式、出題数、試験時間、採点方式、配点、合格基準が適用されることを確認した。会場の画面で問題を読み、キーボードとマウスで解答する。</p>
+<table>
+  <thead><tr><th scope="col">科目</th><th scope="col">形式</th><th scope="col">時間</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">A-2（旧午前Ⅱ）</th><td>四肢択一、25問</td><td>40分</td></tr>
+    <tr><th scope="row">B-1（旧午後Ⅰ）</th><td>記述式、2問から1問</td><td>90分</td></tr>
+    <tr><th scope="row">B-2（旧午後Ⅱ）</th><td>論述式、3問から1問</td><td>120分</td></tr>
+  </tbody>
+</table>
+<p><a href="https://www.ipa.go.jp/shiken/2026/ap_koudo_sc_kikan.html">IPAの2026年度試験実施案内</a> ・ <a href="https://www.ipa.go.jp/shiken/kubun/es.html">IPAのES試験区分案内</a></p>
+
+<h3>ChatGPT Workの利用枠のリセット</h3>
+<p>対象のPlus・Proアカウントでは、Work／Codexの即時リセットを購入できる。対象の利用枠が回復し、新しい週間枠はリセット後の最初の利用から始まることを確認した。</p>
+<p><a href="https://help.openai.com/en/articles/20001507-paid-weekly-work-and-codex-rate-limit-resets">OpenAIの即時リセットの案内</a></p>
+
+<hr>
+<h2>減量の方針と今週の実行計画</h2>
+<p>食事の量と活動を記録し、週ごとに実行状況と平均体重を確認する。続けやすさも含めて、次の行動を決める。</p>
+<table>
+  <thead><tr><th scope="col">項目</th><th scope="col">記録</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">体重管理の開始</th><td>2026年3月22日、86.2 kg</td></tr>
+    <tr><th scope="row">見直し開始日と基準</th><td>2026年9月10日、開始時の7日平均84.00 kg</td></tr>
+    <tr><th scope="row">4週間の仮目標</th><td>10月8日までに開始時の7日平均から−1.0 kg。結果の評価は未確定。</td></tr>
+    <tr><th scope="row">最終目標</th><td>75.0 kg</td></tr>
+  </tbody>
+</table>
+<h3>継続する行動案</h3>
+<table>
+  <thead><tr><th scope="col">項目</th><th scope="col">行動案</th><th scope="col">11月11日の記録</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">食事</th><td>夕食のご飯を量り、おかわりの有無も記録する。</td><td>夕食のカツは追加分まで記録した。夕食のご飯量は未確認。</td></tr>
+    <tr><th scope="row">活動</th><td>昼休みに10分歩く。</td><td>朝と夕方以降にウォーキングを記録した。</td></tr>
+  </tbody>
+</table>
+
+<hr>
+<h2>体重・体調・分析</h2>
+<h3>平均体重と目標への進捗</h3>
+<table>
+  <thead><tr><th scope="col">項目</th><th scope="col">11月11日の値</th><th scope="col">比較</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">朝の体重</th><td>84.1 kg</td><td>前日85.1 kgから−1.0 kg</td></tr>
+    <tr><th scope="row">7日平均</th><td>84.47 kg</td><td>管理表の比較表示は＋0.34 kg。固定基準84.00 kgとの差は＋0.47 kg。</td></tr>
+    <tr><th scope="row">28日平均</th><td>83.80 kg</td><td>管理表の比較表示は＋0.52 kg。</td></tr>
+    <tr><th scope="row">365日平均</th><td>83.40 kg</td><td>管理表の比較表示は＋0.93 kg。</td></tr>
+    <tr><th scope="row">累積平均</th><td>83.31 kg</td><td>現在体重との差は＋0.79 kg。</td></tr>
+    <tr><th scope="row">開始時からの変化</th><td>−2.1 kg</td><td>開始時86.2 kgとの比較</td></tr>
+    <tr><th scope="row">目標まで</th><td>9.1 kg</td><td>目標75.0 kgとの差</td></tr>
+  </tbody>
+</table>
+<p>平均と比較表示は11月11日の管理表から転記した。集計に使われた測定日数と比較期間は未確認。到達時期は週平均の推移を確認して判断する。</p>
+
+<h3>体組成と朝のコンディション</h3>
+<table>
+  <thead><tr><th scope="col">項目</th><th scope="col">記録</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">体脂肪率</th><td>25.6％</td></tr>
+    <tr><th scope="row">BMI・内臓脂肪レベル</th><td>BMI 26.2、内臓脂肪レベル12.5（管理表の表示）</td></tr>
+    <tr><th scope="row">Ouraの睡眠</th><td>6時間15分、睡眠スコア75、睡眠効率86％</td></tr>
+    <tr><th scope="row">Ouraのコンディション</th><td>70、安静時心拍数48 bpm</td></tr>
+    <tr><th scope="row">睡眠バランス</th><td>要注意</td></tr>
+  </tbody>
+</table>
+<p>11月9日はリングを着け忘れたため、睡眠時間の集計では欠測として扱う。</p>
+
+<hr>
+<h2>食事記録</h2>
+<table>
+  <thead><tr><th scope="col">食事</th><th scope="col">内容・量</th><th scope="col">推定カロリー</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">朝食</th><td>白ご飯約140 g、卵、梅干し、じゃこ、納豆、味噌汁、ヨーグルト</td><td>約460〜570 kcal</td></tr>
+    <tr><th scope="row">昼食</th><td>野菜と肉の入ったラーメン（写真からの読み取り）</td><td>約500〜700 kcal</td></tr>
+    <tr><th scope="row">夕食</th><td>野菜の煮込みと見られる料理を皿一杯、カツ3個（最初に2個、追加で1個）</td><td>約670〜1,020 kcal</td></tr>
+  </tbody>
+</table>
+<h3>記録した食事と消費量の比較</h3>
+<table>
+  <thead><tr><th scope="col">項目</th><th scope="col">記録</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">記録した3食の摂取量</th><td>約1,630〜2,290 kcal（写真からの推定を含む）</td></tr>
+    <tr><th scope="row">合計消費</th><td>2,667 kcal（21時31分時点のOura推定）</td></tr>
+    <tr><th scope="row">3食の推定摂取量と合計消費の差</th><td>約−1,040〜−380 kcal</td></tr>
+  </tbody>
+</table>
+<p>間食や飲み物を含めた1日全体の摂取量と収支は未確定。</p>
+
+<hr>
+<h2>運動記録</h2>
+<p>Ouraの11月11日分は10,212歩。ウォーキングは4回で、合計4.49 km、1時間23分だった。</p>
+<table>
+  <thead><tr><th scope="col">開始時刻</th><th scope="col">距離</th><th scope="col">時間</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">7:03</th><td>1.08 km</td><td>24分</td></tr>
+    <tr><th scope="row">8:29</th><td>1.27 km</td><td>20分</td></tr>
+    <tr><th scope="row">17:59</th><td>1.36 km</td><td>27分</td></tr>
+    <tr><th scope="row">19:36</th><td>0.78 km</td><td>12分</td></tr>
+  </tbody>
+</table>
+<p>アクティビティスコアは91、活動消費は525 kcal（目標450 kcal）。活動消費はOuraの合計消費に含まれる。</p>
+
+<hr>
+<h2>今日の振り返り</h2>
+<p>朝の支度を題材にしたことで、起きたことを時系列で書く作文と、選んだ手順を根拠で支える論文の違いを具体的に確認できた。夕食は、追加したカツも数えて記録に入れた。</p>
+
+<hr>
+<h2>週1回の評価と見直し</h2>
+<p>次の週次評価日は2026年11月13日(金)。食事・活動の実行状況と7日平均を確認し、続ける行動を決める。</p>
+
+<hr>
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>食事と活動の行動目標はそれぞれ一つに絞り、実行する時間・量と確認日を決める。</li>
+    <li>決めた行動を実行できたかと、平均体重がどう変わったかを週ごとに確認する。</li>
+    <li>食事量が増えた日は追加分を記録し、翌日は普段の食事に戻す。</li>
+    <li>体調と続けやすさを考えて、実行しやすい方法に調整する。</li>
+  </ul>
+</div>
+
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261110.html">11月10日 ファイバセンサの論文設計と20 nsのタイミング精度</a></li>
+  <li><a href="./261109.html">11月9日 七五三と十三参り、ESの排他制御</a></li>
+  <li><a href="./261108.html">11月8日 ES論文のキーセンテンスと論述マイルストーン</a></li>
+</ul>
+<hr>
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
