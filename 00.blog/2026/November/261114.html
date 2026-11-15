@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年11月14日(土) 設問ウで評価方法を具体化</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./261113.html">← 前の記事</a> |
+<a href="./261115.html">次の記事 →</a>
+</p>
+<h1>2026年11月14日(土) 設問ウで評価方法を具体化</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+<h2>今日の出来事</h2>
+<h3>家族の晩ごはんを作る</h3>
+<p>家族の晩ごはんを作ることになった。せっかくなので、普段は作らない「ギルティ飯」にしようと考えた。ビールにも合わせやすそうな牛カルビのガーリックチーズポテトを選び、焼いたカルビをフライドポテトにのせてチーズを溶かした。自分の分はご飯にのせて丼にした。</p>
+<p>もう一品は、卵とわかめのスープ。家にあった顆粒コンソメを使って、カルビとチーズに合わせるあっさりしたスープにした。</p>
+
+<h3>ダンス発表会のチケットを確認</h3>
+<p>ダンス発表会の申込案内には、キッズクラスの入場チケットは3枚、早割は3,000円引きと書いてあった。一般クラスの早割の計算例もチケット5枚を前提にしていたので、キッズクラスも早割で3枚だと受け取っていた。</p>
+<p>問い合わせると、早割はチケット1枚分の値引きで、受け取る枚数も1枚減るとの返事があった。例年はその条件が案内に書かれていたことと、今年の計算例の読み方を伝え、キッズクラスの枚数と、申込フォームに条件が書かれていたかを改めて尋ねた。</p>
+<hr>
+<h2>今日の進捗</h2>
+<ul>
+  <li>エンベデッドシステムスペシャリスト試験の論文参考書5.4節（89〜91ページ）を読み、応用レベルのチェック項目を確認した。</li>
+  <li>ファイバセンサを題材にした設問ウに、サンプリング時刻を絞り込む工夫と、検出距離で確かめる評価手順を盛り込んだ。</li>
+</ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>参考書の応用チェックには、対策から生じた新たな課題への対応と、制約の中で行った工夫の二つがあった。今回は後者を、令和5年度秋期の午後Ⅱ問3の設問ウにある「課題解決の妥当性の評価」に使う。</p>
+<h3>受光信号と検出距離で評価する</h3>
+<p>ファイバセンサの長応答モードでは、受光信号のピークからサンプリングが20 nsずれると、検出距離が約10％短くなった。投光とA/D変換の開始をタイマで同期させ、どのサンプリング時刻が受光信号と検出距離の両面で適切かを確かめる手順を考えた。</p>
+<ol>
+  <li>設計値とADC入力端子の過渡波形から、サンプリング時刻の候補を絞る。</li>
+  <li>測定環境を固定し、候補時刻の前後5クロックの範囲で設定を変える。各設定でA/D変換値を1,024回加算し、受光信号が最も大きくなる時刻を調べる。</li>
+  <li>応答時間が最も長いモードで同じ範囲の設定を試し、加算値が最大になる時刻で検出距離も最長になるかを確認する。</li>
+</ol>
+<h3>設問ウに書く評価結果</h3>
+<p>加算値の比較で評価するのは受光信号の大きさ。S/N比を評価する場合は、ノイズの大きさも測る。論文では、検出距離の測定結果をもとに、採用した時刻とその前後の設定でどれだけ差があったかを書きたい。</p>
+<hr>
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+  食事と活動の具体的な行動を決め、週ごとに実行状況と平均体重を振り返る。
+  結果が出にくいときは、体調や空腹感も見ながら方法を調整する。
+</div>
+<h3>今回の基準と目標</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>体重管理の開始</td><td>2026年3月22日（86.2 kg）</td></tr>
+  <tr><td>見直し開始日</td><td>2026年9月10日</td></tr>
+  <tr><td>見直し開始時の7日平均</td><td>84.00 kg</td></tr>
+  <tr><td>4週間の仮目標</td><td>2026年10月8日までに7日平均を83.00 kgへ。達成状況は未確認。</td></tr>
+  <tr><td>最終目標</td><td>75.0 kg</td></tr>
+  <tr><td>次の週次評価日</td><td>2026年11月20日（金）</td></tr>
+</table>
+<h3>今週の食事と活動の目標</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">行動</th><th scope="col">今日の記録</th></tr>
+  <tr><td>食事</td><td>夕食のご飯は約150 gを目安に盛り、量を記録する</td><td>夕食は丼。ご飯の計量は未確認。</td></tr>
+  <tr><td>活動</td><td>平日の昼休みに10分歩く</td><td>休日。午前にウォーキングを3回。</td></tr>
+</table>
+<hr>
+<h2>体重・体調・分析</h2>
+<h3>平均体重による分析</h3>
+<table>
+  <tr><th scope="col">分析項目</th><th scope="col">値</th><th scope="col">比較</th></tr>
+  <tr><td>当日の体重</td><td>84.0 kg</td><td>前日84.4 kgから−0.4 kg</td></tr>
+  <tr><td>短期（7日平均）</td><td>84.47 kg</td><td>管理表の前週比＋0.07 kg</td></tr>
+  <tr><td>中期（28日平均）</td><td>84.00 kg</td><td>管理表の前月比＋0.80 kg</td></tr>
+  <tr><td>長期（365日平均）</td><td>83.43 kg</td><td>管理表の前年比＋0.98 kg</td></tr>
+  <tr><td>累積平均</td><td>83.31 kg</td><td>当日の体重は累積平均より0.69 kg高い</td></tr>
+</table>
+<h3>目標への進捗</h3>
+<p>目標の75.0 kgまで9.0 kg。7日平均は見直し開始時の84.00 kgより0.47 kg高い。週次の見直しでは平均体重と、食事・活動の目標を実行できた日数を見る。</p>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>体脂肪率</td><td>26.6％</td></tr>
+  <tr><td>BMI</td><td>26.2</td></tr>
+  <tr><td>内臓脂肪レベル</td><td>13.0</td></tr>
+  <tr><td>睡眠（前夜から14日朝）</td><td>5時間29分（Oura）</td></tr>
+  <tr><td>睡眠効率・スコア</td><td>88％・71（Oura）</td></tr>
+  <tr><td>安静時心拍数</td><td>47 bpm（Oura）</td></tr>
+  <tr><td>コンディションスコア</td><td>78（Oura）</td></tr>
+</table>
+<hr>
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<p>メロンパン、野菜のおかず、みそ汁、ヨーグルト、ミロ。体重管理ログでは約500〜720 kcal（写真からの概算）。</p>
+<h3>昼食</h3>
+<p>チーチーダブルチーズバーガーのL・Lセット。ポテトはL、飲み物はコーラゼロ。体重管理ログの概算で約1,078 kcal。</p>
+<h3>夕食</h3>
+<p>牛カルビのガーリックチーズポテト丼と、卵・わかめのコンソメスープ。ご飯を150 gと仮定した写真からの概算は約690〜920 kcal。</p>
+<h3>間食・飲み物</h3>
+<p>当日の集計に入れた間食は、一口チョコ3個とピノ追加分1個（約106〜136 kcal）。缶飲料は飲んだ量が未確認。</p>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>記録分の摂取カロリー</td><td>約2,380〜2,860 kcal</td></tr>
+  <tr><td>合計消費カロリー</td><td>2,685 kcal（Ouraの推定値）</td></tr>
+  <tr><td>記録分の推定収支（摂取−合計消費）</td><td>約−305〜＋175 kcal</td></tr>
+</table>
+<hr>
+<h2>運動記録</h2>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
+  <tr><td>ウォーキング</td><td>午前に3回。計42分・2.05 km。</td></tr>
+  <tr><td>筋力トレーニング</td><td>16時36分から18分。</td></tr>
+  <tr><td>歩数</td><td>8,949歩（Oura）</td></tr>
+  <tr><td>活動時間</td><td>1時間（Oura）</td></tr>
+  <tr><td>活動消費カロリー</td><td>512 kcal（Oura。合計消費の内訳）</td></tr>
+  <tr><td>アクティビティスコア</td><td>97（Oura）</td></tr>
+</table>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>減量につながる行動としてできたこと</h3>
+<p>午前中に歩く時間を取り、夕方は筋力トレーニングもできた。</p>
+<h3>実行を妨げたことと対策</h3>
+<p>丼にすると具の下にご飯が隠れ、食事写真から量を見積もるのは難しい。次の夕食では、具をのせる前にご飯を量っておく。</p>
+<hr>
+<h2>週1回の評価と見直し</h2>
+<p>次の評価日は11月20日（金）。7日平均と、食事・活動の目標の実行状況を確認する。</p>
+<div class="point">
+  <b>見直しルール</b>
+  <ul>
+    <li>平均体重が下がり、体調も良ければ、今の行動を継続する。さらに厳しくする必要はない。</li>
+    <li>1日増えたことや1週間の横ばいだけで、食事量を大きく減らさない。</li>
+    <li>2〜3週間、週ごとの平均に低下が見られなければ、量・追加分・週末の食事・活動・測定条件を点検する。</li>
+    <li>目標を実行できていなければ、まず実行しやすい内容に変える。</li>
+    <li>実行できているのに低下しなければ、食事か活動のどちらか1つを小さく変更し、次の評価で確かめる。</li>
+    <li>強い空腹・めまい・疲労などが続く場合は制限を強めない。改善が続かない場合も、医師や管理栄養士への相談を選択肢にする。</li>
+  </ul>
+</div>
+<hr>
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>記録は出発点。毎週、実行する行動と確認日を決める。</li>
+    <li>いつ、何を、どの量にするかまで具体的に書く。</li>
+    <li>結果が出にくいときは、実行しやすい方法に見直す。</li>
+    <li>体重の結果と行動の実行を分けて評価し、数週間の流れで判断する。</li>
+    <li>食べ過ぎた翌日は食事を抜かず、決めた通常の食事に戻す。</li>
+    <li>減量のために体調を犠牲にしない。続けられる具体策を積み重ねる。</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261113.html">2026年11月13日(金) ファイバセンサのADCタイミングと検出距離の評価</a></li>
+</ul>
+<hr>
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
