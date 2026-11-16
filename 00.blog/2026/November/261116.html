@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年11月16日(月) ファイバセンサの高速検出と周期通信を整理する</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./261115.html">← 前の記事</a> |
+<a href="./261117.html">次の記事 →</a>
+</p>
+<h1>2026年11月16日(月) ファイバセンサの高速検出と周期通信を整理する</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>午前Ⅱ（科目A-2）の問022「パワーゲーティング」を解き、選択肢ウで正解した。未使用回路の電源供給を止めるパワーゲーティングと、クロック供給を止めるクロックゲーティングを復習した。</li>
+  <li>午後Ⅱ（科目B-2）は、参考書で章立て、問題文のキーセンテンスの確認、一人ブレーンストーミングの進め方を学んだ。p.105〜106の例に合わせ、ファイバセンサを題材に設問アの要約を作った。</li>
+</ul>
+<hr>
+
+<h2>技術ログ</h2>
+<h3>受光量を一定周期で届ける</h3>
+<p>参考書のサンプル問題では、データストリーミング技術を、一定間隔でデータを取得し、順序を保って連続的に供給する技術として扱っている。ファイバセンサでは、受光量を通信で送り、受信側が時間順に値を取得する処理が当てはまる。</p>
+
+<h3>設問アの要約</h3>
+<dl>
+  <dt>1.1 システムの用途</dt>
+  <dd>対象物の有無を検出するFA向けのファイバセンサ。</dd>
+  <dt>1.2 構成要素</dt>
+  <dd>投受光部、判定部、判定結果の出力部、表示部、操作部、通信部。</dd>
+  <dt>1.3 データストリーミング技術を利用する目的</dt>
+  <dd>受光量の出力を1 ms応答のアナログ方式から通信に切り替え、受信側が30台分の受光量を処理しやすいデータとして1 ms周期で取得できるようにする。</dd>
+  <dt>1.4 開発の目標</dt>
+  <dd>検出応答時間を従来の50 µsから30 µsに短縮し、機能追加後も現行機種と同等のコストを維持する。</dd>
+  <dt>1.5 組み込みシステムの特徴</dt>
+  <dd>各センサのMCUで、30 µsの検出応答と1 ms周期の受光量送信を両立する必要がある。</dd>
+</dl>
+
+<h3>A/Dサンプリング時刻の精度</h3>
+<p>「長応答モード」は、初出で「応答時間を長く設定するモード」と説明する案を考えた。このモードでは、受光信号のピークからA/Dサンプリング時刻が20 nsずれると、検出距離が約10％短くなる。投光とA/D変換の開始をタイマで制御する理由を、検出距離に関わる時刻精度から説明できる。</p>
+<hr>
+
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+  食事と活動の具体的な行動を決め、週ごとに実行状況と平均体重を振り返る。
+  結果が出にくいときは、体調や空腹感も見ながら方法を調整する。
+</div>
+<h3>今回の基準と目標</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>体重管理の開始</td><td>2026年3月22日（86.2 kg）</td></tr>
+  <tr><td>見直し開始日</td><td>2026年9月10日</td></tr>
+  <tr><td>見直し開始時の7日平均</td><td>84.00 kg</td></tr>
+  <tr><td>4週間の仮目標</td><td>2026年10月8日までに7日平均を83.00 kgへ。達成状況は未確認。</td></tr>
+  <tr><td>最終目標</td><td>75.0 kg</td></tr>
+  <tr><td>次の週次評価日</td><td>2026年11月20日（金）</td></tr>
+</table>
+<h3>今週の食事と活動の目標</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">行動</th><th scope="col">今日の記録</th></tr>
+  <tr><td>食事</td><td>夕食のご飯は約150 gを目安に盛り、量を記録する。</td><td>夕食のご飯は0 gと記録した。</td></tr>
+  <tr><td>活動</td><td>平日の昼休みに10分歩く。</td><td>12,855歩。昼休みの10分は未確認。</td></tr>
+</table>
+<hr>
+
+<h2>体重・体調・分析</h2>
+<h3>平均体重による分析</h3>
+<table>
+  <tr><th scope="col">分析項目</th><th scope="col">値</th><th scope="col">比較</th></tr>
+  <tr><td>当日の体重</td><td>85.3 kg</td><td>前日の84.5 kgから＋0.8 kg</td></tr>
+  <tr><td>短期（7日平均）</td><td>84.60 kg</td><td>直前7日平均との差は未確認</td></tr>
+  <tr><td>中期（28日平均）</td><td>84.10 kg</td><td>直前28日平均との差は未確認</td></tr>
+  <tr><td>長期（365日平均）</td><td>未確認</td><td>—</td></tr>
+  <tr><td>累積平均</td><td>未確認</td><td>—</td></tr>
+</table>
+<h3>目標への進捗</h3>
+<p>体重管理開始時の86.2 kgから−0.9 kg。目標の75.0 kgまで10.3 kg。7日平均は、9月10日の固定基準84.00 kgより0.60 kg高い。</p>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>体脂肪率</td><td>26.7％（前日比＋0.1ポイント）</td></tr>
+  <tr><td>睡眠（15日夜から16日朝）</td><td>未確認</td></tr>
+  <tr><td>睡眠スコア</td><td>未確認</td></tr>
+  <tr><td>睡眠負債・睡眠バランス</td><td>未確認</td></tr>
+  <tr><td>コンディションスコア</td><td>未確認</td></tr>
+</table>
+<hr>
+
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<p>白ご飯、卵、梅干し、ごはんですよ！、納豆、ヨーグルト。白ご飯は約150 gと見積もり、朝食全体は約450〜535 kcalと推定した。</p>
+<h3>昼食</h3>
+<p>白ご飯119 g、焼き魚、付け合わせ、みそ汁。白ご飯の計量値と写真から、約420〜520 kcalと推定した。</p>
+<h3>夕食</h3>
+<p>唐揚げ、キムチサラダ、みそ汁、マカロニサラダ。ご飯は0 g。食べた分は写真から約690〜1,010 kcalと推定した。</p>
+<h3>そのほかに食べたもの</h3>
+<p>間食の内容と量は未確認。</p>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>記録した3食の概算</td><td>約1,560〜2,065 kcal</td></tr>
+  <tr><td>1日の摂取カロリー</td><td>未確定</td></tr>
+  <tr><td>合計消費カロリー</td><td>2,882 kcal（Ouraの推定値）</td></tr>
+  <tr><td>1日の推定収支（摂取−合計消費）</td><td>未確定</td></tr>
+</table>
+<hr>
+
+<h2>運動記録</h2>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>歩数</td><td>12,855歩（Oura）</td></tr>
+  <tr><td>運動の種類と時間</td><td>ウォーキング4件、計1時間20分（Oura）</td></tr>
+  <tr><td>活動消費カロリー</td><td>659 kcal（Ouraの推定値）</td></tr>
+</table>
+<hr>
+
+<h2>今日の振り返り</h2>
+<p>設問アの要約では、検出応答は30 µs、受光量の送信は1 ms周期と、それぞれの数字が示す動作を添えた。次の設問イでは、この二つを両立するうえでの制約と、設計を選んだ理由をまとめたい。</p>
+<hr>
+
+<h2>週1回の評価と見直し</h2>
+<p>次の評価日は11月20日（金）。7日平均と、食事・活動の目標の実行状況を確認する。</p>
+<div class="point">
+  <b>見直しルール</b>
+  <ul>
+    <li>平均体重が下がり、体調も良ければ、今の行動を継続する。</li>
+    <li>単日の増加や1週間の横ばいをきっかけに、食事量を大きく減らさない。</li>
+    <li>2〜3週間、週ごとの平均に低下が見られなければ、量・追加分・週末の食事・活動・測定条件を点検する。</li>
+    <li>目標を実行しにくい場合は、続けやすい内容に変える。</li>
+    <li>実行できていても低下しなければ、食事か活動を1つ調整し、次の評価で確かめる。</li>
+    <li>強い空腹やめまい、疲労が続く場合は制限を強めず、医師や管理栄養士への相談も考える。</li>
+  </ul>
+</div>
+<hr>
+
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>毎週、実行する行動と確認日を決める。</li>
+    <li>いつ、何を、どの量にするかまで具体的に書く。</li>
+    <li>結果が出にくいときは、実行しやすい方法に見直す。</li>
+    <li>体重の結果と行動の実行を分けて評価し、数週間の流れで判断する。</li>
+    <li>食べ過ぎた翌日は、普段の食事に戻す。</li>
+    <li>体調を見ながら、続けられる具体策を積み重ねる。</li>
+  </ul>
+</div>
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261113.html">2026年11月13日(金) ファイバセンサのADCタイミングと検出距離の評価</a></li>
+</ul>
+<hr>
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
