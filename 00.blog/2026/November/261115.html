@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年11月15日(日) 真理値表とブール代数でNANDを確かめる</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./261114.html">← 前の記事</a> |
+<a href="./261116.html">次の記事 →</a>
+</p>
+<h1>2026年11月15日(日) 真理値表とブール代数でNANDを確かめる</h1>
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+<h2>今日の出来事</h2>
+<h3>メガネを選びに行く</h3>
+<p>メガネを買いに店へ出かけた。店で試着したのは、少し透け感のあるブラウンのフレーム。レンズは丸みのある形で、細い縁がすっきりしていた。</p>
+
+<h3>長女のライブに合わせて神戸のお出かけを計画</h3>
+<p>長女が神戸でNiziUのライブを楽しんでいる間、長男と次男とどこへ行こうか考えた。会場の近くにある水族館「átoa（アトア）」へ、3人で行ってみようと思う。<a href="https://atoa-kobe.jp/information/" target="_blank" rel="noopener noreferrer">アトアの公式案内</a></p>
+
+<h3>家族5人分の晩ごはんを考える</h3>
+<p>フランスパンは切って別皿に盛り、牛乳を使った鶏肉とブロッコリーのトマトスープと、ベーコンチーズオムレツを合わせる献立にした。スープにはにんじんも入れる予定。オリーブオイルがなかったので、具材を炒めるのには家にあるバターを使うことにした。</p>
+<ul>
+  <li><a href="https://oceans-nadia.com/user/253470/recipe/426353" target="_blank" rel="noopener noreferrer">鶏肉とブロッコリーの濃厚トマトスープ（Nadia）</a></li>
+  <li><a href="https://www.kurashiru.com/recipes/b9bc32bd-6830-4d6d-8d39-6ace87a49d9c" target="_blank" rel="noopener noreferrer">ベーコンチーズオムレツの参考レシピ（クラシル）</a></li>
+</ul>
+
+<h3>換気扇の出口の鳥よけを調べる</h3>
+<p>台所の換気扇の屋外フード付近に、鳥が巣を作りかけているように見えた。換気を妨げずに対策するため、防鳥網付きの屋外フードや、防鳥ネットを取り付ける動画を調べた。</p>
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>エンベデッドシステムスペシャリスト試験の参考書42ページの問4を解いた。</li>
+  <li>手書きの真理値表から選択肢イのNANDを選び、ブール代数でも同じ結果になることを確かめた。</li>
+</ul>
+<hr>
+
+<h2>技術ログ</h2>
+<h3>真理値表で出力を確かめる</h3>
+<p>入力AとBの組合せごとに、論理式の3つの項を計算した。AとBがともに1の行だけXが0になり、選択肢イのNAND回路と一致した。</p>
+<table>
+  <tr><th scope="col">A</th><th scope="col">B</th><th scope="col">X</th></tr>
+  <tr><td>0</td><td>0</td><td>1</td></tr>
+  <tr><td>0</td><td>1</td><td>1</td></tr>
+  <tr><td>1</td><td>0</td><td>1</td></tr>
+  <tr><td>1</td><td>1</td><td>0</td></tr>
+</table>
+
+<h3>ブール代数で式を簡略化する</h3>
+<p>「・」はAND、「＋」はOR、上線はNOTを表す。論理和では <code>Y + Y = Y</code> が成り立つので、<code>Ā・B̄</code> を2つ書いて組を作り、それぞれ共通する文字をくくり出せる。</p>
+<pre><code>X = Ā・B + A・B̄ + Ā・B̄
+  = (Ā・B + Ā・B̄) + (A・B̄ + Ā・B̄)
+  = Ā・(B + B̄) + B̄・(A + Ā)
+  = Ā + B̄
+  = NOT(A・B)</code></pre>
+<p>途中式で右側の組をくくるときは、<code>B̄</code> の上線を残す。<code>B + B̄</code> と <code>A + Ā</code> はどちらも1になり、最後にド・モルガンの法則を使うとNANDの式になる。</p>
+<hr>
+
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+  食事と活動の具体的な行動を決め、週ごとに実行状況と平均体重を振り返る。
+  結果が出にくいときは、体調や空腹感も見ながら方法を調整する。
+</div>
+<h3>今回の基準と目標</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>体重管理の開始</td><td>2026年3月22日（86.2 kg）</td></tr>
+  <tr><td>見直し開始日</td><td>2026年9月10日</td></tr>
+  <tr><td>見直し開始時の7日平均</td><td>84.00 kg</td></tr>
+  <tr><td>4週間の仮目標</td><td>2026年10月8日までに7日平均を83.00 kgへ。達成状況は未確認。</td></tr>
+  <tr><td>最終目標</td><td>75.0 kg</td></tr>
+  <tr><td>次の週次評価日</td><td>2026年11月20日（金）</td></tr>
+</table>
+<h3>今週の食事と活動の目標</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">行動</th><th scope="col">今日の記録</th></tr>
+  <tr><td>食事</td><td>夕食のご飯は約150 gを目安に盛り、量を記録する。</td><td>夕食の摂取量は未確認。</td></tr>
+  <tr><td>活動</td><td>平日の昼休みに10分歩く。</td><td>日曜日のため対象外。</td></tr>
+</table>
+<hr>
+
+<h2>体重・体調・分析</h2>
+<h3>平均体重による分析</h3>
+<table>
+  <tr><th scope="col">分析項目</th><th scope="col">値</th><th scope="col">比較</th></tr>
+  <tr><td>当日の体重</td><td>84.5 kg</td><td>前日84.0 kgから＋0.5 kg</td></tr>
+  <tr><td>短期（7日平均）</td><td>84.46 kg</td><td>体重管理ログの前週比＋0.04 kg。測定日数は未確認。</td></tr>
+  <tr><td>中期（28日平均）</td><td>84.05 kg</td><td>体重管理ログの前月比＋0.87 kg</td></tr>
+  <tr><td>長期（365日平均）</td><td>未確認</td><td>—</td></tr>
+  <tr><td>累積平均</td><td>未確認</td><td>—</td></tr>
+</table>
+<h3>目標への進捗</h3>
+<p>目標の75.0 kgまで9.5 kg。7日平均は9月10日の固定基準84.00 kgより0.46 kg高い。直近では前週との差が小さく、短期の推移はほぼ横ばい。</p>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>体脂肪率</td><td>26.6％（前日と同じ）</td></tr>
+  <tr><td>睡眠（14日夜から15日朝）</td><td>9時間27分（Oura）</td></tr>
+  <tr><td>睡眠スコア</td><td>85（Oura）</td></tr>
+  <tr><td>睡眠負債・睡眠バランス</td><td>0分・良好（Oura）</td></tr>
+  <tr><td>コンディションスコア</td><td>89（Oura）</td></tr>
+</table>
+<hr>
+
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<p>目玉焼きトースト、みかん1個。飲み物をミロと仮定した概算は約380〜510 kcal。</p>
+<h3>昼食</h3>
+<p>トマト系に見えるスパゲッティ。写真の1皿分で約420〜550 kcalと概算した。</p>
+<h3>夕食</h3>
+<p>実際に食べた内容と量は未確認。</p>
+<h3>そのほかに食べたもの</h3>
+<p>セブン-イレブンの揚げどり。食べた量と摂取カロリーは未確認。</p>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>朝食と昼食の概算</td><td>約800〜1,060 kcal</td></tr>
+  <tr><td>1日の摂取カロリー</td><td>未確定</td></tr>
+  <tr><td>合計消費カロリー</td><td>2,435 kcal（Ouraの推定値）</td></tr>
+  <tr><td>1日の推定収支（摂取−合計消費）</td><td>算出不可</td></tr>
+</table>
+<hr>
+
+<h2>運動記録</h2>
+<table>
+  <tr><th scope="col">項目</th><th scope="col">記録</th></tr>
+  <tr><td>歩数</td><td>5,087歩（Oura）</td></tr>
+  <tr><td>運動の種類と時間</td><td>未確認</td></tr>
+  <tr><td>活動消費カロリー</td><td>未確認</td></tr>
+</table>
+<hr>
+
+<h2>今日の振り返り</h2>
+<p>次に同じ献立を作るときは、自分が食べたパンの枚数と、スープを盛った量も控えておきたい。</p>
+<hr>
+
+<h2>週1回の評価と見直し</h2>
+<p>次の評価日は11月20日（金）。7日平均と、食事・活動の目標の実行状況を確認する。</p>
+<div class="point">
+  <b>見直しルール</b>
+  <ul>
+    <li>平均体重が下がり、体調も良ければ、今の行動を継続する。</li>
+    <li>単日の増加や1週間の横ばいをきっかけに、食事量を大きく減らさない。</li>
+    <li>2〜3週間、週ごとの平均に低下が見られなければ、量・追加分・週末の食事・活動・測定条件を点検する。</li>
+    <li>目標を実行しにくい場合は、続けやすい内容に変える。</li>
+    <li>実行できていても低下しなければ、食事か活動を1つ調整し、次の評価で確かめる。</li>
+    <li>強い空腹やめまい、疲労が続く場合は制限を強めず、医師や管理栄養士への相談も考える。</li>
+  </ul>
+</div>
+<hr>
+
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>毎週、実行する行動と確認日を決める。</li>
+    <li>いつ、何を、どの量にするかまで具体的に書く。</li>
+    <li>結果が出にくいときは、実行しやすい方法に見直す。</li>
+    <li>体重の結果と行動の実行を分けて評価し、数週間の流れで判断する。</li>
+    <li>食べ過ぎた翌日は、普段の食事に戻す。</li>
+    <li>体調を見ながら、続けられる具体策を積み重ねる。</li>
+  </ul>
+</div>
+<hr>
+
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261114.html">2026年11月14日(土) 設問ウでファイバセンサの評価方法を具体化</a></li>
+</ul>
+<hr>
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
