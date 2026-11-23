@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2026年11月10日(火) センサの論文設計と20 nsのタイミング精度</title>
+<title>2026年11月10日(火) 組込みシステムの設計根拠を文章化する</title>
 <link rel="stylesheet" type="text/css" href="../../../mystyle.css">
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
@@ -15,7 +15,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 <a href="./261109.html">← 前の記事</a> |
 <a href="./261111.html">次の記事 →</a>
 </p>
-<h1>2026年11月10日(火) センサの論文設計と20 nsのタイミング精度</h1>
+<h1>2026年11月10日(火) 組込みシステムの設計根拠を文章化する</h1>
 <div id="toc">
   <b>目次</b>
   <ul id="toc-list"></ul>
@@ -29,7 +29,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 <ul>
   <li>『エンベデッドシステムスペシャリスト 合格論文の書き方・事例集』の1.1・1.2・1.4・1.5と、第2章の2.1を読み進めた。</li>
   <li>令和5年度秋期・午後Ⅱ問3を使い、問題文の趣旨と設問、自分の章立てを対応させる方法を確認した。</li>
-  <li>タイマを選んだ理由について、20 nsのタイミング精度とS/N比の関係を自分で一文に書いた。</li>
+  <li>設計判断とその根拠を、要件と結び付けて説明する練習をした。</li>
   <li>デュプレックスシステム、IPコア、SoCの意味を手元の参考書でも確認した。</li>
 </ul>
 <hr>
@@ -54,16 +54,16 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <tr><td>1.4 選定で最も重要と考えた内容</td><td>1-3 選定で最も重要と考えた内容</td></tr>
   </tbody>
 </table>
-<p>センサの題材では、従来50 µsの検出応答を30 µsへ短縮する目標がある。投光やA/D変換開始の時刻を制御するため、タイマとA/D変換器を備えたSTM32F205を選んだ経験を、要件と結び付けて整理する。</p>
+<p>参考書の問題を使い、要求を整理して適切な基盤を選ぶ考え方を確認した。設計判断を書くときは、要件と選定理由の関係が読み手に伝わるようにする。</p>
 
 <h3>判断の根拠を「なぜならば」で書く</h3>
 <p>参考書では、専門家としての考えと、その根拠を読み手に伝える箇所を「キラーメッセージ」と呼んでいる。「私はこう判断した」に続けて「なぜならば」と理由を書く方法を練習した。</p>
-<p>自分で書いたのは、受光信号の取得タイミングに20 nsの精度が必要で、時刻がずれるとS/N比が低下するという理由だった。「A/D変換はAC波形」と書いた箇所は、「A/D変換の対象となる受光信号」を主語にすると明確になる。</p>
-<p>今回の文章案では、20 nsを「投光を基準に定めたサンプリング時刻からの許容ずれ」と置いて、次のように整理した。</p>
+<p>計測の文章では、サンプリング時刻のばらつきが測定値に与える影響を、一般的な原理として整理した。「A/D変換はAC波形」と書いた箇所は、「A/D変換の対象となる信号」を主語にすると明確になる。</p>
+<p>今回の文章案では、計測の基準時刻と測定値への影響を区別して説明する形に整理した。</p>
 <blockquote>
-  <p>私は、投光とA/D変換開始の時刻をタイマで制御する構成を選んだ。なぜならば、受光信号の電圧は時間とともに変化し、サンプリング時刻がばらつくと、同じ受光条件でもA/D変換値が変動してS/N比が低下するからである。このため、投光を基準に定めたサンプリング時刻からのずれを20 ns以内に抑える必要があった。</p>
+  <p>計測時刻を安定させる構成を選ぶ場合は、なぜその構成が必要かを説明する。信号が時間とともに変化する計測では、サンプリング時刻のばらつきが測定値に影響するため、基準時刻と評価条件を明確にする。</p>
 </blockquote>
-<p>次は、20 nsという値を決めた根拠と、どの時刻を基準にした精度なのかを、当時の設計条件に照らして確かめる。検出応答の目標30 µsと、計測タイミングの精度20 nsは、それぞれの役割が伝わるように書く。</p>
+<p>数値を論述に使うときは、公開可能性と根拠を確認し、何を基準にした値なのかを明確にする。</p>
 
 <h3>参考書で調べた用語</h3>
 <table>
@@ -74,7 +74,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <tr><td>デュプレックスシステム</td><td>現用系と待機系を用意し、現用系の故障時に待機系が処理を引き継ぐ二重化構成。</td></tr>
     <tr><td>待機系の状態</td><td>コールドは停止、ウォームはシステムが起動してアプリが停止、ホットは同じアプリを動かして引継ぎに備える。</td></tr>
     <tr><td>デュアルシステム</td><td>2台で同じ処理を行い、互いの結果を照合する構成。</td></tr>
-    <tr><td>IPコア</td><td>半導体設計に組み込んで再利用できる回路の設計資産。STM32F205に搭載されたArm Cortex-M3はCPUコアの例。</td></tr>
+    <tr><td>IPコア</td><td>半導体設計に組み込んで再利用できる回路の設計資産。CPUコアなどが例。</td></tr>
     <tr><td>SoC</td><td>CPUやメモリなどの機能を1チップに集約したもの。IPコアの再利用によって、回路を一から設計する場合に比べて設計期間を短縮できる。</td></tr>
   </tbody>
 </table>
@@ -87,7 +87,6 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <li><a href="https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_pm2_qs.pdf" target="_blank" rel="noopener noreferrer">IPA 令和5年度秋期・午後Ⅱ 問題冊子（問3）</a></li>
   <li><a href="https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_es_am2_qs.pdf" target="_blank" rel="noopener noreferrer">IPA 平成31年度春期・午前Ⅱ 問題冊子（問20）</a></li>
   <li><a href="https://www.ipa.go.jp/shiken/kubun/es.html" target="_blank" rel="noopener noreferrer">IPA エンベデッドシステムスペシャリスト試験</a></li>
-  <li><a href="https://www.st.com/resource/en/datasheet/stm32f205zc.pdf" target="_blank" rel="noopener noreferrer">STMicroelectronics STM32F205/207データシート</a></li>
   <li><a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-007.pdf" target="_blank" rel="noopener noreferrer">Analog Devices サンプリング時刻のばらつきとS/N比の解説</a></li>
 </ul>
 <hr>
@@ -189,7 +188,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 <hr>
 
 <h2>今日の振り返り</h2>
-<p>学ぶ理由を言葉にすると、論文を書く練習を続けたい理由もはっきりした。今日、自分で書いた一文には、20 nsという設計条件と、守りたいS/N比が入っていた。次は、その数値を決めた根拠を思い出し、判断の理由まで自分の言葉で書いてみる。</p>
+<p>学ぶ理由を言葉にすると、論文を書く練習を続けたい理由もはっきりした。次は、公開可能な一般知識と学習内容を根拠に、判断の理由を自分の言葉で書いてみる。</p>
 <p>食事では朝と昼のご飯を計量し、活動では4回のウォーキングを記録できた。体重の週平均と、実際に確認できた食事・活動を照らして振り返る。</p>
 <hr>
 
