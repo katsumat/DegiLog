@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月01日(火) 第1章 コンピュータ構成要素｜READY信号とスヌープキャッシュ</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p>
+<a href="./261130.html">← 前の記事</a> |
+<a href="./261202.html">次の記事 →</a>
+</p>
+<h1>2026年12月01日(火) 第1章 コンピュータ構成要素｜READY信号とスヌープキャッシュ</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>今日は出社。エンベデッドシステムスペシャリストの午前Ⅱ対策で、プロセッサの過去問を5問読み進めた。</p>
+<hr>
+<h2>今日の進捗</h2>
+<ul><li>Q008〜Q012を参考書の目次と照らし合わせた。ウェイトとレディは、問題では「プロセッサ」に分類されているが、参考書で引くなら「1.3 バス」の中に同じ名前の節がある。</li></ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p><b>同じ共有バスでも、何を見ているのか</b></p>
+<p>Q010では、MPUが遅いI/Oデバイスからデータを読む場面を考えた。MPUがアドレスを出した時点では、デバイスがデータを用意している途中かもしれない。デバイスの準備が整うまでMPUはウェイトを挿入し、READY信号を確認して読み取りを終える。ここで待つのは、今まさに行っている1回の転送だ。</p>
+<p>Q009のスヌープキャッシュでは、各コアのキャッシュが共有バス上の要求を監視する。例えば二つのコアが同じ番地の値を持ち、一方が書込みのために排他的な権利を要求すると、もう一方は自分の古いコピーを無効にする。次の読出しで古い値を返さずに済む。</p>
+<p><b>しきい値電圧を下げると、なぜ電流が漏れるのか</b></p>
+<p>Q008で気になったのは、トランジスタをオフにしている間の電流だ。nMOSでは、ソースから電子がチャネルへ入るにはエネルギーの障壁を越える必要がある。ゲート電圧がしきい値を下回っていても、熱エネルギーで障壁を越える電子がわずかにいる。同じゲート電圧で比べると、低しきい値の素子ほどこの障壁が低く、オフ時にも電子が通りやすい。これがサブスレッショルドリークが増える仕組みだ。</p>
+<p>この問題の正解はエ。使っていないブロックへのクロックを止めると、レジスタの値を保持したまま、クロックに伴う回路の切替えを減らせる。</p>
+<p><b>参考書で引く場所</b></p>
+<table>
+<thead><tr><th>問題</th><th>目次から見た復習先（節の開始ページ）</th><th>覚えておくこと</th></tr></thead>
+<tbody>
+<tr><td>Q008 低消費電力化</td><td>4.4.4 省電力化技術（138ページ）</td><td>クロックを止めると動的消費電力が減る。</td></tr>
+<tr><td>Q009 スヌープキャッシュ</td><td>1.2.5 キャッシュメモリ（55ページ）、1.1.4 マルチプロセッサシステム（37ページ）</td><td>各キャッシュがバスを監視し、同じ番地のコピーの整合性を保つ。</td></tr>
+<tr><td>Q010 ウェイトとレディ</td><td>1.3.3 ウェイト機能とレディ機能（63ページ）</td><td>READYはそのバス転送でデータを受け渡せることを示す。</td></tr>
+<tr><td>Q011 big.LITTLE</td><td>1.1.4 マルチプロセッサシステム（37ページ）</td><td>高性能コアと省電力コアに、負荷に応じて処理を割り当てる。</td></tr>
+<tr><td>Q012 命令ミックスとMIPS</td><td>2.1.3 性能評価（74ページ）</td><td>平均は10×0.5＋40×0.3＋40×0.2＝25 ns/命令。1 µsに40命令を実行できるので40 MIPS。</td></tr>
+</tbody></table>
+<h3>ポイント</h3>
+<ul><li>READYは、現在のバス転送でデータを受け渡せることを示す。</li></ul>
+<h3>まとめ</h3>
+<ul><li>平均実行時間の逆数を取ると、1秒あたりの命令数になる。25 ns/命令なら毎秒4,000万命令、つまり40 MIPSだ。</li></ul>
+<hr>
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+  <b>記録を、体重を変える行動につなげる。</b><br>
+  2026年3月ごろから体重管理を継続。これからは、記録に加えて食事と活動の具体策を決め、週ごとに結果を確認する。<br>
+  「頑張ったか」だけでなく「決めた行動を実行できたか」「平均体重がどう変わったか」を分けて評価する。<br>
+  結果が出ないときは自分を責めず、方法を見直す。食事抜きや罰としての運動には頼らない。
+</div>
+<h3>今回の基準と目標</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>体重管理の開始</td>
+    <td>2026年3月22日（86.2kg）</td>
+  </tr>
+  <tr>
+    <td>今回の見直し開始日</td>
+    <td>2026年9月10日</td>
+  </tr>
+  <tr>
+    <td>見直し開始時の7日平均</td>
+    <td>84.00kg（基準値として固定）</td>
+  </tr>
+  <tr>
+    <td>4週間の仮目標</td>
+    <td>10月8日時点で83.00 kg（固定基準から−1.00 kg）。当時の達成状況は未確認。</td>
+  </tr>
+  <tr>
+    <td>最終目標</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>次の週次評価日</td>
+    <td>2026年12月3日</td>
+  </tr>
+</table>
+<h3>今週取り組む行動は2つに絞る</h3>
+<table>
+<tr><th>項目</th><th>具体策</th><th>今日の結果</th></tr>
+<tr><td>食事の行動目標</td><td>主食の量を記録する。</td><td>朝のご飯98 g</td></tr>
+<tr><td>活動の行動目標</td><td>歩行時間を記録する。</td><td>55分</td></tr>
+</table>
+<p>
+
+行動目標は毎日増やさず、週単位で検証する。
+</p>
+<hr>
+<h2>体重・体調・分析</h2>
+<br>
+<h3>平均体重による分析</h3>
+<p>
+差は「今回−比較対象」で統一し、マイナスは減少、プラスは増加とする。<br>
+
+7日平均は直近7日間、前週の7日平均はその直前7日間。
+欠測は0kgで埋めず、測定日数と欠測の有無を明記する。
+</p>
+<table>
+<tr>
+    <th>分析項目</th>
+    <th>値</th>
+    <th>判定</th>
+  </tr>
+<tr><td>日別</td><td>朝84.7 kg／前日比−1.2 kg</td><td>前朝85.9 kg</td></tr>
+<tr><td>短期（7日平均）</td><td>84.54 kg／前週比＋0.43 kg。測定日数は未確認。</td><td>上昇</td></tr>
+<tr><td>中期（28日平均）</td><td>84.39 kg／前期比＋1.02 kg</td><td>上昇</td></tr>
+<tr><td>長期（365日平均）</td><td>83.58 kg／前年比＋1.23 kg</td><td>長期参考値</td></tr>
+<tr><td>累積平均</td><td>83.32 kg／現在体重−累積平均＝＋1.38 kg</td><td>過去の基準81.4 kg</td></tr>
+</table>
+<br>
+<h3>目標への進捗</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>目標体重</td><td>75.0 kg</td></tr>
+<tr><td>現在体重から目標まで</td><td>9.7 kg</td></tr>
+<tr><td>見直し開始時からの変化</td><td>＋0.54 kg</td></tr>
+<tr><td>週平均体重の変化</td><td>＋0.43 kg／週</td></tr>
+<tr><td>到達時期の目安</td><td>算出不可（体重管理表の「予想到達日」）</td></tr>
+<tr><td>今週の実行状況</td><td>12月1日は食事・活動ともに実施。週全体の実施日数は未集計。</td></tr>
+</table>
+<br>
+<h3>体組成・コンディション</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>体脂肪率</td><td>26.2％</td></tr>
+<tr><td>BMI</td><td>26.4</td></tr>
+<tr><td>内臓脂肪レベル</td><td>13</td></tr>
+<tr><td>体調</td><td>Ouraコンディションスコア78（良好）</td></tr>
+<tr><td>睡眠</td><td>5時間42分</td></tr>
+<tr><td>睡眠効率</td><td>90％</td></tr>
+<tr><td>安静時心拍数</td><td>47 bpm</td></tr>
+<tr><td>空腹感・疲労感</td><td>未記録</td></tr>
+</table>
+<div class="memo">
+<b>今日の分析：事実・仮説・行動を分ける</b><br>今朝の体重は前日より低く、7日平均は前週より高い。単日の変動要因は判断を保留し、次回も朝の測定値を比較する。</div>
+<hr>
+<h2>食事記録</h2>
+<p>
+写真だけでなく、分かる範囲で量・個数・おかわり・食べ残しを記録する。
+未記録は0kcalとして扱わない。
+</p>
+<h3>朝食</h3>
+<ul><li>ご飯98 g、卵、納豆、ヨーグルト、乳飲料。400〜600 kcal（写真推定）</li></ul>
+<h3>昼食</h3>
+<ul><li>じゃがいも入りの煮込み、みそ汁、お茶。350〜650 kcal（写真推定）</li></ul>
+<h3>夕食</h3>
+<ul><li>卵、大根、巾着、練り物、肉のおでん、キムチ、サラダ。500〜850 kcal（写真推定）</li></ul>
+<h3>間食・飲み物</h3>
+<ul><li>草大福。130〜230 kcal（写真推定）</li></ul>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>摂取カロリー</td><td>1,380〜2,330 kcal（記録分）</td></tr>
+<tr><td>合計消費カロリー</td><td>2,704 kcal（Oura推定）</td></tr>
+<tr><td>推定収支（摂取−合計消費）</td><td>−1,324〜−374 kcal</td></tr>
+<tr><td>記録の抜け・推定の不確かさ</td><td>追加の飲食がない場合の概算。具の量により変動する。</td></tr>
+</table>
+<div class="memo">
+  <b>食事の改善は「どこをどう変えるか」まで書く</b><br>朝の主食は98 g。次回の案は、おでんの具を種類ごとに数えて分量を記録すること。</div>
+<hr>
+<h2>運動記録</h2>
+<table>
+<tr><th>種目</th><th>内容</th></tr>
+<tr><td>有酸素運動</td><td>歩行17分、20分、18分。計55分</td></tr>
+<tr><td>歩数</td><td>11,006歩</td></tr>
+<tr><td>筋トレ</td><td>未記録</td></tr>
+<tr><td>活動消費カロリー</td><td>527 kcal</td></tr>
+<tr><td>合計消費カロリー</td><td>2,704 kcal（Oura推定）</td></tr>
+<tr><td>座り続ける時間への対策</td><td>未確認</td></tr>
+</table>
+<div class="memo">
+  <b>運動メモ</b><br>歩行は3回。活動消費は合計消費に含まれる。</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>減量につながる行動としてできたこと</h3>
+<ul><li>朝のご飯を量り、3回に分けて計55分歩いた。</li></ul>
+<h3>実行を妨げたことと対策</h3>
+<ul><li>妨げになった場面は未記録。</li></ul>
+<h3>明日に向けて</h3>
+<ul><li>主食を盛るときに量を記録する。計量できない場合は分量の目安を残す。</li></ul>
+<hr>
+<h2>週1回の評価と見直し</h2>
+<p>次の評価日：12月3日。</p>
+<div class="point">
+  <b>見直しルール</b>
+  <ul>
+    <li>平均体重が下がり、体調も良ければ、今の行動を継続する。さらに厳しくする必要はない。</li>
+    <li>1日増えたことや1週間の横ばいだけで、食事量を大きく減らさない。</li>
+    <li>2〜3週間、週ごとの平均に低下が見られなければ、量・追加分・週末の食事・活動・測定条件を点検する。これは運用上の目安で、医学的な停滞の診断ではない。</li>
+    <li>目標を実行できていなければ、まず実行しやすい内容に変える。</li>
+    <li>実行できているのに低下しなければ、食事か活動のどちらか1つを小さく変更し、次の評価で確かめる。</li>
+    <li>強い空腹・めまい・疲労などが続く場合は制限を強めない。改善が続かない場合も、医師や管理栄養士への相談を選択肢にする。</li>
+  </ul>
+</div>
+<hr>
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>記録は出発点。毎週、実行する行動と確認日を決める。</li>
+    <li>「控える」「頑張る」ではなく、いつ・何を・どの量にするかを書く。</li>
+    <li>結果が出ない方法は、努力不足と決めつけずに修正する。</li>
+    <li>体重の結果と行動の実行を分けて評価し、数週間の流れで判断する。</li>
+    <li>食べ過ぎた翌日は食事を抜かず、決めた通常の食事に戻す。</li>
+    <li>減量のために体調を犠牲にしない。続けられる具体策を積み重ねる。</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul><li>未設定</li></ul>
+<hr>
+<h2>
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2>
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
