@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月03日(木) 第1章 コンピュータ構成要素｜エンディアンとRISC-V</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+
+<p>
+  <a href="./261202.html">← 前の記事</a> |
+  <a href="./261204.html">次の記事 →</a>
+</p>
+
+<h1>2026年12月03日(木) 第1章 コンピュータ構成要素｜エンディアンとRISC-V</h1>
+
+<div id="toc">
+  <b>目次</b>
+  <ul id="toc-list"></ul>
+</div>
+
+<h2>今日の出来事</h2>
+<p>
+  今日は出社。<br>
+  エンベデッドシステムスペシャリスト試験に向けて、
+  プロセッサに関する問題に取り組んだ。
+</p>
+
+<hr>
+
+<h2>今日の進捗</h2>
+<ul>
+  <li>ビッグエンディアンとリトルエンディアンの違いを確認した。</li>
+  <li>RISC-Vに関する過去問を解き、参考書の説明を確認した。</li>
+</ul>
+
+<hr>
+
+<h2>技術ログ</h2>
+
+<h3>エンディアンとバイトの並び順</h3>
+<p>
+  エンディアンは、複数バイトで表すデータを
+  メモリにどの順番で配置するかを表す方式である。
+</p>
+<ul>
+  <li>ビッグエンディアン：小さい番地に上位バイトを置く。</li>
+  <li>リトルエンディアン：小さい番地に下位バイトを置く。</li>
+</ul>
+<p>
+  問題ではリトルエンディアンの並びで考えてしまった。
+  まず読み出す番地の範囲を確認し、その後で上位・下位の
+  バイトを決めるようにしたい。
+</p>
+<p>
+  「ビッグエンディアン」という名称は、
+  『ガリバー旅行記』に登場する、卵を太い端から割る派に
+  なぞらえたものである。
+</p>
+
+<h3>RISC-Vと命令セット</h3>
+<p>
+  RISCは、単純で規則的な命令を組み合わせて処理する
+  プロセッサの設計方針である。
+  RISC-Vは、その考え方に基づくオープンな
+  命令セットアーキテクチャである。
+</p>
+<p>
+  命令セットは、プロセッサが実行できる命令や
+  レジスタの使い方などを定める。
+  RISC-Vの仕様を利用して、用途に応じたプロセッサを設計できる。
+</p>
+<p>
+  参考書の第1章1.1.3「CPUアーキテクチャ」と、
+  第10章の問91で、RISC-Vの説明と過去問を確認した。
+  問題では産業用コントローラーを選んだため、
+  命令の仕様と、それを利用して作られる装置の違いを整理した。
+</p>
+
+<h3>ポイント</h3>
+<ul>
+  <li>エンディアンの問題では、読み出す番地とバイトの並び順を分けて考える。</li>
+  <li>RISC-Vは、プロセッサが従う命令セットの仕様である。</li>
+  <li>命令セットの仕様と、その仕様に基づくプロセッサの回路設計は区別する。</li>
+</ul>
+
+<h3>まとめ</h3>
+<ul>
+  <li>上位バイトを小さい番地に置くのがビッグエンディアンである。</li>
+  <li>RISC-Vはオープン標準として提供される命令セットである。</li>
+</ul>
+
+<hr>
+
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+  <b>記録を、体重を変える行動につなげる。</b><br>
+  食事と活動の実行状況を、平均体重の変化と分けて確認する。<br>
+  結果が出ないときは方法を見直し、無理なく続けられる形を考える。
+</div>
+
+<h3>今回の基準と目標</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>体重管理の開始</td><td>2026年3月22日（86.2kg）</td></tr>
+  <tr><td>今回の見直し開始日</td><td>2026年9月10日</td></tr>
+  <tr><td>見直し開始時の7日平均</td><td>84.00kg</td></tr>
+  <tr><td>4週間の仮目標</td><td>開始時の7日平均から−1.0kg。評価は未確認。</td></tr>
+  <tr><td>最終目標</td><td>75.0kg</td></tr>
+  <tr><td>週次評価日</td><td>2026年12月3日。次回は12月10日。</td></tr>
+</table>
+<p>
+  管理表に記載された開始体重81.4kgは、
+  2026年3月22日の体重管理開始値86.2kgとは別の基準として扱う。
+</p>
+
+<h3>今週取り組む行動は2つに絞る</h3>
+<table>
+  <tr><th>項目</th><th>具体策</th><th>今日の結果</th></tr>
+  <tr><td>食事の行動目標</td><td>未確認</td><td>未確認</td></tr>
+  <tr><td>活動の行動目標</td><td>未確認</td><td>未確認</td></tr>
+</table>
+
+<hr>
+
+<h2>体重・体調・分析</h2>
+
+<h3>平均体重による分析</h3>
+<p>
+  差は「今回−比較対象」で表し、マイナスは減少、
+  プラスは増加とする。
+  平均値と比較値は管理表の表示を記録した。
+</p>
+<table>
+  <tr><th>分析項目</th><th>値</th><th>判定・補足</th></tr>
+  <tr>
+    <td>日別</td>
+    <td>84.4kg<br>前日比＋0.6kg</td>
+    <td>前日は83.8kg。単日の増減から脂肪の変化を判断しない。</td>
+  </tr>
+  <tr>
+    <td>短期（7日平均）</td>
+    <td>84.47kg<br>前週比＋0.31kg</td>
+    <td>管理表の表示値。測定日数は未確認。</td>
+  </tr>
+  <tr>
+    <td>中期（28日平均）</td>
+    <td>84.36kg<br>前月比＋0.90kg</td>
+    <td>管理表の表示値。比較期間の詳細は未確認。</td>
+  </tr>
+  <tr>
+    <td>長期（365日平均）</td>
+    <td>83.60kg<br>前年比＋1.26kg</td>
+    <td>管理表の表示値。</td>
+  </tr>
+  <tr>
+    <td>累積平均</td>
+    <td>83.32kg<br>現在体重との差＋1.08kg</td>
+    <td>管理表の表示値。集計開始日は未確認。</td>
+  </tr>
+</table>
+
+<h3>目標への進捗</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>目標体重</td><td>75.0kg</td></tr>
+  <tr><td>現在体重から目標まで</td><td>84.4−75.0＝9.4kg</td></tr>
+  <tr><td>見直し開始時からの変化</td><td>7日平均84.47−基準84.00＝＋0.47kg</td></tr>
+  <tr><td>週平均体重の変化</td><td>管理表の前週比＋0.31kg</td></tr>
+  <tr><td>管理表の最近の減量ペース</td><td>−0.22kg／週。計算対象期間は未確認。</td></tr>
+  <tr><td>到達時期の目安</td><td>管理表では算出不可。</td></tr>
+  <tr><td>今週の実行状況</td><td>食事・活動の週単位の実施状況は未確認。</td></tr>
+</table>
+
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>体脂肪率</td><td>26.5％</td></tr>
+  <tr><td>BMI</td><td>26.3（管理表の表示値）</td></tr>
+  <tr><td>内臓脂肪レベル</td><td>12.5</td></tr>
+  <tr><td>体調</td><td>確認待ち</td></tr>
+  <tr><td>睡眠</td><td>確認待ち</td></tr>
+  <tr><td>睡眠効率</td><td>確認待ち</td></tr>
+  <tr><td>安静時心拍数</td><td>確認待ち</td></tr>
+  <tr><td>空腹感・疲労感</td><td>確認待ち</td></tr>
+</table>
+
+<div class="memo">
+  <b>今日の分析：事実・仮説・行動を分ける</b><br>
+  体重は84.4kgで前日比＋0.6kg。
+  7日平均は84.47kgで、管理表の前週比は＋0.31kgだった。<br>
+  食事の推定摂取量は約1,815〜2,665kcal、
+  Ouraの総消費量は2,784kcal。<br>
+  歩数は11,932歩、活動時間は1時間13分だった。<br>
+  単日の増減から原因を決めつけず、週平均と行動を合わせて確認する。
+</div>
+
+<hr>
+
+<h2>食事記録</h2>
+<p>
+  カロリーは食事の記録に基づく推定値。
+  料理の量や調理方法によって幅がある。
+</p>
+
+<h3>朝食</h3>
+<ul>
+  <li>ご飯103g、納豆、卵、梅干し、佃煮、ミロ</li>
+  <li>推定摂取カロリー：約455〜555kcal</li>
+</ul>
+
+<h3>昼食</h3>
+<ul>
+  <li>ご飯114g、焼き魚、副菜、汁物</li>
+  <li>推定摂取カロリー：約410〜580kcal</li>
+</ul>
+
+<h3>夕食</h3>
+<ul>
+  <li>カツ、野菜、具だくさんの汁物など</li>
+  <li>夕食分の推定摂取カロリー：約550〜930kcal</li>
+  <li>追加のとんかつ：約300〜500kcal</li>
+</ul>
+
+<h3>間食・飲み物</h3>
+<ul>
+  <li>デカビタ：約100kcal</li>
+  <li>無糖コーヒー・お茶：ほぼ0kcal</li>
+</ul>
+
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>朝食</td><td>約455〜555kcal</td></tr>
+  <tr><td>昼食</td><td>約410〜580kcal</td></tr>
+  <tr><td>夕食</td><td>約550〜930kcal</td></tr>
+  <tr><td>追加のとんかつ</td><td>約300〜500kcal</td></tr>
+  <tr><td>デカビタ</td><td>約100kcal</td></tr>
+  <tr><td>推定摂取カロリー合計</td><td>約1,815〜2,665kcal</td></tr>
+  <tr><td>合計消費カロリー</td><td>2,784kcal（Ouraの推定値）</td></tr>
+  <tr><td>推定収支（摂取−合計消費）</td><td>約−969〜−119kcal</td></tr>
+</table>
+
+<div class="memo">
+  <b>食事の振り返り</b><br>
+  収支は食事量と機器による消費量の推定値を使った参考値。
+  追加のとんかつを含めて計算し、活動消費を総消費へ
+  重ねて加算しない。
+</div>
+
+<hr>
+
+<h2>運動記録</h2>
+<table>
+  <tr><th>項目</th><th>内容</th></tr>
+  <tr><td>歩数</td><td>11,932歩</td></tr>
+  <tr><td>活動時間</td><td>1時間13分</td></tr>
+  <tr><td>活動スコア</td><td>83点（Oura）</td></tr>
+  <tr><td>活動消費カロリー</td><td>確認待ち</td></tr>
+  <tr><td>合計消費カロリー</td><td>2,784kcal（Ouraの推定値）</td></tr>
+  <tr><td>筋トレ</td><td>確認待ち</td></tr>
+  <tr><td>座り続ける時間への対策</td><td>確認待ち</td></tr>
+</table>
+
+<div class="memo">
+  <b>運動メモ</b><br>
+  出社した日の活動として、11,932歩を記録した。
+  運動や活動の消費量は、Ouraの合計消費量へ二重加算しない。
+</div>
+
+<hr>
+
+<h2>今日の振り返り</h2>
+
+<h3>減量につながる行動としてできたこと</h3>
+<p>出社した一日の歩数は11,932歩、活動時間は1時間13分だった。</p>
+
+<h3>実行を妨げたことと対策</h3>
+<p>今週の行動目標と実施状況は確認待ち。</p>
+
+<h3>明日に向けて</h3>
+<p>
+  食事と活動の記録を続け、朝の体重と週平均を合わせて振り返る。
+</p>
+
+<hr>
+
+<h2>週1回の評価と見直し</h2>
+<table>
+  <tr><th>確認項目</th><th>結果</th></tr>
+  <tr><td>評価期間</td><td>2026年11月27日〜12月3日</td></tr>
+  <tr><td>平均体重の変化</td><td>7日平均84.47kg、管理表の前週比＋0.31kg</td></tr>
+  <tr><td>食事・活動目標の実行</td><td>週単位の状況は未確認</td></tr>
+  <tr><td>体調・空腹感・睡眠</td><td>確認待ち</td></tr>
+  <tr><td>来週の判断</td><td>行動の実行状況と体調を確認して判断</td></tr>
+  <tr><td>変更する内容と次の確認日</td><td>変更内容は未定。次回は12月10日。</td></tr>
+</table>
+
+<div class="point">
+  <b>見直しルール</b>
+  <ul>
+    <li>平均体重と体調、決めた行動の実行状況を分けて確認する。</li>
+    <li>1日の増減や1週間の横ばいだけで、食事量を大きく減らさない。</li>
+    <li>変化が見られないときは、食事量や記録の抜け、活動を確認する。</li>
+    <li>実行しにくい目標は、続けやすい内容に調整する。</li>
+    <li>体調に負担がある場合は制限を強めず、必要に応じて専門家に相談する。</li>
+  </ul>
+</div>
+
+<hr>
+
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>記録を出発点に、実行する行動と確認日を決める。</li>
+    <li>いつ・何を・どの量にするかを具体的に考える。</li>
+    <li>結果が出ない方法は、努力不足と決めつけずに修正する。</li>
+    <li>体重の結果と行動の実行を分けて評価する。</li>
+    <li>食べ過ぎた翌日も食事を抜かず、通常の食事に戻す。</li>
+    <li>体調を大切にし、続けられる行動を積み重ねる。</li>
+  </ul>
+</div>
+
+<hr>
+
+<h2>関連記事</h2>
+<p>未設定</p>
+
+<hr>
+
+<h2><a href="../../2026.html">ブログ</a></h2>
+
+<hr>
+
+<h2><a href="../../../05.height/height.html">我が家の身長と私の体重</a></h2>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2, h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else if (header.tagName.toLowerCase() === "h3") {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
