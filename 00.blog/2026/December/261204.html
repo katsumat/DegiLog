@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月04日(金) 第1章 コンピュータ構成要素｜特権レベルとハイパーバイザー</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p><a href="./261203.html">← 前の記事</a> | <a href="./261205.html">次の記事 →</a></p>
+<h1>2026年12月04日(金) 第1章 コンピュータ構成要素｜特権レベルとハイパーバイザー</h1>
+<div id="toc"><b>目次</b><ul id="toc-list"></ul></div>
+<h2>今日の出来事</h2>
+<p>今日は出社。エンベデッドシステムスペシャリスト試験の午前Ⅱ対策で、プロセッサの特権レベルについて学習した。</p>
+<p>母校が男子校から共学になると知り、男子校と共学の学校生活や研究結果についても調べた。</p>
+<hr>
+<h2>今日の進捗</h2>
+<ul><li>特権レベルの問題で「イ」を選び、正解した。</li><li>ハイパーバイザーがOSや仮想マシンを管理する仕組みを確認した。</li></ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>Armの例外レベルを題材に、アプリケーション、OS、ハイパーバイザー、セキュアモニタの役割と権限を整理した。</p>
+<table><tr><th>特権レベル</th><th>役割</th></tr><tr><td>EL0</td><td>ユーザーアプリケーション</td></tr><tr><td>EL1</td><td>OSのカーネル</td></tr><tr><td>EL2</td><td>ハイパーバイザー</td></tr><tr><td>EL3</td><td>ファームウェア／セキュアモニタ</td></tr></table>
+<h3>ポイント</h3>
+<p>ハイパーバイザーは仮想マシンのCPUやメモリなどを管理し、ゲストOSが使える資源を制限する。今回の構成では、OSがアプリケーションを管理し、ハイパーバイザーがゲストOSを管理するため、EL2はEL1より高い。</p>
+<h3>まとめ</h3>
+<ul><li>アプリ、OS、仮想化、セキュリティの順に特権レベルを整理する。</li><li>ソフトウェアの画面上の位置ではなく、資源の管理関係を確認する。</li></ul>
+<hr>
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point"><b>記録を、体重を変える行動につなげる。</b><br>行動の実行と平均体重の変化を分けて評価する。結果が出ないときは方法を見直し、食事抜きや罰としての運動には頼らない。</div>
+<h3>今回の基準と目標</h3>
+<table><tr><th>項目</th><th>記録</th></tr><tr><td>体重管理の開始</td><td>2026年3月22日、86.2kg</td></tr><tr><td>見直し開始</td><td>2026年9月10日</td></tr><tr><td>見直し開始時の7日平均</td><td>84.00kg</td></tr><tr><td>4週間の仮目標</td><td>10月8日までに基準から−1.0kg。評価未確認。</td></tr><tr><td>最終目標</td><td>75.0kg</td></tr><tr><td>次の週次評価日</td><td>12月10日（7日ごとの目安）</td></tr></table>
+<h3>今週取り組む行動は2つに絞る</h3>
+<table><tr><th>項目</th><th>具体策</th><th>今日の結果</th></tr><tr><td>食事</td><td>主食の量を記録する</td><td>主食量は未確認</td></tr><tr><td>活動</td><td>歩行時間を記録する</td><td>歩行時間は未確認</td></tr></table>
+<hr>
+<h2>体重・体調・分析</h2>
+<h3>平均体重による分析</h3>
+<table><tr><th>分析項目</th><th>値</th><th>判定</th></tr><tr><td>日別</td><td>84.4kg、前日比0.0kg</td><td>横ばい</td></tr><tr><td>短期（7日平均）</td><td>84.53kg、前週比＋0.30kg</td><td>増加傾向</td></tr><tr><td>中期（28日平均）</td><td>84.38kg、前月比＋0.88kg</td><td>リバウンド注意</td></tr><tr><td>長期（365日平均）</td><td>83.61kg、前年比＋1.28kg</td><td>長期参考値</td></tr><tr><td>累積平均</td><td>83.32kg、現在体重との差＋1.08kg</td><td>平均より重い</td></tr></table>
+<h3>目標への進捗</h3>
+<table><tr><th>項目</th><th>記録</th></tr><tr><td>目標体重</td><td>75.0kg</td></tr><tr><td>現在体重から目標まで</td><td>9.4kg</td></tr><tr><td>見直し開始時からの変化</td><td>7日平均で＋0.53kg</td></tr><tr><td>週平均体重の変化</td><td>前週比＋0.30kg</td></tr><tr><td>到達時期の目安</td><td>画像の文字が判読困難</td></tr><tr><td>今週の実行状況</td><td>週全体の集計は未確認</td></tr></table>
+<h3>体組成・コンディション</h3>
+<table><tr><th>項目</th><th>記録</th></tr><tr><td>体脂肪率</td><td>26.1％</td></tr><tr><td>BMI</td><td>26.3</td></tr><tr><td>内臓脂肪レベル</td><td>13.0</td></tr><tr><td>体調</td><td>Ouraの記録は未確認</td></tr><tr><td>睡眠</td><td>ログ未確認</td></tr><tr><td>睡眠効率</td><td>ログ未確認</td></tr><tr><td>安静時心拍数</td><td>ログ未確認</td></tr><tr><td>空腹感・疲労感</td><td>ログ未確認</td></tr></table>
+<div class="memo"><b>今日の分析</b><br>体重は前日と同じだが、7日平均は前週より0.30kg高い。単日の増減だけでは原因を判断せず、平均と行動を継続して確認する。</div>
+<hr>
+<h2>食事記録</h2>
+<h3>朝食</h3><p>ご飯、卵、納豆、カツ、味噌汁、のり佃煮、ヨーグルト100g、ミロ粉スプーン3杯と牛乳約150ml。約750〜1,030kcal（写真などからの推定）。</p>
+<h3>昼食</h3><p>ご飯、味噌汁、野菜や肉が入ったトマト煮のような料理。約450〜700kcal（写真推定）。</p>
+<h3>夕食</h3><p>ご飯なし。卵入りカレーとキムチ入りサラダ。約290〜550kcal（写真推定）。</p>
+<h3>間食・飲み物</h3><p>朝食のミロ・牛乳を除く追加分はログ未確認。</p>
+<h3>1日の摂取量と収支の確認</h3>
+<table><tr><th>項目</th><th>記録</th></tr><tr><td>摂取カロリー</td><td>記録された3食の合計 約1,490〜2,280kcal</td></tr><tr><td>合計消費カロリー</td><td>2,880kcal（Oura推定）</td></tr><tr><td>推定収支（摂取−合計消費）</td><td>約−1,390〜−600kcal（暫定）</td></tr><tr><td>記録の抜け・推定の不確かさ</td><td>写真による推定。追加の間食や飲み物は未確認で、1日の収支は確定していない。</td></tr></table>
+<div class="memo"><b>食事の振り返り</b><br>主食の量を記録する週目標を続け、追加の飲食があれば収支に反映する。</div>
+<hr>
+<h2>運動記録</h2>
+<table><tr><th>種目</th><th>内容</th></tr><tr><td>有酸素運動</td><td>内容・時間はログ未確認</td></tr><tr><td>歩数</td><td>12,533歩</td></tr><tr><td>筋トレ</td><td>ログ未確認</td></tr><tr><td>活動消費カロリー</td><td>ログ未確認</td></tr><tr><td>合計消費カロリー</td><td>2,880kcal（Oura推定）</td></tr><tr><td>座り続ける時間への対策</td><td>ログ未確認</td></tr></table>
+<div class="memo"><b>運動メモ</b><br>活動消費は合計消費の内訳であり、二重に加算しない。</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>減量につながる行動としてできたこと</h3><p>歩数は12,533歩。歩行時間の記録は確認待ち。</p>
+<h3>実行を妨げたことと対策</h3><p>具体的な状況はログ未確認。</p>
+<h3>明日に向けて</h3><p>週目標の主食量と歩行時間の記録を続ける。</p>
+<hr>
+<h2>週1回の評価と見直し</h2><p>次の評価日：12月10日（目安）。</p>
+<div class="point"><b>見直しルール</b><ul><li>平均体重と行動の実行を分けて確認する。</li><li>1日の増減だけで食事量を大きく変えない。</li><li>実行しにくい目標は、続けやすい内容に見直す。</li></ul></div>
+<hr>
+<h2>75kgに近づくための行動原則</h2><div class="point"><ul><li>毎週、具体的な行動と確認日を決める。</li><li>結果と行動を分け、数週間の流れで判断する。</li><li>食べ過ぎた翌日も食事を抜かず、通常の食事に戻す。</li><li>体調を犠牲にせず、続けられる行動を積み重ねる。</li></ul></div>
+<hr><h2>関連記事</h2><p>未設定</p>
+<hr><h2><a href="../../2026.html">ブログ</a></h2>
+<hr><h2><a href="../../../05.height/height.html">我が家の身長と私の体重</a></h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toc = document.getElementById("toc-list");
+  let parent = null, sub = null;
+  document.querySelectorAll("h2, h3").forEach((h, i) => {
+    h.id = h.id || "section" + i;
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent.trim(); li.appendChild(a);
+    if (h.tagName === "H2") { toc.appendChild(li); parent = li; sub = null; }
+    else if (parent) { if (!sub) { sub = document.createElement("ul"); parent.appendChild(sub); } sub.appendChild(li); }
+    else { toc.appendChild(li); }
+  });
+});
+</script>
+</body>
+</html>
