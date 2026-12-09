@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月09日(水) 第1章 コンピュータ構成要素｜フレームバッファはどこにある？</title>
+<link rel="stylesheet" href="../../../mystyle.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p><a href="./261208.html">← 前の記事</a> | <a href="./261210.html">次の記事 →</a></p>
+<h1>2026年12月09日(水) 第1章 コンピュータ構成要素｜フレームバッファはどこにある？</h1>
+<div id="toc"><b>目次</b><ul id="toc-list"></ul></div>
+
+<h2>今日の出来事</h2>
+<p>今日は出社。朝はご飯を107g量り、卵を落として食べた。朝と夕方にそれぞれ2回ずつ歩き、合わせると5kmを超えた。</p>
+<p>野球のニュースで使われる「ロックアウト」の意味も調べた。球団側が選手を締め出して業務を止める労使交渉上の措置を指す。選手側が労務の提供を止める場合はストライキと呼ぶ。</p>
+<hr>
+<h2>今日の進捗</h2>
+<p>エンベデッドシステムスペシャリストの午前Ⅱ問題を1問復習した。選択肢の「ウ」が気になったのをきっかけに、表示用メモリの位置と、マイコンから液晶へ送るものを整理した。</p>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>平成28年度春期の午前Ⅱ問3は、ユニファイドメモリ方式の特徴を問う問題だった。正解は<strong>イ「主記憶の一部を表示領域として使用する」</strong>。フレームバッファとは、画面を構成する画素の値を並べて置く領域のこと。表示回路がその領域を読み出す。</p>
+<h3>ポイント</h3>
+<table>
+<tr><th>選択肢</th><th>構成と画面が出るまで</th></tr>
+<tr><td>ア　専用メモリ</td><td>描画した画素を専用VRAMに置く。表示回路はそこから画素を読み出して液晶へ送る。</td></tr>
+<tr><td>イ　主記憶を共有</td><td>主記憶RAMの一部に画素を置く。CPUと表示回路が同じメモリを使うため、メモリ帯域も分け合う。</td></tr>
+<tr><td>ウ　表示器に描画を指示</td><td>本体がシリアル通信で描画コマンドを送る。表示器側がその指示を解釈して画面を更新する。</td></tr>
+</table>
+<p>「シリアル接続」は指示の送り方を表す言葉。「ユニファイド」はメモリの共有を表す言葉。問題文を読んだら、まず「表示回路はどのメモリから画素を読むか」を追うと選びやすい。</p>
+<h3>まとめ</h3>
+<p>参考書の五大装置をSTM32に当てはめた。内蔵Flash ROMを置く箱は<strong>記憶装置</strong>。CPUはFlashから命令を直接読み出し、SRAMには実行中に変わる変数などを置く。ROMかRAMかという区別だけでは、主記憶か補助記憶かは決まらない。</p>
+<table>
+<tr><th>五大装置</th><th>マイコンを使った例</th></tr>
+<tr><td>制御装置</td><td>CPUコア内で命令を解釈し、各部の動作を指示する回路</td></tr>
+<tr><td>演算装置</td><td>CPUコア内で加算や論理演算を行うALU</td></tr>
+<tr><td>記憶装置</td><td>プログラムを保持する内蔵Flash、変数や画素を置くSRAM</td></tr>
+<tr><td>入力装置</td><td>センサの信号を取り込むADC</td></tr>
+<tr><td>出力装置</td><td>測定値を画面に出す表示回路と液晶パネル</td></tr>
+</table>
+<p>STM32G473はマイコン全体の型番で、搭載するCPUコアはArm Cortex-M4。参考書の図では、制御装置と演算装置を囲む「プロセッサ」がこのコアに対応する。<a href="https://www.st.com/ja/microcontrollers-microprocessors/stm32g4-series/products.html">STの製品一覧</a></p>
+<hr>
+<h2>減量の方針と今週の実行計画</h2>
+<p>食事と活動で一つずつ行動を決め、実行した日数と平均体重を週ごとに振り返る。</p>
+<h3>今回の基準と目標</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>体重管理の開始</td><td>2026年3月22日、86.2kg</td></tr>
+<tr><td>見直し開始日</td><td>9月10日</td></tr>
+<tr><td>見直し開始時の7日平均</td><td>84.00kg</td></tr>
+<tr><td>4週間の仮目標</td><td>10月8日までに7日平均83.00kg。期限時点の達成状況は未確認。</td></tr>
+<tr><td>最終目標</td><td>75.0kg</td></tr>
+<tr><td>次の週次評価日</td><td>12月10日（木）</td></tr>
+</table>
+<h3>今週取り組む行動は2つに絞る</h3>
+<table>
+<tr><th>項目</th><th>12月4日〜10日の目標案（採用未確認）</th><th>今日の結果</th></tr>
+<tr><td>食事</td><td>夕食の主食を量って記録する。週5日が目安。</td><td>朝食は計量。夕食の計量は未確認。</td></tr>
+<tr><td>活動</td><td>平日の昼食後に10分歩く。週4日が目安。</td><td>朝夕に計66分歩いた。昼食後の実施は未確認。</td></tr>
+</table>
+<hr>
+<h2>体重・体調・分析</h2>
+<h3>平均体重による分析</h3>
+<p>朝の体重は<strong>82.9kg</strong>。12月9日の体重管理表の比較値と判定を載せた。測定時刻と平均の測定日数は未確認。</p>
+<table>
+<tr><th>分析項目</th><th>値と比較</th><th>管理表の判定</th></tr>
+<tr><td>日別</td><td>82.9kg。前日84.1kgから−1.2kg</td><td>減量方向</td></tr>
+<tr><td>短期（7日平均）</td><td>84.13kg、前週比−0.27kg</td><td>減量中</td></tr>
+<tr><td>中期（28日平均）</td><td>84.28kg、前月比＋0.48kg</td><td>リバウンド注意</td></tr>
+<tr><td>長期（365日平均）</td><td>83.65kg、前年比＋1.35kg</td><td>悪化傾向</td></tr>
+<tr><td>累積平均</td><td>83.33kg。今朝の体重は平均より0.43kg軽い</td><td>平均より軽い</td></tr>
+</table>
+<h3>目標への進捗</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>目標体重</td><td>75.0kg</td></tr>
+<tr><td>現在体重から目標まで</td><td>残り7.9kg</td></tr>
+<tr><td>見直し開始時からの変化</td><td>7日平均は84.00kgから84.13kgへ、＋0.13kg</td></tr>
+<tr><td>週平均体重の変化</td><td>管理表の「最近の減量ペース」は−0.12kg／週</td></tr>
+<tr><td>到達時期の目安</td><td>管理表の予想到達日は「算出不可」</td></tr>
+<tr><td>今週の実行状況</td><td>食事・活動とも週の実施日数は未確認</td></tr>
+</table>
+<h3>体組成・コンディション</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>体脂肪率</td><td>25.6％</td></tr>
+<tr><td>BMI</td><td>25.9</td></tr>
+<tr><td>内臓脂肪レベル</td><td>12.5</td></tr>
+<tr><td>体調</td><td>Ouraコンディション81（良好）</td></tr>
+<tr><td>睡眠</td><td>6時間17分、スコア77（良好）。深い睡眠1時間1分、レム睡眠1時間28分。</td></tr>
+<tr><td>睡眠効率</td><td>87％。ベッドにいた時間は7時間12分。</td></tr>
+<tr><td>安静時心拍数</td><td>47bpm</td></tr>
+<tr><td>空腹感・疲労感</td><td>自覚症状の記録は未確認</td></tr>
+</table>
+<p class="memo">7日平均は前週より下がり、28日平均は前月より高かった。朝の計測はこの日のウォーキングより前なので、前日比−1.2kgを今日歩いた効果とは結び付けず、週平均の推移を見る。</p>
+<hr>
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<p>ご飯107gに生卵1個と少量の具。ヨーグルトとカップの飲み物も添えた。ご飯は約167kcal、卵は約70〜80kcal。具・ヨーグルト・飲み物を含めた朝食は、標準的な量を仮定して約350〜550kcalと見積もった。</p>
+<h3>昼食</h3>
+<p>もやし、ねぎ、メンマ、チャーシューの入ったラーメンに、キャベツのサラダと小皿を添えた。麺量やスープを飲んだ量で変わるため、写真からの概算は約500〜800kcal。</p>
+<h3>夕食</h3>
+<p>内容と量はログ未確認。</p>
+<h3>間食・飲み物</h3>
+<p>朝食の飲み物は朝食分に含めた。そのほかの間食・飲料はログ未確認。</p>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>摂取カロリー</td><td>朝昼の小計は約850〜1,350kcal（写真推定）。1日合計は未確定。</td></tr>
+<tr><td>合計消費カロリー</td><td>2,809kcal（Oura推定）</td></tr>
+<tr><td>推定収支（摂取−合計消費）</td><td>1日の摂取量が未確定のため算出不可</td></tr>
+<tr><td>記録の抜け・推定の不確かさ</td><td>夕食・追加の飲食、朝食の飲料の配合、昼食を食べた量が未確認。</td></tr>
+</table>
+<hr>
+<h2>運動記録</h2>
+<table>
+<tr><th>項目</th><th>Ouraの記録</th></tr>
+<tr><td>有酸素運動</td><td>ウォーキング4回、計5.31km・66分</td></tr>
+<tr><td>歩数</td><td>12,565歩。アクティビティスコア91（最適）。</td></tr>
+<tr><td>筋トレ</td><td>未確認</td></tr>
+<tr><td>活動消費カロリー</td><td>628kcal。目標450kcalに対し約140％。</td></tr>
+<tr><td>合計消費カロリー</td><td>2,809kcal（活動分を含む）</td></tr>
+<tr><td>座り続ける時間への対策</td><td>非活動時間11時間53分。毎時間活動のアラート1件。</td></tr>
+</table>
+<table>
+<tr><th>開始</th><th>距離</th><th>時間</th><th>推定消費</th></tr>
+<tr><td>7:14</td><td>1.17km</td><td>13分</td><td>75kcal</td></tr>
+<tr><td>8:28</td><td>1.58km</td><td>19分</td><td>90kcal</td></tr>
+<tr><td>18:20</td><td>1.58km</td><td>21分</td><td>84kcal</td></tr>
+<tr><td>19:36</td><td>0.98km</td><td>13分</td><td>52kcal</td></tr>
+<tr><th>計</th><td>5.31km</td><td>66分</td><td>301kcal</td></tr>
+</table>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>減量につながる行動としてできたこと</h3>
+<p>朝食はご飯を量ってから盛った。歩いた時間は朝が32分、夕方以降が34分。短い移動を合わせて1時間を超えた。</p>
+<h3>実行を妨げたことと対策</h3>
+<p>朝夕の歩行は把握できたものの、昼食後に歩けたかは記録から読み取れない。昼の目標を振り返るには、昼食後の歩行時間を別に残すと分かりやすい。</p>
+<h3>明日に向けて</h3>
+<p>次の週次評価では、7日平均の前週差と、夕食の主食を量れた日数を確認したい。</p>
+<hr>
+<h2>週1回の評価と見直し</h2>
+<table>
+<tr><th>確認項目</th><th>12月10日（木）の評価に向けて</th></tr>
+<tr><td>評価期間</td><td>12月4日〜10日</td></tr>
+<tr><td>平均体重の変化</td><td>9日時点の7日平均は前週比−0.27kg</td></tr>
+<tr><td>食事・活動目標の実行</td><td>評価日に実施日数を確認</td></tr>
+<tr><td>体調・空腹感・睡眠</td><td>9日の睡眠は6時間17分、コンディションは良好</td></tr>
+<tr><td>来週の判断</td><td>週の最終値と実行状況を見て決める</td></tr>
+<tr><td>変更する内容と次の確認日</td><td>12月10日に見直す</td></tr>
+</table>
+<p>週平均と体調が安定していれば続ける。目標が実行しにくいときは、時間帯や準備を見直す。</p>
+<hr>
+<h2>75kgに近づくための行動原則</h2>
+<p>食事と活動の目標は、いつ、何を、どれだけ行うかまで決める。単日の体重で食事量を変えず、数週間の平均を確認する。食べ過ぎた翌日も通常の食事に戻し、体調に合わせて続ける。</p>
+<hr>
+<h2>関連記事</h2>
+<p><a href="./261208.html">12月8日　在宅勤務とWorkでの記録整理</a></p>
+<hr>
+<h2><a href="../../2026.html">ブログ</a></h2>
+<hr>
+<h2><a href="../../../05.height/height.html">我が家の身長と私の体重</a></h2>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const toc = document.getElementById("toc-list");
+  let section;
+  let sublist;
+  document.querySelectorAll("h2, h3").forEach((heading, index) => {
+    heading.id = "section" + index;
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = "#" + heading.id;
+    link.textContent = heading.textContent;
+    item.append(link);
+    if (heading.tagName === "H2") {
+      toc.append(item);
+      section = item;
+      sublist = null;
+    } else {
+      if (!sublist) {
+        sublist = document.createElement("ul");
+        section.append(sublist);
+      }
+      sublist.append(item);
+    }
+  });
+});
+</script>
+</body>
+</html>
