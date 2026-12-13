@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月10日(木) 第1章 コンピュータ構成要素｜SPIのCSは数えるのに、なぜWPは数えない？</title>
+<link rel="stylesheet" href="../../../mystyle.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+<body>
+<p><a href="./261209.html">← 前の記事</a> | <a href="./261211.html">次の記事 →</a></p>
+<h1>2026年12月10日(木) 第1章 コンピュータ構成要素｜SPIのCSは数えるのに、なぜWPは数えない？</h1>
+<div id="toc"><b>目次</b><ul id="toc-list"></ul></div>
+
+<h2>今日の出来事</h2>
+<p>今日は出社。朝に35分、夜に40分歩いた。最後のウォーキングを始めたのは21時55分。歩数は一日で13,101歩になった。</p>
+<hr>
+<h2>今日の進捗</h2>
+<p>エンベデッドシステムスペシャリスト試験の平成28年度春期・午前Ⅱ問4（Q020）を解いた。I²Cの特徴を問う問題で、選んだ「ア」は正解。解説を読んで、信号線の数え方が気になった。</p>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>参考書の第1章「コンピュータ構成要素」、1.4「入出力デバイス」の1.4.1「シリアルインタフェース」（46ページ）を読み返した。表ではI²Cが2本、SPIが3（4）本。脚注に、括弧内はCSを含めた本数とある。</p>
+<p>マイコンのGPIOから見れば、CSもEEPROMのWPも、HとLを切り替えて相手の動作を制御できる。なぜ片方だけを数えるのだろう。</p>
+<h3>ポイント</h3>
+<p>EEPROMを2個つないで、片方からデータを読み出す場面を考えた。</p>
+<table>
+<tr><th>方式</th><th>相手の選び方</th><th>2個接続時の信号線</th></tr>
+<tr><td>I²C</td><td>SDAに相手のアドレスを送る。2個には異なるアドレスを設定する。</td><td>SCL、SDAの計2本</td></tr>
+<tr><td>SPI</td><td>読みたい側のCSだけを有効にする。</td><td>SCK、MOSI、MISOの共通3本と個別のCSが2本で計5本</td></tr>
+</table>
+<p>一方、WP（Write Protect）は書き込みを保護する端子。一般的なI²C EEPROMでは、WPで書き込みを禁止したままでも読み出せる。WPを切り替えても、どちらのEEPROMが応答するかは選べない。</p>
+<h3>まとめ</h3>
+<div class="point"><p><strong>SPIのCSに相当する役割を、I²CではSDAに載せるデバイスアドレスが担う。</strong> ここが分かると、I²Cが2線で済む理由も説明できる。WPをGPIOで制御する設計なら、マイコンの使用端子数にはその分を加える。これはSPI接続のEEPROMでも同じだ。</p></div>
+<hr>
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">毎週木曜日に7日平均と行動の記録を見直す。28日平均も併せて確認する。</div>
+<h3>今回の基準と目標</h3>
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>体重管理の開始</td><td>2026年3月22日、86.2kg</td></tr>
+<tr><td>今回の見直し開始日</td><td>9月10日</td></tr>
+<tr><td>見直し開始時の7日平均</td><td>84.00kg</td></tr>
+<tr><td>4週間の仮目標</td><td>10月8日までに83.00kg（−1.00kg）。当日の達成状況は未確認</td></tr>
+<tr><td>最終目標</td><td>75.0kg</td></tr>
+<tr><td>次の週次評価日</td><td>12月17日（木）</td></tr>
+</table>
+<h3>今週取り組む行動は2つに絞る</h3>
+<table>
+<tr><th>項目</th><th>12月4日〜10日の目標案</th><th>今日の結果</th></tr>
+<tr><td>食事</td><td>夕食の主食を量って記録する。週5日</td><td>朝は103g。夕食は計量値なし</td></tr>
+<tr><td>活動</td><td>平日の昼食後に10分歩く。週4日</td><td>朝と夜に計75分。昼食後は未確認</td></tr>
+</table>
+<hr>
+<h2>体重・体調・分析</h2>
+<h3>平均体重による分析</h3>
+<table>
+<tr><th>分析項目</th><th>値</th><th>判定</th></tr>
+<tr><td>日別</td><td>83.6kg（前日比＋0.7kg）</td><td>増加</td></tr>
+<tr><td>短期（7日平均）</td><td>84.01kg（前週比−0.46kg）</td><td>減量中</td></tr>
+<tr><td>中期（28日平均）</td><td>84.26kg（前月比＋0.40kg）</td><td>リバウンド注意</td></tr>
+<tr><td>長期（365日平均）</td><td>83.66kg（前年比＋1.36kg）</td><td>悪化傾向</td></tr>
+<tr><td>累積平均</td><td>83.33kg（今日との差＋0.27kg）</td><td>平均並み</td></tr>
+</table>
+<h3>目標への進捗</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>目標体重</td><td>75.0kg</td></tr>
+<tr><td>現在体重から目標まで</td><td>あと8.6kg</td></tr>
+<tr><td>見直し開始時からの変化</td><td>7日平均で＋0.01kg</td></tr>
+<tr><td>週平均体重の変化</td><td>84.47kgから84.01kgへ（−0.46kg）</td></tr>
+<tr><td>到達時期の目安</td><td>記録表では算出不可。最近のペースは−0.10kg／週</td></tr>
+<tr><td>今週の実行状況</td><td>夕食の計量、昼食後の歩行ともに実施日数は未確認</td></tr>
+</table>
+<h3>体組成・コンディション</h3>
+<table>
+<tr><th>項目</th><th>記録</th></tr>
+<tr><td>体脂肪率</td><td>25.6％</td></tr>
+<tr><td>BMI</td><td>26.1</td></tr>
+<tr><td>内臓脂肪レベル</td><td>12.5</td></tr>
+<tr><td>体調</td><td>Ouraコンディション86（最適）</td></tr>
+<tr><td>睡眠</td><td>80（良好）。23時10分〜5時58分のうち6時間12分。レム睡眠1時間34分、深い睡眠1時間1分</td></tr>
+<tr><td>睡眠効率</td><td>91％。睡眠負債は2時間20分（中程度）</td></tr>
+<tr><td>安静時心拍数</td><td>44bpm、夜間平均51bpm</td></tr>
+<tr><td>空腹感・疲労感</td><td>主観の記録なし</td></tr>
+</table>
+<div class="memo">昨日の82.9kgから今朝は83.6kgに戻った。週平均は下がったものの、9月の見直し開始時とほぼ同じ。来週は28日平均にも変化が出るかを見たい。</div>
+<hr>
+<h2>食事記録</h2>
+<h3>朝食</h3>
+<p>ご飯103gにそぼろと卵。大根の味噌汁、ヨーグルト、ミロ、納豆を含めて約630kcalと見積もった。納豆を食べていなければ約550kcal。</p>
+<h3>昼食</h3>
+<p>ミートソーススパゲティ、バゲット2切れ、サラダ、お茶。約700kcal。</p>
+<h3>夕食</h3>
+<p>そぼろと卵にチーズをのせた丼、ポテトサラダ、豆腐の味噌汁、お茶。ご飯を120gと仮定して約697kcal。</p>
+<h3>間食・飲み物</h3>
+<p>食事写真以外の間食や飲み物は確認できず、集計には含めていない。</p>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+<tr><th>項目</th><th>推定値・内訳</th></tr>
+<tr><td>摂取カロリー</td><td>630＋700＋697＝2,027kcal</td></tr>
+<tr><td>合計消費カロリー</td><td>Oura推定 2,817kcal</td></tr>
+<tr><td>推定収支（摂取−合計消費）</td><td><strong>2,027−2,817＝−790kcal</strong></td></tr>
+<tr><td>記録の抜け・推定の不確かさ</td><td>納豆の有無、麺とソースの量、夕食のご飯とチーズの量で変わる。</td></tr>
+</table>
+<div class="memo">朝のご飯は量れたが、夕食は具をのせた後の写真からご飯の量を推定した。丼の日は、具をのせる前に量っておこう。</div>
+<hr>
+<h2>運動記録</h2>
+<table>
+<tr><th>開始</th><th>距離</th><th>時間</th><th>推定消費</th></tr>
+<tr><td>7:14</td><td>1.14km</td><td>12分</td><td>65kcal</td></tr>
+<tr><td>8:27</td><td>1.93km</td><td>23分</td><td>101kcal</td></tr>
+<tr><td>20:22</td><td>1.80km</td><td>19分</td><td>81kcal</td></tr>
+<tr><td>21:55</td><td>1.66km</td><td>21分</td><td>84kcal</td></tr>
+</table>
+<table>
+<tr><th>項目</th><th>結果</th></tr>
+<tr><td>有酸素運動</td><td>ウォーキング4回、計6.53km、75分、331kcal</td></tr>
+<tr><td>歩数</td><td>13,101歩</td></tr>
+<tr><td>筋トレ</td><td>記録なし</td></tr>
+<tr><td>活動消費カロリー</td><td>603kcal（目標550kcal）</td></tr>
+<tr><td>合計消費カロリー</td><td>2,817kcal（歩行分を含む）</td></tr>
+<tr><td>座り続ける時間への対策</td><td>非活動時間12時間3分、アラート0件。昼休みに歩く時間を設ける。</td></tr>
+</table>
+<div class="memo"><strong>運動メモ</strong>　アクティビティは93（最適）。朝と夜だけで75分歩けた一方、日中の活動グラフは低い時間が長かった。</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>減量につながる行動としてできたこと</h3>
+<p>朝食のご飯を量り、3食とも写真を残した。歩行は朝と夜に2回ずつ、活動消費は目標を53kcal上回った。</p>
+<h3>実行を妨げたことと対策</h3>
+<p>一日の歩数だけでは、昼食後に歩けたかを振り返れない。昼休みの終わりに、歩いた時間を一言残すことにする。</p>
+<h3>明日に向けて</h3>
+<p>昼食後に10分歩く時間を先に確保する。夜は睡眠時間も確保したい。</p>
+<hr>
+<h2>週1回の評価と見直し</h2>
+<table>
+<tr><th>項目</th><th>振り返り</th></tr>
+<tr><td>評価期間</td><td>12月4日（金）〜10日（木）</td></tr>
+<tr><td>平均体重の変化</td><td>7日平均は前週比−0.46kg。28日平均は前月比＋0.40kg</td></tr>
+<tr><td>食事・活動目標の実行</td><td>実施日数がそろわず、週の達成判定は保留</td></tr>
+<tr><td>体調・空腹感・睡眠</td><td>今朝のコンディションは86。睡眠負債は2時間20分。週を通した空腹感は未確認</td></tr>
+<tr><td>来週の判断</td><td>夕食の計量と昼食後の歩行を続け、実施日数を確認する案</td></tr>
+<tr><td>変更する内容と次の確認日</td><td>夕食の主食はg、昼食後の歩行は分で記録。12月17日に集計する。</td></tr>
+</table>
+<div class="point"><strong>見直しルール</strong>　記録がない日は未実施と区別する。週平均の変化と、実行できた日数を一緒に見て判断する。</div>
+<hr>
+<h2>75kgに近づくための行動原則</h2>
+<ul>
+<li>夕食の主食を週5日量り、平日の昼食後は週4日、10分歩くことを目安にする。</li>
+<li>一日の増減で食事を抜かず、数週間の平均で判断する。</li>
+<li>疲れが残る日は睡眠と体調を優先する。</li>
+</ul>
+<hr>
+<h2>関連記事</h2>
+<p><a href="./261209.html">12月9日　第1章 コンピュータ構成要素｜フレームバッファはどこにある？</a></p>
+<hr>
+<h2><a href="../../2026.html">ブログ</a></h2>
+<hr>
+<h2><a href="../../../05.height/height.html">我が家の身長と私の体重</a></h2>
+<script>
+const toc = document.getElementById("toc-list");
+let sub;
+document.querySelectorAll("h2,h3").forEach((heading, i) => {
+  heading.id = "section" + i;
+  const item = document.createElement("li");
+  const link = document.createElement("a");
+  link.href = "#" + heading.id;
+  link.textContent = heading.textContent;
+  item.appendChild(link);
+  if (heading.tagName === "H2") {
+    toc.appendChild(item);
+    sub = document.createElement("ul");
+  } else {
+    if (!sub.parentNode) toc.lastElementChild.appendChild(sub);
+    sub.appendChild(item);
+  }
+});
+</script>
+</body>
+</html>
