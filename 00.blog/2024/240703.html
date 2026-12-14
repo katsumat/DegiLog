@@ -2,7 +2,7 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>2024年7月3日 【情報処理技術者試験】開発ツール_エンベデッドシステムスペシャリスト</title>
         <link rel="stylesheet" type="text/css" href="../../mystyle.css">
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
@@ -51,7 +51,7 @@
                         </li>
                         <li>
                             <strong style="color: black;">定数の畳み込み</strong>
-                            <br>コンパイル時に計算が可能な指揮をコンパイラが計算し、
+                            <br>コンパイル時に計算が可能な式をコンパイラが計算し、
                             その演算結果を用いるようにすることで単純化する方法である。
                             単純化するため、オブジェクトコードのサイズは小さくなる。
                         </li>
@@ -73,7 +73,7 @@
             <ul>
                 <li>
                     <strong style="color: black;">リポジトリ</strong>
-                    <br>ソフトウエア開発の糧で発生するあらゆる情報を一元管理するためのシステムである。
+                    <br>ソフトウエア開発の過程で発生するあらゆる情報を一元管理するためのシステムである。
                     管理対象となる情報には、システムの仕様書、ソースプログラム、テスト結果、プロジェクト管理情報などがある。
                     <br>こういった情報を一元管理していないと、情報が開発者個人のPCに分散するなどして、データの所在不明になったり、
                     どれが最新版なのかわからなくなったりする問題が起こる。
@@ -89,18 +89,18 @@
                     <strong>クロスコンパイラ</strong>
                     という。
                     開発やデバッグ効率向上のため、
-                    <strong>統合開発環境(IED)</strong>
+                    <strong>統合開発環境(IDE)</strong>
                     が利用されることも多い。
                 </li>
                 <li>
                     <strong style="color: black;">MPUシミュレータ</strong>
                     <br>MPUシミュレータは、ターゲット(開発対象機器)のMPUの動作を
                     PC上などでソフトウエア的に再現し、ターゲットシステムのプログラムを仮想的に実行し、動作を確認するソフトウエアである。
-                    <strogn>インストラクション(命令)セットシミュレータ</strogn>
+                    <strong>インストラクション(命令)セットシミュレータ</strong>
                     (Instruction Set Simulator:<strong>ISS</strong>)ともいう。
                     <br>MPUシミュレータを用いると、ターゲットのハードウエア実機が
                     未完成（開発中）でも、プログラムの開発やデバッグをPCやWS単体で実施できる。
-                    これにより、ソフトウエアとハードウエアの平衡開発
+                    これにより、ソフトウエアとハードウエアの並行開発
                     （<strong>コンカレント開発</strong>）
                     が可能となる利点がある。
                     <br>
@@ -130,15 +130,16 @@
                 <li>
                     <strong style="color: black;">インサーキットエミュレータ(ICE)</strong>
                     <br>In-Circuit EmulatorはMPUの機能をエミュレートし、デバッグ機能を備えたハードウエアである。
-                    ターゲットMPUと差し替えて装着し、じっしあの動作条件に近い状態でハードウエア的にデバッグを行うことができる利点がある。
+                    ターゲットMPUと差し替えて装着し、実際の動作条件に近い状態でハードウエア的にデバッグを行うことができる利点がある。
                     エンベデッドシステムのようにリアルタイム性が要求されるシステム、OSやBIOSのようにソフトウエア的にデバッグすることが困難なプログラムなどのデバッグに利用される。
                     ただ、ICEはMPUの種類ごとに対応するものを開発する必要があり、高価なのが短所である。
                 </li>
                 <li>
                     <strong style="color: black;">JTAG-ICE</strong>
-                    <br>ターゲットチップ上に内蔵されているデバッグ支援機能をJTAG端子を投資手外部から捜査してデバッグを行うデバッグ環境である。
+                    <br>ターゲットチップ上に内蔵されているデバッグ支援機能をJTAG端子を通して外部から操作してデバッグを行うデバッグ環境である。
                     ICEの簡易版として使われている。
                     機能はROMエミュレータと類似しているが、外部ROMへのダウンロードが可能である点が異なる。
+                    <br><small>【用語解説（側注）】JTAG：ICチップの検査方式であるバウンダリスキャンテストの標準規格（IEEE 1149.1）。名前は、規格を提案した業界団体 Joint Test Action Group の頭文字から。</small>
                 </li>
                 <li>
                     <strong style="color: black;">モニタデバッガ</strong>
@@ -173,7 +174,7 @@
                             <strong style="color: black;">フロー解析ツール</strong>
                             <br>ソースコードの処理フローを静的にシミュレートし、エラーが発生する
                             可能性のある箇所を検出する。
-                            解析方法としては、プログラムの実行バスを検出する
+                            解析方法としては、プログラムの実行パスを検出する
                             <strong>制御フロー解析</strong>
                             と、データがとりうる値の変化を解析する
                             <strong>データフロー解析</strong>
