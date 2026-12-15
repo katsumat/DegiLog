@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月15日(火) JTAGとバウンダリスキャン</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<style>
+/* 目次：初期状態は大見出し(h2)のみ。小見出し(h3)は＋で展開 */
+#toc summary { cursor: pointer; font-weight: bold; padding: 4px 0; }
+#toc ul { margin: 4px 0; padding-left: 1.2em; }
+#toc li { margin: 2px 0; }
+#toc .toc-toggle {
+  border: 1px solid #aaa; background: #fff; border-radius: 3px;
+  width: 1.6em; height: 1.6em; line-height: 1; padding: 0;
+  margin-right: 4px; cursor: pointer; font-size: 0.9em;
+}
+#toc ul ul { font-size: 0.95em; }
+</style>
+</head>
+<body>
+<p>
+<a href="./261214.html">← 前の記事</a> |
+<a href="./261216.html">次の記事 →</a>
+</p>
+<h1>2026年12月15日(火) JTAGとバウンダリスキャン</h1>
+<details id="toc">
+  <summary>目次（タップで開閉）</summary>
+  <ul id="toc-list"></ul>
+</details>
+<h2>今日の進捗</h2>
+<ul>
+  <li>エンベデッドシステムスペシャリスト試験の午前II過去問を1問演習（JTAG）。参考書で該当箇所（3.2.3 デバッグ環境の側注「用語解説」）を確認した。</li>
+  <li>過去の学習ブログ（2024年7月3日「開発ツール」）を修正：JTAG-ICEの重複項目を整理し、側注の用語解説を追記。あわせて誤字（投資手→通して、捜査→操作 など）とviewportの記述を修正した。</li>
+  <li>ブログのリポジトリで、GitHubの依存関係グラフやブランチの関係図（Network）の見方を確認した。</li>
+</ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+エンベデッドシステムスペシャリスト試験の午前IIの過去問（平成30年度春期 問4、分野：メモリと入出力）を演習。<br>
+問題：JTAG（IEEE 1149.1）の説明として適切なものはどれか。正解は「バウンダリスキャンテストの標準方式」。<br>
+結果：解く前に解答を見てしまったため、自力での正誤は判定なし。後日、解き直して確認する。
+</p>
+<h3>ポイント</h3>
+<ul>
+  <li>JTAGは、規格を作った団体（Joint Test Action Group）の名前から来ている。中身は、基板に実装したICのピンと配線を検査するためのテスト回路と端子の規格。</li>
+  <li>ICのピンと内部回路の間にバウンダリスキャンセルを置き、全部をつないで1本のシフトレジスタとして使う。外から値を送り込んでピンの出力を決めたり、ピンの状態を取り込んで読み出したりできる。</li>
+  <li>端子（TAP）は TCK（クロック）・TMS（モード選択）・TDI（データ入力）・TDO（データ出力）の4本が基本。複数のICのTDOとTDIを順につなぐと、基板全体を1本の経路で検査できる。</li>
+  <li>背景：BGAのようにピンがパッケージの裏に隠れると、針（プローブ）を当てる検査が難しくなった。</li>
+  <li>ほかの選択肢との違い：
+    <ul>
+      <li>組合せ回路のテスト生成 → ATPG（Dアルゴリズムなど）。JTAGはパターンの作り方ではない。</li>
+      <li>プローブを当てる導通テスト → インサーキットテスト。JTAGは針を当てずに済ませる方式。</li>
+      <li>ビルトインセルフテスト（BIST）→ IC内部に検査回路を内蔵し、IC自身の内部を自己診断する。外からパターンを送り込まない。</li>
+    </ul>
+  </li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>今回の要点：JTAGはデバッガの接続端子として使うことが多いが、本来は基板の接続を検査するテスト規格。</li>
+  <li>注意点：BISTも「テスト用回路をICに内蔵する」点は同じなので紛らわしい。検査の対象（ICどうしの配線か、IC内部か）で区別する。</li>
+  <li>次回に確認すること：数日あけてこの問題を解き直し、選択肢ごとに「何の説明か」を自分で言えるか確かめる。</li>
+</ul>
+<hr>
+<h2>減量の方針</h2>
+<div class="point">
+  <b>記録を、体重を変える行動につなげる。</b><br>
+  2026年3月ごろから体重管理を継続。これからは、記録に加えて食事と活動の具体策を決め、週ごとに結果を確認する。<br>
+  「頑張ったか」だけでなく「決めた行動を実行できたか」「平均体重がどう変わったか」を分けて評価する。<br>
+  結果が出ないときは自分を責めず、方法を見直す。食事抜きや罰としての運動には頼らない。
+</div>
+<h3>今回の基準と目標</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>体重管理の開始</td>
+    <td>2026年3月22日（86.2kg）</td>
+  </tr>
+  <tr>
+    <td>今回の見直し開始日</td>
+    <td>2026年9月10日</td>
+  </tr>
+  <tr>
+    <td>見直し開始時の7日平均</td>
+    <td>84.00kg（基準値として固定）</td>
+  </tr>
+  <tr>
+    <td>最終目標</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>次の週次評価日</td>
+    <td>2026年12月22日(火)（以後、原則7日ごと）</td>
+  </tr>
+</table>
+<h3>今週の行動目標</h3>
+<table>
+  <tr><th>項目</th><th>具体策</th><th>12/15の結果</th></tr>
+  <tr>
+    <td>食事の行動目標</td>
+    <td>夕食のご飯を量って盛り、おかわりの有無も記録する。</td>
+    <td>実施（ご飯200g、本人申告。おかわりの有無は未確認）</td>
+  </tr>
+  <tr>
+    <td>活動の行動目標</td>
+    <td>昼休みに10分歩く。体調不良や痛みがある日は休む。</td>
+    <td>未実施（アクティビティ記録に昼の時間帯のウォーキングなし）</td>
+  </tr>
+</table>
+<p>行動目標は毎日増やさず、週単位で検証する。</p>
+<hr>
+<h2>体重・体調・分析</h2>
+<h3>平均体重による分析</h3>
+<p>
+差は「今回−比較対象」で統一し、マイナスは減少、プラスは増加とする。判定は記録シートの表示を転記。
+</p>
+<table>
+  <tr>
+    <th>分析項目</th>
+    <th>値</th>
+    <th>判定</th>
+  </tr>
+  <tr>
+    <td>日別</td>
+    <td>
+      現在体重 83.4kg<br>
+      前日比 −1.5kg（83.4−84.9）
+    </td>
+    <td>🟢 減量方向。単日の増減だけで脂肪の増減は判断しない。</td>
+  </tr>
+  <tr>
+    <td>短期（7日平均）</td>
+    <td>
+      83.74kg<br>
+      前週比 −0.51kg
+    </td>
+    <td>🟢 減量中</td>
+  </tr>
+  <tr>
+    <td>中期（28日平均）</td>
+    <td>
+      84.16kg<br>
+      前月比 +0.03kg
+    </td>
+    <td>🟡 横ばい</td>
+  </tr>
+  <tr>
+    <td>長期（365日平均）</td>
+    <td>
+      83.69kg<br>
+      前年比 +1.41kg
+    </td>
+    <td>🔴 悪化傾向。長期の参考値。今週の行動変更は主に7日平均と実行状況で判断する。</td>
+  </tr>
+  <tr>
+    <td>累積平均</td>
+    <td>
+      83.33kg<br>
+      現在体重−累積平均：+0.07kg（83.4−83.33）<br>
+      過去の記録開始時の基準：81.4kg
+    </td>
+    <td>🟡 平均並み。81.4kgを2026年3月の開始体重として扱わない。</td>
+  </tr>
+</table>
+<h3>目標への進捗</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>目標体重</td><td>75.0kg</td></tr>
+  <tr><td>現在体重から目標まで</td><td>8.4kg（83.4−75.0）</td></tr>
+  <tr><td>見直し開始時からの変化</td><td>−0.26kg（現在の7日平均83.74−開始時の7日平均84.00）</td></tr>
+  <tr><td>最近の減量ペース</td><td>−0.01kg / 週（記録シートの値）</td></tr>
+  <tr><td>到達時期の目安</td><td>算出不可（記録シートの表示）。成功確率の表示は★★★☆☆</td></tr>
+</table>
+<h3>体組成</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>体脂肪率</td><td>25.4％（前日25.8％、差 −0.4ポイント）</td></tr>
+  <tr><td>BMI</td><td>26.0（前日26.5、差 −0.5）</td></tr>
+  <tr><td>内臓脂肪レベル</td><td>12.5（前日13.0、差 −0.5）</td></tr>
+</table>
+<h3>体重予測との比較</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>実測前の予測（朝食前の条件）</td><td>約84.2〜84.7kg（中心84.5kg）</td></tr>
+  <tr><td>実測</td><td>83.4kg</td></tr>
+  <tr><td>実測−予測の中心</td><td>−1.1kg（83.4−84.5）。予測の幅より0.8kg以上低い</td></tr>
+</table>
+<div class="memo">
+<b>今日の分析：事実・仮説・行動を分ける</b><br>
+・事実：体重83.4kg、前日比−1.5kg。7日平均83.74kg、前週比−0.51kg。28日平均は横ばい（+0.03kg）。体脂肪率・BMI・内臓脂肪レベルも前日より低い。<br>
+・事実：12/14の夕食はご飯なし、間食なし。12/14の昼食は未確認。<br>
+・仮説：12/13〜12/14の増加（+1.4kg、+0.4kg）が一時的な水分による増加で、主食を減らした夕食のあとに戻った可能性がある。1日で−1.5kgの大部分は水分や腸の内容物の変化と考えられ、脂肪がそれだけ減ったわけではない。原因は断定しない。<br>
+・確認中の仮説：「在宅勤務の翌朝は体重が軽くなることが多い」という実感がある。記録シートに勤務形態を残し、数週間分の翌朝の前日比を比べて確かめる。<br>
+・次の行動：今朝の低い値を基準にせず、7日平均と28日平均が下がり続けるかを見る。食事は今日も通常の量で続ける。
+</div>
+<h3>睡眠（Oura、12/14夜〜12/15朝）</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>睡眠スコア</td><td>71（良好）</td></tr>
+  <tr><td>合計睡眠</td><td>6時間5分（ベッドにいた時間 6時間46分、23:44〜6:30）</td></tr>
+  <tr><td>睡眠効率</td><td>90％</td></tr>
+  <tr><td>睡眠の内訳</td><td>レム 1時間29分（24％）／浅眠 4時間10分（69％）／深い睡眠 26分（7％）</td></tr>
+  <tr><td>覚醒</td><td>41分（睡眠画面）、40分（コンディション画面）</td></tr>
+  <tr><td>入眠潜時</td><td>16分</td></tr>
+  <tr><td>安眠度・タイミング</td><td>適切・良好</td></tr>
+  <tr><td>睡眠負債</td><td>3時間（中程度）</td></tr>
+  <tr><td>体内時計</td><td>睡眠中央時刻がクロノタイプより1時間13分遅れ</td></tr>
+  <tr><td>理想的な就寝時刻</td><td>22:30</td></tr>
+  <tr><td>平均血中酸素ウェルネス</td><td>96％</td></tr>
+</table>
+<h3>コンディション（Oura）</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>体調（本人メモ）</td><td>朝、腰に少し痛みあり（動きによる変化はあまりない）</td></tr>
+  <tr><td>コンディションスコア</td><td>78（良好）</td></tr>
+  <tr><td>回復</td><td>良好（心拍変動バランス：良好、回復状態にあった時間：4時間25分・最適）</td></tr>
+  <tr><td>安静時心拍数</td><td>49bpm（良好、平均55bpm）</td></tr>
+  <tr><td>平均心拍変動</td><td>28ms（通常の範囲内）</td></tr>
+  <tr><td>睡眠の評価</td><td>適度（回復的な睡眠 1時間55分・注意、睡眠の断片化 1時間あたり5.9回・最適）</td></tr>
+  <tr><td>体のバランス</td><td>最適（体表温 +0.2℃、呼吸速度 16.1/分、夜間の呼吸 安定）</td></tr>
+</table>
+<div class="memo">
+<b>睡眠のメモ</b><br>
+・事実：深い睡眠が26分（7％）と少なく、アプリでも「注意」の表示。睡眠負債は3時間。<br>
+・次の行動：今夜は理想的な就寝時刻22:30に近づける。
+</div>
+<hr>
+<h2>食事記録</h2>
+<p>
+写真だけでなく、分かる範囲で量・個数・おかわり・食べ残しを記録する。
+未記録は0kcalとして扱わない。
+</p>
+<h3>朝食</h3>
+<ul>
+  <li>内容・量：ご飯 95.5g（キッチンスケールで計量）に納豆・生卵1個・梅干し1個をのせたもの、油揚げの味噌汁1杯、マグカップの飲み物1杯（ココア系に見える。作り方・量は未確認）、カップのヨーグルト1個（ブルーベリー系）</li>
+  <li>主食・たんぱく質源など：主食はご飯（白米に玄米などが混ざっているように見える。種類は未確認）。たんぱく質源は納豆・卵・油揚げ・ヨーグルト。野菜・果物はほぼなし</li>
+  <li>カロリー：
+    <ul>
+      <li>ご飯 約145〜149kcal（計量から算出。玄米ごはん152kcal/100g〜精白米ごはん156kcal/100gで計算）</li>
+      <li>納豆1パック 約80〜100kcal、生卵1個 約70〜90kcal、梅干し1個 約5〜15kcal（写真推定）</li>
+      <li>油揚げの味噌汁 約40〜80kcal（写真推定）</li>
+      <li>ココア系の飲み物 約60〜250kcal（写真推定。牛乳で作ったか、水で作ったかで大きく変わる）</li>
+      <li>ヨーグルト 約60〜100kcal（写真推定）</li>
+      <li>朝食合計：約460〜780kcal（計量値＋写真推定）</li>
+    </ul>
+  </li>
+</ul>
+<h3>昼食</h3>
+<ul>
+  <li>内容・量：牛肉と玉ねぎの丼（並盛、本人申告）。具は玉ねぎ・牛肉・にんじん・たけのこに見える。ご飯のグラム数、たれの量、残した量は未確認</li>
+  <li>主食・たんぱく質源など：主食はご飯、たんぱく質源は牛肉。野菜は玉ねぎが中心</li>
+  <li>カロリー：約480〜650kcal（写真推定。並盛のご飯を約180〜230g＝約280〜360kcal、具とたれを約200〜290kcalと見積もった）。たれが多めに見え、塩分は高めの可能性がある</li>
+</ul>
+<h3>間食・飲み物</h3>
+<ul>
+  <li>内容・量：カフェの「ダークアイリッシュモカ」1杯（サイズ、ホイップの有無、ミルクの種類は未確認。写真では蓋があり、ホイップは見えない）</li>
+  <li>カロリー：約200〜400kcal（近いモカ系ドリンクの表示値からの推定。この商品の公式値は未確認）</li>
+</ul>
+<h3>夕食</h3>
+<ul>
+  <li>内容・量：カレーライス。ご飯200g（本人申告）。カレーの量・具は未確認</li>
+  <li>ご飯の量・おかわり・追加分：ご飯200g。おかわりの有無は未確認</li>
+  <li>カロリー：約504〜712kcal（ご飯 約304〜312kcal＝玄米ごはん152kcal/100g〜精白米ごはん156kcal/100gで計算、カレー 約200〜400kcal＝量が未確認のため幅が広い推定）</li>
+</ul>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>摂取カロリー</td>
+    <td>約1,640〜2,540kcal（朝食460〜780＋昼食480〜650＋飲み物200〜400＋夕食504〜712。写真推定を含む幅）</td>
+  </tr>
+  <tr>
+    <td>合計消費カロリー</td>
+    <td>2,734kcal（機器の推定値）</td>
+  </tr>
+  <tr>
+    <td>推定収支（摂取−合計消費）</td>
+    <td>約−1,090〜−190kcal（1,640−2,734、2,540−2,734）。負＝不足、正＝余剰。参考値</td>
+  </tr>
+  <tr>
+    <td>記録の抜け・推定の不確かさ</td>
+    <td>夕食のカレーの量、飲み物のサイズ、朝食の飲み物の作り方が未確認で、幅が広い。間食の有無は未確認。機器の消費量も推定値で誤差がある。</td>
+  </tr>
+</table>
+<div class="memo">
+  <b>食事のメモ</b><br>
+  ・量を数字で確認できたのは、朝食と夕食のご飯。昼食と飲み物は写真からの推定で、幅がある。<br>
+  ・歩いた分を自動的に食べ足さない。機器の消費量だけで食べられる量を決めない。<br>
+  ・推定収支は参考値。マイナスの推定が続いても平均体重が下がらない場合は、量や記録の抜け、推定誤差を確認する。
+</div>
+<hr>
+<h2>運動記録</h2>
+<p>アクティビティ記録（Oura、12/15分）。</p>
+<table>
+  <tr><th>種目</th><th>内容</th></tr>
+  <tr>
+    <td>有酸素運動</td>
+    <td>
+      ウォーキング4回、合計5.16km / 72分（朝2回、夜2回）<br>
+      1.09km 14分 76kcal／1.69km 26分 107kcal／1.42km 19分 76kcal／0.96km 13分 49kcal
+    </td>
+  </tr>
+  <tr><td>歩数</td><td>11,158歩</td></tr>
+  <tr><td>活動時間</td><td>1時間12分</td></tr>
+  <tr><td>活動消費カロリー</td><td>547kcal（目標450kcal）</td></tr>
+  <tr><td>合計消費カロリー</td><td>2,734kcal（機器の推定値）</td></tr>
+  <tr><td>座り続ける時間</td><td>非活動 13時間26分（毎時間活動のアラート 3件）</td></tr>
+  <tr><td>アクティビティスコア</td><td>82（良好）</td></tr>
+  <tr><td>今週の心肺負荷</td><td>132（やや低い。現状維持範囲は143〜252）</td></tr>
+</table>
+<div class="memo">
+  <b>運動メモ</b><br>
+  ・個別のウォーキングの消費（合計308kcal）は活動消費の内訳。合計消費へ二重加算しない。<br>
+  ・今週決めた「昼休みに10分歩く」は、昼の時間帯のウォーキング記録がなく、座っている時間が長めだった。続けやすい時間帯を探す。<br>
+  ・運動は食事の帳消しではなく、体力と健康を保つためにも続ける。痛みや強い疲労がある日は調整する。
+</div>
+<hr>
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>記録は出発点。毎週、実行する行動と確認日を決める。</li>
+    <li>「控える」「頑張る」ではなく、いつ・何を・どの量にするかを書く。</li>
+    <li>結果が出ない方法は、努力不足と決めつけずに修正する。</li>
+    <li>体重の結果と行動の実行を分けて評価し、数週間の流れで判断する。</li>
+    <li>食べ過ぎた翌日は食事を抜かず、決めた通常の食事に戻す。</li>
+    <li>減量のために体調を犠牲にしない。続けられる具体策を積み重ねる。</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261214.html">2026年12月14日(月)</a></li>
+  <li><a href="./261213.html">2026年12月13日(日)</a></li>
+  <li><a href="./261212.html">2026年12月12日(土)</a></li>
+</ul>
+<hr>
+<!-- 下の2つは目次に出さない(class="no-toc") -->
+<h2 class="no-toc">
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2 class="no-toc">
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toc = document.getElementById("toc");
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2:not(.no-toc), h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentSubUl.hidden = true; // 小見出しは初期状態で折りたたむ
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+
+  // 小見出しを持つ大見出しに「＋/－」ボタンを付ける
+  tocList.querySelectorAll(":scope > li").forEach((li) => {
+    const sub = li.querySelector(":scope > ul");
+    if (!sub) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toc-toggle";
+    btn.textContent = "＋";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "小見出しを開閉");
+    btn.addEventListener("click", () => {
+      const open = sub.hidden;
+      sub.hidden = !open;
+      btn.textContent = open ? "－" : "＋";
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    li.insertBefore(btn, li.firstChild);
+  });
+
+  // 目次本体：PC(幅800px以上)は開く、スマホは閉じる
+  if (window.matchMedia("(min-width: 800px)").matches) {
+    toc.open = true;
+  }
+
+  // 目次のリンクをタップしたらスマホでは目次を閉じる
+  tocList.addEventListener("click", (e) => {
+    if (e.target.tagName === "A" && !window.matchMedia("(min-width: 800px)").matches) {
+      toc.open = false;
+    }
+  });
+});
+</script>
+</body>
+</html>
