@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月16日(水) パラレル転送とスキュー</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<style>
+/* 目次：初期状態は大見出し(h2)のみ。小見出し(h3)は＋で展開 */
+#toc summary { cursor: pointer; font-weight: bold; padding: 4px 0; }
+#toc ul { margin: 4px 0; padding-left: 1.2em; }
+#toc li { margin: 2px 0; }
+#toc .toc-toggle {
+  border: 1px solid #aaa; background: #fff; border-radius: 3px;
+  width: 1.6em; height: 1.6em; line-height: 1; padding: 0;
+  margin-right: 4px; cursor: pointer; font-size: 0.9em;
+}
+#toc ul ul { font-size: 0.95em; }
+</style>
+</head>
+<body>
+<p>
+<a href="./261215.html">← 前の記事</a> |
+<a href="./261217.html">次の記事 →</a>
+</p>
+<h1>2026年12月16日(水) パラレル転送とスキュー</h1>
+<details id="toc">
+  <summary>目次（タップで開閉）</summary>
+  <ul id="toc-list"></ul>
+</details>
+<h2>今日の出来事</h2>
+<p>
+出社日。
+</p>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+エンベデッドシステムスペシャリスト試験 午前IIの演習。<br>
+「コンピュータと周辺装置とのデータ転送方式」で適切な記述を選ぶ問題（平成30年度春期 問5。平成28年度春期 問5も同じ問題）。<br>
+結果：イを選んで不正解。正解はエ。
+</p>
+<h3>ポイント</h3>
+<ul>
+  <li>パラレル転送は複数の信号線で同時に送るため、線ごとに到達時間がずれる（スキュー）。クロックを速くすると1ビットの時間幅が短くなり、全ビットがそろう時間がなくなる。これが正解（エ）の理由。</li>
+  <li>8b/10bなどの符号化でクロックをデータに埋め込む（エンベデッドクロック）のは、高速<b>シリアル</b>転送の技術。高速パラレルの説明ではない（イは誤り）。</li>
+  <li>SATA・PCI Express・USBは専用のクロック線を使わない。受信側がデータ信号の変化からクロックを再生する（アは誤り）。</li>
+  <li>シリアル転送でビットを送る順番は規格によって決まる。LSBから送るとは限らず、MSBから送る規格もある（ウは誤り）。</li>
+  <li>間違えた点：「パラレルは一度に複数ビットを送るから速い」と考え、「高速パラレル」を自然な表現として受け取ってしまった。</li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>今回の要点：低速ではパラレルが有利だが、高速になるとスキューのためシリアルが有利になる。パラレルATAからSATA、PCIからPCI Expressへの置き換えが代表例。</li>
+  <li>関連用語：スキュー、エンベデッドクロック、8b/10b符号化、PCI Express、SerDes。</li>
+  <li>次回に確認すること：PCI Express 3.0以降の128b/130bなど、8b/10bより効率のよい符号化方式。</li>
+</ul>
+<h3>エンベデッドクロックの詳しい仕組み</h3>
+<p>
+エンベデッドクロックは、クロック専用の信号線を使わず、データ信号そのものにタイミングの情報を持たせて送る方式。
+</p>
+<ul>
+  <li><b>必要になった理由</b>：データ線とは別にクロック線を引く方式では、速度を上げると配線の長さや負荷の違いでデータとクロックの到達時間がずれる（スキュー）。クロックをデータに埋め込めば、線どうしのずれが起きない。</li>
+  <li><b>差動伝送（LVDSなど）</b>：2本1組の線に逆向きの信号を流し、その差で0と1を判定する。振幅を小さくしてもノイズに強く、高速化できる。</li>
+  <li><b>符号化（8b/10bなど）</b>：8ビットを10ビットの符号に変換し、0や1が長く続かないようにする。信号が頻繁に切り替わるので受信側がタイミングを読み取れ、0と1の数もそろう（DCバランス）。</li>
+  <li><b>クロック再生（CDR：Clock Data Recovery）</b>：受信側は信号のエッジを手がかりに、PLLなどで内部クロックの位相をデータに合わせ続け、ビットの中央で値を取り込む。</li>
+  <li><b>SerDes</b>：送信側でパラレルのデータをシリアルに変換し、受信側ではCDRで取り出したクロックを使って元のパラレルに戻す。</li>
+</ul>
+<table>
+  <tr><th>項目</th><th>内容</th></tr>
+  <tr><td>長所</td><td>クロック線が不要で、スキューの影響を受けにくい。1レーンでGbps級の速度が出せ、PCIeのようにレーンを束ねて帯域を増やせる。</td></tr>
+  <tr><td>代償</td><td>符号化で効率が落ちる（8b/10bでは送るビットの20％が冗長分）。受信側にCDR回路が必要。</td></tr>
+  <tr><td>効率の改善</td><td>128b/130b（PCIe 3.0以降）、128b/132b（USB 3.1 Gen2以降）、64b/66bなど</td></tr>
+  <tr><td>採用例</td><td>PCI Express、SATA、USB 3.x、ギガビットイーサネット、HDMI、DisplayPortなど</td></tr>
+</table>
+<div class="memo">
+<b>試験での見分け方</b><br>
+・「エンベデッドクロック」「8b/10b」「CDR」は高速シリアルの話。「高速パラレル」と組み合わせた選択肢は誤り（今回のイ）。<br>
+・「SATA・PCIe・USBが専用のクロック線を使う」という選択肢も誤り（今回のア）。
+</div>
+<h3>参考書の該当箇所</h3>
+<ul>
+  <li>情報処理教科書 エンベデッドシステムスペシャリスト：1.4.2 高速シリアルインタフェース（p.66）、1.4.1 シリアルインタフェース（p.65）</li>
+  <li>2024年に書いた学習記録（下の関連記事）で、エンベデッドクロック・クロックデータリカバリ（CDR）・8b/10b符号化、調歩同期を復習した。</li>
+</ul>
+<hr>
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+  <b>記録を、体重を変える行動につなげる。</b><br>
+  2026年3月ごろから体重管理を継続。これからは、記録に加えて食事と活動の具体策を決め、週ごとに結果を確認する。<br>
+  「頑張ったか」だけでなく「決めた行動を実行できたか」「平均体重がどう変わったか」を分けて評価する。<br>
+  結果が出ないときは自分を責めず、方法を見直す。食事抜きや罰としての運動には頼らない。
+</div>
+<h3>今回の基準と目標</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>体重管理の開始</td>
+    <td>2026年3月22日（86.2kg）</td>
+  </tr>
+  <tr>
+    <td>今回の見直し開始日</td>
+    <td>2026年9月10日</td>
+  </tr>
+  <tr>
+    <td>見直し開始時の7日平均</td>
+    <td>84.00kg（基準値として固定）</td>
+  </tr>
+  <tr>
+    <td>4週間の仮目標</td>
+    <td>開始時の7日平均から−1.0kg。体調・空腹感・実績を見て調整する。</td>
+  </tr>
+  <tr>
+    <td>最終目標</td>
+    <td>75.0kg</td>
+  </tr>
+</table>
+<hr>
+<h2>体重・体調・分析</h2>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>睡眠スコア・コンディション</td><td>睡眠スコア67（適切）、コンディション76（良好）</td></tr>
+  <tr><td>睡眠</td><td>5時間30分（ベッドにいた時間6時間10分）</td></tr>
+  <tr><td>睡眠効率</td><td>89％</td></tr>
+  <tr><td>睡眠の内訳</td><td>レム1時間0分（18％）、深い睡眠51分（15％）、入眠潜時13分、覚醒時間28分</td></tr>
+  <tr><td>睡眠負債</td><td>4時間20分（中程度）</td></tr>
+  <tr><td>安静時心拍数</td><td>47bpm（平均53bpm）</td></tr>
+  <tr><td>心拍変動・体表温・呼吸</td><td>平均29ms、−0.2℃、16.1回/分</td></tr>
+</table>
+<div class="memo">
+<b>今日の分析：事実・仮説・行動を分ける</b><br>
+・事実：睡眠5時間30分、睡眠負債4時間20分。睡眠の断片化（1時間あたり6.9回）と回復的な睡眠（1時間51分）が「注意」の判定。<br>
+・仮説：睡眠中央時刻がクロノタイプより1時間31分遅れており、就寝の遅さが睡眠時間の短さに関係している可能性がある。原因は断定しない。<br>
+・次の行動：アプリの理想的な就寝時刻（22:30）に近づける。
+</div>
+<hr>
+<h2>食事記録</h2>
+<h3>昼食</h3>
+<ul>
+  <li>内容・量：ご飯120g（本人申告）、味噌汁（大根に見える具。量・具は未確認）、ワンタン3個ほどが入った白菜・にんじん・かに風味かまぼこのあんかけ風の汁（量は未確認）、お茶</li>
+  <li>残した量：汁を残した（どの汁かは未確認）</li>
+  <li>カロリー：ご飯のみ約187kcal（120g×白米156kcal/100gで算出）。ほかは未算出</li>
+</ul>
+<h3>夕食</h3>
+<ul>
+  <li>内容・量：ご飯（麦や玄米が混ざって見える。小さめの茶碗。量は未確認）、餃子2個ほどが入った野菜の煮込み風のスープ（白菜・えのき・しめじ・にんじん・もやし・練り物・豚肉に見える具。量・味付けは未確認）</li>
+  <li>カロリー：未算出（量が未確認のため）</li>
+</ul>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>摂取カロリー</td><td>未確定（朝食・間食が未確認、昼食・夕食の一部が未算出）</td></tr>
+  <tr><td>合計消費カロリー</td><td>約2,715kcal（機器の推定値）</td></tr>
+  <tr><td>推定収支（摂取−合計消費）</td><td>算出不可</td></tr>
+</table>
+<hr>
+<h2>運動記録</h2>
+<table>
+  <tr><th>種目</th><th>内容</th></tr>
+  <tr><td>有酸素運動</td><td>ウォーキング4回（合計5.15km・64分）<br>
+      7:13〜 1.07km・13分・62kcal<br>
+      8:28〜 1.56km・21分・81kcal<br>
+      17:59〜 1.42km・19分・78kcal<br>
+      19:36〜 1.10km・11分・44kcal</td></tr>
+  <tr><td>歩数</td><td>10,954歩</td></tr>
+  <tr><td>活動時間</td><td>1時間4分（非活動10時間59分）</td></tr>
+  <tr><td>活動消費カロリー</td><td>543kcal（目標450kcal。合計消費の内訳として扱う）</td></tr>
+  <tr><td>合計消費カロリー</td><td>2,715kcal（機器の推定値）</td></tr>
+  <tr><td>座り続ける時間への対策</td><td>毎時間活動のアラート：0件</td></tr>
+</table>
+<div class="memo">
+  <b>運動メモ</b><br>
+  アクティビティスコア89（最適）、今週の心肺負荷150（現状維持）。<br>
+  個別の運動消費と活動消費を合計消費へ二重加算しない。
+</div>
+<hr>
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>記録は出発点。毎週、実行する行動と確認日を決める。</li>
+    <li>「控える」「頑張る」ではなく、いつ・何を・どの量にするかを書く。</li>
+    <li>結果が出ない方法は、努力不足と決めつけずに修正する。</li>
+    <li>体重の結果と行動の実行を分けて評価し、数週間の流れで判断する。</li>
+    <li>食べ過ぎた翌日は食事を抜かず、決めた通常の食事に戻す。</li>
+    <li>減量のために体調を犠牲にしない。続けられる具体策を積み重ねる。</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="https://katsumat.web.fc2.com/00.blog/2024/240617.html#Fast Serial Interface">2024年6月17日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_高速シリアルインタフェース</a></li>
+  <li><a href="https://katsumat.web.fc2.com/00.blog/2024/240616.html#serial interface">2024年6月16日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_シリアルインタフェース</a></li>
+</ul>
+<hr>
+<!-- 下の2つは目次に出さない(class="no-toc") -->
+<h2 class="no-toc">
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2 class="no-toc">
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toc = document.getElementById("toc");
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2:not(.no-toc), h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentSubUl.hidden = true; // 小見出しは初期状態で折りたたむ
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+
+  // 小見出しを持つ大見出しに「＋/－」ボタンを付ける
+  tocList.querySelectorAll(":scope > li").forEach((li) => {
+    const sub = li.querySelector(":scope > ul");
+    if (!sub) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toc-toggle";
+    btn.textContent = "＋";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "小見出しを開閉");
+    btn.addEventListener("click", () => {
+      const open = sub.hidden;
+      sub.hidden = !open;
+      btn.textContent = open ? "－" : "＋";
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    li.insertBefore(btn, li.firstChild);
+  });
+
+  // 目次本体：PC(幅800px以上)は開く、スマホは閉じる
+  if (window.matchMedia("(min-width: 800px)").matches) {
+    toc.open = true;
+  }
+
+  // 目次のリンクをタップしたらスマホでは目次を閉じる
+  tocList.addEventListener("click", (e) => {
+    if (e.target.tagName === "A" && !window.matchMedia("(min-width: 800px)").matches) {
+      toc.open = false;
+    }
+  });
+});
+</script>
+</body>
+</html>
