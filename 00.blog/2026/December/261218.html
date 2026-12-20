@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月18日(金) MLCフラッシュメモリとDRAMのリフレッシュ</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<style>
+/* 目次：初期状態は大見出し(h2)のみ。小見出し(h3)は＋で展開 */
+#toc summary { cursor: pointer; font-weight: bold; padding: 4px 0; }
+#toc ul { margin: 4px 0; padding-left: 1.2em; }
+#toc li { margin: 2px 0; }
+#toc .toc-toggle {
+  border: 1px solid #aaa; background: #fff; border-radius: 3px;
+  width: 1.6em; height: 1.6em; line-height: 1; padding: 0;
+  margin-right: 4px; cursor: pointer; font-size: 0.9em;
+}
+#toc ul ul { font-size: 0.95em; }
+</style>
+</head>
+<body>
+<p>
+<a href="./261217.html">← 前の記事</a> |
+<a href="./261219.html">次の記事 →</a>
+</p>
+<h1>2026年12月18日(金) MLCフラッシュメモリとDRAMのリフレッシュ</h1>
+<details id="toc">
+  <summary>目次（タップで開閉）</summary>
+  <ul id="toc-list"></ul>
+</details>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+エンベデッドシステムスペシャリスト試験の午前II演習。<br>
+平成31年度春期 午前II 問2（メモリと入出力）：MLCフラッシュメモリの特徴を選ぶ問題。<br>
+回答は「ウ（1セルに2ビット以上を記憶する）」で正解。
+</p>
+<h3>ポイント</h3>
+<ul>
+  <li>フラッシュメモリは、浮遊ゲートにためた電子の量でセルのしきい値電圧が変わることを利用して記憶する。</li>
+  <li>SLCは基準電圧1つと比べて「0か1か」を読む。2ビットのMLCは、しきい値を4段階に分け、3つの基準電圧と比べて読み出す。</li>
+  <li>浮遊ゲートは絶縁膜で囲まれているので、電源を切ってもデータが残る（不揮発性）。</li>
+  <li>ひっかけ：「電荷で記憶する」はフラッシュにも当てはまりそうに見えるが、コンデンサに電荷をためるのはDRAM。電荷を「どこにためるか」で見分ける。</li>
+</ul>
+<h3>過去の学習記録との照合</h3>
+<ul>
+  <li>2024年に書いた学習ブログの「1.2 メモリ」を読み直した。フラッシュメモリの項目は「消去をブロック単位にして大容量化した不揮発性メモリ」という説明だけで、SLC/MLCの区別は書いていなかった。</li>
+  <li>参考書の同じ節には、NAND型の分類として、1セルに入れるビット数の違い（SLC＝1ビット、MLC＝2ビット以上）が載っていた。3ビットのTLC、4ビットのQLCもあり、これらと区別するため、MLCはふつう2ビットのものを指す。</li>
+  <li>1セルのビット数が多いほど安価になるが、書き換え可能回数と耐久性は下がる傾向がある。</li>
+  <li>学習ブログを書いたときに、この部分を読み飛ばしていた。過去の記事に追記しておく。</li>
+</ul>
+<h3>DRAMのリフレッシュ周期</h3>
+<p>
+平成31年度春期 午前II 問12（メモリと入出力）：アドレス線10本・1Mワードの DRAM で、全ROWアドレスを51.2ミリ秒の間に少なくとも1回選択するときの平均リフレッシュ周期を求める問題。<br>
+回答は「ウ（50マイクロ秒）」で正解。
+</p>
+<ul>
+  <li>1Mワード＝2<sup>20</sup>。アドレス線10本を行と列で時分割して使うので、ROWアドレスは2<sup>10</sup>＝1,024本。</li>
+  <li>51.2ミリ秒 ÷ 1,024 ＝ 0.05ミリ秒 ＝ 50マイクロ秒。</li>
+  <li>リフレッシュは行単位で行うので、割る数は全アドレス数（2<sup>20</sup>）ではなく行の数（2<sup>10</sup>）。</li>
+  <li>参考書と2024年の学習ブログにも同じ計算例があった。</li>
+  <li>行単位になる理由：1つのROWを選ぶと、その行のセルがまとめてセンスアンプで読み出され、書き戻される。だから回数はセルの数ではなく行の数で決まる。</li>
+  <li>ひっかけ：アドレス線10本だけでは1,024通りしか指定できず、1Mワードに足りない。同じ線を2回使ってROWとCOLUMNを順に渡すことに気づけば、割る数は1,024だと分かる。容量やアドレスのビット数（20）で割ると、ほかの選択肢の値になる。</li>
+  <li>リフレッシュ中は読み書きできないので、周期が短いほどメモリを使える時間が減る。</li>
+</ul>
+<h3>DRAMのアドレスとリフレッシュの用語</h3>
+<ul>
+  <li>アドレスマルチプレクス：ROWとCOLUMNを同じアドレス線で2回に分けて渡す方式。ICのピン数を減らせる。</li>
+  <li>RAS／CAS：アドレス線の値をROWとして取り込む合図がRAS、COLUMNとして取り込む合図がCAS。</li>
+  <li>集中リフレッシュ：全ROWを一時期にまとめて続けて行う。その間はアクセスできない。</li>
+  <li>分散リフレッシュ：一定間隔で1行ずつ行う。アクセスできない時間が細かく分かれる。今回の「平均リフレッシュ周期」はこの考え方。</li>
+  <li>セルフリフレッシュ：DRAMが内蔵のタイマとカウンタで自分でリフレッシュを続ける。待機時に使う。</li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>今回の要点：MLCは1セルの多値化で容量を増やす方式。読み出しでは複数の基準電圧と比較する。</li>
+  <li>関連用語：浮遊ゲート、制御ゲート、NAND型（直列接続・大容量向き）、NOR型（並列接続・高速読み出し向き）、ReRAM（抵抗の高低で記憶）。</li>
+  <li>参考：<a href="https://katsumat.web.fc2.com/04.book/007.6079.EmbeddedSystemSpecialist/embedded.html">エンベデッドシステムスペシャリスト試験の学習記録</a></li>
+</ul>
+<hr>
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+  <b>記録を、体重を変える行動につなげる。</b><br>
+  2026年3月ごろから体重管理を継続。これからは、記録に加えて食事と活動の具体策を決め、週ごとに結果を確認する。<br>
+  「頑張ったか」だけでなく「決めた行動を実行できたか」「平均体重がどう変わったか」を分けて評価する。<br>
+  結果が出ないときは自分を責めず、方法を見直す。食事抜きや罰としての運動には頼らない。
+</div>
+<h3>今回の基準と目標</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>体重管理の開始</td>
+    <td>2026年3月22日（86.2kg）</td>
+  </tr>
+  <tr>
+    <td>今回の見直し開始日</td>
+    <td>2026年9月10日</td>
+  </tr>
+  <tr>
+    <td>見直し開始時の7日平均</td>
+    <td>84.00kg（基準値として固定）</td>
+  </tr>
+  <tr>
+    <td>4週間の仮目標</td>
+    <td>開始時の7日平均から−1.0kg。体調・空腹感・実績を見て調整する。</td>
+  </tr>
+  <tr>
+    <td>最終目標</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>次の週次評価日</td>
+    <td>2026年12月22日(火)（以後、原則7日ごと）</td>
+  </tr>
+</table>
+<h3>今週取り組む行動は2つに絞る</h3>
+<table>
+  <tr><th>項目</th><th>具体策</th></tr>
+  <tr>
+    <td>食事の行動目標</td>
+    <td>夕食のご飯を量って盛り、おかわりの有無も記録する。</td>
+  </tr>
+  <tr>
+    <td>活動の行動目標</td>
+    <td>昼休みに10分歩く。体調不良時は休む。</td>
+  </tr>
+</table>
+<p>
+行動目標は毎日増やさず、週単位で検証する。
+</p>
+<hr>
+<h2>体重・体調・分析</h2>
+<br>
+<h3>平均体重による分析</h3>
+<p>
+差は「今回−比較対象」で統一し、マイナスは減少、プラスは増加とする。<br>
+7日平均は直近7日間、前週の7日平均はその直前7日間。
+欠測は0kgで埋めず、測定日数と欠測の有無を明記する。
+</p>
+<table>
+  <tr>
+    <th>分析項目</th>
+    <th>値</th>
+    <th>判定</th>
+  </tr>
+  <tr>
+    <td>日別</td>
+    <td>
+      現在体重 84.0kg<br>
+      前日比 +0.5kg（84.0−83.5）
+    </td>
+    <td>
+      増加。単日の増減だけで成功・失敗や脂肪の増減を判断しない。
+    </td>
+  </tr>
+  <tr>
+    <td>短期（7日平均）</td>
+    <td>
+      83.80kg（12/12〜12/18）<br>
+      直前7日平均との差 −0.13kg（83.80−83.93）<br>
+      測定日数：今週7/7日、前週7/7日（欠測なし）
+    </td>
+    <td>低下</td>
+  </tr>
+  <tr>
+    <td>中期（28日平均）</td>
+    <td>
+      84.12kg<br>
+      直前28日平均との差 −0.17kg
+    </td>
+    <td>低下</td>
+  </tr>
+  <tr>
+    <td>長期（365日平均）</td>
+    <td>
+      83.70kg<br>
+      比較対象：前年の365日平均<br>
+      差 +1.43kg
+    </td>
+    <td>
+      長期の参考値。今週の行動変更は主に7日平均と実行状況で判断する。
+    </td>
+  </tr>
+  <tr>
+    <td>累積平均</td>
+    <td>
+      83.33kg<br>
+      現在体重−累積平均：+0.67kg（84.0−83.33）<br>
+      過去の記録開始時の基準：81.4kg
+    </td>
+    <td>
+      参考値。81.4kgを2026年3月の開始体重として扱わない。
+    </td>
+  </tr>
+</table>
+<br>
+<h3>目標への進捗</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>目標体重</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>現在体重から目標まで</td>
+    <td>9.0kg（84.0−75.0）</td>
+  </tr>
+  <tr>
+    <td>見直し開始時からの変化</td>
+    <td>現在の7日平均−開始時の7日平均：−0.20kg（83.80−84.00）</td>
+  </tr>
+  <tr>
+    <td>週平均体重の変化</td>
+    <td>−0.13kg / 週（今週の7日平均−前週の7日平均。負＝減少）</td>
+  </tr>
+  <tr>
+    <td>最近の減量ペース（記録シート）</td>
+    <td>0.04kg / 週の減少（28日平均の前月比から算出）</td>
+  </tr>
+  <tr>
+    <td>到達時期の目安</td>
+    <td>
+      記録シートの試算は2030年11月28日。最近のペースがそのまま続いた場合の参考値で、
+      数週間の低下傾向を確認するまでは目安として扱わない。
+    </td>
+  </tr>
+</table>
+<br>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>体脂肪率</td><td>25.7％</td></tr>
+  <tr><td>BMI</td><td>26.2</td></tr>
+  <tr><td>内臓脂肪レベル</td><td>12.5</td></tr>
+  <tr><td>コンディション</td><td>86（最適、機器の判定）。回復状態にあった時間3時間57分（良好）</td></tr>
+  <tr><td>睡眠スコア</td><td>79（良好、機器の判定）</td></tr>
+  <tr><td>睡眠</td><td>6時間27分（ベッドにいた時間7時間2分）</td></tr>
+  <tr><td>睡眠の内訳</td><td>レム1時間37分（25％）、浅眠3時間50分（59％）、深い睡眠1時間0分（16％）、覚醒35分</td></tr>
+  <tr><td>睡眠効率</td><td>92％（入眠潜時14分）</td></tr>
+  <tr><td>睡眠負債</td><td>3時間30分（中程度）</td></tr>
+  <tr><td>安静時心拍数</td><td>45bpm（睡眠中の平均49bpm）</td></tr>
+  <tr><td>その他</td><td>体表温−0.2℃、呼吸速度16.5回/分、平均血中酸素96％</td></tr>
+</table>
+<div class="memo">
+<b>今日の分析：事実・仮説・行動を分ける</b><br>
+・事実：体重84.0kg、7日平均83.80kg、直前7日平均との差−0.13kg。<br>
+・予測との比較：朝の予測は約83.5kg（幅83.1〜83.9kg）。実測との差は+0.5kg（84.0−83.5）で、幅の上限を0.1kg超えた。<br>
+・仮説：前日は歩数が少なく、夕食の塩分が多めだった可能性がある。水分の変化が関係したかもしれないが、原因は断定しない。<br>
+・見方：1日では増えたが、7日平均は前週より下がっている。単日の値で食事量を大きく変えない。<br>
+・次の行動：昼休みに10分歩く。夕食のご飯を量って盛る。
+</div>
+<hr>
+<h2>食事記録</h2>
+<p>
+写真だけでなく、分かる範囲で量・個数・おかわり・食べ残しを記録する。
+未記録は0kcalとして扱わない。
+</p>
+<h3>朝食</h3>
+<ul>
+  <li>内容・量：ご飯116.5g（スケール計量）に生卵1個・納豆1パック・梅干し、味噌汁（えのきの具）、緑の野菜（オクラかいんげんに見える）のマヨネーズ和えのような小鉢、ストロベリー味のカップヨーグルト1個、ミロ1杯</li>
+  <li>未確認：小鉢の野菜の種類と量、ミロの量と作り方（牛乳か水か）</li>
+  <li>カロリー：約530〜790kcal（ご飯は計量から算出、ほかは写真推定）</li>
+</ul>
+<table>
+  <tr><th>品目</th><th>推定</th><th>根拠</th></tr>
+  <tr><td>ご飯116.5g</td><td>約177〜182kcal</td><td>計量値 × 152〜156kcal/100g</td></tr>
+  <tr><td>生卵・納豆・梅干し</td><td>約160〜210kcal</td><td>一般的な目安</td></tr>
+  <tr><td>味噌汁</td><td>約30〜60kcal</td><td>写真推定</td></tr>
+  <tr><td>野菜の和え物</td><td>約40〜100kcal</td><td>写真推定（和え衣の量は未確認）</td></tr>
+  <tr><td>カップヨーグルト</td><td>約60〜90kcal</td><td>小さいカップ1個の一般的な目安</td></tr>
+  <tr><td>ミロ</td><td>約60〜150kcal</td><td>作り方が未確認のため幅を広く取る</td></tr>
+</table>
+<h3>昼食</h3>
+<ul>
+  <li>内容・量：白米のご飯120g（本人申告）、肉野菜炒め（もやし・玉ねぎ・にんじん・いんげん・たけのこ・卵・豚肉に見える具。甘辛いたれ）、大根の味噌汁、お茶</li>
+  <li>未確認：炒め物の量と味付け</li>
+  <li>カロリー：約460〜640kcal（ご飯は申告量から算出、ほかは写真推定）</li>
+</ul>
+<table>
+  <tr><th>品目</th><th>推定</th><th>根拠</th></tr>
+  <tr><td>ご飯120g</td><td>約182〜187kcal</td><td>申告量 × 152〜156kcal/100g</td></tr>
+  <tr><td>肉野菜炒め</td><td>約250〜400kcal</td><td>写真推定（油・たれの量は未確認）</td></tr>
+  <tr><td>大根の味噌汁</td><td>約30〜50kcal</td><td>写真推定</td></tr>
+  <tr><td>お茶</td><td>ほぼ0kcal</td><td>緑茶に見える</td></tr>
+</table>
+<h3>夕食</h3>
+<ul>
+  <li>内容・量：親子丼（鶏肉・卵・玉ねぎ・油揚げに見える具）にチーズをのせたもの、味噌汁（にんじん・豆腐・白菜に見える具）、お茶</li>
+  <li>未確認：ご飯の量（盛り付けで見えない）、具とチーズの量</li>
+  <li>カロリー：約590〜920kcal（写真推定）</li>
+</ul>
+<table>
+  <tr><th>品目</th><th>推定</th><th>根拠</th></tr>
+  <tr><td>ご飯</td><td>約230〜310kcal</td><td>150〜200gと仮定（152〜156kcal/100g）</td></tr>
+  <tr><td>親子丼の具（鶏肉・卵・玉ねぎ・油揚げ・つゆ）</td><td>約250〜400kcal</td><td>写真推定</td></tr>
+  <tr><td>のせたチーズ</td><td>約70〜140kcal</td><td>20〜40gと仮定</td></tr>
+  <tr><td>味噌汁</td><td>約40〜70kcal</td><td>写真推定（豆腐入り）</td></tr>
+  <tr><td>お茶</td><td>ほぼ0kcal</td><td>茶色のお茶に見える</td></tr>
+</table>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>摂取カロリー</td>
+    <td>約1,580〜2,350kcal（朝食・昼食・夕食。間食は未確認）</td>
+  </tr>
+  <tr>
+    <td>推定収支（摂取−合計消費）</td>
+    <td>算出不可（12/18の合計消費が未確認）</td>
+  </tr>
+  <tr>
+    <td>記録の抜け・推定の不確かさ</td>
+    <td>夕食のご飯の量と、間食の有無が未確認。1日の収支は確定しない。</td>
+  </tr>
+</table>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>今日の出来事</h3>
+<ul>
+  <li>出社日。</li>
+</ul>
+<h3>減量につながる行動としてできたこと</h3>
+<ul>
+  <li>朝食のご飯を量って盛った（116.5g）。</li>
+  <li>朝食で卵・納豆のたんぱく質源と、野菜の小鉢・味噌汁をそろえた。</li>
+</ul>
+<hr>
+<h2>週1回の評価と見直し</h2>
+<p>
+次の評価日：12月22日(火)
+</p>
+<div class="point">
+  <b>見直しルール</b>
+  <ul>
+    <li>平均体重が下がり、体調も良ければ、今の行動を継続する。さらに厳しくする必要はない。</li>
+    <li>1日増えたことや1週間の横ばいだけで、食事量を大きく減らさない。</li>
+    <li>2〜3週間、週ごとの平均に低下が見られなければ、量・追加分・週末の食事・活動・測定条件を点検する。これは運用上の目安で、医学的な停滞の診断ではない。</li>
+    <li>目標を実行できていなければ、まず実行しやすい内容に変える。</li>
+    <li>実行できているのに低下しなければ、食事か活動のどちらか1つを小さく変更し、次の評価で確かめる。</li>
+    <li>強い空腹・めまい・疲労などが続く場合は制限を強めない。改善が続かない場合も、医師や管理栄養士への相談を選択肢にする。</li>
+  </ul>
+</div>
+<hr>
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>記録は出発点。毎週、実行する行動と確認日を決める。</li>
+    <li>「控える」「頑張る」ではなく、いつ・何を・どの量にするかを書く。</li>
+    <li>結果が出ない方法は、努力不足と決めつけずに修正する。</li>
+    <li>体重の結果と行動の実行を分けて評価し、数週間の流れで判断する。</li>
+    <li>食べ過ぎた翌日は食事を抜かず、決めた通常の食事に戻す。</li>
+    <li>減量のために体調を犠牲にしない。続けられる具体策を積み重ねる。</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261219.html">2026年12月19日(土) 体調・体重の記録</a></li>
+  <li><a href="./261217.html">2026年12月17日(木) の記事</a></li>
+  <li><a href="./261216.html">2026年12月16日(水) の記事</a></li>
+  <li><a href="./261215.html">2026年12月15日(火) JTAGとバウンダリスキャン</a></li>
+</ul>
+<hr>
+<!-- 下の2つは目次に出さない(class="no-toc") -->
+<h2 class="no-toc">
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2 class="no-toc">
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toc = document.getElementById("toc");
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2:not(.no-toc), h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentSubUl.hidden = true; // 小見出しは初期状態で折りたたむ
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+
+  // 小見出しを持つ大見出しに「＋/－」ボタンを付ける
+  tocList.querySelectorAll(":scope > li").forEach((li) => {
+    const sub = li.querySelector(":scope > ul");
+    if (!sub) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toc-toggle";
+    btn.textContent = "＋";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "小見出しを開閉");
+    btn.addEventListener("click", () => {
+      const open = sub.hidden;
+      sub.hidden = !open;
+      btn.textContent = open ? "－" : "＋";
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    li.insertBefore(btn, li.firstChild);
+  });
+
+  // 目次本体：PC(幅800px以上)は開く、スマホは閉じる
+  if (window.matchMedia("(min-width: 800px)").matches) {
+    toc.open = true;
+  }
+
+  // 目次のリンクをタップしたらスマホでは目次を閉じる
+  tocList.addEventListener("click", (e) => {
+    if (e.target.tagName === "A" && !window.matchMedia("(min-width: 800px)").matches) {
+      toc.open = false;
+    }
+  });
+});
+</script>
+</body>
+</html>
