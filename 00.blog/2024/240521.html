@@ -2,7 +2,7 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>2024年5月21日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_第一章コンピューター構成要素</title>
         <link rel="stylesheet" type="text/css" href="../../mystyle.css">
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
@@ -38,7 +38,7 @@
                     <br>CPU内部にはレジスタと呼ばれる高速にアクセスできる記憶領域が複数あり、演算やプログラムの実行管理に用いられる。
                     <br>これらのうち、CPUが次に実行するべきプログラム（命令）が格納されているアドレス（番地）を保持しているレジスタを命令アドレスレジスタ（<strong>プログラムカウンター</strong>）という。
                     <font size="-2">
-                    <br>CPUはMPU(Micor-Processor Unit)とも呼ばれる。
+                    <br>CPUはMPU(Micro-Processor Unit)とも呼ばれる。
                     <br>命令の種類により、デコードと実行の間に実行アドレス計算とオペランド読み出しが行われることがある。
                     </font>
                 </li>
@@ -53,7 +53,7 @@
                 </li>
                 <li>
                     GPU
-                    <br><strong>GPU</strong>(Graphics Processing Unit)とは、動画再生や三次元グラフィックスのレンダリングなどの画像処理をCPUに変わって高速に実行する演算装置である。
+                    <br><strong>GPU</strong>(Graphics Processing Unit)とは、動画再生や三次元グラフィックスのレンダリングなどの画像処理をCPUに代わって高速に実行する演算装置である。
                     <br>数千のコア（演算ユニット）を並列に動作させるため、分岐が少なく単純で繰り返しの多い計算に適している。
                     <br>処理性能の高速性を活かし、GPUをグラフィックス以外の用途で利用することを<strong>GPGPU</strong>（General Purpose computing on GPU）と呼ぶ。
                     <font size="-2">
@@ -69,8 +69,8 @@
                     並列処理の方式
                     <br>・SISD(Single Instruction Single Data Stream)
                     <br>一つの命令で一つのデータだけを処理する方式。
-                    <br>・SIMD(Single Instruction Single Data stream)
-                    <br>一つの命令で複数のデータを名列に扱う方式。
+                    <br>・SIMD(Single Instruction Multiple Data streams)
+                    <br>一つの命令で複数のデータを並列に扱う方式。
                     <br>・MISD(Multiple Instruction Single Data stream)
                     <br>複数の命令で単一のデータを扱う方式。
                     <br>・MIMD(Multiple Instruction Multiple Data streams)
@@ -95,7 +95,7 @@
                 </li>
                 <li>
                     VLIW
-                    <br><strong>VLIW</strong>(Very Long Instruction Word)は、一つの命令後の中に複数の命令を構築し、同時に実行する方式。
+                    <br><strong>VLIW</strong>(Very Long Instruction Word)は、一つの命令語の中に複数の命令を構築し、同時に実行する方式。
                     <br>同時に実行可能な命令の組み合わせには制約があるため、コンパイラによる最適化技術が必須。
                 </li>
             </ul>
@@ -136,7 +136,7 @@
                     <br><strong>マルチコアプロセッサ（メニーコア</strong>ともいう）は、一つのチップ内に複数のプロセッサコアを集積したプロセッサ。
                     <br>集積するコアがすべて同じ種類のものを<strong>ホモジニアス・マルチコア</strong>
                     <br>異なる種類のコアを組み合わせるものを<strong>ヘテロジニアス・マルチコア</strong>
-                    <br>ヘテロジニアス・マルチコアの一種である<strong>bit.LITTLEテクノロジ</strong>は、消費電力が小さく処理能力が低いコアと、消費電力が大きく処理能力が高いコアを組み合わせたもの。
+                    <br>ヘテロジニアス・マルチコアの一種である<strong>big.LITTLEテクノロジ</strong>は、消費電力が小さく処理能力が低いコアと、消費電力が大きく処理能力が高いコアを組み合わせたもの。
                 </li>
             </ul>
             <h4 id="I/O_Access_Method">
@@ -156,6 +156,7 @@
                     I/OマップドI/O方式
                     <br>メモリアドレス空間とは別にI/Oアドレス空間を設け、それぞれに対して別のアクセス信号を用いる。
                     <br>このため、同一のアドレス領域に対してメモリとI/Oの両方を混在させることができる。
+                    <br>I/O空間へのアクセスには、IN/OUT命令のような入出力専用の命令を用いる。メモリマップドI/O方式では専用命令は使わず、通常のメモリアクセス命令で読み書きする。（2026年12月23日追記）
                     <p class="blog">
                         <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-1-5_IO_Mapped_IO.png" alt="I/O_Mapped_I/O">
                     </p>
@@ -179,7 +180,7 @@
                 <li>
                     割り込みの種類
                     <br>・外部割込み
-                    <br>CPUの集線装置から要因が発生する割込みを、外部割込みという。
+                    <br>CPUの周辺装置から要因が発生する割込みを、外部割込みという。
                     <br>外部割込みの代表的なものとしては、入出力インタフェースからの割込みや、割込み端子の状態変化による割込みなどがある。
                     <br>・内部割込み
                     <br>CPU自体が発生させる割込みを内部割込みという。
@@ -196,6 +197,12 @@
                 <li>
                     割込みオーバーヘッド
                     <br>割込みサービスルーチンの実行時には、割込みサービスルーチン本来の処理のほかに、レジスタの退避や復旧など、割込みを実行するために必要となる前処理や後処理などが必要となる。
+                </li>
+                <li>
+                    割込み処理と共有する変数（2026年12月23日追記）
+                    <br>割込みサービスルーチンと通常の処理で共有する変数には、volatile型修飾子を付ける。
+                    <br>付けないと、コンパイラが「値は変わらない」と判断して読出しを省略し、割込みによる変更に気づけないことがある。
+                    <br>volatileは処理の不可分性までは保証しないので、必要に応じて割込み禁止などの排他制御を行う。
                 </li>
                 <li>
                     NMI(Non-Maskable interrupt)
@@ -244,7 +251,7 @@
                     条件分岐命令では、命令の実行結果によって分岐が発生するかしないかが決まるため、次にフェッチすべき命令のアドレスが確定するタイミングが遅くなる。
                     <br>
                     <br>制御ハザードの対策
-                    <br>パイプラインは連続した命令を高速に処理することには向いているが、分岐命令があると、パイプライン上に残っている実行中の後続の命令を破棄品kれ場ならないため、これがスループットを落とす原因となる。
+                    <br>パイプラインは連続した命令を高速に処理することには向いているが、分岐命令があると、パイプライン上に残っている実行中の後続の命令を破棄しなければならないため、これがスループットを落とす原因となる。
                     <ul>
                         <li>
                             遅延分岐
