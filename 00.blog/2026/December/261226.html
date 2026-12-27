@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月26日(土) チップセレクトと論理回路のハザード</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<style>
+/* 目次：初期状態は大見出し(h2)のみ。小見出し(h3)は＋で展開 */
+#toc summary { cursor: pointer; font-weight: bold; padding: 4px 0; }
+#toc ul { margin: 4px 0; padding-left: 1.2em; }
+#toc li { margin: 2px 0; }
+#toc .toc-toggle {
+  border: 1px solid #aaa; background: #fff; border-radius: 3px;
+  width: 1.6em; height: 1.6em; line-height: 1; padding: 0;
+  margin-right: 4px; cursor: pointer; font-size: 0.9em;
+}
+#toc ul ul { font-size: 0.95em; }
+</style>
+</head>
+<body>
+<p>
+<a href="./261225.html">← 前の記事</a> |
+<a href="./261227.html">次の記事 →</a>
+</p>
+<h1>2026年12月26日(土) チップセレクトと論理回路のハザード</h1>
+<details id="toc">
+  <summary>目次（タップで開閉）</summary>
+  <ul id="toc-list"></ul>
+</details>
+<h2>今日の出来事</h2>
+<p>
+今日は仕事がお休み。長女は朝から勉強を頑張っていました。<br>
+お昼は焼きビーフン。そのあと長女はダンスのレッスンへ、次男は奥さんとスイミングへ。<br>
+私は長男と立誠図書館へ行って、試験勉強をしました。途中でベビーカステラを買ったり、コンビニのチキンを買ったり。。<br>
+問題は2問解いて1勝1敗。ハザードの問題は間違えました。<br>
+図書館で長女と合流し、奥さんと次男もあとから来て全員集合。次男はご機嫌ななめでした。<br>
+夜は外食で、魚介のパスタを食べました。
+</p>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+エンベデッドシステムスペシャリスト試験の午前II演習を2問。
+</p>
+<table>
+  <tr><th>出典</th><th>テーマ</th><th>回答</th><th>結果</th></tr>
+  <tr><td>令和3年度秋期 問12</td><td>チップセレクトの接続から、ROMにアクセスできるアドレスの範囲を求める</td><td>ウ（4000〜FFFF）</td><td>正解</td></tr>
+  <tr><td>平成25年度春期 問17</td><td>論理回路の出力にハザードが発生する原因</td><td>ア（インピーダンスの不整合による反射）</td><td>不正解。正解はウ（素子や配線の遅延時間のばらつき）</td></tr>
+</table>
+<h3>チップセレクトとアドレスの範囲</h3>
+<ul>
+  <li>チップセレクト（CS）は、1本のバスにつながった複数のメモリから、読み書きする相手を選ぶ信号。</li>
+  <li>この問題では、上位のA15とA14がNORに入り、その出力がCSにつながっている。CSは負論理なので、0のときにROMが選ばれる。</li>
+  <li>NORの出力が0になるのは、A15とA14の少なくとも一方が1のとき。</li>
+</ul>
+<table>
+  <tr><th>A15 A14</th><th>NORの出力</th><th>ROM</th><th>アドレスの範囲（16進）</th></tr>
+  <tr><td>0 0</td><td>1</td><td>選ばれない</td><td>0000〜3FFF</td></tr>
+  <tr><td>0 1</td><td>0</td><td>選ばれる</td><td>4000〜7FFF</td></tr>
+  <tr><td>1 0</td><td>0</td><td>選ばれる</td><td>8000〜BFFF</td></tr>
+  <tr><td>1 1</td><td>0</td><td>選ばれる</td><td>C000〜FFFF</td></tr>
+</table>
+<ul>
+  <li>ひっかけ：NORの丸とCSの丸で反転が2回あり、打ち消し合う。「A15とA14のどちらかが1なら選ばれる」と読めばよい。</li>
+  <li>エ（C000〜FFFF）は「両方が1のときだけ」と考えた場合の答え。</li>
+  <li>もう一歩：ROMのアドレス線はA13〜A0の14本で、16Kアドレス分。選ばれる範囲は48Kあるので、同じ内容が3か所に見える（ミラー、イメージ）。</li>
+</ul>
+<h3>ハザードはなぜ起きるか</h3>
+<ul>
+  <li>ハザードは、入力が変わった瞬間に、出力へ一瞬だけ誤った値（ひげ状のパルス）が出る現象。</li>
+  <li>信号が通る経路によって、素子の数や配線の長さが違う。届く時間に差が出るので起きる。</li>
+</ul>
+<p>例：Y ＝ A OR (NOT A)。論理式ではYは常に1になる。</p>
+<ol>
+  <li>Aが1から0に変わる。</li>
+  <li>NOTの出力が1になるまでに、少し遅れがある。</li>
+  <li>その間はORの入力が両方とも0なので、Yが一瞬だけ0になる。</li>
+</ol>
+<p>真理値表には時間の情報がないので、ハザードは真理値表だけでは見つけられない。</p>
+<h3>ほかの選択肢が違う理由</h3>
+<table>
+  <tr><th>選択肢</th><th>現象</th><th>起きる場所</th><th>主な対策</th></tr>
+  <tr><td>ア 反射</td><td>リンギングなど</td><td>伝送線路</td><td>終端抵抗</td></tr>
+  <tr><td>イ 機械振動</td><td>チャタリング</td><td>スイッチの接点</td><td>RCフィルタ、時間をおいて読み直す</td></tr>
+  <tr><td>ウ 遅延の差</td><td>ハザード</td><td>論理回路の内部</td><td>冗長項の追加、クロックに同期して取り込む</td></tr>
+  <tr><td>エ 静電誘導</td><td>クロストーク</td><td>隣り合う配線</td><td>間隔を空ける、シールド</td></tr>
+</table>
+<ul>
+  <li>どの選択肢も「波形や値が乱れる」話なので紛らわしい。問題文の「論理回路の出力に」から、原因は回路の内部にあると読む。</li>
+</ul>
+<h3>フリップフロップとラッチの違い</h3>
+<ul>
+  <li>Dフリップフロップ（エッジトリガ）：クロックが変化するタイミングで取り込む。出力が落ち着いてから取り込めば、ハザードの影響を避けられる。</li>
+  <li>Dラッチ（レベルトリガ）：ゲートが開いている間は、入力をそのまま出力する。その間に出たハザードも通してしまう。</li>
+</ul>
+<h3>過去の学習記録・参考書との照合</h3>
+<ul>
+  <li>2024年に書いた学習ブログの「<a href="https://katsumat.web.fc2.com/00.blog/2024/240708.html">4.3 論理回路</a>」には、ハザードや遅延の説明がなかった。今回の学習で補えた点。</li>
+  <li>参考書の4.3節では、記号の先の小さな丸が出力の反転、信号名の上の線が負論理の印だと確認した。どちらもチップセレクトの問題を解く土台になる。</li>
+  <li>チップセレクトの問題は、参考書の午前II演習の章「ハードウェア」にもあり、答えが一致した。平成22年度 問15、平成27年度 問14、平成30年度 問15、令和3年度 問12と、4回出ている。</li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>チップセレクト：上位ビットを01・10・11と2進数で並べると、範囲を16進数に直しやすい。</li>
+  <li>ハザード：「遅延の差で起きる。だからクロックに同期したフリップフロップで受ける」とつなげて覚える。</li>
+  <li>負論理は、<a href="./261224.html">12月24日の記事</a>のLEDの問題にも出てきた。</li>
+  <li>参考：<a href="https://katsumat.web.fc2.com/04.book/007.6079.EmbeddedSystemSpecialist/embedded.html">エンベデッドシステムスペシャリスト試験の学習記録</a></li>
+</ul>
+<hr>
+<h2>体重・体調・分析</h2>
+<br>
+<h3>平均体重による分析</h3>
+<p>
+差は「今回−比較対象」で統一し、マイナスは減少、プラスは増加とする。<br>
+7日平均は直近7日間、前週の7日平均はその直前7日間。
+欠測は0kgで埋めず、測定日数と欠測の有無を明記する。
+</p>
+<table>
+  <tr>
+    <th>分析項目</th>
+    <th>値</th>
+    <th>判定</th>
+  </tr>
+  <tr>
+    <td>日別</td>
+    <td>
+      現在体重 84.4kg<br>
+      前日比 +0.8kg（84.4−83.6）
+    </td>
+    <td>
+      増加。単日の増減だけで成功・失敗や脂肪の増減を判断しない。
+    </td>
+  </tr>
+  <tr>
+    <td>短期（7日平均）</td>
+    <td>
+      84.08kg（12/20〜12/26のうち測定した6日分、504.5÷6。日々の記録から計算）<br>
+      前週比 +0.18kg（84.08−83.90。前週12/13〜12/19は587.3÷7）<br>
+      測定日数：今週6/7日（12/20が欠測）、前週7/7日
+    </td>
+    <td>上昇（欠測1日を含む参考値）</td>
+  </tr>
+</table>
+<br>
+<h3>目標への進捗</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>目標体重</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>現在体重から目標まで</td>
+    <td>9.4kg（84.4−75.0）</td>
+  </tr>
+  <tr>
+    <td>見直し開始時からの変化</td>
+    <td>現在の7日平均−開始時の7日平均：+0.08kg（84.08−84.00）</td>
+  </tr>
+  <tr>
+    <td>週平均体重の変化</td>
+    <td>+0.18kg / 週（正＝増加。今週は6日分の平均）</td>
+  </tr>
+</table>
+<div class="memo">
+<b>今日の分析：事実・仮説・行動を分ける</b><br>
+・事実：体重84.4kg、前日比+0.8kg。7日平均84.08kg（6日分）、前週比+0.18kg。<br>
+・見方：12/23から83.6kg、84.2kg、83.6kg、84.4kgと上下している。7日平均は前週を上回り、見直し開始時の84.00kgをわずかに超えた。<br>
+・仮説：前日の昼食はラーメンで、塩分や水分の変化が関係した可能性がある。前日の夕食が未確認なので、原因は断定しない。<br>
+・次の行動：食事を抜かず、決めた通常の食事に戻す。夕食のご飯は量って盛る。12/29の週次評価で7日平均を確認する。<br>
+・判断保留：朝食の内容、昼食の量、1日の合計消費が未確認のため、収支は確定できない。
+</div>
+<hr>
+<h2>食事記録</h2>
+<p>
+写真だけでなく、分かる範囲で量・個数・おかわり・食べ残しを記録する。
+未記録は0kcalとして扱わない。
+</p>
+<h3>昼食</h3>
+<ul>
+  <li>内容・量：焼きビーフン</li>
+  <li>未確認：量と具材</li>
+  <li>カロリー：不明（量が分からないため算出していない）</li>
+</ul>
+<h3>夕食（外食）</h3>
+<ul>
+  <li>内容・量：トマトソース系に見える平打ち麺のパスタ1皿（あさり・えび・いかのような魚介の具）</li>
+  <li>未確認：麺の量、取り分けの有無、ほかに食べた物や飲み物</li>
+  <li>カロリー：約600〜900kcal（1皿を食べた場合の写真推定）</li>
+</ul>
+<h3>間食・飲み物</h3>
+<ul>
+  <li>内容・量：ベビーカステラ5個、コンビニのチキン1個（本人の記録）</li>
+  <li>未確認：カステラの大きさ、チキンの味の種類</li>
+  <li>カロリー：約400〜500kcal（推定）</li>
+</ul>
+<table>
+  <tr><th>品目</th><th>推定</th><th>根拠</th></tr>
+  <tr><td>ベビーカステラ5個</td><td>約150〜250kcal</td><td>1個10〜15g、約30〜50kcalと仮定した一般的な目安</td></tr>
+  <tr><td>チキン1個</td><td>約250kcal</td><td>定番の味と仮定した商品の目安</td></tr>
+</table>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>摂取カロリー</td>
+    <td>未確定（夕食と間食の合計は約1,000〜1,400kcal。昼食の焼きビーフンは量が、朝食は内容が未確認）</td>
+  </tr>
+  <tr>
+    <td>推定収支（摂取−合計消費）</td>
+    <td>算出不可</td>
+  </tr>
+</table>
+<div class="memo">
+  <b>食事の改善は「どこをどう変えるか」まで書く</b><br>
+  ・今日、増えたもの：外出の途中で買ったベビーカステラとチキン。<br>
+  ・次回の具体策：外出中の間食は、甘いものか揚げ物のどちらか1つに決めてから買う。<br>
+  ・推定収支は参考値。機器の消費量だけで食べられる量を決めない。
+</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>減量につながる行動としてできたこと</h3>
+<ul>
+  <li>体重を測り、間食の個数を数えて記録した。</li>
+</ul>
+<h3>実行を妨げたことと対策</h3>
+<ul>
+  <li>外出中は、目に入ったものをつい買いやすい。出かける前に、間食をとるかどうかと量を決めておく。</li>
+</ul>
+<hr>
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+  <b>記録を、体重を変える行動につなげる。</b><br>
+  2026年3月ごろから体重管理を継続。これからは、記録に加えて食事と活動の具体策を決め、週ごとに結果を確認する。<br>
+  「頑張ったか」だけでなく「決めた行動を実行できたか」「平均体重がどう変わったか」を分けて評価する。<br>
+  結果が出ないときは自分を責めず、方法を見直す。食事抜きや罰としての運動には頼らない。
+</div>
+<h3>今回の基準と目標</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>体重管理の開始</td>
+    <td>2026年3月22日（86.2kg）</td>
+  </tr>
+  <tr>
+    <td>今回の見直し開始日</td>
+    <td>2026年9月10日</td>
+  </tr>
+  <tr>
+    <td>見直し開始時の7日平均</td>
+    <td>84.00kg（基準値として固定）</td>
+  </tr>
+  <tr>
+    <td>4週間の仮目標</td>
+    <td>開始時の7日平均から−1.0kg。体調・空腹感・実績を見て調整する。</td>
+  </tr>
+  <tr>
+    <td>最終目標</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>次の週次評価日</td>
+    <td>2026年12月29日(火)（以後、原則7日ごと）</td>
+  </tr>
+</table>
+<h3>今週取り組む行動は2つに絞る</h3>
+<table>
+  <tr><th>項目</th><th>具体策</th></tr>
+  <tr>
+    <td>食事の行動目標</td>
+    <td>夕食にご飯がある日は、茶碗に盛った重さをスケールの写真1枚で残す。おかわりの有無も一言メモする。ご飯がない日は「対象外」と書く。</td>
+  </tr>
+  <tr>
+    <td>活動の行動目標</td>
+    <td>昼休みに10分歩く。在宅の日や休日は、同じ10分を好きな時間にずらしてよい。体調不良時は休む。</td>
+  </tr>
+</table>
+<p>
+行動目標は毎日増やさず、週単位で検証する。
+</p>
+<hr>
+<h2>週1回の評価と見直し</h2>
+<p>
+次の評価日：12月29日(火)
+</p>
+<div class="point">
+  <b>見直しルール</b>
+  <ul>
+    <li>平均体重が下がり、体調も良ければ、今の行動を継続する。さらに厳しくする必要はない。</li>
+    <li>1日増えたことや1週間の横ばいだけで、食事量を大きく減らさない。</li>
+    <li>2〜3週間、週ごとの平均に低下が見られなければ、量・追加分・週末の食事・活動・測定条件を点検する。これは運用上の目安で、医学的な停滞の診断ではない。</li>
+    <li>目標を実行できていなければ、まず実行しやすい内容に変える。</li>
+    <li>実行できているのに低下しなければ、食事か活動のどちらか1つを小さく変更し、次の評価で確かめる。</li>
+    <li>強い空腹・めまい・疲労などが続く場合は制限を強めない。改善が続かない場合も、医師や管理栄養士への相談を選択肢にする。</li>
+  </ul>
+</div>
+<hr>
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>記録は出発点。毎週、実行する行動と確認日を決める。</li>
+    <li>「控える」「頑張る」ではなく、いつ・何を・どの量にするかを書く。</li>
+    <li>結果が出ない方法は、努力不足と決めつけずに修正する。</li>
+    <li>体重の結果と行動の実行を分けて評価し、数週間の流れで判断する。</li>
+    <li>食べ過ぎた翌日は食事を抜かず、決めた通常の食事に戻す。</li>
+    <li>減量のために体調を犠牲にしない。続けられる具体策を積み重ねる。</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261225.html">2026年12月25日(金) メモリインタリーブ</a></li>
+  <li><a href="./261224.html">2026年12月24日(木) I/Oポートの初期化順序と負論理</a></li>
+  <li><a href="./261223.html">2026年12月23日(水) メモリマップドI/Oとキャッシュのヒット率</a></li>
+</ul>
+<hr>
+<!-- 下の2つは目次に出さない(class="no-toc") -->
+<h2 class="no-toc">
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2 class="no-toc">
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toc = document.getElementById("toc");
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2:not(.no-toc), h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentSubUl.hidden = true; // 小見出しは初期状態で折りたたむ
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+
+  // 小見出しを持つ大見出しに「＋/－」ボタンを付ける
+  tocList.querySelectorAll(":scope > li").forEach((li) => {
+    const sub = li.querySelector(":scope > ul");
+    if (!sub) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toc-toggle";
+    btn.textContent = "＋";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "小見出しを開閉");
+    btn.addEventListener("click", () => {
+      const open = sub.hidden;
+      sub.hidden = !open;
+      btn.textContent = open ? "－" : "＋";
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    li.insertBefore(btn, li.firstChild);
+  });
+
+  // 目次本体：PC(幅800px以上)は開く、スマホは閉じる
+  if (window.matchMedia("(min-width: 800px)").matches) {
+    toc.open = true;
+  }
+
+  // 目次のリンクをタップしたらスマホでは目次を閉じる
+  tocList.addEventListener("click", (e) => {
+    if (e.target.tagName === "A" && !window.matchMedia("(min-width: 800px)").matches) {
+      toc.open = false;
+    }
+  });
+});
+</script>
+</body>
+</html>
