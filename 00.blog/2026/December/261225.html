@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月25日(金) メモリインタリーブ</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<style>
+/* 目次：初期状態は大見出し(h2)のみ。小見出し(h3)は＋で展開 */
+#toc summary { cursor: pointer; font-weight: bold; padding: 4px 0; }
+#toc ul { margin: 4px 0; padding-left: 1.2em; }
+#toc li { margin: 2px 0; }
+#toc .toc-toggle {
+  border: 1px solid #aaa; background: #fff; border-radius: 3px;
+  width: 1.6em; height: 1.6em; line-height: 1; padding: 0;
+  margin-right: 4px; cursor: pointer; font-size: 0.9em;
+}
+#toc ul ul { font-size: 0.95em; }
+</style>
+</head>
+<body>
+<p>
+<a href="./261224.html">← 前の記事</a> |
+<a href="./261226.html">次の記事 →</a>
+</p>
+<h1>2026年12月25日(金) メモリインタリーブ</h1>
+<details id="toc">
+  <summary>目次（タップで開閉）</summary>
+  <ul id="toc-list"></ul>
+</details>
+<h2>今日の出来事</h2>
+<ul>
+  <li>朝、長男と次男がクリスマスプレゼントを開けた。</li>
+  <li>出社の日。</li>
+</ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>学習内容</h3>
+<p>
+エンベデッドシステムスペシャリスト試験の午前II演習。<br>
+令和3年度秋期 午前II 問3（メモリと入出力）：メモリインタリーブの説明として適切なものを選ぶ問題。<br>
+回答は「ア（キャッシュメモリと主記憶の両方に同時に書き込む）」で不正解。正解は「イ（主記憶を複数のバンクに分け、並列にアクセスする）」。
+</p>
+<h3>ポイント</h3>
+<ul>
+  <li>インタリーブ（interleave）は「間に挟み込む、交互に並べる」という意味。</li>
+  <li>メモリインタリーブでは、連続する番地を複数のバンクへ順番に配る。あるバンクの応答を待つ間に、次の番地がある別のバンクへアクセスを始められる。</li>
+  <li>分けるだけでは足りない。番地を固めて分けると、連続して読むときに同じバンクばかり使い、待ち時間が減らない。交互に配ることが要点。</li>
+  <li>効果が大きいのは、連続した番地を読むとき。4バンクで4番地おきに読むと同じバンクに集中し、ほとんど速くならない。</li>
+</ul>
+<p>4バンクの例（番地を4で割った余りがバンク番号）</p>
+<table>
+  <tr><th></th><th>バンク0</th><th>バンク1</th><th>バンク2</th><th>バンク3</th></tr>
+  <tr><td>1周目</td><td>0番地</td><td>1番地</td><td>2番地</td><td>3番地</td></tr>
+  <tr><td>2周目</td><td>4番地</td><td>5番地</td><td>6番地</td><td>7番地</td></tr>
+</table>
+<h3>どれくらい速くなるか</h3>
+<p>
+説明用の仮の数値で計算する。1回のアクセスに4サイクルかかり、別のバンクなら1サイクルずつずらして始められるとする。8番地分を続けて読むと、次のようになる。
+</p>
+<ul>
+  <li>バンク1つ：4 × 8 ＝ 32サイクル</li>
+  <li>4バンク：最初の4 ＋ 残り7 ＝ 11サイクル</li>
+  <li>1回のアクセスにかかる時間は4サイクルのまま。待ち時間を重ねることで、全体が速くなる。</li>
+</ul>
+<h3>ほかの選択肢が違う理由</h3>
+<table>
+  <tr><th>選択肢</th><th>何の説明か</th><th>見分け方</th></tr>
+  <tr><td>ア</td><td>ライトスルー</td><td>キャッシュへの書き込み方式。キャッシュと主記憶の内容をそろえるための方法で、書き込みは主記憶の速さに引きずられる。</td></tr>
+  <tr><td>ウ</td><td>キャッシュメモリ</td><td>主記憶へのアクセス回数を減らす方法。主記憶そのものは速くならない。</td></tr>
+  <tr><td>エ</td><td>命令キャッシュとデータキャッシュの分離</td><td>命令の読み出しとデータの読み書きがぶつからないようにする方法。</td></tr>
+</table>
+<ul>
+  <li>ひっかけ：アとイは、目的を述べる前半が同じ。後半の「手段」で見分ける。</li>
+  <li>ア・ウ・エはキャッシュの話。主記憶そのものの構成を変えているのはイだけ。</li>
+</ul>
+<h3>関連用語</h3>
+<table>
+  <tr><th>用語</th><th>意味</th></tr>
+  <tr><td>バンク</td><td>主記憶を分けた1つ1つの区画。</td></tr>
+  <tr><td>ユニファイドメモリ（UMA）</td><td>主記憶を、CPUと画面表示などで共有する方式。部品を減らせるが、CPUの性能が落ちることがある。「分ける」インタリーブに対して「共有する」と覚える。</td></tr>
+  <tr><td>ノイマン型／ハーバード</td><td>命令とデータを同じメモリに置くのがノイマン型。別のメモリに分け、別のバスで読むのがハーバードアーキテクチャ。</td></tr>
+  <tr><td>通信のインタリーブ</td><td>データの順番を入れ替えて送り、連続した誤りを散らす方法。目的は高速化ではなく誤り対策。</td></tr>
+</table>
+<h3>過去の学習記録との照合</h3>
+<ul>
+  <li>2024年に書いた学習ブログの「<a href="https://katsumat.web.fc2.com/00.blog/2024/240607.html">1.2.3 高速化技術</a>」に、メモリインタリーブの説明があった。本文は今回の正解と一致する。</li>
+  <li>図には誤りがあった。2つのバンクの両方に、アドレス1・3・5と書いていた。正しくは、片方が1・3・5、もう片方が2・4・6。図を作り直した。</li>
+  <li>参考書の1.2.3も読み直した。2バンクなら、連続した番地の転送レートは約2倍になる。</li>
+</ul>
+<h3>まとめ</h3>
+<ul>
+  <li>今回の要点：「バンク」「並列」とあれば、メモリインタリーブ。</li>
+  <li>出題：平成31年度春期 午前II 問3でも同じ問題が出ている。参考書によると、午前Iでも令和2年度 問4と平成30年度 問4に出ている。</li>
+  <li>キャッシュの計算は、<a href="./261223.html">12月23日の記事</a>に書いた。</li>
+  <li>参考：<a href="https://katsumat.web.fc2.com/04.book/007.6079.EmbeddedSystemSpecialist/embedded.html">エンベデッドシステムスペシャリスト試験の学習記録</a></li>
+</ul>
+<hr>
+<h2>体重・体調・分析</h2>
+<br>
+<h3>平均体重による分析</h3>
+<p>
+差は「今回−比較対象」で統一し、マイナスは減少、プラスは増加とする。<br>
+7日平均は直近7日間、前週の7日平均はその直前7日間。
+欠測は0kgで埋めず、測定日数と欠測の有無を明記する。
+</p>
+<table>
+  <tr>
+    <th>分析項目</th>
+    <th>値</th>
+    <th>判定</th>
+  </tr>
+  <tr>
+    <td>日別</td>
+    <td>
+      現在体重 83.6kg<br>
+      前日比 −0.6kg（83.6−84.2）
+    </td>
+    <td>
+      減少。単日の増減だけで成功・失敗や脂肪の増減を判断しない。
+    </td>
+  </tr>
+  <tr>
+    <td>短期（7日平均）</td>
+    <td>
+      83.98kg（12/19〜12/25のうち測定した6日分、503.9÷6）<br>
+      前週比 +0.18kg（83.98−83.80。前週12/12〜12/18は586.6÷7）<br>
+      測定日数：今週6/7日（12/20が欠測）、前週7/7日
+    </td>
+    <td>上昇（欠測1日を含む参考値）</td>
+  </tr>
+  <tr>
+    <td>中期（28日平均）</td>
+    <td>
+      84.06kg<br>
+      直前28日平均との差 −0.26kg
+    </td>
+    <td>低下</td>
+  </tr>
+  <tr>
+    <td>長期（365日平均）</td>
+    <td>
+      83.69kg<br>
+      比較対象：前年の365日平均<br>
+      差 +1.41kg
+    </td>
+    <td>
+      長期の参考値。今週の行動変更は主に7日平均と実行状況で判断する。
+    </td>
+  </tr>
+  <tr>
+    <td>累積平均</td>
+    <td>
+      83.33kg<br>
+      現在体重−累積平均：+0.27kg（83.6−83.33）<br>
+      過去の記録開始時の基準：81.4kg
+    </td>
+    <td>
+      参考値。81.4kgを2026年3月の開始体重として扱わない。
+    </td>
+  </tr>
+</table>
+<br>
+<h3>目標への進捗</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>目標体重</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>現在体重から目標まで</td>
+    <td>8.6kg（83.6−75.0）</td>
+  </tr>
+  <tr>
+    <td>見直し開始時からの変化</td>
+    <td>現在の7日平均−開始時の7日平均：−0.02kg（83.98−84.00）</td>
+  </tr>
+  <tr>
+    <td>週平均体重の変化</td>
+    <td>+0.18kg / 週（正＝増加。今週は6日分の平均）</td>
+  </tr>
+  <tr>
+    <td>最近の減量ペース（記録シート）</td>
+    <td>0.06kg / 週の減少</td>
+  </tr>
+  <tr>
+    <td>到達時期の目安</td>
+    <td>
+      記録シートの試算は2029年7月24日。最近のペースがそのまま続いた場合の参考値で、
+      数週間の低下傾向を確認するまでは目安として扱わない。
+    </td>
+  </tr>
+</table>
+<br>
+<h3>体組成・コンディション</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>体脂肪率</td><td>25.6％</td></tr>
+  <tr><td>BMI</td><td>26.1</td></tr>
+  <tr><td>内臓脂肪レベル</td><td>12.5</td></tr>
+  <tr><td>コンディション</td><td>52（注意、機器の判定）。回復状態にあった時間0分（注意）</td></tr>
+  <tr><td>睡眠スコア</td><td>69（機器の判定）</td></tr>
+  <tr><td>睡眠</td><td>5時間31分（ベッドにいた時間6時間51分、効率80％、入眠潜時17分）</td></tr>
+  <tr><td>睡眠の内訳</td><td>レム1時間10分（21％）、深い睡眠54分（16％）、覚醒1時間5分</td></tr>
+  <tr><td>回復的な睡眠</td><td>2時間4分</td></tr>
+  <tr><td>睡眠の断片化</td><td>1時間あたり6.5回</td></tr>
+  <tr><td>睡眠負債</td><td>3時間50分</td></tr>
+  <tr><td>安静時心拍数</td><td>53bpm（注意、機器の判定。前日58bpm、差−5bpm。睡眠中の平均59bpm）</td></tr>
+  <tr><td>その他</td><td>心拍変動バランスは良好、体表温+0.6℃（注意）、呼吸速度17.0回/分（注意）、夜間の呼吸は安定、睡眠中央時刻はクロノタイプと一致</td></tr>
+</table>
+<div class="memo">
+<b>今日の分析：事実・仮説・行動を分ける</b><br>
+・事実：体重83.6kg、前日比−0.6kg。7日平均83.98kg（6日分）、前週比+0.18kg。28日平均84.06kg、直前28日平均との差−0.26kg。睡眠は5時間31分で、前日の5時間48分よりさらに17分短い。安静時心拍数は前日より5bpm下がったが、12/23の47bpmより6bpm高い。<br>
+・見方：7日平均は前週を上回り、見直し開始時の84.00kgとほぼ同じ。28日平均は下がっている。機器には、2晩続けて心拍数が高めと表示された。<br>
+・仮説：12/23の忘年会で飲みすぎて寝不足になり、そこから睡眠のリズムが乱れたと自分では感じている。ほかの要因もありうるので、原因は断定しない。<br>
+・次の行動：次の飲み会では、飲む前に杯数を決め、最後の1杯を早めに切り上げる。杯数・最後に飲んだ時刻・翌朝の睡眠スコアを記録して比べる。今夜は早めに寝る。<br>
+・判断保留：夕食と1日の合計消費が未確認のため、収支は確定できない。
+</div>
+<hr>
+<h2>食事記録</h2>
+<p>
+写真だけでなく、分かる範囲で量・個数・おかわり・食べ残しを記録する。
+未記録は0kcalとして扱わない。
+</p>
+<h3>朝食</h3>
+<ul>
+  <li>内容・量：ご飯、生卵1個、納豆1パック、骨付きの揚げ鶏2本（前夜の残りに見える）、いちごの小カップヨーグルト1個、みかん1個、ミロに見える飲み物1杯</li>
+  <li>未確認：ご飯の量（180〜250gと仮定。計量した日より多く見える）、飲み物の種類と作り方（牛乳か水か）</li>
+  <li>カロリー：約775〜1,175kcal（写真推定）</li>
+</ul>
+<h3>昼食</h3>
+<ul>
+  <li>内容・量：とんこつ風に見えるラーメン1杯（味付け卵半分・きくらげ・もやし・メンマ・紅しょうが）、お茶</li>
+  <li>未確認：麺の量、スープを飲んだ量</li>
+  <li>カロリー：約290〜540kcal（写真推定）</li>
+</ul>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>摂取カロリー</td>
+    <td>未確定（朝食と昼食の合計は約1,065〜1,715kcal。夕食と間食は未確認）</td>
+  </tr>
+  <tr>
+    <td>推定収支（摂取−合計消費）</td>
+    <td>算出不可</td>
+  </tr>
+</table>
+<hr>
+<h2>運動記録</h2>
+<table>
+  <tr><th>種目</th><th>内容</th></tr>
+  <tr>
+    <td>ウォーキング（朝）</td>
+    <td>1.08km / 17分（7:10開始、68kcal、平均99bpm。機器の推定値）</td>
+  </tr>
+</table>
+<div class="memo">
+  <b>運動メモ</b><br>
+  朝の時点の記録。1日の歩数と消費カロリーは含まない。<br>
+  個別の運動消費と活動消費を合計消費へ二重加算しない。<br>
+  運動は食事の帳消しではなく、体力と健康を保つためにも続ける。痛みや強い疲労がある日は調整する。
+</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>減量につながる行動としてできたこと</h3>
+<ul>
+  <li>睡眠が短い日だったが、朝に17分歩いた。</li>
+  <li>朝食で卵と納豆のたんぱく質源をとった。</li>
+</ul>
+<h3>実行を妨げたことと対策</h3>
+<ul>
+  <li>朝食のご飯を量らず、計量した日より多く見える盛り方になった。次は、茶碗をスケールに載せてから盛る。</li>
+</ul>
+<hr>
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+  <b>記録を、体重を変える行動につなげる。</b><br>
+  2026年3月ごろから体重管理を継続。これからは、記録に加えて食事と活動の具体策を決め、週ごとに結果を確認する。<br>
+  「頑張ったか」だけでなく「決めた行動を実行できたか」「平均体重がどう変わったか」を分けて評価する。<br>
+  結果が出ないときは自分を責めず、方法を見直す。食事抜きや罰としての運動には頼らない。
+</div>
+<h3>今回の基準と目標</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>体重管理の開始</td>
+    <td>2026年3月22日（86.2kg）</td>
+  </tr>
+  <tr>
+    <td>今回の見直し開始日</td>
+    <td>2026年9月10日</td>
+  </tr>
+  <tr>
+    <td>見直し開始時の7日平均</td>
+    <td>84.00kg（基準値として固定）</td>
+  </tr>
+  <tr>
+    <td>4週間の仮目標</td>
+    <td>開始時の7日平均から−1.0kg。体調・空腹感・実績を見て調整する。</td>
+  </tr>
+  <tr>
+    <td>最終目標</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>次の週次評価日</td>
+    <td>2026年12月29日(火)（以後、原則7日ごと）</td>
+  </tr>
+</table>
+<h3>今週取り組む行動は2つに絞る</h3>
+<table>
+  <tr><th>項目</th><th>具体策</th></tr>
+  <tr>
+    <td>食事の行動目標</td>
+    <td>夕食にご飯がある日は、茶碗に盛った重さをスケールの写真1枚で残す。おかわりの有無も一言メモする。ご飯がない日は「対象外」と書く。</td>
+  </tr>
+  <tr>
+    <td>活動の行動目標</td>
+    <td>昼休みに10分歩く。在宅の日や休日は、同じ10分を好きな時間にずらしてよい。体調不良時は休む。</td>
+  </tr>
+</table>
+<p>
+行動目標は毎日増やさず、週単位で検証する。
+</p>
+<hr>
+<h2>週1回の評価と見直し</h2>
+<p>
+次の評価日：12月29日(火)
+</p>
+<div class="point">
+  <b>見直しルール</b>
+  <ul>
+    <li>平均体重が下がり、体調も良ければ、今の行動を継続する。さらに厳しくする必要はない。</li>
+    <li>1日増えたことや1週間の横ばいだけで、食事量を大きく減らさない。</li>
+    <li>2〜3週間、週ごとの平均に低下が見られなければ、量・追加分・週末の食事・活動・測定条件を点検する。これは運用上の目安で、医学的な停滞の診断ではない。</li>
+    <li>目標を実行できていなければ、まず実行しやすい内容に変える。</li>
+    <li>実行できているのに低下しなければ、食事か活動のどちらか1つを小さく変更し、次の評価で確かめる。</li>
+    <li>強い空腹・めまい・疲労などが続く場合は制限を強めない。改善が続かない場合も、医師や管理栄養士への相談を選択肢にする。</li>
+  </ul>
+</div>
+<hr>
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>記録は出発点。毎週、実行する行動と確認日を決める。</li>
+    <li>「控える」「頑張る」ではなく、いつ・何を・どの量にするかを書く。</li>
+    <li>結果が出ない方法は、努力不足と決めつけずに修正する。</li>
+    <li>体重の結果と行動の実行を分けて評価し、数週間の流れで判断する。</li>
+    <li>食べ過ぎた翌日は食事を抜かず、決めた通常の食事に戻す。</li>
+    <li>減量のために体調を犠牲にしない。続けられる具体策を積み重ねる。</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261224.html">2026年12月24日(木) I/Oポートの初期化順序と負論理</a></li>
+  <li><a href="./261223.html">2026年12月23日(水) メモリマップドI/Oとキャッシュのヒット率</a></li>
+  <li><a href="./261222.html">2026年12月22日(火) 体調・体重の記録</a></li>
+</ul>
+<hr>
+<!-- 下の2つは目次に出さない(class="no-toc") -->
+<h2 class="no-toc">
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2 class="no-toc">
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toc = document.getElementById("toc");
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2:not(.no-toc), h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentSubUl.hidden = true; // 小見出しは初期状態で折りたたむ
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+
+  // 小見出しを持つ大見出しに「＋/－」ボタンを付ける
+  tocList.querySelectorAll(":scope > li").forEach((li) => {
+    const sub = li.querySelector(":scope > ul");
+    if (!sub) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toc-toggle";
+    btn.textContent = "＋";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "小見出しを開閉");
+    btn.addEventListener("click", () => {
+      const open = sub.hidden;
+      sub.hidden = !open;
+      btn.textContent = open ? "－" : "＋";
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    li.insertBefore(btn, li.firstChild);
+  });
+
+  // 目次本体：PC(幅800px以上)は開く、スマホは閉じる
+  if (window.matchMedia("(min-width: 800px)").matches) {
+    toc.open = true;
+  }
+
+  // 目次のリンクをタップしたらスマホでは目次を閉じる
+  tocList.addEventListener("click", (e) => {
+    if (e.target.tagName === "A" && !window.matchMedia("(min-width: 800px)").matches) {
+      toc.open = false;
+    }
+  });
+});
+</script>
+</body>
+</html>
