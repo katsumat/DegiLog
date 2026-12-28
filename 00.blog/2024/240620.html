@@ -2,7 +2,7 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>2024年6月20日 補助記憶装置_【情報処理技術者試験】エンベデッドシステムスペシャリスト</title>
         <link rel="stylesheet" type="text/css" href="../../mystyle.css">
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
@@ -16,7 +16,36 @@
             組込み機器でも扱うデータが増え、主記憶だけでは足りずに大容量の補助記憶装置を載せることがある。
             主な種類を、記録方式と、媒体を交換できるかどうかで分けると次の図になる。
             <p class="blog">
-                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-5-2_auxiliary_strage_device.png" alt="補助記憶装置の分類">
+                <svg viewBox="0 0 360 330" role="img" aria-label="補助記憶装置の分類。磁気の固定式はハードディスク、交換式はフロッピーディスクと磁気テープ。半導体の固定式はSSD、交換式はUSBメモリとメモリカード。光の交換式はCD、DVD、BD。" style="display:block;width:100%;max-width:560px;margin:0 auto;font-family:sans-serif;">
+                    <rect width="360" height="330" fill="#fff"/>
+                    <text x="143" y="24" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">固定式</text>
+                    <text x="143" y="40" font-size="10.5" font-weight="normal" fill="#555" text-anchor="middle">媒体を取り出せない</text>
+                    <text x="279" y="24" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">交換式</text>
+                    <text x="279" y="40" font-size="10.5" font-weight="normal" fill="#555" text-anchor="middle">媒体を取り出せる</text>
+                    <rect x="8" y="52" width="60" height="80" rx="6" fill="#8a4b08"/>
+                    <text x="38" y="90" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">磁気</text>
+                    <text x="38" y="108" font-size="10.5" font-weight="normal" fill="#fff" text-anchor="middle">磁石の向き</text>
+                    <rect x="76" y="52" width="130" height="80" rx="6" fill="#fbe3c6"/>
+                    <text x="141" y="97" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">ハードディスク*</text>
+                    <rect x="212" y="52" width="140" height="80" rx="6" fill="#fbe3c6"/>
+                    <text x="282" y="85" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">フロッピーディスク</text>
+                    <text x="282" y="109" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">磁気テープ</text>
+                    <rect x="8" y="142" width="60" height="80" rx="6" fill="#1f4e8c"/>
+                    <text x="38" y="180" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">半導体</text>
+                    <text x="38" y="198" font-size="10.5" font-weight="normal" fill="#fff" text-anchor="middle">電荷の量</text>
+                    <rect x="76" y="142" width="130" height="80" rx="6" fill="#dce8f7"/>
+                    <text x="141" y="187" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">SSD</text>
+                    <rect x="212" y="142" width="140" height="80" rx="6" fill="#dce8f7"/>
+                    <text x="282" y="175" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">USBメモリ</text>
+                    <text x="282" y="199" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">メモリカード</text>
+                    <rect x="8" y="232" width="60" height="80" rx="6" fill="#2f6b2a"/>
+                    <text x="38" y="270" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">光</text>
+                    <text x="38" y="288" font-size="10.5" font-weight="normal" fill="#fff" text-anchor="middle">光の反射</text>
+                    <rect x="76" y="232" width="130" height="80" rx="6" fill="none" stroke="#bbb" stroke-dasharray="4 3"/>
+                    <text x="141" y="276" font-size="12" font-weight="normal" fill="#666" text-anchor="middle">代表例なし</text>
+                    <rect x="212" y="232" width="140" height="80" rx="6" fill="#e0f0dc"/>
+                    <text x="282" y="277" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">CD・DVD・BD</text>
+                </svg>
             </p>
             <font size="-2">
                 *装置ごと取り替えられる製品もあるが、中のディスクだけを取り出すことはできないので、固定式とした。
