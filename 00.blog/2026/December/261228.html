@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月28日(月) 磁気ディスクの平均待ち時間とeMMC</title>
+<link rel="stylesheet" type="text/css" href="../../../mystyle.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+<script defer
+src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<style>
+/* 目次：初期状態は大見出し(h2)のみ。小見出し(h3)は＋で展開 */
+#toc summary { cursor: pointer; font-weight: bold; padding: 4px 0; }
+#toc ul { margin: 4px 0; padding-left: 1.2em; }
+#toc li { margin: 2px 0; }
+#toc .toc-toggle {
+  border: 1px solid #aaa; background: #fff; border-radius: 3px;
+  width: 1.6em; height: 1.6em; line-height: 1; padding: 0;
+  margin-right: 4px; cursor: pointer; font-size: 0.9em;
+}
+#toc ul ul { font-size: 0.95em; }
+</style>
+</head>
+<body>
+<p>
+<a href="./261227.html">← 前の記事</a> |
+<a href="./261229.html">次の記事 →</a>
+</p>
+<h1>2026年12月28日(月) 磁気ディスクの平均待ち時間とeMMC</h1>
+<details id="toc">
+  <summary>目次（タップで開閉）</summary>
+  <ul id="toc-list"></ul>
+</details>
+<h2>今日の出来事</h2>
+<ul>
+  <li>出社の日。</li>
+  <li>昼休みに17分歩いた。</li>
+  <li>エンベデッドシステムスペシャリスト試験の午前Ⅱの過去問を2問解いた。</li>
+</ul>
+<hr>
+<h2>今日の進捗</h2>
+<ul>
+  <li>過去問演習：2問中1問正解。どちらも補助記憶装置の問題。</li>
+  <li>2年前に書いた<a href="https://katsumat.web.fc2.com/00.blog/2024/240620.html">補助記憶装置の記事</a>を見直した。説明を自分の言葉に書き直し、分類図も作り直した。</li>
+</ul>
+<hr>
+<h2>技術ログ</h2>
+<h3>磁気ディスクの平均待ち時間（不正解）</h3>
+<p>
+回転数と平均位置決め時間から、平均待ち時間を求める問題（令和4年度秋期 午前Ⅱ 問4）。「10ミリ秒」と答えたが、正解は「約12ミリ秒」だった。
+</p>
+<p>
+<b>平均待ち時間 ＝ 平均位置決め時間 ＋ 1回転の時間 ÷ 2</b>
+</p>
+<table>
+  <tr><th>手順</th><th>計算（毎分4,200回転、位置決め5ミリ秒）</th></tr>
+  <tr><td>1回転の時間</td><td>60,000ミリ秒 ÷ 4,200 ≒ 14.3ミリ秒</td></tr>
+  <tr><td>平均回転待ち時間</td><td>14.3 ÷ 2 ≒ 7.1ミリ秒</td></tr>
+  <tr><td>平均待ち時間</td><td>5 ＋ 7.1 ≒ 12.1ミリ秒</td></tr>
+</table>
+<ul>
+  <li>半回転にする理由：読みたいデータがすぐ来ることもあれば、ほぼ1周待つこともある。平均すると半周になる。</li>
+  <li>速く解くコツ：半回転の時間は「30,000 ÷ 毎分の回転数」で一度に出せる。</li>
+  <li>間違えやすい点：位置決め時間の足し忘れ、2で割るのを忘れること、分からミリ秒への換算。</li>
+  <li>この問題の待ち時間に、データを転送する時間は含まない。</li>
+</ul>
+<h3>eMMC（正解）</h3>
+<p>
+携帯機器に載っているeMMCの説明を選ぶ問題（令和4年度秋期 午前Ⅱ 問9）。
+</p>
+<ul>
+  <li>eMMCは embedded MultiMediaCard の略。名前のとおり、マルチメディアカードの規格を組込み用にしたもの。</li>
+  <li>フラッシュメモリとコントローラーを1つのBGAパッケージに収め、基板に直接はんだ付けする。</li>
+  <li>書換え回数の管理や不良ブロックの処理は、内蔵のコントローラーが受け持つ。その分、ホスト側の負担が軽くなる。</li>
+</ul>
+<h3>磁気ディスクとフラッシュ系の比較</h3>
+<table>
+  <tr><th></th><th>磁気ディスク</th><th>SSD・eMMC</th></tr>
+  <tr><td>動く部品</td><td>あり</td><td>なし</td></tr>
+  <tr><td>位置決め・回転待ち</td><td>あり</td><td>なし</td></tr>
+  <tr><td>ランダム読出し</td><td>遅い</td><td>速い</td></tr>
+  <tr><td>衝撃</td><td>弱い</td><td>強い</td></tr>
+  <tr><td>書換え回数</td><td>フラッシュのような上限はない</td><td>上限がある</td></tr>
+</table>
+<h3>まとめ</h3>
+<ul>
+  <li>待ち時間の式は、2年前の自分の記事にも書いてあった。式を知っているだけでは解けなかったので、数値を入れて計算する練習をする。</li>
+  <li>次回に確認すること：回転数を変えて、平均待ち時間をもう一度計算する。</li>
+</ul>
+<hr>
+<h2>体重・体調・分析</h2>
+<br>
+<h3>平均体重による分析</h3>
+<p>
+差は「今回−比較対象」で統一し、マイナスは減少、プラスは増加とする。<br>
+7日平均は直近7日間、前週の7日平均はその直前7日間。
+欠測は0kgで埋めず、測定日数と欠測の有無を明記する。
+</p>
+<table>
+  <tr>
+    <th>分析項目</th>
+    <th>値</th>
+    <th>判定</th>
+  </tr>
+  <tr>
+    <td>日別</td>
+    <td>
+      現在体重 85.2kg<br>
+      前日（12/27）は未測定のため、前日比は算出不可<br>
+      2日前（12/26）との差 +0.8kg（85.2−84.4）
+    </td>
+    <td>
+      増加。単日の増減だけで成功・失敗や脂肪の増減を判断しない。
+    </td>
+  </tr>
+  <tr>
+    <td>短期（7日平均）</td>
+    <td>
+      84.17kg（12/22〜12/28のうち測定した6日分、505.0÷6）<br>
+      直前7日平均との差 +0.40kg（84.17−83.77）<br>
+      測定日数：今週6/7日（12/27が欠測）、前週6/7日（12/20が欠測）
+    </td>
+    <td>上昇（どちらの週も欠測1日を含む参考値）</td>
+  </tr>
+</table>
+<br>
+<h3>目標への進捗</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>目標体重</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>現在体重から目標まで</td>
+    <td>10.2kg（85.2−75.0）</td>
+  </tr>
+  <tr>
+    <td>見直し開始時からの変化</td>
+    <td>現在の7日平均−開始時の7日平均：+0.17kg（84.17−84.00）</td>
+  </tr>
+  <tr>
+    <td>週平均体重の変化</td>
+    <td>+0.40kg / 週（正＝増加）</td>
+  </tr>
+</table>
+<br>
+<h3>コンディション・睡眠</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr><td>コンディション</td><td>78（良好、機器の判定）</td></tr>
+  <tr><td>睡眠スコア</td><td>83（良好、機器の判定）</td></tr>
+  <tr><td>睡眠</td><td>6時間59分（ベッドにいた時間7時間51分、効率89％、入眠潜時22分）</td></tr>
+  <tr><td>睡眠の内訳</td><td>レム1時間38分（23％）、深い睡眠1時間4分（15％）、覚醒31分</td></tr>
+  <tr><td>回復的な睡眠</td><td>2時間42分（良好、機器の判定）</td></tr>
+  <tr><td>回復状態にあった時間</td><td>1時間19分（注意、機器の判定）</td></tr>
+  <tr><td>睡眠の断片化</td><td>1時間あたり4.3回</td></tr>
+  <tr><td>睡眠負債</td><td>2時間50分</td></tr>
+  <tr><td>安静時心拍数</td><td>46bpm（最適、機器の判定）</td></tr>
+  <tr><td>その他</td><td>体表温−0.3℃、呼吸速度17.0回/分、心拍変動バランスは適度、夜間の呼吸は安定。睡眠の時間帯はクロノタイプと一致</td></tr>
+</table>
+<div class="memo">
+<b>今日の分析：事実・仮説・行動を分ける</b><br>
+・事実：体重85.2kg、12/26との差+0.8kg。7日平均84.17kg（6日分）、直前7日平均との差+0.40kg。睡眠負債は前日の3時間10分から2時間50分に減った。機器には、前夜の就寝前の数時間にストレスの表示があった。<br>
+・見方：7日平均は前週も、見直し開始時の84.00kgも上回っている。1日だけの増加ではなく、週の平均でも上がっている。<br>
+・仮説：前日は外食と夜の甘いものが重なったので、食事量や塩分、水分の変化が関係した可能性がある。原因は断定しない。<br>
+・次の行動：食事を抜いて取り返そうとせず、通常の食事に戻す。
+</div>
+<hr>
+<h2>食事記録</h2>
+<p>
+写真だけでなく、分かる範囲で量・個数・おかわり・食べ残しを記録する。
+未記録は0kcalとして扱わない。
+</p>
+<h3>朝食</h3>
+<ul>
+  <li>内容・量：ご飯114.0g（スケール計量。麦や玄米が混ざって見える）、生卵1個、納豆1パック、梅干し1個、ちりめんの佃煮に見えるもの、豚肉・豆腐・にんじんなどの汁物1杯（前夜の残りに見える）、ストロベリー味の小カップヨーグルト1個、ミロに見える飲み物1杯</li>
+  <li>未確認：汁物の量、飲み物の作り方（牛乳か水か）</li>
+  <li>カロリー：約600〜920kcal（ご飯は計量値から白米換算で約173〜178kcal、ほかは写真推定）</li>
+</ul>
+<h3>昼食</h3>
+<ul>
+  <li>内容・量：しょうゆ系に見えるラーメン1杯（チャーシュー1〜2枚、味玉半分、わかめ、水菜）、お茶</li>
+  <li>未確認：麺の量、スープを飲んだ量</li>
+  <li>カロリー：約450〜650kcal（写真推定）</li>
+</ul>
+<h3>夜の食事</h3>
+<ul>
+  <li>内容・量：千切りキャベツなどのサラダに、キムチに見える具とマヨネーズをのせた小鉢1杯</li>
+  <li>未確認：マヨネーズの量（約30〜50gと仮定）、ほかに食べた物の有無</li>
+  <li>カロリー：約240〜420kcal（写真推定。うちマヨネーズが約200〜350kcal）</li>
+</ul>
+<h3>1日の摂取量と収支の確認</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>摂取カロリー</td>
+    <td>未確定（確認できた分の合計は約1,290〜1,990kcal。朝食約600〜920、昼食約450〜650、夜約240〜420）</td>
+  </tr>
+  <tr>
+    <td>合計消費カロリー</td>
+    <td>2,868kcal（機器の推定値）</td>
+  </tr>
+  <tr>
+    <td>推定収支（摂取−合計消費）</td>
+    <td>算出不可</td>
+  </tr>
+  <tr>
+    <td>記録の抜け・推定の不確かさ</td>
+    <td>夜にほかに食べた物があるか、間食があったかが未確認。</td>
+  </tr>
+</table>
+<div class="memo">
+  <b>食事の改善は「どこをどう変えるか」まで書く</b><br>
+  ・気づいたこと：夜のサラダは、推定カロリーの大半がマヨネーズだった。<br>
+  ・次回の具体策：マヨネーズは直接かけず、大さじ1杯を量ってからのせる。<br>
+  ・歩いた分を自動的に食べ足さない。機器の消費量だけで食べられる量を決めない。
+</div>
+<hr>
+<h2>運動記録</h2>
+<table>
+  <tr><th>種目</th><th>内容</th></tr>
+  <tr>
+    <td>ウォーキング</td>
+    <td>
+      5回、合計6.27km / 81分（348kcal）<br>
+      1.24km 16分、1.53km 20分、1.04km 17分（昼休み）、1.57km 17分、0.89km 11分
+    </td>
+  </tr>
+  <tr><td>歩数</td><td>12,502歩</td></tr>
+  <tr><td>活動時間</td><td>1時間21分（非活動12時間50分、注意）</td></tr>
+  <tr>
+    <td>活動消費カロリー</td>
+    <td>609kcal（目標500kcal。合計消費の内訳として扱う）</td>
+  </tr>
+  <tr>
+    <td>合計消費カロリー</td>
+    <td>2,868kcal（機器の推定値）</td>
+  </tr>
+  <tr>
+    <td>アクティビティスコア</td>
+    <td>83（良好、機器の判定）。座りすぎのアラートは0件</td>
+  </tr>
+  <tr>
+    <td>今週の心肺負荷</td>
+    <td>74（低い、機器の判定。現状維持範囲140〜248）</td>
+  </tr>
+</table>
+<div class="memo">
+  <b>運動メモ</b><br>
+  今週決めた活動（昼休みに10分歩く）は、17分歩いて実施できた。<br>
+  個別の運動消費と活動消費を合計消費へ二重加算しない。<br>
+  運動は食事の帳消しではなく、体力と健康を保つためにも続ける。痛みや強い疲労がある日は調整する。
+</div>
+<hr>
+<h2>今日の振り返り</h2>
+<h3>減量につながる行動としてできたこと</h3>
+<ul>
+  <li>朝食のご飯を量って盛った（114.0g）。</li>
+  <li>昼休みに17分歩いた。1日の歩数は12,502歩。</li>
+  <li>前日に測れなかった体重を、この日は測った。</li>
+</ul>
+<h3>実行を妨げたことと対策</h3>
+<ul>
+  <li>夜に食べた物の全体が記録に残らず、1日の摂取量が分からなかった。次は、食べ始める前に食卓全体の写真を1枚撮る。</li>
+</ul>
+<h3>明日に向けて</h3>
+<ul>
+  <li>明日は週次評価の日。7日平均と、決めた2つの行動の実行状況を確認する。</li>
+</ul>
+<hr>
+<h2>減量の方針と今週の実行計画</h2>
+<div class="point">
+  <b>記録を、体重を変える行動につなげる。</b><br>
+  2026年3月ごろから体重管理を継続。これからは、記録に加えて食事と活動の具体策を決め、週ごとに結果を確認する。<br>
+  「頑張ったか」だけでなく「決めた行動を実行できたか」「平均体重がどう変わったか」を分けて評価する。<br>
+  結果が出ないときは自分を責めず、方法を見直す。食事抜きや罰としての運動には頼らない。
+</div>
+<h3>今回の基準と目標</h3>
+<table>
+  <tr><th>項目</th><th>記録</th></tr>
+  <tr>
+    <td>体重管理の開始</td>
+    <td>2026年3月22日（86.2kg）</td>
+  </tr>
+  <tr>
+    <td>今回の見直し開始日</td>
+    <td>2026年9月10日</td>
+  </tr>
+  <tr>
+    <td>見直し開始時の7日平均</td>
+    <td>84.00kg（基準値として固定）</td>
+  </tr>
+  <tr>
+    <td>4週間の仮目標</td>
+    <td>開始時の7日平均から−1.0kg。体調・空腹感・実績を見て調整する。</td>
+  </tr>
+  <tr>
+    <td>最終目標</td>
+    <td>75.0kg</td>
+  </tr>
+  <tr>
+    <td>次の週次評価日</td>
+    <td>2026年12月29日(火)（以後、原則7日ごと）</td>
+  </tr>
+</table>
+<h3>今週取り組む行動は2つに絞る</h3>
+<table>
+  <tr><th>項目</th><th>具体策</th><th>今日の結果</th></tr>
+  <tr>
+    <td>食事の行動目標</td>
+    <td>夕食にご飯がある日は、茶碗に盛った重さをスケールの写真1枚で残す。おかわりの有無も一言メモする。ご飯がない日は「対象外」と書く。</td>
+    <td>判定保留（写真にご飯はないが、ほかに食べた物が未確認）</td>
+  </tr>
+  <tr>
+    <td>活動の行動目標</td>
+    <td>昼休みに10分歩く。在宅の日や休日は、同じ10分を好きな時間にずらしてよい。体調不良時は休む。</td>
+    <td>実施（17分）</td>
+  </tr>
+</table>
+<p>
+行動目標は毎日増やさず、週単位で検証する。
+</p>
+<hr>
+<h2>週1回の評価と見直し</h2>
+<p>
+次の評価日：12月29日(火)
+</p>
+<div class="point">
+  <b>見直しルール</b>
+  <ul>
+    <li>平均体重が下がり、体調も良ければ、今の行動を継続する。さらに厳しくする必要はない。</li>
+    <li>1日増えたことや1週間の横ばいだけで、食事量を大きく減らさない。</li>
+    <li>2〜3週間、週ごとの平均に低下が見られなければ、量・追加分・週末の食事・活動・測定条件を点検する。これは運用上の目安で、医学的な停滞の診断ではない。</li>
+    <li>目標を実行できていなければ、まず実行しやすい内容に変える。</li>
+    <li>実行できているのに低下しなければ、食事か活動のどちらか1つを小さく変更し、次の評価で確かめる。</li>
+    <li>強い空腹・めまい・疲労などが続く場合は制限を強めない。改善が続かない場合も、医師や管理栄養士への相談を選択肢にする。</li>
+  </ul>
+</div>
+<hr>
+<h2>75kgに近づくための行動原則</h2>
+<div class="point">
+  <ul>
+    <li>記録は出発点。毎週、実行する行動と確認日を決める。</li>
+    <li>「控える」「頑張る」ではなく、いつ・何を・どの量にするかを書く。</li>
+    <li>結果が出ない方法は、努力不足と決めつけずに修正する。</li>
+    <li>体重の結果と行動の実行を分けて評価し、数週間の流れで判断する。</li>
+    <li>食べ過ぎた翌日は食事を抜かず、決めた通常の食事に戻す。</li>
+    <li>減量のために体調を犠牲にしない。続けられる具体策を積み重ねる。</li>
+  </ul>
+</div>
+<hr>
+<h2>関連記事</h2>
+<ul>
+  <li><a href="./261227.html">2026年12月27日(日) 適性検査の採点と「条件を読む」練習</a></li>
+  <li><a href="./261226.html">2026年12月26日(土) チップセレクトと論理回路のハザード</a></li>
+  <li><a href="./261225.html">2026年12月25日(金) メモリインタリーブ</a></li>
+</ul>
+<hr>
+<!-- 下の2つは目次に出さない(class="no-toc") -->
+<h2 class="no-toc">
+  <a href="../../2026.html">ブログ</a>
+</h2>
+<hr>
+<h2 class="no-toc">
+  <a href="../../../05.height/height.html">我が家の身長と私の体重</a>
+</h2>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toc = document.getElementById("toc");
+  const tocList = document.getElementById("toc-list");
+  const headers = document.querySelectorAll("h2:not(.no-toc), h3");
+  let currentH2Li = null;
+  let currentSubUl = null;
+  let sectionIndex = 0;
+
+  headers.forEach((header) => {
+    const id = header.id || ("section" + sectionIndex++);
+    header.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = header.textContent.trim();
+    li.appendChild(a);
+
+    if (header.tagName.toLowerCase() === "h2") {
+      tocList.appendChild(li);
+      currentH2Li = li;
+      currentSubUl = null;
+    } else {
+      if (!currentH2Li) {
+        tocList.appendChild(li);
+      } else {
+        if (!currentSubUl) {
+          currentSubUl = document.createElement("ul");
+          currentSubUl.hidden = true; // 小見出しは初期状態で折りたたむ
+          currentH2Li.appendChild(currentSubUl);
+        }
+        currentSubUl.appendChild(li);
+      }
+    }
+  });
+
+  // 小見出しを持つ大見出しに「＋/－」ボタンを付ける
+  tocList.querySelectorAll(":scope > li").forEach((li) => {
+    const sub = li.querySelector(":scope > ul");
+    if (!sub) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toc-toggle";
+    btn.textContent = "＋";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "小見出しを開閉");
+    btn.addEventListener("click", () => {
+      const open = sub.hidden;
+      sub.hidden = !open;
+      btn.textContent = open ? "－" : "＋";
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    li.insertBefore(btn, li.firstChild);
+  });
+
+  // 目次本体：PC(幅800px以上)は開く、スマホは閉じる
+  if (window.matchMedia("(min-width: 800px)").matches) {
+    toc.open = true;
+  }
+
+  // 目次のリンクをタップしたらスマホでは目次を閉じる
+  tocList.addEventListener("click", (e) => {
+    if (e.target.tagName === "A" && !window.matchMedia("(min-width: 800px)").matches) {
+      toc.open = false;
+    }
+  });
+});
+</script>
+</body>
+</html>

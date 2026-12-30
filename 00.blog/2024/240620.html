@@ -2,7 +2,7 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>2024年6月20日 補助記憶装置_【情報処理技術者試験】エンベデッドシステムスペシャリスト</title>
         <link rel="stylesheet" type="text/css" href="../../mystyle.css">
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
@@ -13,31 +13,65 @@
         <p>
             <h1>2024年6月20日 【情報処理技術者試験】エンベデッドシステムスペシャリスト_補助記憶装置</h1>
             <h2 id="Auxiliary Strage Device">補助記憶装置</h2>
-            エンベデッドシステムにおいても、扱うデータ量の増加に伴い、大容量の補助記憶装置が利用されることがある。
-            次の図に代表的な補助記憶装置の分類を示す。
+            組込み機器でも扱うデータが増え、主記憶だけでは足りずに大容量の補助記憶装置を載せることがある。
+            主な種類を、記録方式と、媒体を交換できるかどうかで分けると次の図になる。
             <p class="blog">
-                <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram1-5-2_auxiliary_strage_device.png" alt="補助記憶装置の分類">
+                <svg viewBox="0 0 360 330" role="img" aria-label="補助記憶装置の分類。磁気の固定式はハードディスク、交換式はフロッピーディスクと磁気テープ。半導体の固定式はSSD、交換式はUSBメモリとメモリカード。光の交換式はCD、DVD、BD。" style="display:block;width:100%;max-width:560px;margin:0 auto;font-family:sans-serif;">
+                    <rect width="360" height="330" fill="#fff"/>
+                    <text x="143" y="24" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">固定式</text>
+                    <text x="143" y="40" font-size="10.5" font-weight="normal" fill="#555" text-anchor="middle">媒体を取り出せない</text>
+                    <text x="279" y="24" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">交換式</text>
+                    <text x="279" y="40" font-size="10.5" font-weight="normal" fill="#555" text-anchor="middle">媒体を取り出せる</text>
+                    <rect x="8" y="52" width="60" height="80" rx="6" fill="#8a4b08"/>
+                    <text x="38" y="90" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">磁気</text>
+                    <text x="38" y="108" font-size="10.5" font-weight="normal" fill="#fff" text-anchor="middle">磁石の向き</text>
+                    <rect x="76" y="52" width="130" height="80" rx="6" fill="#fbe3c6"/>
+                    <text x="141" y="97" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">ハードディスク*</text>
+                    <rect x="212" y="52" width="140" height="80" rx="6" fill="#fbe3c6"/>
+                    <text x="282" y="85" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">フロッピーディスク</text>
+                    <text x="282" y="109" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">磁気テープ</text>
+                    <rect x="8" y="142" width="60" height="80" rx="6" fill="#1f4e8c"/>
+                    <text x="38" y="180" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">半導体</text>
+                    <text x="38" y="198" font-size="10.5" font-weight="normal" fill="#fff" text-anchor="middle">電荷の量</text>
+                    <rect x="76" y="142" width="130" height="80" rx="6" fill="#dce8f7"/>
+                    <text x="141" y="187" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">SSD</text>
+                    <rect x="212" y="142" width="140" height="80" rx="6" fill="#dce8f7"/>
+                    <text x="282" y="175" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">USBメモリ</text>
+                    <text x="282" y="199" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">メモリカード</text>
+                    <rect x="8" y="232" width="60" height="80" rx="6" fill="#2f6b2a"/>
+                    <text x="38" y="270" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">光</text>
+                    <text x="38" y="288" font-size="10.5" font-weight="normal" fill="#fff" text-anchor="middle">光の反射</text>
+                    <rect x="76" y="232" width="130" height="80" rx="6" fill="none" stroke="#bbb" stroke-dasharray="4 3"/>
+                    <text x="141" y="276" font-size="12" font-weight="normal" fill="#666" text-anchor="middle">代表例なし</text>
+                    <rect x="212" y="232" width="140" height="80" rx="6" fill="#e0f0dc"/>
+                    <text x="282" y="277" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">CD・DVD・BD</text>
+                </svg>
             </p>
             <font size="-2">
-                *ユニットごと交換可能とした製品もあるが、記憶メディアが単独では取り出せないため、ここでは固定式に分類する。
-                <br>※ 光と磁気の両方を利用する光磁気記憶方式(MO)もかつて存在したが、現在では規格が消滅している。
+                *装置ごと取り替えられる製品もあるが、中のディスクだけを取り出すことはできないので、固定式とした。
+                <br>※ 光と磁気を組み合わせたMOという方式もあったが、現在はほとんど使われていない。
             </font>
             <ul>
                 <li>
                     <strong style="color: black;">磁気ディスク装置</strong>
-                    <br>磁気ディスク装置（ハードディスク装置）とは、磁性体を塗布した金属製又はガラス製のディスク（円盤）を磁化させることで情報を記録する補助記憶装置である。
-                    ディスクを回転させながら磁気ヘッドが搭載されたアクセスアームを動作させてデータにアクセスするので、システム上の記録密度が同じであればディスクの回転速度が速いほうがデータへのアクセスおよび読み書きが早い。
-                    機械部分を有するため、後術のSSDと比較すると耐衝撃性は低い。
-                    <br>磁気ディスク装置の平均待ち時間は、平均回転待ち時間（ディスクの1回転に要する時間の半分）と平均位置決め時間の合計で求められる。
+                    <br>ハードディスクのこと。磁性体を塗った円盤を回し、アームの先の磁気ヘッドで読み書きする。
+                    目的のデータに届くまでに、次の2つの待ちが発生する。
+                    <br>・位置決め：ヘッドを目的のトラックまで動かす
+                    <br>・回転待ち：目的のデータがヘッドの下に回ってくるのを待つ
+                    <br>回転待ちは、すぐ来る場合からほぼ1周待つ場合まであるので、平均すると半回転分になる。
+                    <br><strong style="color: black;">平均待ち時間 ＝ 平均位置決め時間 ＋ 1回転の時間 ÷ 2</strong>
+                    <br>回転が速いほど回転待ちは短くなる。一方、動く部品があるので、後述のSSDより衝撃に弱い。
                 </li>
                 <li>
                     <strong style="color: black;">SSD</strong>
-                    <br>Solid State Drive とは、記憶素子にフラッシュメモリを用いた補助記憶装置である。
-                    一般にシステムとのインタフェースは、ハードディスク装置と共通である。
-                    機械部分を持たないため、ハードディスクと比較して、耐衝撃性が高い、ランダム読み出しが速い、発熱量が小さいというメリットがあるが、
-                    記憶素子の特性により書き換え可能回数が少ない、高価で容量が小さいことがデメリットでもある。
+                    <br>Solid State Drive の略。円盤の代わりにフラッシュメモリへ記録する。ハードディスクと同じインタフェースで接続できる製品がある。
+                    <br>・長所：動く部品がなく、位置決めや回転待ちが発生しない。そのため、離れた場所のデータを次々に読む処理が速い。衝撃に強く、発熱も少ない。
+                    <br>・短所：書き換えられる回数に上限がある。同じ容量で比べると、ハードディスクより値段が高い。
                 </li>
             </ul>
+            <font size="-2">
+                参考：『情報処理教科書 エンベデッドシステムスペシャリスト』 1.5.2 補助記憶装置（内容を自分の言葉でまとめ直した）
+            </font>
         </p>
         <p>
             <h2>今日の進捗</h2>
