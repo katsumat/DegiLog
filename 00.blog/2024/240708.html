@@ -2,14 +2,14 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device=width,initial=scale=1">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>2024年7月8日 【情報処理技術者試験】論理回路_エンベデッドシステムスペシャリスト</title>
         <link rel="stylesheet" type="text/css" href="../../mystyle.css">
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//assets/js/prism.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-prism-js"></script>
         <script src="https://youonly.net/wp-content/plugins/highlighting-code-block//build/js/hcb_script.js?ver=1.5.5&amp;fver=20220210083339" id="hcb-script-js"></script>
-        <a href="./240707.html">前のブログ</a> | <a href="./240709.html">次のブログ</a>
     </head>
     <body>
+        <a href="./240707.html">前のブログ</a> | <a href="./240709.html">次のブログ</a>
         <p>
             <h1>2024年7月8日【情報処理技術者試験】エンベデッドシステムスペシャリスト_論理回路</h1>
             <h2>論理回路</h2>
@@ -20,17 +20,17 @@
             <ul>
                 <li>
                     <strong style="color: black;">NOT(否定)</strong>
-                    <br>入力を反転して出力する。
+                    <br>入力と逆の値を出す。0なら1、1なら0。
                     <table>
                         <caption>NOT</caption>
-                        <tr><th>I</th><th></th><th>O</th><tr>
+                        <tr><th>I</th><th></th><th>O</th></tr>
                         <tr><td>0</td><td></td><td>1</td></tr>
                         <tr><td>1</td><td></td><td>0</td></tr>
                     </table>
                 </li>
                 <li>
                     <strong style="color: black;">AND(論理積)</strong>
-                    <br>全ての入力が1のとき1を出力し、それ以外のときは0を出力する。
+                    <br>入力がすべてそろって1になったときだけ、出力が1になる。0が1つでも混ざると0。
                     <table>
                         <caption>AND</caption>
                         <tr><th>A</th><th>B</th><th></th><th>O</th></tr>
@@ -54,7 +54,7 @@
                 </li>
                 <li>
                     <strong style="color: black;">OR(論理和)</strong>
-                    <br>入力のうち1が一つでもあれば1を出力し、すべての入力が0のときは、0を出力する。
+                    <br>どれか1つでも1なら、出力は1。0になるのは全部が0のときだけ。
                     <table>
                         <caption>OR</caption>
                         <tr><th>A</th><th>B</th><th></th><th>O</th></tr>
@@ -78,8 +78,8 @@
                 </li>
                 <li>
                     <strong style="color: black;">XOR(排他的論理和)</strong>
-                    <br>入力信号において1の個数が偶数のとき出力は0、奇数のとき出力は1となる。
-                        例えば全ての入力が1のとき、3入力XORでは1が、4入力XORでは0が出力される。
+                    <br>1の数を数えて、奇数個なら1、偶数個なら0になる。
+                        入力を全部1にすると、3入力なら1、4入力なら0。
                     <table>
                         <caption>XOR</caption>
                         <tr><th>A</th><th>B</th><th></th><th>O</th></tr>
@@ -105,20 +105,18 @@
             <ul>
                 <li>
                     <strong style="color: black;">負論理</strong>
-                    <br>論理的に1の状態をアクティブな信号として扱う
+                    <br>「1のときに有効」と決めるのが
                     <strong>正論理</strong>
-                    に対して、0の状態をアクティブな信号として扱う論理を
+                    、「0のときに有効」と決めるのが
                     <strong>負論理</strong>
-                    という。
-                    トランジスタで構成される論理回路では、ANDやORなどの正論理の回路に比べて
-                    NANDやNORといった出力反転型の方が回路規模を小さくできるため、
-                    負論理が用いられることが多い。
-                    論理記号における先端の小さな丸は、出力が反転されることを意味している。
+                    。
+                    NANDやNORは、ANDやORよりも少ないトランジスタで作れるので、負論理の信号もよく使われる。
+                    記号の先に付いた小さな丸は「ここで反転する」という印。
                     <p class="blog_m">
                         <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-3-1_NAND_NOR_XNOR.png" alt="図:NAND、NOR、XNORの記号と真理値表">
                     </p>
                     <table>
-                        <caption>XOR</caption>
+                        <caption>XNOR</caption>
                         <tr><th>A</th><th>B</th><th></th><th>O</th></tr>
                         <tr><td>0</td><td>0</td><td></td><td>1</td></tr>
                         <tr><td>0</td><td>1</td><td></td><td>0</td></tr>
@@ -145,7 +143,7 @@
                 <li>
                     <strong style="color: black;">交換法則、結合法則、分配法則、ド・モルガンの法則</strong>
                     <p class="blog_m">
-                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-3-1_De_Morgan_Laws.png" alt="図:ド・モルガンの法則による等価回路変換">
+                        <svg viewBox="0 0 390 200" width="390" style="max-width:100%;height:auto;background:#fff" role="img" aria-label="図:ド・モルガンの法則による等価回路変換" fill="none" stroke="#000" stroke-width="1.5"><g transform="translate(50,30)"><path d="M0 0H20A20 20 0 0 1 20 40H0Z"/><circle cx="44" cy="20" r="4"/><path d="M-25 10H0M-25 30H0M48 20H72"/></g><path d="M160 50H220M168 44L160 50L168 56M212 44L220 50L212 56"/><text x="177" y="40" font-family="sans-serif" font-size="13" fill="#000" stroke="none">等価</text><g transform="translate(280,30)"><path d="M0 0Q10 20 0 40H10Q32 38 44 20Q32 2 10 0Z"/><circle cx="0" cy="10" r="4"/><circle cx="0" cy="30" r="4"/><path d="M-28 10H-4M-28 30H-4M44 20H72"/></g><g transform="translate(50,120)"><path d="M0 0Q10 20 0 40H10Q32 38 44 20Q32 2 10 0Z"/><circle cx="48" cy="20" r="4"/><path d="M-25 10H4M-25 30H4M52 20H72"/></g><path d="M160 140H220M168 134L160 140L168 146M212 134L220 140L212 146"/><text x="177" y="130" font-family="sans-serif" font-size="13" fill="#000" stroke="none">等価</text><g transform="translate(280,120)"><path d="M0 0H20A20 20 0 0 1 20 40H0Z"/><circle cx="-4" cy="10" r="4"/><circle cx="-4" cy="30" r="4"/><path d="M-32 10H-8M-32 30H-8M40 20H72"/></g><text x="55" y="22" font-family="sans-serif" font-size="13" fill="#000" stroke="none">NAND</text><text x="262" y="22" font-family="sans-serif" font-size="13" fill="#000" stroke="none">入力を反転したOR</text><text x="55" y="112" font-family="sans-serif" font-size="13" fill="#000" stroke="none">NOR</text><text x="262" y="112" font-family="sans-serif" font-size="13" fill="#000" stroke="none">入力を反転したAND</text></svg>
                     </p>
                     <ul>
                         <li>
@@ -160,7 +158,7 @@
                             <strong style="color: black;">結合法則</strong>
                             <br> A・(B・C) = (A・B)・C
                             <br> A + (B + C) = (A + B) + C
-                            <br> A &oplus; (B &oplus; B) = (A &oplus; B) &oplus; C
+                            <br> A &oplus; (B &oplus; C) = (A &oplus; B) &oplus; C
                         </li>
                     </ul>
                     <ul>
@@ -172,13 +170,13 @@
                     <ul>
                         <li>
                             <strong style="color: black;">ド・モルガンの法則</strong>
-                            <br>&not;A・B = &not;A + &not;B
-                            <br>&not;A + B = &not;A・&not;B
+                            <br>&not;(A・B) = &not;A + &not;B
+                            <br>&not;(A + B) = &not;A・&not;B
                         </li>
                     </ul>
                 </li>
                 <li>
-                    <strong style="color: black;">スリートステートバッファ</strong>
+                    <strong style="color: black;">スリーステートバッファ</strong>
                     <p class="blog_m">
                         <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-3-1_Three_State_Buffer.png" alt="スリーステートバッファの回路記号と真理値表">
                     </p>
@@ -190,69 +188,63 @@
                         <tr><td>1</td><td>0</td><td></td><td>Z</td></tr>
                         <tr><td>1</td><td>1</td><td></td><td>1</td></tr>
                     </table>
-                    <br>入力と出力の他に、出力の可否を制御する端子を持つゲートである。
-                        制御信号を非アクティブとすることで、出力端子は内部回路と電気的に切り離され出力を行わない状態となる。
-                        この状態を
+                    <br>入力のほかに、出力するかどうかを決める制御端子（ENB）が付いたゲート。
+                        ENBを無効にすると、出力は回路から切り離されたのと同じ状態になる。これを
                         <strong>ハイインピーダンス状態</strong>
-                        といい、真理値表では、"Hi-Z"、又は"Z"で表す。
-                        一つの信号線に複数の出力が接続される場合や、双方向の信号線などにおいて、
-                        信号の衝突を避けるために用いられる。
+                        と呼び、真理値表には「Z」や「Hi-Z」と書く。
+                        1本の線を複数の出力で共有するときや、双方向の信号線で、出力どうしがぶつからないようにするために使う。
                 </li>
                 <li>
-                    <strong style="color: black;">ダイオードの抵抗による入力の拡張</strong>
+                    <strong style="color: black;">ダイオードと抵抗による入力の拡張</strong>
                     <p class="blog_m">
-                        <img src="../../04.book/007.6079.EmbeddedSystemSpecialist/diagram4-3-1_Extending_2_input_to_3_input.png" alt="2入力のANDとORを3入力に拡張">
+                        <svg viewBox="0 0 390 430" width="390" style="max-width:100%;height:auto;background:#fff" role="img" aria-label="図:2入力のANDとORを3入力に拡張" fill="none" stroke="#000" stroke-width="1.5"><text x="35" y="22" font-family="sans-serif" font-size="13" fill="#000" stroke="none">2入力ANDを3入力ANDにする回路</text><path d="M185 45H215M200 45V55M200 91V105"/><path d="M200 55l6 3l-12 6l12 6l-12 6l12 6l-12 6l6 3"/><text x="222" y="50" font-family="sans-serif" font-size="13" fill="#000" stroke="none">+5V（Vcc）</text><text x="212" y="78" font-family="sans-serif" font-size="13" fill="#000" stroke="none">R</text><path d="M60 105H142M155 105H200"/><path d="M155 98V112L142 105Z" fill="#000"/><path d="M142 98V112"/><path d="M60 130H142M155 130H260"/><path d="M155 123V137L142 130Z" fill="#000"/><path d="M142 123V137"/><path d="M60 150H260M200 105V130"/><circle cx="200" cy="105" r="3" fill="#000"/><circle cx="200" cy="130" r="3" fill="#000"/><path d="M200 130L300 70" stroke-dasharray="3 3"/><text x="35" y="110" font-family="sans-serif" font-size="13" fill="#000" stroke="none">X1</text><text x="35" y="135" font-family="sans-serif" font-size="13" fill="#000" stroke="none">X2</text><text x="35" y="155" font-family="sans-serif" font-size="13" fill="#000" stroke="none">X3</text><text x="305" y="70" font-family="sans-serif" font-size="13" fill="#000" stroke="none">ノードA</text><text x="348" y="145" font-family="sans-serif" font-size="13" fill="#000" stroke="none">Y</text><g transform="translate(260,120)"><path d="M0 0H20A20 20 0 0 1 20 40H0Z"/></g><path d="M300 140H342"/><g transform="translate(0,190)"><text x="35" y="22" font-family="sans-serif" font-size="13" fill="#000" stroke="none">2入力ORを3入力ORにする回路</text><path d="M200 130V165M200 201V212M185 212H215M190 217H210M195 222H205"/><path d="M200 165l6 3l-12 6l12 6l-12 6l12 6l-12 6l6 3"/><text x="212" y="188" font-family="sans-serif" font-size="13" fill="#000" stroke="none">R</text><text x="222" y="220" font-family="sans-serif" font-size="13" fill="#000" stroke="none">0V（接地）</text><path d="M60 105H142M155 105H200"/><path d="M142 98V112L155 105Z" fill="#000"/><path d="M155 98V112"/><path d="M60 130H142M155 130H264"/><path d="M142 123V137L155 130Z" fill="#000"/><path d="M155 123V137"/><path d="M60 150H264M200 105V130"/><circle cx="200" cy="105" r="3" fill="#000"/><circle cx="200" cy="130" r="3" fill="#000"/><path d="M200 130L300 70" stroke-dasharray="3 3"/><text x="35" y="110" font-family="sans-serif" font-size="13" fill="#000" stroke="none">X1</text><text x="35" y="135" font-family="sans-serif" font-size="13" fill="#000" stroke="none">X2</text><text x="35" y="155" font-family="sans-serif" font-size="13" fill="#000" stroke="none">X3</text><text x="305" y="70" font-family="sans-serif" font-size="13" fill="#000" stroke="none">ノードA</text><text x="348" y="145" font-family="sans-serif" font-size="13" fill="#000" stroke="none">Y</text><g transform="translate(260,120)"><path d="M0 0Q10 20 0 40H10Q32 38 44 20Q32 2 10 0Z"/></g><path d="M304 140H342"/></g></svg>
                     </p>
-                    TTLレベルの論理回路では、ダイオードと抵抗を用いて、入力部の回路を拡張することができる。
-                    <br>図に2入力のANDとORの入力を3入力に増やす場合の例を示す。
-                    ANDの拡張例では、ノードAがHighレベルになるのは入力X1とX2の両方がHighの時に限られるので、全体としては3乳直ともHighの時だけANDゲートの出力YはHighレベルとなる。
-                    ORの拡張例では、ノードAがHighレベルになるのは、入力X1とX2の少なくとも一つがHighであればよいので、
-                    全体としては3入力のいずれか一つがHighであればORゲートの出力YはHighレベルとなる。
+                    TTLレベルの回路では、ダイオードと抵抗を足すと、ゲートの入力を増やせる。上の図は、2入力のANDとORを3入力にした例。
+                    <br>AND：X1とX2のどちらかがLowだと、ダイオードを通してノードAもLowに引かれる。ノードAがHighになるのは両方がHighのときだけなので、X3も合わせて3つともHighのときにYがHighになる。
+                    <br>OR：X1かX2のどちらかがHighなら、ノードAもHighになる。X3も合わせて、1つでもHighならYはHigh。
                 </li>
             </ul>
 
             <h3 id="Sequential Logic Circuit">順序論理回路</h3>
-            論理的な状態を保持する機能を持つことを特徴とし、基本構成単位としてはラッチやフリップフロップがある。
-            状態を保持する機能はコンピュータシステムを構成する回路の中で極めて重要である。
-            データを保持する目的のほか、カウンターやタイマー、シリアルーパラレル変換などにも用いられる。
+            今の入力だけでなく、それまでの状態も覚えていて、出力が決まる回路。ラッチやフリップフロップが基本の部品になる。
+            データの記憶のほか、カウンターやタイマー、シリアル・パラレル変換にも使われる。
             <ul>
                 <li>
                     <strong style="color: black;">RSラッチ</strong>
-                    <br>最小の回路構成で作ることのできるラッチである。
-                    <br>NANDで構成するRSラッチは、入力端子として&not;R及び&not;S(=Set)を、
-                    出力端子としてQ及びその反転である&not;Qを持つ。
-                    このRSラッチでは、入力&not;Sを0とすることで出力Q=1、&not;Rを0とすることでQ=0となる。
-                    &not;Sと&not;Rを同時に0とすることは禁止である。
-                    なお、RSラッチは2個のNORで構成することもできる。
+                    <br>ゲート2個で作れる、いちばん小さなラッチ。
+                    <br>NANDで作る場合、入力は&not;Sと&not;R、出力はQと&not;Q。入力は負論理なので、0を入れたときに働く。
+                    <br>&not;S=0ならQ=1（セット）、&not;R=0ならQ=0（リセット）、両方1なら前の値を保持する。両方を同時に0にするのは禁止。
+                    <br>NOR 2個でも作れる。
                 </li>
                 <li>
                     <strong style="color: black;">Dフリップフロップ</strong>
-                    <br>同期式回路ではクロックが変化するタイミングでデータを保持する場合が多い。
-                    <strong>Dフリップフロップ</strong>は、クロック信号（CK入力）の立ち上がり又は立下りのタイミングで入力Dの状態を保持する回路である。
+                    <br>クロックに合わせて動く回路でよく使う。
+                    <strong>Dフリップフロップ</strong>は、クロック（CK）が立ち上がる瞬間、または立ち下がる瞬間の入力Dを取り込み、次の瞬間まで覚えておく。
                 </li>
                 <li>
                     <strong style="color: black;">Dラッチ</strong>
-                    <br>Dラッチは、ゲート信号Gが1の時入力Dをそのまま出力し、Gが0の機関ではGが1→0へと変化したときの値を保持する動作をする。
-                    Dフリップフロップ十動作上の違いは、Gが1のとき、すなわちゲートが開いているときは入力の値をそのまま出力する点である。
+                    <br>ゲート信号Gが1の間は、入力Dがそのまま出力に通り抜ける。Gが1から0になると、その時点の値を保持する。
+                    Dフリップフロップが取り込むのは一瞬だけなのに対して、DラッチはGが1の間ずっと入力の変化が出力に出る。ここが違い。
                 </li>
                 <li>
                     <strong style="color: black;">フリップフロップについて</strong>
-                    <br>フリップフロップは、エッジトリガタイプのものを指す場合が一般的だが、レベルトリガタイプのものを含めてさす場合もある。
-                    <strong>エッジトリガタイプ</strong>ではクロックの立ち上がりでデータを保持できるが、
-                    <strong>レベルトリガタイプ</strong>ではクロックがHigh期間中に入力が変化すると出力も変化してしまう。
-                    エッジトリガタイプのものを「フリップフロップ」、レベルトリガタイプのものを「ラッチ」と表記している。
+                    <br>「フリップフロップ」は、ふつうはクロックの変わり目で動く
+                    <strong>エッジトリガタイプ</strong>
+                    を指すが、クロックがHighの間ずっと入力を通す
+                    <strong>レベルトリガタイプ</strong>
+                    まで含めて呼ぶこともある。
+                    ここでは、前者を「フリップフロップ」、後者を「ラッチ」と書き分ける。
                 </li>
             </ul>
         </p>
         <p>
             <h1>今日の出来事</h1>
             今日は出社。
-            <br>クラウドセキュリティの件はルールを再度確認し、来年度まで猶予ができた。
-            <br>Y社向け商品の追加修正を実施。
+            <br>仕事は、ルールの確認と追加の修正作業。
             <br>夜は久しぶりに私の好きな番組「プレバト」をみた。
             <br>子供に優先権があるので、なかなか見させてもらえないが、子供たちもちょっとかわいそうとなったのか今日は見せてくれた（笑）
             <br>途中で、長男が最近はまっているドラえもんに結局とられてしまったが、、
-            <br>就寝までドラえもんの「Stnd By Me」を見て過ごした。
+            <br>就寝までドラえもんの「Stand By Me」を見て過ごした。
         </p>
         <p>
             <h2>今日の進捗</h2>
@@ -293,7 +285,7 @@
                     </a>
                     <br>134/663ページ 8ページ進捗 21%
                     <br>第一部 分野別解説
-                    <br>第四章 ハードウエア
+                    <br>第四章 ハードウェア
                     <br>4.3 論理回路
                     <br>4.3.2 順序論理回路
                 </li>
